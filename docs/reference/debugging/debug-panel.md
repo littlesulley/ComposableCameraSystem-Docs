@@ -147,6 +147,13 @@ CCS.Debug.Viewport.Nodes.All 1           ← OR-enable all node gizmos
 CCS.Debug.Viewport.Transitions.All 1     ← OR-enable all transition gizmos
 ```
 
+The Debug Panel's bottom Legend uses the same shared color metadata as the 3D gizmos, but it is not just a raw palette dump. Rows must pass both checks:
+
+- the matching per-node/per-transition CVar is enabled, or the corresponding `*.All` CVar is enabled;
+- the entry is relevant to the current frame: node rows must match a node class on the current running camera, and transition rows must match an active `InnerTransition` in the active context tree.
+
+Universal **Source pose** and **Target pose** swatches appear only when at least one relevant transition row can draw. With `CCS.Debug.Viewport.Nodes.All 1`, a simple camera therefore shows only the debug-capable node types it actually contains, not every node color known to the plugin.
+
 Per-node gizmos (all default 0):
 
 | CVar | Node |

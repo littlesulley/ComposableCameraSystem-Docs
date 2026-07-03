@@ -25,7 +25,7 @@ All cost is guarded `#if !UE_BUILD_SHIPPING`. The ticker's body compiles to noth
 | `void` | [`Shutdown`](#shutdown-1) `static` | Unregister the FTSTicker delegate. Idempotent. |
 | `bool` | [`ShouldShowAllNodeGizmos`](#shouldshowallnodegizmos) `static` | True when `CCS.Debug.Viewport.Nodes.All` is non-zero. Rewind capture may additionally force all node gizmos through its draw sink. |
 | `bool` | [`ShouldShowAllTransitionGizmos`](#shouldshowalltransitiongizmos) `static` | True when `CCS.Debug.Viewport.Transitions.All` is non-zero. Rewind capture may additionally force all transition gizmos through its draw sink. |
-| `TConstArrayView< FComposableCameraViewportDebugLegendEntry >` | [`GetLegendEntries`](#getlegendentries) `static` | Shared legend metadata. Used by the panel and tests so swatches come from the same color constants as 3D gizmos. |
+| `TConstArrayView< FComposableCameraViewportDebugLegendEntry >` | [`GetLegendEntries`](#getlegendentries) `static` | Shared legend metadata. The panel filters this palette against enabled CVars plus the current running camera and active transitions before drawing rows. |
 | `float` | [`GetSphereLabelDurationSeconds`](#getspherelabeldurationseconds) `static` | Lifetime used for per-frame sphere labels. Zero prevents stale HUD text. |
 | `void` | [`DrawSolidDebugSphere`](#drawsoliddebugsphere) `static` | Draw a translucent-wireframe debug sphere, optionally with a short per-frame label. |
 
@@ -87,7 +87,7 @@ True when `CCS.Debug.Viewport.Transitions.All` is non-zero. Live draw callsites 
 static TConstArrayView< FComposableCameraViewportDebugLegendEntry > GetLegendEntries()
 ```
 
-Shared legend metadata. Used by the panel and tests so swatches come from the same color constants as 3D gizmos.
+Shared legend metadata. Used by the panel and tests so swatches come from the same color constants as 3D gizmos. The returned array is a palette, not live draw state: the panel still filters entries by enabled CVar state, node classes on the current running camera, and active transition class names before drawing legend rows.
 
 ---
 

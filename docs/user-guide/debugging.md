@@ -93,7 +93,9 @@ Per-transition gizmos are controlled separately:
 |---|---|---|
 | `CCS.Debug.Viewport.Transitions.CompositionPreserving 1` | `CompositionPreservingTransition` | Standard source/target/progress markers plus a line from the source endpoint to the tracked subject |
 
-Each per-node CVar defaults to 0 so a camera with multiple active nodes doesn't turn into an unreadable tangle. Enable them one at a time to isolate the node you're investigating. `CCS.Debug.Viewport.Nodes.All 1` enables all node gizmos at once — a good first overview.
+Each per-node CVar defaults to 0 so a camera with multiple active nodes doesn't turn into an unreadable tangle. Enable them one at a time to isolate the node you're investigating. `CCS.Debug.Viewport.Nodes.All 1` enables all node gizmos that are relevant to the current running camera — a good first overview without legend rows for node types that are not in that camera.
+
+When the Debug Panel legend is visible, its node rows are filtered against the current running camera's node classes and its transition rows are filtered against active transitions in the current evaluation tree. `CCS.Debug.Viewport.Nodes.All 1` and `CCS.Debug.Viewport.Transitions.All 1` therefore mean "show all relevant rows for this frame," not "show every color in the global debug palette."
 
 All gizmos use `SDPG_Foreground` depth priority and translucent-wireframe spheres, so they render in front of scene geometry and remain readable even when the camera is embedded inside a character mesh.
 

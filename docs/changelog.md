@@ -2,6 +2,22 @@
 
 Reverse-chronological log of documentation updates.
 
+## 2026-07-03 - plugin `470c907..5852a95`
+
+**Plugin commits processed:** `5852a95` (`Filter debug legend by active camera`). Fetch/pull was attempted first for both repositories and completed after sandbox escalation; both repositories were already up to date and no uncommitted local changes were present before edits.
+
+**C++ API reference:** no public runtime or editor headers changed in this range, so formal C++ API regeneration was not required. The generated-style `FComposableCameraViewportDebug` page was refreshed manually to clarify that `GetLegendEntries()` returns shared palette metadata, while the panel filters that metadata against enabled CVars, the current running camera's node classes, and active transition class names before drawing legend rows.
+
+**Prose updates:** updated the Debugging guide and Debug Panel reference to explain that `CCS.Debug.Viewport.Nodes.All` / `CCS.Debug.Viewport.Transitions.All` now show all relevant current-frame legend rows rather than every known palette entry. The bottom Legend now lists node rows only for debug-capable node types present on the running camera and transition rows only for active transitions in the active context tree; source/target pose swatches appear only when a relevant transition row can draw.
+
+**New-feature documentation decision:** this is a user-facing debug-panel behavior correction, not a new debug surface, console command, camera node, transition, modifier, Blueprint/K2 node, setting, editor tool, or asset workflow. It belongs in the existing Debugging guide/reference and API wording instead of a new page.
+
+**Stale-doc fixes / follow-up:** replaced stale wording that implied `Nodes.All` blindly enables or lists every node gizmo type. Manual follow-up: compile and run `System.Engine.ComposableCameraSystem.Debug.ViewportLegend.MatchesRuntimeClasses` plus the IDE unity compile check from Rider / Visual Studio / Unreal Editor.
+
+**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
+
+---
+
 ## 2026-06-18 - plugin `7e4c33e..470c907`
 
 **Plugin commits processed:** `a324019` (`Add activation compute nodes and rotation offsets`), `b3b7e49` (`Camera_BasicTalk`), `dd74f0e` (`Fix BeginPlay exec chain reload`), and the CCS Rewind Debugger trace/playback range through `470c907` (`fix: gate rewind trace to editor builds`). Fetch/pull was attempted first for both repositories and completed after sandbox escalation; both repositories were already up to date and no uncommitted local changes were present before edits.
