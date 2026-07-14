@@ -6,7 +6,7 @@
 ```
 
 > **Inherits:** [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase)
-> **Subclassed by:** [`UComposableCameraBeginPlaySetRotationNode`](../nodes/UComposableCameraBeginPlaySetRotationNode.md#ucomposablecamerabeginplaysetrotationnode), [`UComposableCameraComputeDistanceToActorNode`](../nodes/UComposableCameraComputeDistanceToActorNode.md#ucomposablecameracomputedistancetoactornode)
+> **Subclassed by:** [`UComposableCameraBeginPlaySetRotationNode`](../nodes/UComposableCameraBeginPlaySetRotationNode.md#ucomposablecamerabeginplaysetrotationnode), [`UComposableCameraComputeDistanceToActorNode`](../nodes/UComposableCameraComputeDistanceToActorNode.md#ucomposablecameracomputedistancetoactornode), [`UComposableCameraComputePositionBetweenActorsNode`](../nodes/UComposableCameraComputePositionBetweenActorsNode.md#ucomposablecameracomputepositionbetweenactorsnode)
 
 Base class for one-shot compute nodes that run on the BeginPlay chain.
 

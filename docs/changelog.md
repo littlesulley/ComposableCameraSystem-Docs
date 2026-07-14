@@ -2,6 +2,22 @@
 
 Reverse-chronological log of documentation updates.
 
+## 2026-07-14 - plugin `5852a95..5852a95`
+
+**Plugin commits processed:** no new plugin commits were present after sync; plugin HEAD already matched `.last-documented-sha` at `5852a958867a7700bdc6e960c8b4ed7358c4ecdc`. Fetch/pull was attempted first for both repositories and completed after sandbox escalation; both repositories were already up to date and no uncommitted local changes were present before edits.
+
+**C++ API reference:** no public runtime or editor headers changed in this range, so formal C++ API regeneration was not required. During the stale-doc audit, the generated-style `UComposableCameraComputeNodeBase` page was refreshed manually so its subclass list includes `UComposableCameraComputePositionBetweenActorsNode`.
+
+**Prose updates:** no user-guide, tutorial, or reference prose needed changes. Recent user-facing areas such as Shot Editor, Runtime Previewer, Rewind Debugger, activation compute nodes, Set Rotation options, debug-panel Legend filtering, camera presets, transitions, modifiers, Blueprint/K2 nodes, and Sequencer workflows remain covered by the existing docs.
+
+**New-feature documentation decision:** no new user-facing features were found in this run, so no new page or section was added.
+
+**Stale-doc fixes / follow-up:** fixed the stale compute-node base API cross-link. Manual follow-up: run the Unreal editor automation tests from the IDE/editor when convenient; this run only validates the MkDocs documentation site.
+
+**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
+
+---
+
 ## 2026-07-03 - plugin `470c907..5852a95`
 
 **Plugin commits processed:** `5852a95` (`Filter debug legend by active camera`). Fetch/pull was attempted first for both repositories and completed after sandbox escalation; both repositories were already up to date and no uncommitted local changes were present before edits.
