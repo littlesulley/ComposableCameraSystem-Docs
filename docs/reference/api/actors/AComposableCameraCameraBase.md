@@ -14,8 +14,9 @@ Base camera class.
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FGameplayTag` | [`CameraTag`](#cameratag-1)  | Tag for this camera. Used by modifiers to distinguish different cameras. |
-| `FString` | [`CameraTagTraceName`](#cameratagtracename)  | Cached `CameraTag.ToString()` populated once at Initialize and reused by per-tick `TRACE_CPUPROFILER_EVENT_SCOPE_STR` so the dynamic Insights scope name doesn't allocate an FString per tick. CameraTag is EditDefaultsOnly so the cache is stable across the camera's lifetime — repopulated only on Initialize (in case the runtime mutates the tag before construction completes). |
+| `FGameplayTagContainer` | [`CameraTags`](#cameratags) | Tags describing this camera. Modifier assets evaluate `CameraTagQuery` against this container. |
+| `FGameplayTag` | [`CameraTag`](#cameratag-1)  | Deprecated legacy single tag. Migrated into `CameraTags`. |
+| `FString` | [`CameraTagsTraceName`](#cameratagstracename) | Cached `CameraTags.ToStringSimple()` populated once at Initialize and reused by per-tick Insights trace scopes. |
 | `UComposableCameraTransitionBase *` | [`EnterTransition`](#entertransition-2)  | Enter transition. Usually used for returning back to this camera from a transient camera. |
 | `bool` | [`bDefaultPreserveCameraPose`](#bdefaultpreservecamerapose-1)  | Whether to preserve last camera's pose when resuming this camera. |
 | `TArray< UComposableCameraCameraNodeBase * >` | [`CameraNodes`](#cameranodes)  | Nodes for this camera. They're executed in the order they are placed in this array. Each node reads input pin values, applies its logic, and writes output pin values. Inter-node data flow is handled entirely through the pin-based RuntimeDataBlock system. |
@@ -42,23 +43,33 @@ Base camera class.
 
 ---
 
+#### CameraTags { #cameratags }
+
+```cpp
+FGameplayTagContainer CameraTags
+```
+
+Tags describing this camera. Modifier assets evaluate `CameraTagQuery` against this container.
+
+---
+
 #### CameraTag { #cameratag-1 }
 
 ```cpp
 FGameplayTag CameraTag {}
 ```
 
-Tag for this camera. Used by modifiers to distinguish different cameras.
+Deprecated legacy single tag. Migrated into `CameraTags`.
 
 ---
 
-#### CameraTagTraceName { #cameratagtracename }
+#### CameraTagsTraceName { #cameratagstracename }
 
 ```cpp
-FString CameraTagTraceName
+FString CameraTagsTraceName
 ```
 
-Cached `CameraTag.ToString()` populated once at Initialize and reused by per-tick `TRACE_CPUPROFILER_EVENT_SCOPE_STR` so the dynamic Insights scope name doesn't allocate an FString per tick. CameraTag is EditDefaultsOnly so the cache is stable across the camera's lifetime — repopulated only on Initialize (in case the runtime mutates the tag before construction completes).
+Cached `CameraTags.ToStringSimple()` populated once at Initialize and reused by per-tick `TRACE_CPUPROFILER_EVENT_SCOPE_STR` so the dynamic Insights scope name does not allocate a string per tick.
 
 ---
 
@@ -305,6 +316,7 @@ Empty for type-asset cameras activated without any parameter overrides.
 | Return | Name | Description |
 |--------|------|-------------|
 |  | [`AComposableCameraCameraBase`](#acomposablecameracamerabase-1)  |  |
+| `void` | [`RefreshCameraTags`](#refreshcameratags) | Migrates the legacy single tag, updates its compatibility value, and rebuilds the trace label. |
 | `void` | [`BeginPlay`](#beginplay) `virtual` |  |
 | `void` | [`EndPlay`](#endplay) `virtual` |  |
 | `void` | [`Initialize`](#initialize)  |  |
@@ -326,6 +338,8 @@ Empty for type-asset cameras activated without any parameter overrides.
 | `float` | [`GetLifeTime`](#getlifetime) `const` `inline` |  |
 | `float` | [`GetRemainingLifeTime`](#getremaininglifetime) `const` `inline` |  |
 | `bool` | [`IsFinished`](#isfinished) `const` `inline` |  |
+| `FComposableCameraDebugSnapshot` | [`SnapshotDebugState`](#snapshotdebugstate) `const` | Editor-only runtime graph inspector snapshot. |
+| `void` | [`ClearNodeDebugFlags`](#clearnodedebugflags) | Editor-only per-frame node debug flag reset. |
 
 ---
 
@@ -357,6 +371,16 @@ virtual void EndPlay(const EEndPlayReason::Type EndPlayReason)
 
 ---
 
+#### RefreshCameraTags { #refreshcameratags }
+
+```cpp
+void RefreshCameraTags()
+```
+
+Migrates the legacy single tag, updates its compatibility value, and rebuilds the allocation-free Insights trace label.
+
+---
+
 #### Initialize { #initialize }
 
 ```cpp
@@ -380,8 +404,13 @@ Called twice during type-asset activation: first from [Initialize()](#initialize
 #### ApplyModifiers { #applymodifiers }
 
 ```cpp
-void ApplyModifiers(const T_NodeModifier & Modifiers)
+void ApplyModifiers(
+    const T_NodeModifier & Modifiers,
+    bool bApplyNodeTemplateModifiers = true,
+    bool bApplyLegacyBlueprintModifiers = true)
 ```
+
+Applies effective PCM modifiers. Type-asset construction invokes the node-template path before node initialization; legacy Blueprint modifiers remain applied after initialization through the default call path.
 
 ---
 
@@ -559,6 +588,28 @@ inline float GetRemainingLifeTime() const
 ```cpp
 inline bool IsFinished() const
 ```
+
+---
+
+#### SnapshotDebugState { #snapshotdebugstate }
+
+`const`
+
+```cpp
+FComposableCameraDebugSnapshot SnapshotDebugState() const
+```
+
+Captures the current runtime camera state for editor graph overlays and the Runtime Debug panel. Compiled only with editor support.
+
+---
+
+#### ClearNodeDebugFlags { #clearnodedebugflags }
+
+```cpp
+void ClearNodeDebugFlags()
+```
+
+Clears per-node debug flags at the start of a camera tick. Compiled only with editor support.
 
 ### Public Static Methods
 

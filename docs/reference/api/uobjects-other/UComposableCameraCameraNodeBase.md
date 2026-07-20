@@ -33,6 +33,7 @@ Palette category in the camera-editor "Add Node" context menu. The schema reads 
 | `void` | [`Initialize`](#initialize-3)  |  |
 | `void` | [`TickNode`](#ticknode)  |  |
 | `FGameplayTag` | [`GetOwningCameraTag`](#getowningcameratag) `const` |  |
+| `FGameplayTagContainer` | [`GetOwningCameraTags`](#getowningcameratags) `const` | Returns the owning camera tag container. |
 | `AComposableCameraCameraBase *` | [`GetOwningCamera`](#getowningcamera) `const` `inline` |  |
 | `AComposableCameraPlayerCameraManager *` | [`GetOwningPlayerCameraManager`](#getowningplayercameramanager-1) `const` `inline` |  |
 | `EComposableCameraNodeLevelSequenceCompatibility` | [`GetLevelSequenceCompatibility`](#getlevelsequencecompatibility) `const` | Declare how this node behaves when evaluated without a PCM (Level Sequence path). Default: Compatible. Override on nodes that need the viewport / player controller / HUD, or that spawn new cameras through the PCM. See the enum comment. |
@@ -47,6 +48,8 @@ Palette category in the camera-editor "Add Node" context menu. The schema reads 
 | `void` | [`DeclareSubobjectPins`](#declaresubobjectpins) `const` | Generate pin declarations for an Instanced subobject's EditAnywhere properties. |
 | `void` | [`ApplySubobjectPinValues`](#applysubobjectpinvalues)  | Apply resolved pin values to an Instanced subobject's properties. |
 | `void` | [`ResolveAllInputPins`](#resolveallinputpins)  | Re-resolve every declared top-level input pin into its matching UPROPERTY field on this node. Called automatically by [TickNode()](#ticknode) before [OnTickNode()](#onticknode) when [ShouldAutoResolveInputPins()](#shouldautoresolveinputpins) returns true. |
+| `void` | [`RegisterModifierOverrideFieldOffset`](#registermodifieroverridefieldoffset) | Marks one top-level property as owned by a PCM modifier. |
+| `bool` | [`HasModifierOverrideFieldOffset`](#hasmodifieroverridefieldoffset) `const` | Returns true when a PCM modifier owns this field for this camera instance. |
 | `T` | [`GetInputPinValue`](#getinputpinvalue) `const` | Read an input pin's resolved value. Checks wired → exposed → default. |
 | `void` | [`SetOutputPinValue`](#setoutputpinvalue)  | Write an output pin's value to the RuntimeDataBlock. |
 | `T` | [`GetInternalVariable`](#getinternalvariable) `const` | Read a camera-level internal variable. |
@@ -113,6 +116,18 @@ void TickNode(float DeltaTime, const FComposableCameraPose CurrentCameraPose, FC
 ```cpp
 FGameplayTag GetOwningCameraTag() const
 ```
+
+---
+
+#### GetOwningCameraTags { #getowningcameratags }
+
+`const`
+
+```cpp
+FGameplayTagContainer GetOwningCameraTags() const
+```
+
+Returns the owning camera tag container. Prefer this over the deprecated single-tag accessor.
 
 ---
 
@@ -294,6 +309,28 @@ The binding between a pin and a UPROPERTY is by exact FName match against the na
 Subobject property pins ("Subobject.Field" compound names) are NOT touched by this method — they are handled once at [Initialize()](#initialize-3) via AutoApplySubobjectPinValues().
 
 Performance: the per-class binding table is built once on first use and cached module-locally. Per-frame cost is a tight switch-dispatch loop with no reflection, one raw memory write per matched pin.
+
+---
+
+#### RegisterModifierOverrideFieldOffset { #registermodifieroverridefieldoffset }
+
+```cpp
+void RegisterModifierOverrideFieldOffset(int32 FieldOffset)
+```
+
+Marks one top-level property as a PCM modifier override. Matching input pins no longer write this field during initialization or tick, so the modifier remains higher priority than authored wires and parameters.
+
+---
+
+#### HasModifierOverrideFieldOffset { #hasmodifieroverridefieldoffset }
+
+`const`
+
+```cpp
+bool HasModifierOverrideFieldOffset(int32 FieldOffset) const
+```
+
+Returns true when a PCM modifier already owns this field for this camera instance.
 
 ---
 

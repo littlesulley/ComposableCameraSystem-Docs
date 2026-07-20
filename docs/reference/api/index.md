@@ -19,6 +19,7 @@ Context stack, evaluation tree, director, modifier manager.
 
 - [`AComposableCameraCameraBase`](actors/AComposableCameraCameraBase.md)
 - [`AComposableCameraGeneralThirdPersonCamera`](actors/AComposableCameraGeneralThirdPersonCamera.md)
+- [`AComposableCameraIndoorSurfaceStorageActor`](actors/AComposableCameraIndoorSurfaceStorageActor.md)
 - [`AComposableCameraImpulseBox`](actors/AComposableCameraImpulseBox.md)
 - [`AComposableCameraImpulseSphere`](actors/AComposableCameraImpulseSphere.md)
 - [`AComposableCameraLevelSequenceActor`](actors/AComposableCameraLevelSequenceActor.md)
@@ -131,6 +132,7 @@ Async Blueprint-latent curve evaluators.
 
 Type assets, transition tables, project settings, node modifier data.
 
+- [`UComposableCameraIndoorProfile`](data-assets/UComposableCameraIndoorProfile.md)
 - [`UComposableCameraNodeModifierDataAsset`](data-assets/UComposableCameraNodeModifierDataAsset.md)
 - [`UComposableCameraPatchTypeAsset`](data-assets/UComposableCameraPatchTypeAsset.md)
 - [`UComposableCameraProjectSettings`](data-assets/UComposableCameraProjectSettings.md)
@@ -180,6 +182,7 @@ USTRUCTs — init params, pose records, parameter blocks, etc.
 - [`FComposableCameraDebugDrawSink`](structs/FComposableCameraDebugDrawSink.md)
 - [`FComposableCameraDebugPanel`](structs/FComposableCameraDebugPanel.md)
 - [`FComposableCameraDebugPrimitive`](structs/FComposableCameraDebugPrimitive.md)
+- [`FComposableCameraDebugSnapshot`](structs/FComposableCameraDebugSnapshot.md)
 - [`FComposableCameraEvaluationTraceFrame`](structs/FComposableCameraEvaluationTraceFrame.md)
 - [`FComposableCameraEvaluationTreeInnerNodeWrapper`](structs/FComposableCameraEvaluationTreeInnerNodeWrapper.md)
 - [`FComposableCameraEvaluationTreeLeafNodeWrapper`](structs/FComposableCameraEvaluationTreeLeafNodeWrapper.md)
@@ -189,6 +192,10 @@ USTRUCTs — init params, pose records, parameter blocks, etc.
 - [`FComposableCameraExposedParameter`](structs/FComposableCameraExposedParameter.md)
 - [`FComposableCameraExposedParameterValues`](structs/FComposableCameraExposedParameterValues.md)
 - [`FComposableCameraHitResult`](structs/FComposableCameraHitResult.md)
+- [`FComposableCameraIndoorLayerDefinition`](structs/FComposableCameraIndoorLayerDefinition.md)
+- [`FComposableCameraIndoorLayerQueryResult`](structs/FComposableCameraIndoorLayerQueryResult.md)
+- [`FComposableCameraIndoorSurfaceAuthoringData`](structs/FComposableCameraIndoorSurfaceAuthoringData.md)
+- [`FComposableCameraIndoorSurfaceRuntimeData`](structs/FComposableCameraIndoorSurfaceRuntimeData.md)
 - [`FComposableCameraInternalVariable`](structs/FComposableCameraInternalVariable.md)
 - [`FComposableCameraLogCapture`](structs/FComposableCameraLogCapture.md)
 - [`FComposableCameraLogEntry`](structs/FComposableCameraLogEntry.md)
@@ -196,6 +203,8 @@ USTRUCTs — init params, pose records, parameter blocks, etc.
 - [`FComposableCameraMixingCameraNodeCameraDefinition`](structs/FComposableCameraMixingCameraNodeCameraDefinition.md)
 - [`FComposableCameraModifierData`](structs/FComposableCameraModifierData.md)
 - [`FComposableCameraNearestPointsOnRaysResult`](structs/FComposableCameraNearestPointsOnRaysResult.md)
+- [`FComposableCameraNodeDebugEntry`](structs/FComposableCameraNodeDebugEntry.md)
+- [`FComposableCameraNodeParameterDebugValue`](structs/FComposableCameraNodeParameterDebugValue.md)
 - [`FComposableCameraNodePinBinding`](structs/FComposableCameraNodePinBinding.md)
 - [`FComposableCameraNodePinBindingTable`](structs/FComposableCameraNodePinBindingTable.md)
 - [`FComposableCameraNodePinDeclaration`](structs/FComposableCameraNodePinDeclaration.md)

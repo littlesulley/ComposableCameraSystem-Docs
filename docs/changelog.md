@@ -2,6 +2,22 @@
 
 Reverse-chronological log of documentation updates.
 
+## 2026-07-20 - plugin `5852a95..7243e28` plus local indoor workspace changes
+
+**Plugin commits processed:** `8ace41b` (`feat: add data-driven camera node modifiers`), `b7e78eb` (`Add runtime camera node debug inspector`), `7594756` (`Fix runtime debug editor type visibility`), and `7243e28` (`Use light blue for inactive debug modifiers`). Fetch/pull was attempted first for both repositories and completed after sandbox escalation; both repositories were already up to date. The plugin workspace also contained uncommitted local Indoor Camera Layer source/internal-doc work, which was preserved and documented as current workspace state.
+
+**C++ API reference:** public runtime headers changed. Formal Doxygen/moxygen regeneration could not run because `doxygen` and `moxygen` are not installed, so affected generated-style pages were refreshed manually. Updated modifier, camera tag, camera debug snapshot, camera-node modifier-override, PCM `ReplaceModifiers`, and type-asset tag-query API wording. Added generated-style pages/nav for `UComposableCameraIndoorProfile`, `AComposableCameraIndoorSurfaceStorageActor`, `UComposableCameraIndoorWorldSubsystem`, indoor layer/runtime/authoring/query structs, and editor runtime debug snapshot structs.
+
+**Prose updates:** refreshed the Modifiers concept and catalog pages for Node Type property override mode, Custom Modifier Class mode, `CameraTagQuery`, tag-container migration, modifier priority, and reactivation timing. Expanded Debugging and Debug Panel reference pages for the Runtime Graph Inspector, live node hover cards, Runtime Debug tab, pose-after-node snapshots, output-pin values, and modifier-owned runtime fields. Added the new Indoor Camera Layers user guide covering profile setup, Tools menu commands, painting/erasing, priority, preview mode, storage actors, runtime modifier application, and Blueprint queries.
+
+**New-feature documentation decision:** data-driven modifier authoring belongs in the existing modifier concept/reference pages rather than a new standalone page. The runtime graph inspector is part of the existing debugging surface, so it belongs in Debugging and Debug Panel reference. Indoor Camera Layers are a new Level Editor authoring and runtime workflow, so they received a dedicated user-guide page and linked API coverage.
+
+**Stale-doc fixes / follow-up:** replaced stale `CameraTags`/`HasAny` modifier prose with `CameraTagQuery` semantics, replaced Blueprint-subclass-first modifier wording with current wrapper/Node Type guidance, and linked the new indoor workflow from Reference. Manual follow-up: regenerate the full API reference with Doxygen/moxygen when available and verify the Indoor Camera Layer tool in the Unreal Editor after the local plugin feature is committed.
+
+**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
+
+---
+
 ## 2026-07-14 - plugin `5852a95..5852a95`
 
 **Plugin commits processed:** no new plugin commits were present after sync; plugin HEAD already matched `.last-documented-sha` at `5852a958867a7700bdc6e960c8b4ed7358c4ecdc`. Fetch/pull was attempted first for both repositories and completed after sandbox escalation; both repositories were already up to date and no uncommitted local changes were present before edits.

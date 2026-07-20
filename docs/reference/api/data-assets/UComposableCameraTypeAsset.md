@@ -25,7 +25,8 @@ At runtime, Instantiate() creates an [AComposableCameraCameraBase](../actors/ACo
 | `TArray< FComposableCameraPinConnection >` | [`ComputePinConnections`](#computepinconnections)  | Intra-compute-chain data wires. Same struct as PinConnections but the Source/Target node indices refer to ComputeNodeTemplates rather than NodeTemplates. Cross-chain data wires are disallowed by the schema, so this array never contains camera-node endpoints. |
 | `TArray< int32 >` | [`ComputeExecutionOrder`](#computeexecutionorder)  | Ordered list of compute node indices defining the BeginPlay execution chain, filtered to compute nodes only. This is a compute-node-only projection of ComputeFullExecChain (analogous to how ExecutionOrder is a camera-node-only projection of FullExecChain). Kept for backward compat with code paths that only care about node ordering. |
 | `TArray< FComposableCameraExecEntry >` | [`ComputeFullExecChain`](#computefullexecchain)  | Full BeginPlay execution chain including both compute nodes and internal-variable Set operations, in exec-wire order. Parallel to FullExecChain but for the compute chain. |
-| `FGameplayTag` | [`CameraTag`](#cameratag)  | Tag for this camera type. Propagated to spawned camera instances so modifiers can distinguish different cameras at runtime. Mirrors [AComposableCameraCameraBase::CameraTag](../actors/AComposableCameraCameraBase.md#cameratag-1) — the TypeAsset carries it so designers don't need to subclass the camera in Blueprint just to set a tag. |
+| `FGameplayTagContainer` | [`CameraTags`](#cameratags) | Tags for this camera type. Propagated to spawned camera instances for modifier tag-query matching. |
+| `FGameplayTag` | [`CameraTag`](#cameratag)  | Deprecated legacy single tag. Migrated into `CameraTags` during `PostLoad`. |
 | `bool` | [`bDefaultPreserveCameraPose`](#bdefaultpreservecamerapose)  | Whether cameras of this type preserve the previous camera's pose when resumed from the context stack (e.g., after a transient camera pops). Propagated to spawned camera instances. Mirrors [AComposableCameraCameraBase::bDefaultPreserveCameraPose](../actors/AComposableCameraCameraBase.md#bdefaultpreservecamerapose-1). |
 | `TObjectPtr< UComposableCameraTransitionBase >` | [`EnterTransition`](#entertransition-1)  | Optional enter transition — used when this camera type becomes active. The full resolution chain is: |
 | `TObjectPtr< UComposableCameraTransitionBase >` | [`ExitTransition`](#exittransition)  | Optional exit transition — used when leaving this camera type. Checked at priority 3 in the resolution chain (after the table, before the target's EnterTransition). Useful for cameras that must always leave with a specific transition regardless of what comes next (e.g., puzzle cameras, UI overlays). |
@@ -123,13 +124,23 @@ The runtime copies this to [AComposableCameraCameraBase::ComputeFullExecChain](.
 
 ---
 
+#### CameraTags { #cameratags }
+
+```cpp
+FGameplayTagContainer CameraTags
+```
+
+Tags for this camera type. Propagated to spawned camera instances so modifier assets can evaluate `CameraTagQuery` against the running camera's tag container.
+
+---
+
 #### CameraTag { #cameratag }
 
 ```cpp
 FGameplayTag CameraTag
 ```
 
-Tag for this camera type. Propagated to spawned camera instances so modifiers can distinguish different cameras at runtime. Mirrors [AComposableCameraCameraBase::CameraTag](../actors/AComposableCameraCameraBase.md#cameratag-1) — the TypeAsset carries it so designers don't need to subclass the camera in Blueprint just to set a tag.
+Deprecated legacy single tag. Migrated into `CameraTags` during `PostLoad`.
 
 ---
 

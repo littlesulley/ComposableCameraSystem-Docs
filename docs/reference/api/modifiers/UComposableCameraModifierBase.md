@@ -1,4 +1,3 @@
-
 # UComposableCameraModifierBase { #ucomposablecameramodifierbase }
 
 ```cpp
@@ -7,13 +6,33 @@
 
 > **Inherits:** `UObject`
 
-An abstract modifier that provides interfaces for customizing node properties. Modifiers can only be applied to non-transient cameras.
+A node-property modifier wrapper. Generic wrappers copy selected properties from a node template; custom wrappers delegate to a user-authored modifier subclass.
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TSubclassOf< UComposableCameraCameraNodeBase >` | [`NodeClass`](#nodeclass)  |  |
+| `bool` | [`bUseCustomModifierClass`](#busecustommodifierclass) | False selects generic Node Type override mode. True selects Custom Modifier Class mode. |
+| `TObjectPtr< UComposableCameraModifierBase >` | [`CustomModifier`](#custommodifier) | Instanced user-authored modifier used only in Custom Modifier Class mode. |
+| `TSubclassOf< UComposableCameraCameraNodeBase >` | [`NodeClass`](#nodeclass) | Legacy/custom target class. Generic wrappers derive the target class from `NodeTemplate`. |
+| `TObjectPtr< UComposableCameraCameraNodeBase >` | [`NodeTemplate`](#nodetemplate) | Built-in or Blueprint node template containing authored override values. |
+| `TSet< FName >` | [`OverrideProperties`](#overrideproperties) | Serialized property names explicitly enabled for generic override mode. |
+
+---
+
+#### bUseCustomModifierClass { #busecustommodifierclass }
+
+```cpp
+bool bUseCustomModifierClass { false }
+```
+
+---
+
+#### CustomModifier { #custommodifier }
+
+```cpp
+TObjectPtr< UComposableCameraModifierBase > CustomModifier
+```
 
 ---
 
@@ -23,11 +42,69 @@ An abstract modifier that provides interfaces for customizing node properties. M
 TSubclassOf< UComposableCameraCameraNodeBase > NodeClass
 ```
 
+---
+
+#### NodeTemplate { #nodetemplate }
+
+```cpp
+TObjectPtr< UComposableCameraCameraNodeBase > NodeTemplate
+```
+
+---
+
+#### OverrideProperties { #overrideproperties }
+
+```cpp
+TSet< FName > OverrideProperties
+```
+
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`ApplyModifier`](#applymodifier)  |  |
+| `TSubclassOf< UComposableCameraCameraNodeBase >` | [`GetTargetNodeClass`](#gettargetnodeclass) `const` | Returns the exact node class targeted by the active branch. |
+| `bool` | [`UsesNodeTemplateOverride`](#usesnodetemplateoverride) `const` | True when generic Node Type mode is active. |
+| `void` | [`ApplyModifierToNode`](#applymodifiertonode) | Applies checked template properties, or invokes the legacy Blueprint callback. |
+| `bool` | [`IsNodePropertyOverridable`](#isnodepropertyoverridable) `static` | Shared runtime/editor eligibility rule for node properties. |
+| `void` | [`ApplyModifier`](#applymodifier) | Legacy Blueprint event for custom modifier subclasses. |
+
+---
+
+#### GetTargetNodeClass { #gettargetnodeclass }
+
+`const`
+
+```cpp
+TSubclassOf< UComposableCameraCameraNodeBase > GetTargetNodeClass() const
+```
+
+---
+
+#### UsesNodeTemplateOverride { #usesnodetemplateoverride }
+
+`const`
+
+```cpp
+bool UsesNodeTemplateOverride() const
+```
+
+---
+
+#### ApplyModifierToNode { #applymodifiertonode }
+
+```cpp
+void ApplyModifierToNode(UComposableCameraCameraNodeBase * Node)
+```
+
+---
+
+#### IsNodePropertyOverridable { #isnodepropertyoverridable }
+
+`static`
+
+```cpp
+static bool IsNodePropertyOverridable(const FProperty * Property)
+```
 
 ---
 
@@ -36,3 +113,5 @@ TSubclassOf< UComposableCameraCameraNodeBase > NodeClass
 ```cpp
 void ApplyModifier(UComposableCameraCameraNodeBase * Node)
 ```
+
+Legacy extension point. New modifier assets usually use Node Type override mode instead of implementing this event.

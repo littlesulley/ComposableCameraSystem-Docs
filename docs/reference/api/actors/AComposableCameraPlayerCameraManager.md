@@ -111,6 +111,7 @@ FOnCameraFinishConstructed CurrentOnPreBeginplayEvent
 | `const TSet< UComposableCameraActionBase * > &` | [`GetCameraActions`](#getcameraactions)  |  |
 | `void` | [`AddModifier`](#addmodifier-2)  |  |
 | `void` | [`RemoveModifier`](#removemodifier-2)  |  |
+| `void` | [`ReplaceModifiers`](#replacemodifiers)  | Applies a source-owned modifier-set replacement with one camera refresh. |
 | `void` | [`ApplyModifiers`](#applymodifiers-1)  |  |
 | `void` | [`OnModifierChanged`](#onmodifierchanged)  |  |
 | `UComposableCameraActionBase *` | [`AddCameraAction`](#addcameraaction)  |  |
@@ -281,6 +282,18 @@ void AddModifier(UComposableCameraNodeModifierDataAsset * ModifierAsset)
 ```cpp
 void RemoveModifier(UComposableCameraNodeModifierDataAsset * ModifierAsset)
 ```
+
+---
+
+#### ReplaceModifiers { #replacemodifiers }
+
+```cpp
+void ReplaceModifiers(
+    TConstArrayView< UComposableCameraNodeModifierDataAsset * > ModifierAssetsToRemove,
+    TConstArrayView< UComposableCameraNodeModifierDataAsset * > ModifierAssetsToAdd)
+```
+
+Applies a source-owned modifier-set replacement with one camera refresh. Used by systems such as Indoor Camera Layers that own a current modifier set and need to swap it atomically.
 
 ---
 

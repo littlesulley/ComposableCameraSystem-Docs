@@ -1,4 +1,3 @@
-
 # UComposableCameraNodeModifierDataAsset { #ucomposablecameranodemodifierdataasset }
 
 ```cpp
@@ -7,25 +6,25 @@
 
 > **Inherits:** `UDataAsset`
 
-Data asset for node modifiers. A node modifier can modify any parameters of any node type at runtime. <br/>
-All modifiers are defined using blueprints by the users. Modifiers can only be applied to non-transient cameras.
+Data asset for node modifiers. Every entry is a fixed base wrapper selecting either a generic node-property override or a custom modifier subclass. Modifiers can only be applied to non-transient cameras.
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TArray< UComposableCameraModifierBase * >` | [`Modifiers`](#modifiers-1)  |  |
-| `UComposableCameraTransitionBase *` | [`OverrideEnterTransition`](#overrideentertransition)  |  |
-| `UComposableCameraTransitionBase *` | [`OverrideExitTransition`](#overrideexittransition)  |  |
-| `FGameplayTagContainer` | [`CameraTags`](#cameratags)  |  |
-| `int32` | [`Priority`](#priority)  |  |
+| `TArray< TObjectPtr< UComposableCameraModifierBase > >` | [`Modifiers`](#modifiers-1) | Modifier wrappers. |
+| `TObjectPtr< UComposableCameraTransitionBase >` | [`OverrideEnterTransition`](#overrideentertransition) | Transition used when this group is applied; falls back to the camera default when null. |
+| `TObjectPtr< UComposableCameraTransitionBase >` | [`OverrideExitTransition`](#overrideexittransition) | Transition used when this group is removed; falls back to the camera default when null. |
+| `FGameplayTagQuery` | [`CameraTagQuery`](#cameratagquery) | Boolean gameplay-tag expression selecting cameras. Empty means all cameras. |
+| `FGameplayTagContainer` | [`CameraTags`](#cameratags) | Deprecated exact-match legacy list migrated to an ANY query during `PostLoad`. |
+| `int32` | [`Priority`](#priority) | Higher priority wins when several assets target the same node class. |
 
 ---
 
 #### Modifiers { #modifiers-1 }
 
 ```cpp
-TArray< UComposableCameraModifierBase * > Modifiers
+TArray< TObjectPtr< UComposableCameraModifierBase > > Modifiers
 ```
 
 ---
@@ -33,7 +32,7 @@ TArray< UComposableCameraModifierBase * > Modifiers
 #### OverrideEnterTransition { #overrideentertransition }
 
 ```cpp
-UComposableCameraTransitionBase * OverrideEnterTransition
+TObjectPtr< UComposableCameraTransitionBase > OverrideEnterTransition
 ```
 
 ---
@@ -41,7 +40,15 @@ UComposableCameraTransitionBase * OverrideEnterTransition
 #### OverrideExitTransition { #overrideexittransition }
 
 ```cpp
-UComposableCameraTransitionBase * OverrideExitTransition
+TObjectPtr< UComposableCameraTransitionBase > OverrideExitTransition
+```
+
+---
+
+#### CameraTagQuery { #cameratagquery }
+
+```cpp
+FGameplayTagQuery CameraTagQuery
 ```
 
 ---
@@ -58,4 +65,31 @@ FGameplayTagContainer CameraTags
 
 ```cpp
 int32 Priority { 0 }
+```
+
+### Public Methods
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `bool` | [`MatchesCameraTags`](#matchescameratags) `const` | Empty queries match every camera. |
+| `void` | [`PostLoad`](#postload) `virtual` | Migrates legacy `CameraTags` data. |
+
+---
+
+#### MatchesCameraTags { #matchescameratags }
+
+`const`
+
+```cpp
+bool MatchesCameraTags(const FGameplayTagContainer & InCameraTags) const
+```
+
+---
+
+#### PostLoad { #postload }
+
+`virtual`
+
+```cpp
+virtual void PostLoad()
 ```

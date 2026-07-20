@@ -100,6 +100,7 @@ nav:
       - Transitions & Blending: user-guide/transitions-and-blending.md
       - Camera Actions: user-guide/camera-actions.md
       - Camera Patches: user-guide/camera-patches.md
+      - Indoor Camera Layers: user-guide/indoor-camera-layers.md
       - Impulse System: user-guide/impulse-system.md
       - Profiling & Performance: user-guide/profiling.md
       - Debugging: user-guide/debugging.md
@@ -141,6 +142,7 @@ nav:
           - 'Actors':
             - 'AComposableCameraCameraBase': reference/api/actors/AComposableCameraCameraBase.md
             - 'AComposableCameraGeneralThirdPersonCamera': reference/api/actors/AComposableCameraGeneralThirdPersonCamera.md
+            - 'AComposableCameraIndoorSurfaceStorageActor': reference/api/actors/AComposableCameraIndoorSurfaceStorageActor.md
             - 'AComposableCameraImpulseBox': reference/api/actors/AComposableCameraImpulseBox.md
             - 'AComposableCameraImpulseSphere': reference/api/actors/AComposableCameraImpulseSphere.md
             - 'AComposableCameraLevelSequenceActor': reference/api/actors/AComposableCameraLevelSequenceActor.md
@@ -221,6 +223,7 @@ nav:
             - 'UAsyncFloatCurveEvaluator': reference/api/async-actions/UAsyncFloatCurveEvaluator.md
             - 'UAsyncVectorCurveEvaluator': reference/api/async-actions/UAsyncVectorCurveEvaluator.md
           - 'Data Assets':
+            - 'UComposableCameraIndoorProfile': reference/api/data-assets/UComposableCameraIndoorProfile.md
             - 'UComposableCameraNodeModifierDataAsset': reference/api/data-assets/UComposableCameraNodeModifierDataAsset.md
             - 'UComposableCameraPatchTypeAsset': reference/api/data-assets/UComposableCameraPatchTypeAsset.md
             - 'UComposableCameraProjectSettings': reference/api/data-assets/UComposableCameraProjectSettings.md
@@ -254,6 +257,7 @@ nav:
             - 'FComposableCameraDebugDrawSink': reference/api/structs/FComposableCameraDebugDrawSink.md
             - 'FComposableCameraDebugPanel': reference/api/structs/FComposableCameraDebugPanel.md
             - 'FComposableCameraDebugPrimitive': reference/api/structs/FComposableCameraDebugPrimitive.md
+            - 'FComposableCameraDebugSnapshot': reference/api/structs/FComposableCameraDebugSnapshot.md
             - 'FComposableCameraEvaluationTraceFrame': reference/api/structs/FComposableCameraEvaluationTraceFrame.md
             - 'FComposableCameraEvaluationTreeInnerNodeWrapper': reference/api/structs/FComposableCameraEvaluationTreeInnerNodeWrapper.md
             - 'FComposableCameraEvaluationTreeLeafNodeWrapper': reference/api/structs/FComposableCameraEvaluationTreeLeafNodeWrapper.md
@@ -263,6 +267,10 @@ nav:
             - 'FComposableCameraExposedParameter': reference/api/structs/FComposableCameraExposedParameter.md
             - 'FComposableCameraExposedParameterValues': reference/api/structs/FComposableCameraExposedParameterValues.md
             - 'FComposableCameraHitResult': reference/api/structs/FComposableCameraHitResult.md
+            - 'FComposableCameraIndoorLayerDefinition': reference/api/structs/FComposableCameraIndoorLayerDefinition.md
+            - 'FComposableCameraIndoorLayerQueryResult': reference/api/structs/FComposableCameraIndoorLayerQueryResult.md
+            - 'FComposableCameraIndoorSurfaceAuthoringData': reference/api/structs/FComposableCameraIndoorSurfaceAuthoringData.md
+            - 'FComposableCameraIndoorSurfaceRuntimeData': reference/api/structs/FComposableCameraIndoorSurfaceRuntimeData.md
             - 'FComposableCameraInternalVariable': reference/api/structs/FComposableCameraInternalVariable.md
             - 'FComposableCameraLogCapture': reference/api/structs/FComposableCameraLogCapture.md
             - 'FComposableCameraLogEntry': reference/api/structs/FComposableCameraLogEntry.md
@@ -270,6 +278,8 @@ nav:
             - 'FComposableCameraMixingCameraNodeCameraDefinition': reference/api/structs/FComposableCameraMixingCameraNodeCameraDefinition.md
             - 'FComposableCameraModifierData': reference/api/structs/FComposableCameraModifierData.md
             - 'FComposableCameraNearestPointsOnRaysResult': reference/api/structs/FComposableCameraNearestPointsOnRaysResult.md
+            - 'FComposableCameraNodeDebugEntry': reference/api/structs/FComposableCameraNodeDebugEntry.md
+            - 'FComposableCameraNodeParameterDebugValue': reference/api/structs/FComposableCameraNodeParameterDebugValue.md
             - 'FComposableCameraNodePinBinding': reference/api/structs/FComposableCameraNodePinBinding.md
             - 'FComposableCameraNodePinBindingTable': reference/api/structs/FComposableCameraNodePinBindingTable.md
             - 'FComposableCameraNodePinDeclaration': reference/api/structs/FComposableCameraNodePinDeclaration.md
@@ -328,6 +338,7 @@ nav:
             - 'UAsyncPlayCutsceneSequence': reference/api/uobjects-other/UAsyncPlayCutsceneSequence.md
             - 'UComposableCameraCameraNodeBase': reference/api/uobjects-other/UComposableCameraCameraNodeBase.md
             - 'UComposableCameraComputeNodeBase': reference/api/uobjects-other/UComposableCameraComputeNodeBase.md
+            - 'UComposableCameraIndoorWorldSubsystem': reference/api/uobjects-other/UComposableCameraIndoorWorldSubsystem.md
             - 'UComposableCameraImpulseShapeInterface': reference/api/uobjects-other/UComposableCameraImpulseShapeInterface.md
             - 'UComposableCameraLevelSequenceComponent': reference/api/uobjects-other/UComposableCameraLevelSequenceComponent.md
             - 'UComposableCameraPatchHandle': reference/api/uobjects-other/UComposableCameraPatchHandle.md

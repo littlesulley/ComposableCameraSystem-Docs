@@ -10,6 +10,7 @@ CCS ships six distinct debug surfaces that complement each other rather than dup
 | [Rewind Debugger](#rewind-debugger)                       | Unreal Rewind Debugger recording/playback       | Historical camera pose and CCS gizmo playback while scrubbing a recorded PIE session |
 | [Dump Commands](#dump-commands-ccsdump)                   | Console: `CCS.Dump.Stack` / `.Tree` / `.Camera` | One-shot text snapshots to Output Log + clipboard; ideal for bug reports and diffing |
 | [Runtime Previewer](#runtime-previewer)                   | Camera Type Asset Editor: **Window -> Runtime Previewer** | Live PIE pawn/camera relationship in a docked editor viewport |
+| [Runtime Graph Inspector](#runtime-graph-inspector)       | Camera Type Asset Editor: **Window -> Runtime Debug** or hover graph nodes during PIE | Per-node runtime values, output pins, and pose-after-node directly in the editor graph |
 
 ![[assets/images/Pasted image 20260423100456.png]]
 
@@ -24,6 +25,14 @@ The Runtime Previewer is a dock tab inside the Camera Type Asset editor. Open it
 The previewer keeps the controlled pawn fixed around the preview origin and draws the live game camera as a pawn-relative marker with a frustum, movement arrow, FOV, context name, and status text. It is meant for debugging camera-to-character spatial relationships: whether the boom is drifting, whether a lock-on camera sits where you expect relative to the pawn, and whether the runtime view matches the graph debug data.
 
 Mouse input inside the Runtime Previewer controls only the tab's observer viewport. It never moves the PIE pawn, never drives the runtime camera, and does not change the camera evaluation result. When a skeletal pawn is available, the preview scene mirrors the live skeletal pose into an editor-only proxy; otherwise it falls back to a simple pawn marker and still draws camera relation data when possible.
+
+## Runtime Graph Inspector
+
+The Camera Type Asset editor can inspect a live runtime instance of the asset while PIE is running. Use the editor toolbar's **Debug** picker to bind a runtime camera, then open **Window -> Runtime Debug** or hover a node in the graph.
+
+The graph overlay marks active and idle nodes, shows the pose captured immediately after each node tick, and exposes current runtime parameter values. Output pins are read from the running camera's runtime data block. Parameters that are owned by an active modifier show the modifier-applied value, because modifier overrides intentionally outrank graph wires and exposed parameters.
+
+The Runtime Debug panel focuses the selected live node and can be opened from the node hover card. Pinned cards stay open after the cursor leaves the node, so you can compare node values while scrubbing or changing gameplay state.
 
 ## Debug Panel (`CCS.Debug.Panel`)
 

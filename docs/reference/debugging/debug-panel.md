@@ -27,6 +27,29 @@ The widget releases preview actors before its preview scene is destroyed. Runtim
 
 ---
 
+## Runtime Graph Inspector
+
+The Camera Type Asset editor registers an editor-only Runtime Debug tab and augments graph-node tooltips while PIE is running. Both surfaces use the same `AComposableCameraCameraBase::SnapshotDebugState()` pull path as the Runtime Previewer binding.
+
+Snapshot entries are keyed by `NodeIndex`, matching the editor graph node index. This lets the editor map runtime state back to graph nodes without name lookup. Each entry includes:
+
+| Field | Purpose |
+|---|---|
+| `NodeDisplayName` | Human-readable runtime node label. |
+| `NodeIndex` | Index in the type asset's `NodeTemplates` array. |
+| `bWasTicked` | Whether the node ticked in the captured frame. |
+| `PoseAfterNode` | Cumulative pose immediately after the node completed. |
+| `ParameterValues` | Formatted runtime values for declared pins and editable node properties. |
+| `OutputPinValues` | Formatted output-pin values from the runtime data block. |
+
+The graph overlay uses this data to distinguish active and idle nodes and to populate hover cards. Modifier-owned fields intentionally report the runtime property value after modifier application, because checked modifier properties outrank pin auto-resolution during the activation.
+
+The Runtime Debug tab can focus the selected node from the hover card. Pinned hover cards detach from Slate's reusable tooltip host and remain visible as independent inspectors until closed.
+
+Runtime graph inspection is editor-only and is not compiled into cooked builds.
+
+---
+
 ## Debug Panel (`FComposableCameraDebugPanel`)
 
 ### Activation
