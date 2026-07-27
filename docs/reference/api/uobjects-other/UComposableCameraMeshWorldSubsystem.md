@@ -1,12 +1,12 @@
-# UComposableCameraIndoorWorldSubsystem { #ucomposablecameraindoorworldsubsystem }
+# UComposableCameraMeshWorldSubsystem { #ucomposablecamerameshworldsubsystem }
 
 ```cpp
-#include <ComposableCameraIndoorWorldSubsystem.h>
+#include <ComposableCameraMeshWorldSubsystem.h>
 ```
 
 > **Inherits:** `UTickableWorldSubsystem`
 
-Queries loaded indoor surface documents and applies their modifier profiles to local player camera managers.
+Queries loaded mesh surface documents and applies their modifier profiles to local player camera managers.
 
 ### Public Methods
 
@@ -14,11 +14,11 @@ Queries loaded indoor surface documents and applies their modifier profiles to l
 |--------|------|-------------|
 | `void` | [`Initialize`](#initialize) `virtual` | Initializes subsystem state. |
 | `void` | [`Deinitialize`](#deinitialize) `virtual` | Removes subsystem state. |
-| `void` | [`Tick`](#tick) `virtual` | Updates local player indoor profile state. |
+| `void` | [`Tick`](#tick) `virtual` | Updates local player mesh profile state. |
 | `TStatId` | [`GetStatId`](#getstatid) `virtual` `const` | Tick stat id. |
-| `void` | [`RegisterStorageActor`](#registerstorageactor) | Registers a loaded indoor storage actor. |
+| `void` | [`RegisterStorageActor`](#registerstorageactor) | Registers a loaded mesh storage actor. |
 | `void` | [`UnregisterStorageActor`](#unregisterstorageactor) | Removes a storage actor. |
-| `bool` | [`QueryIndoorLayer`](#queryindoorlayer) `const` | Blueprint-callable diagnostic query for the winning indoor layer. |
+| `bool` | [`QueryMeshLayer`](#querymeshlayer) `const` | Blueprint-callable diagnostic query for the winning mesh layer. |
 
 ---
 
@@ -65,7 +65,7 @@ virtual TStatId GetStatId() const
 #### RegisterStorageActor { #registerstorageactor }
 
 ```cpp
-void RegisterStorageActor(AComposableCameraIndoorSurfaceStorageActor * StorageActor)
+void RegisterStorageActor(AComposableCameraMeshSurfaceStorageActor * StorageActor)
 ```
 
 ---
@@ -73,19 +73,19 @@ void RegisterStorageActor(AComposableCameraIndoorSurfaceStorageActor * StorageAc
 #### UnregisterStorageActor { #unregisterstorageactor }
 
 ```cpp
-void UnregisterStorageActor(AComposableCameraIndoorSurfaceStorageActor * StorageActor)
+void UnregisterStorageActor(AComposableCameraMeshSurfaceStorageActor * StorageActor)
 ```
 
 ---
 
-#### QueryIndoorLayer { #queryindoorlayer }
+#### QueryMeshLayer { #querymeshlayer }
 
 `const`
 
 ```cpp
-bool QueryIndoorLayer(
+bool QueryMeshLayer(
     const FVector & WorldPosition,
-    FComposableCameraIndoorLayerQueryResult & OutResult,
+    FComposableCameraMeshLayerQueryResult & OutResult,
     double MaxQueryDistance = 300.0,
     double SameSurfaceTolerance = 5.0) const
 ```

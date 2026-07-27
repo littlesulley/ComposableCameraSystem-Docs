@@ -1,10 +1,10 @@
-# FComposableCameraIndoorSurfaceRuntimeData { #fcomposablecameraindoorsurfaceruntimedata }
+# FComposableCameraMeshSurfaceRuntimeData { #fcomposablecamerameshsurfaceruntimedata }
 
 ```cpp
-#include <ComposableCameraIndoorSurfaceTypes.h>
+#include <ComposableCameraMeshSurfaceTypes.h>
 ```
 
-Cooked indoor surface query output. It is replaceable runtime data, not a StaticMesh or collision asset.
+Cooked mesh surface query output. It is replaceable runtime data, not a StaticMesh or collision asset.
 
 ### Public Attributes
 
@@ -85,7 +85,7 @@ bool QueryLocalRay(
     const FVector & LocalDirection,
     double MaxDistance,
     double SameSurfaceTolerance,
-    TConstArrayView< FComposableCameraIndoorLayerDefinition > Layers,
+    TConstArrayView< FComposableCameraMeshLayerDefinition > Layers,
     int32 & OutLayerIndex,
     FVector & OutLocalSurfacePosition,
     double & OutRayDistance) const

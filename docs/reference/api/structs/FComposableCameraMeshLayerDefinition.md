@@ -1,19 +1,19 @@
-# FComposableCameraIndoorLayerDefinition { #fcomposablecameraindoorlayerdefinition }
+# FComposableCameraMeshLayerDefinition { #fcomposablecamerameshlayerdefinition }
 
 ```cpp
-#include <ComposableCameraIndoorSurfaceTypes.h>
+#include <ComposableCameraMeshSurfaceTypes.h>
 ```
 
-Layer metadata for an indoor surface document.
+Layer metadata for a mesh surface document.
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FGuid` | [`LayerId`](#layerid) | Stable authoring identity generated and maintained by the indoor-layer tool. |
+| `FGuid` | [`LayerId`](#layerid) | Stable authoring identity generated and maintained by the mesh-layer tool. |
 | `FName` | [`Name`](#name) | User-facing layer name. |
 | `int32` | [`Priority`](#priority) | Higher value wins when layers occupy the same surface. |
-| `TObjectPtr< UComposableCameraIndoorProfile >` | [`Profile`](#profile) | Modifier profile applied while standing on this layer. |
+| `TObjectPtr< UComposableCameraMeshProfile >` | [`Profile`](#profile) | Modifier profile applied while standing on this layer. |
 | `FLinearColor` | [`DebugColor`](#debugcolor) | Overlay color. |
 | `bool` | [`bEnabled`](#benabled) | Disabled layers are ignored by query and preview resolution. |
 
@@ -30,7 +30,7 @@ FGuid LayerId
 #### Name { #name }
 
 ```cpp
-FName Name = TEXT("Indoor Layer")
+FName Name = TEXT("Mesh Layer")
 ```
 
 ---
@@ -46,7 +46,7 @@ int32 Priority = 0
 #### Profile { #profile }
 
 ```cpp
-TObjectPtr< UComposableCameraIndoorProfile > Profile
+TObjectPtr< UComposableCameraMeshProfile > Profile
 ```
 
 ---

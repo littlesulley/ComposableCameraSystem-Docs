@@ -1,10 +1,10 @@
-# FComposableCameraIndoorSurfaceAuthoringData { #fcomposablecameraindoorsurfaceauthoringdata }
+# FComposableCameraMeshSurfaceAuthoringData { #fcomposablecamerameshsurfaceauthoringdata }
 
 ```cpp
-#include <ComposableCameraIndoorSurfaceTypes.h>
+#include <ComposableCameraMeshSurfaceTypes.h>
 ```
 
-Full-fidelity indoor surface source data used by the editor tool. Future simplification must never overwrite this authoring source.
+Full-fidelity mesh surface source data used by the editor tool. Future simplification must never overwrite this authoring source.
 
 ### Public Attributes
 

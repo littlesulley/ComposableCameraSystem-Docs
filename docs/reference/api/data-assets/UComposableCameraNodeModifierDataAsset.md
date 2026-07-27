@@ -6,18 +6,35 @@
 
 > **Inherits:** `UDataAsset`
 
-Data asset for node modifiers. Every entry is a fixed base wrapper selecting either a generic node-property override or a custom modifier subclass. Modifiers can only be applied to non-transient cameras.
+Data asset for node modifiers. Every entry is a fixed base wrapper selecting
+either a generic node-property override or a custom Modifier subclass. Modifiers
+can only be applied to non-transient cameras.
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TArray< TObjectPtr< UComposableCameraModifierBase > >` | [`Modifiers`](#modifiers-1) | Modifier wrappers. |
-| `TObjectPtr< UComposableCameraTransitionBase >` | [`OverrideEnterTransition`](#overrideentertransition) | Transition used when this group is applied; falls back to the camera default when null. |
-| `TObjectPtr< UComposableCameraTransitionBase >` | [`OverrideExitTransition`](#overrideexittransition) | Transition used when this group is removed; falls back to the camera default when null. |
+| `EComposableCameraModifierApplyMode` | [`ApplyMode`](#applymode) | Controls whether runtime changes reactivate the current camera or modify the existing camera instance. |
+| `TArray< TObjectPtr< UComposableCameraModifierBase > >` | [`Modifiers`](#modifiers-1) | Modifier wrappers. Each entry selects Node Type or Custom Modifier Class mode. |
+| `TObjectPtr< UComposableCameraTransitionBase >` | [`OverrideEnterTransition`](#overrideentertransition) | Camera-pose transition used when this `ReactivateCamera` group is applied; falls back to the camera default when null. |
+| `TObjectPtr< UComposableCameraTransitionBase >` | [`OverrideExitTransition`](#overrideexittransition) | Camera-pose transition used when this `ReactivateCamera` group is removed; falls back to the camera default when null. |
+| `TObjectPtr< UComposableCameraModifierTransitionBase >` | [`OverrideEnterValueTransition`](#overrideentervaluetransition) | Value transition used when this in-place Modifier becomes effective. Null means immediate. |
+| `TObjectPtr< UComposableCameraModifierTransitionBase >` | [`OverrideExitValueTransition`](#overrideexitvaluetransition) | Value transition used when this in-place Modifier stops being effective. Null means immediate. |
 | `FGameplayTagQuery` | [`CameraTagQuery`](#cameratagquery) | Boolean gameplay-tag expression selecting cameras. Empty means all cameras. |
 | `FGameplayTagContainer` | [`CameraTags`](#cameratags) | Deprecated exact-match legacy list migrated to an ANY query during `PostLoad`. |
 | `int32` | [`Priority`](#priority) | Higher priority wins when several assets target the same node class. |
+
+---
+
+#### ApplyMode { #applymode }
+
+```cpp
+EComposableCameraModifierApplyMode ApplyMode = EComposableCameraModifierApplyMode::ReactivateCamera
+```
+
+Existing assets deserialize to `ReactivateCamera` because it is value zero.
+`ModifyExistingInstance` is opt-in and never inserts nodes into the Evaluation
+Tree.
 
 ---
 
@@ -35,6 +52,8 @@ TArray< TObjectPtr< UComposableCameraModifierBase > > Modifiers
 TObjectPtr< UComposableCameraTransitionBase > OverrideEnterTransition
 ```
 
+Visible only when `ApplyMode == ReactivateCamera`.
+
 ---
 
 #### OverrideExitTransition { #overrideexittransition }
@@ -42,6 +61,28 @@ TObjectPtr< UComposableCameraTransitionBase > OverrideEnterTransition
 ```cpp
 TObjectPtr< UComposableCameraTransitionBase > OverrideExitTransition
 ```
+
+Visible only when `ApplyMode == ReactivateCamera`.
+
+---
+
+#### OverrideEnterValueTransition { #overrideentervaluetransition }
+
+```cpp
+TObjectPtr< UComposableCameraModifierTransitionBase > OverrideEnterValueTransition
+```
+
+Visible only when `ApplyMode == ModifyExistingInstance`.
+
+---
+
+#### OverrideExitValueTransition { #overrideexitvaluetransition }
+
+```cpp
+TObjectPtr< UComposableCameraModifierTransitionBase > OverrideExitValueTransition
+```
+
+Visible only when `ApplyMode == ModifyExistingInstance`.
 
 ---
 
@@ -51,6 +92,9 @@ TObjectPtr< UComposableCameraTransitionBase > OverrideExitTransition
 FGameplayTagQuery CameraTagQuery
 ```
 
+Supports nested `ALL`, `ANY`, and `NONE` expressions. Empty queries match every
+camera.
+
 ---
 
 #### CameraTags { #cameratags }
@@ -58,6 +102,8 @@ FGameplayTagQuery CameraTagQuery
 ```cpp
 FGameplayTagContainer CameraTags
 ```
+
+Deprecated. Use `CameraTagQuery` instead.
 
 ---
 

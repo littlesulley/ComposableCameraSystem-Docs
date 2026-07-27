@@ -38,6 +38,7 @@ Base camera class.
 | `TArray< FComposableCameraExecEntry >` | [`ComputeFullExecChain`](#computefullexecchain-1)  | Full execution chain for the BeginPlay compute pass, including both compute-node steps and internal-variable Set operations. Copied from [UComposableCameraTypeAsset::ComputeFullExecChain](../data-assets/UComposableCameraTypeAsset.md#computefullexecchain) during OnTypeAssetCameraConstructed. |
 | `int32` | [`TypeAssetNodeTemplateCount`](#typeassetnodetemplatecount)  | The number of entries in TypeAsset::NodeTemplates at construction time. Used as the base offset for compute-node pin keys in the RuntimeDataBlock (compute node i has pin key NodeIndex = TypeAssetNodeTemplateCount + i). |
 | `TUniquePtr< FComposableCameraRuntimeDataBlock >` | [`OwnedRuntimeDataBlock`](#ownedruntimedatablock)  | Owned RuntimeDataBlock for type-asset-based cameras. Allocated during activation from a [UComposableCameraTypeAsset](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset). Nodes hold raw pointers into this block — they never outlive the camera. |
+| `TObjectPtr< UComposableCameraModifierRuntimeState >` | [`ModifierRuntimeState`](#modifierruntimestate) | Per-camera baselines and value transitions for opt-in in-place Modifiers. |
 | `TObjectPtr< UComposableCameraTypeAsset >` | [`SourceTypeAsset`](#sourcetypeasset)  | The type asset that was used to construct this camera. Stored so that ReactivateCurrentCamera (triggered by modifier changes) can fully reconstruct the camera from the same source asset instead of producing an empty shell. |
 | `FComposableCameraParameterBlock` | [`SourceParameterBlock`](#sourceparameterblock)  | The parameter block that was applied when this camera was activated from a type asset. Stored alongside SourceTypeAsset so reactivation preserves the original caller-provided parameter values. |
 
@@ -289,6 +290,16 @@ Owned RuntimeDataBlock for type-asset-based cameras. Allocated during activation
 
 ---
 
+#### ModifierRuntimeState { #modifierruntimestate }
+
+```cpp
+TObjectPtr< UComposableCameraModifierRuntimeState > ModifierRuntimeState
+```
+
+Per-camera baselines and value transitions for opt-in in-place Modifiers.
+
+---
+
 #### SourceTypeAsset { #sourcetypeasset }
 
 ```cpp
@@ -322,6 +333,7 @@ Empty for type-asset cameras activated without any parameter overrides.
 | `void` | [`Initialize`](#initialize)  |  |
 | `void` | [`InitializeNodes`](#initializenodes)  | Per-node initialization loop. Walks CameraNodes and ComputeNodes, calls Node->Initialize on each, and wires OnPreTick/OnPostTick delegates for CameraNodes only. Compute nodes are initialized but NOT wired to the per-frame tick multicasts — they only run once, from BeginPlayCamera. |
 | `void` | [`ApplyModifiers`](#applymodifiers)  |  |
+| `void` | [`ReconcileInPlaceModifiers`](#reconcileinplacemodifiers) | Reconcile opt-in in-place Modifier assets without camera reactivation. |
 | `void` | [`BeginPlayCamera`](#beginplaycamera)  | Runs the BeginPlay compute chain: walks ComputeNodes in order and calls ExecuteBeginPlay on each. Called exactly once per activation from AActor::BeginPlay, after per-node Initialize has run for every node. |
 | `FComposableCameraPose` | [`TickCamera`](#tickcamera)  |  |
 | `void` | [`InvalidateTickCache`](#invalidatetickcache) `inline` | Force the next `TickCamera` (or `TickWithInputPose`) on this camera to walk the node chain even if it has already ticked this frame. |
@@ -411,6 +423,18 @@ void ApplyModifiers(
 ```
 
 Applies effective PCM modifiers. Type-asset construction invokes the node-template path before node initialization; legacy Blueprint modifiers remain applied after initialization through the default call path.
+
+---
+
+#### ReconcileInPlaceModifiers { #reconcileinplacemodifiers }
+
+```cpp
+void ReconcileInPlaceModifiers(
+    const T_NodeModifier & Modifiers,
+    UComposableCameraModifierTransitionBase * Transition)
+```
+
+Reconcile opt-in in-place Modifier assets without camera reactivation.
 
 ---
 

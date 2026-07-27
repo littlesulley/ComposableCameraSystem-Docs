@@ -66,6 +66,7 @@ TSet< FName > OverrideProperties
 | `bool` | [`UsesNodeTemplateOverride`](#usesnodetemplateoverride) `const` | True when generic Node Type mode is active. |
 | `void` | [`ApplyModifierToNode`](#applymodifiertonode) | Applies checked template properties, or invokes the legacy Blueprint callback. |
 | `bool` | [`IsNodePropertyOverridable`](#isnodepropertyoverridable) `static` | Shared runtime/editor eligibility rule for node properties. |
+| `bool` | [`IsNodePropertyContinuouslyBlendable`](#isnodepropertycontinuouslyblendable) `static` | True when the property has a built-in continuous value blender. |
 | `void` | [`ApplyModifier`](#applymodifier) | Legacy Blueprint event for custom modifier subclasses. |
 
 ---
@@ -105,6 +106,20 @@ void ApplyModifierToNode(UComposableCameraCameraNodeBase * Node)
 ```cpp
 static bool IsNodePropertyOverridable(const FProperty * Property)
 ```
+
+---
+
+#### IsNodePropertyContinuouslyBlendable { #isnodepropertycontinuouslyblendable }
+
+`static`
+
+```cpp
+static bool IsNodePropertyContinuouslyBlendable(const FProperty * Property)
+```
+
+Used by `ModifyExistingInstance` value transitions to distinguish properties
+that can interpolate continuously from properties that must switch discretely at
+`DiscreteSwitchWeight`.
 
 ---
 

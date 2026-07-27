@@ -19,7 +19,7 @@ Context stack, evaluation tree, director, modifier manager.
 
 - [`AComposableCameraCameraBase`](actors/AComposableCameraCameraBase.md)
 - [`AComposableCameraGeneralThirdPersonCamera`](actors/AComposableCameraGeneralThirdPersonCamera.md)
-- [`AComposableCameraIndoorSurfaceStorageActor`](actors/AComposableCameraIndoorSurfaceStorageActor.md)
+- [`AComposableCameraMeshSurfaceStorageActor`](actors/AComposableCameraMeshSurfaceStorageActor.md)
 - [`AComposableCameraImpulseBox`](actors/AComposableCameraImpulseBox.md)
 - [`AComposableCameraImpulseSphere`](actors/AComposableCameraImpulseSphere.md)
 - [`AComposableCameraLevelSequenceActor`](actors/AComposableCameraLevelSequenceActor.md)
@@ -86,10 +86,12 @@ Pose-blending transitions (`UComposableCamera*Transition`).
 
 ## Modifiers
 
-Player-camera-level modifiers applied after evaluation.
+Player-camera-level modifier selection, node-property overrides, and in-place
+value transitions.
 
 - [`UComposableCameraModifierBase`](modifiers/UComposableCameraModifierBase.md)
 - [`UComposableCameraModifierManager`](modifiers/UComposableCameraModifierManager.md)
+- [`UComposableCameraModifierTransitionBase`](modifiers/UComposableCameraModifierTransitionBase.md)
 
 ## Interpolators
 
@@ -132,7 +134,7 @@ Async Blueprint-latent curve evaluators.
 
 Type assets, transition tables, project settings, node modifier data.
 
-- [`UComposableCameraIndoorProfile`](data-assets/UComposableCameraIndoorProfile.md)
+- [`UComposableCameraMeshProfile`](data-assets/UComposableCameraMeshProfile.md)
 - [`UComposableCameraNodeModifierDataAsset`](data-assets/UComposableCameraNodeModifierDataAsset.md)
 - [`UComposableCameraPatchTypeAsset`](data-assets/UComposableCameraPatchTypeAsset.md)
 - [`UComposableCameraProjectSettings`](data-assets/UComposableCameraProjectSettings.md)
@@ -192,16 +194,17 @@ USTRUCTs — init params, pose records, parameter blocks, etc.
 - [`FComposableCameraExposedParameter`](structs/FComposableCameraExposedParameter.md)
 - [`FComposableCameraExposedParameterValues`](structs/FComposableCameraExposedParameterValues.md)
 - [`FComposableCameraHitResult`](structs/FComposableCameraHitResult.md)
-- [`FComposableCameraIndoorLayerDefinition`](structs/FComposableCameraIndoorLayerDefinition.md)
-- [`FComposableCameraIndoorLayerQueryResult`](structs/FComposableCameraIndoorLayerQueryResult.md)
-- [`FComposableCameraIndoorSurfaceAuthoringData`](structs/FComposableCameraIndoorSurfaceAuthoringData.md)
-- [`FComposableCameraIndoorSurfaceRuntimeData`](structs/FComposableCameraIndoorSurfaceRuntimeData.md)
+- [`FComposableCameraMeshLayerDefinition`](structs/FComposableCameraMeshLayerDefinition.md)
+- [`FComposableCameraMeshLayerQueryResult`](structs/FComposableCameraMeshLayerQueryResult.md)
+- [`FComposableCameraMeshSurfaceAuthoringData`](structs/FComposableCameraMeshSurfaceAuthoringData.md)
+- [`FComposableCameraMeshSurfaceRuntimeData`](structs/FComposableCameraMeshSurfaceRuntimeData.md)
 - [`FComposableCameraInternalVariable`](structs/FComposableCameraInternalVariable.md)
 - [`FComposableCameraLogCapture`](structs/FComposableCameraLogCapture.md)
 - [`FComposableCameraLogEntry`](structs/FComposableCameraLogEntry.md)
 - [`FComposableCameraLockOnAimPointState`](structs/FComposableCameraLockOnAimPointState.md)
 - [`FComposableCameraMixingCameraNodeCameraDefinition`](structs/FComposableCameraMixingCameraNodeCameraDefinition.md)
 - [`FComposableCameraModifierData`](structs/FComposableCameraModifierData.md)
+- [`FComposableCameraModifierUpdateResult`](structs/FComposableCameraModifierUpdateResult.md)
 - [`FComposableCameraNearestPointsOnRaysResult`](structs/FComposableCameraNearestPointsOnRaysResult.md)
 - [`FComposableCameraNodeDebugEntry`](structs/FComposableCameraNodeDebugEntry.md)
 - [`FComposableCameraNodeParameterDebugValue`](structs/FComposableCameraNodeParameterDebugValue.md)
@@ -269,6 +272,7 @@ UObject-derived types that don't fit a more specific category.
 - [`UComposableCameraComputeNodeBase`](uobjects-other/UComposableCameraComputeNodeBase.md)
 - [`UComposableCameraImpulseShapeInterface`](uobjects-other/UComposableCameraImpulseShapeInterface.md)
 - [`UComposableCameraLevelSequenceComponent`](uobjects-other/UComposableCameraLevelSequenceComponent.md)
+- [`UComposableCameraModifierRuntimeState`](uobjects-other/UComposableCameraModifierRuntimeState.md)
 - [`UComposableCameraPatchHandle`](uobjects-other/UComposableCameraPatchHandle.md)
 - [`UComposableCameraPatchInstance`](uobjects-other/UComposableCameraPatchInstance.md)
 - [`UComposableCameraPatchManager`](uobjects-other/UComposableCameraPatchManager.md)

@@ -10,7 +10,7 @@ Structured catalog of everything shipped with the plugin.
 - **[Actor Input Sources](actor-input-sources.md)** - how actor-consuming nodes choose between explicit actors and the controller-controlled pawn.
 - **[Transition Catalog](transitions.md)** - every `UComposableCamera*Transition` with blend curve, parameters, and use cases.
 - **[Modifier Catalog](modifiers.md)** - PCM-level modifiers applied after evaluation.
-- **[Indoor Camera Layers](../user-guide/indoor-camera-layers.md)** - Level-local layer painting and runtime profile application.
+- **[Mesh Camera Layers](../user-guide/mesh-camera-layers.md)** - Level-local layer painting and runtime profile application.
 - **[Camera Patch Catalog](patches.md)** - patch assets, overlays, expiration behavior, and Sequencer patch workflows.
 - **[Camera Presets](camera-presets.md)** - built-in Camera Type, Shot, and Transition preset assets shipped with the plugin.
 - **[Project Settings](project-settings.md)** - global ComposableCameraSystem project settings and defaults.

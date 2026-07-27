@@ -50,7 +50,14 @@ Palette category in the camera-editor "Add Node" context menu. The schema reads 
 | `void` | [`ResolveAllInputPins`](#resolveallinputpins)  | Re-resolve every declared top-level input pin into its matching UPROPERTY field on this node. Called automatically by [TickNode()](#ticknode) before [OnTickNode()](#onticknode) when [ShouldAutoResolveInputPins()](#shouldautoresolveinputpins) returns true. |
 | `void` | [`RegisterModifierOverrideFieldOffset`](#registermodifieroverridefieldoffset) | Marks one top-level property as owned by a PCM modifier. |
 | `bool` | [`HasModifierOverrideFieldOffset`](#hasmodifieroverridefieldoffset) `const` | Returns true when a PCM modifier owns this field for this camera instance. |
-| `T` | [`GetInputPinValue`](#getinputpinvalue) `const` | Read an input pin's resolved value. Checks wired → exposed → default. |
+| `void` | [`RegisterInPlaceModifierOverride`](#registerinplacemodifieroverride) | Register an in-place override with both property and pin identity. |
+| `void` | [`UnregisterInPlaceModifierOverride`](#unregisterinplacemodifieroverride) | Release an in-place override so the live lower pin layer is visible again. |
+| `bool` | [`FindInputPinForModifierProperty`](#findinputpinformodifierproperty) `const` | Find the top-level input pin whose name matches a property. |
+| `bool` | [`TryCopyUnderlyingInputPinToProperty`](#trycopyunderlyinginputpintoproperty) `const` | Copy the lower RuntimeDataBlock value into a property on another object. |
+| `bool` | [`SupportsInPlaceModifierProperty`](#supportsinplacemodifierproperty) `virtual` `const` `inline` | Opt a non-pin or reconfigurable property into in-place Modifier ownership. |
+| `void` | [`NotifyModifierPropertyChanged`](#notifymodifierpropertychanged) | Notify a node after an in-place value write. |
+| `T` | [`GetInputPinValue`](#getinputpinvalue) `const` | Read an input pin's resolved value. Active in-place modifier overrides are checked before the lower RuntimeDataBlock layer. |
+| `bool` | [`TryResolveUnderlyingInputPin`](#tryresolveunderlyinginputpin) `const` `inline` | Read only the lower pin layer, ignoring active in-place Modifier ownership. |
 | `void` | [`SetOutputPinValue`](#setoutputpinvalue)  | Write an output pin's value to the RuntimeDataBlock. |
 | `T` | [`GetInternalVariable`](#getinternalvariable) `const` | Read a camera-level internal variable. |
 | `void` | [`SetInternalVariable`](#setinternalvariable)  | Write a camera-level internal variable. |
@@ -334,6 +341,81 @@ Returns true when a PCM modifier already owns this field for this camera instanc
 
 ---
 
+#### RegisterInPlaceModifierOverride { #registerinplacemodifieroverride }
+
+```cpp
+void RegisterInPlaceModifierOverride(const FProperty * Property, FName PinName)
+```
+
+Register an in-place override with both property and pin identity. Explicit
+`GetInputPinValue` calls use this cache before reading the lower
+`RuntimeDataBlock` layer.
+
+---
+
+#### UnregisterInPlaceModifierOverride { #unregisterinplacemodifieroverride }
+
+```cpp
+void UnregisterInPlaceModifierOverride(int32 FieldOffset)
+```
+
+Release an in-place override so the live lower pin layer is visible again.
+
+---
+
+#### FindInputPinForModifierProperty { #findinputpinformodifierproperty }
+
+`const`
+
+```cpp
+bool FindInputPinForModifierProperty(
+    const FProperty * Property,
+    FComposableCameraNodePinDeclaration & OutPin) const
+```
+
+Event-time lookup used while a Modifier binding plan is built.
+
+---
+
+#### TryCopyUnderlyingInputPinToProperty { #trycopyunderlyinginputpintoproperty }
+
+`const`
+
+```cpp
+bool TryCopyUnderlyingInputPinToProperty(
+    const FComposableCameraNodePinDeclaration & Pin,
+    const FProperty * Property,
+    UObject * Destination) const
+```
+
+Copy the lower RuntimeDataBlock value into `Property` on `Destination`.
+Modifier state uses this for discrete values and live exit targets.
+
+---
+
+#### SupportsInPlaceModifierProperty { #supportsinplacemodifierproperty }
+
+`virtual` `const` `inline`
+
+```cpp
+virtual inline bool SupportsInPlaceModifierProperty(FName PropertyName) const
+```
+
+Non-pin properties are rejected by default. A node can opt a specific live-read
+or reconfigurable property into in-place Modifier ownership.
+
+---
+
+#### NotifyModifierPropertyChanged { #notifymodifierpropertychanged }
+
+```cpp
+void NotifyModifierPropertyChanged(FName PropertyName)
+```
+
+Notify a node after an in-place value write.
+
+---
+
 #### GetInputPinValue { #getinputpinvalue }
 
 `const`
@@ -342,7 +424,20 @@ Returns true when a PCM modifier already owns this field for this camera instanc
 template<typename T> T GetInputPinValue(FName PinName) const
 ```
 
-Read an input pin's resolved value. Checks wired → exposed → default.
+Read an input pin's resolved value. Active in-place modifier overrides are
+checked before the lower RuntimeDataBlock layer.
+
+---
+
+#### TryResolveUnderlyingInputPin { #tryresolveunderlyinginputpin }
+
+`const` `inline`
+
+```cpp
+template<typename T> bool TryResolveUnderlyingInputPin(FName PinName, T & OutValue) const
+```
+
+Read only the lower pin layer, ignoring active in-place Modifier ownership.
 
 ---
 

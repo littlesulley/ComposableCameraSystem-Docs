@@ -83,7 +83,7 @@ The exit transition (used when popping back to gameplay) falls back to the gamep
 
 ### Tag the camera
 
-In the Details panel, set `CameraTag` to `Gameplay.ADS` (or a tag that makes sense for your project). This lets [modifiers](../user-guide/concepts/modifiers.md) target this camera specifically — for example, a weapon-specific FOV modifier that only applies during ADS.
+In the Details panel, add `Gameplay.ADS` (or a tag that makes sense for your project) to `CameraTags`. This lets [modifiers](../user-guide/concepts/modifiers.md) target this camera specifically through `CameraTagQuery` - for example, a weapon-specific FOV modifier that only applies during ADS.
 
 Save the asset.
 
@@ -152,7 +152,7 @@ A few adjustments once you see it running:
 
 - **Transition feels sluggish.** Shorten `EnterTransition.TransitionDuration` on `CT_AimDownSights`. For a snappy shooter, 0.1–0.15s is typical; for a cinematic third-person game, 0.25–0.4s.
 - **Pop-out is too slow.** Set an explicit `ExitTransition` on `CT_AimDownSights` with a shorter duration, or add a `TransitionOverride` on the `TerminateCurrentCamera` Blueprint call.
-- **Want different FOV per weapon.** Use a [modifier](../extending/custom-modifiers.md): create a `DA_SniperFOVModifier` with `CameraTags = Gameplay.ADS` and a modifier class that sets `FieldOfView = 35`. Add it when equipping the sniper, remove on unequip. The modifier blends via reactivation, so the FOV change is smooth.
+- **Want different FOV per weapon.** Use a [modifier](../extending/custom-modifiers.md): create a `DA_SniperFOVModifier` with `CameraTagQuery = ANY(Gameplay.ADS)` and a Node Type override that sets `FieldOfView = 35`. For a full camera-pose rebuild, keep `ApplyMode = ReactivateCamera`; for a live FOV retune, use `ApplyMode = ModifyExistingInstance` with an enter/exit value transition.
 - **Camera fights the gameplay camera during blend.** The reference leaf keeps the gameplay camera evaluating live — this is correct and expected. If the gameplay camera's `ControlRotateNode` is fighting the aim camera's rotation during the blend, both cameras are reading the same input and diverging. Consider disabling input on the gameplay camera's `ControlRotateNode` while the aim context is on top (set the `RotationInputActor` to null via an internal variable, or use a modifier).
 - **Collision pushback behaves differently in ADS.** The shorter boom means the camera is closer to the character, so `CollisionPushNode` traces are shorter and may interact with geometry differently. Tune the trace channel or collision push distance specifically for the aim camera.
 

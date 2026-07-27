@@ -1,93 +1,115 @@
 # Custom Modifiers
 
-A custom modifier is a class derived from `UComposableCameraModifierBase` that mutates a specific node class's parameters before evaluation. Modifiers are authored in **Blueprint** most of the time — the base class is `Blueprintable` and most modifier effects are small enough that the BP overhead is irrelevant. This page covers both BP and C++ flows, and when to reach for either.
+A modifier changes selected properties on an existing camera node class while a
+non-transient camera is running. Most modifier assets should use the built-in
+Node Type override workflow; write a custom modifier class only when a static
+property copy is not expressive enough.
 
 ## When to write a modifier
 
 Write a modifier when the effect is:
 
-- **Conditional** — only applied in certain gameplay states (sprinting, aiming, stunned, in debug camera).
-- **A parameter tweak** — it mutates an existing node's fields rather than adding new per-frame work.
-- **Targeted at a specific node class** — `FieldOfViewNode.FOV`, `ControlRotateNode.HorizontalSpeed`, `PivotDampingNode.Interpolator.Speed`.
+- Conditional: sprinting, aiming, stunned, photo mode, or a debug camera state.
+- A parameter tweak: it changes fields on nodes that already exist.
+- Targeted at a specific node class: `FieldOfViewNode.FieldOfView`,
+  `ControlRotateNode.HorizontalSpeed`, or `PivotDampingNode.Interpolator`.
 
-If the effect is always on, author it as a node configuration. If the effect needs new per-frame logic that no existing node provides, [write a new node](custom-nodes.md).
+If the effect is always on, author it directly in the camera type. If the effect
+needs new per-frame behavior, [write a new node](custom-nodes.md).
 
 !!! warning "Non-transient cameras only"
-    Modifiers are resolved on non-transient cameras only. Cinematic intros and short-lived overlays activated with `bIsTransient = true` skip modifier resolution entirely. If a cinematic needs to be modifier-aware, clear `bIsTransient` on its activation params.
+    Modifiers are resolved on non-transient cameras only. Short-lived cameras
+    activated with `bIsTransient = true` skip modifier resolution. If a
+    cinematic needs to be modifier-aware, clear `bIsTransient` on its activation
+    params.
 
 ## The authoring model
 
-There are two classes you'll work with:
+There are two runtime objects involved:
 
-`UComposableCameraModifierBase` — the thing that does the work. Declares `NodeClass` and `ApplyModifier(Node)`. Abstract, Blueprintable.
+`UComposableCameraNodeModifierDataAsset` is the Content Browser asset gameplay
+code adds and removes. It owns routing metadata: `ApplyMode`, priority, camera
+tag query, transition overrides, and the list of modifier entries.
 
-`UComposableCameraNodeModifierDataAsset` — the Content-Browser wrapper that groups modifiers and adds routing metadata (priority, camera tags, enter/exit transition overrides). This is the asset gameplay code adds and removes.
+`UComposableCameraModifierBase` is each entry in the asset's `Modifiers` array.
+It either uses Node Type override mode or delegates to a custom modifier class.
 
-You almost always author both: a modifier class (BP or C++) that defines the effect, and a data asset that references one or more modifier instances and ties them to a tag + priority.
+## Node Type override mode
 
-## Blueprint authoring — the common path
+Use this path first. It is designer-friendly, serializes cleanly, and supports
+both camera reactivation and in-place value transitions.
 
-**Step 1: create a modifier Blueprint.**
+1. Content Browser -> right-click -> **Composable Camera System -> Node
+   Modifier Data Asset**.
+2. Add an entry to `Modifiers`.
+3. Leave `Use Custom Modifier Class` disabled.
+4. Choose the node class in `Node Template`.
+5. Check the properties to override.
+6. Edit the checked values on the template.
+7. Set `Priority` and `CameraTagQuery`.
 
-Content Browser → right-click → Blueprint Class → search for `ComposableCameraModifierBase`. Name it something like `BP_SprintFOVBump`.
+Only editable, non-transient, non-deprecated top-level node properties are
+eligible. Properties marked with `NoModifierOverride` are intentionally hidden.
 
-**Step 2: set `NodeClass` on the Class Default Object.**
+## Apply mode
 
-Open the BP, find `NodeClass` in the Details panel, set it to the node class you want to target (e.g. `FieldOfViewNode`). This is a **CDO-level** configuration — not something you set per-instance. Also create an editable float variable `FieldOfView` as the new value.
+The asset's `ApplyMode` controls how an effective-set change reaches the live
+camera.
 
-**Step 3: implement `ApplyModifier` as a BP event.**
+`ReactivateCamera` is the default. Adding or removing the asset reconstructs the
+current type-asset camera, applies the modifier values during construction, and
+blends from the old pose to the new pose. Use `OverrideEnterTransition` and
+`OverrideExitTransition` when this modifier should use a different camera-pose
+blend than the camera type's normal transition chain.
 
-The event gets a `Node` reference typed as `UComposableCameraCameraNodeBase`. Cast it to your concrete node class and mutate its parameters:
+`ModifyExistingInstance` keeps the same camera and node instances alive. The
+runtime state writes checked Node Type properties into the live node and can
+blend supported values through `UComposableCameraModifierTransitionBase`. Use
+`OverrideEnterValueTransition` and `OverrideExitValueTransition` for these
+value blends. Leave them unset for immediate changes.
 
+In-place modification is intended for properties that are safe to retune on a
+live node. It does not add nodes, remove nodes, rebuild the RuntimeDataBlock, or
+run arbitrary Blueprint modifier code every frame.
+
+## Camera tag queries
+
+Camera types carry `CameraTags`. Modifier assets carry `CameraTagQuery`.
+
+- Empty `CameraTagQuery` matches every camera.
+- Use `ANY`, `ALL`, and `NONE` query groups for gameplay-specific routing.
+- Legacy modifier `CameraTags` values migrate to an `ANY` query during load.
+
+For example, a sprint FOV modifier might match cameras with
+`Gameplay.ThirdPerson`, while an ADS weapon modifier might match
+`Gameplay.ADS`.
+
+## Custom Modifier Class mode
+
+Use a custom class when the effect needs procedural logic instead of a checked
+property copy.
+
+### Blueprint
+
+1. Create a Blueprint class derived from `ComposableCameraModifierBase`.
+2. Set `NodeClass` on the class defaults to the node class you want to mutate.
+3. Add editable variables for the values your modifier needs.
+4. Implement `ApplyModifier`.
+5. In the data asset entry, enable `Use Custom Modifier Class` and assign an
+   instanced object of your Blueprint class.
+
+Example Blueprint flow:
+
+```text
+Event ApplyModifier(Node)
+  -> Cast to FieldOfViewNode
+  -> Set FieldOfView from SprintFieldOfView
 ```
-Event ApplyModifier (Node)
-    → Cast to FieldOfViewNode
-        → Set FieldOfView (Target: Cast result, Wire the pin of FieldOfView variable)
-```
 
-That's the entire modifier. Compile and save.
+`ApplyModifier` runs when the camera is built or reactivated. It is not a
+per-frame callback.
 
-![[assets/images/Pasted image 20260417181332.png]]
-
-**Step 4: create the data asset wrapper.**
-
-Content Browser → right-click → Miscellaneous → Data Asset → pick `ComposableCameraNodeModifierDataAsset`. Or use the direct entry under **Composable Camera System → Node Modifier Data Asset** (purple thumbnail).
-
-In the asset:
-
-- Add your `BP_SprintFOVBump` modifier to the `Modifiers` array.
-- Set `FieldOfView` value (e.g. 100).
-- Set `Priority` (higher wins when two groups target the same node class on the same camera).
-- Set `CameraTags` (e.g. `Gameplay.ThirdPerson` — the modifier applies to any camera whose type asset carries this tag).
-- Optionally set `OverrideEnterTransition` / `OverrideExitTransition` for the reactivation blend when the modifier is added/removed.
-
-![[assets/images/Pasted image 20260417181434.png]]
-
-**Step 5: add and remove at runtime.**
-
-From gameplay Blueprint or C++:
-
-```cpp
-AComposableCameraPlayerCameraManager* PCM =
-    UComposableCameraBlueprintLibrary::GetComposableCameraPlayerCameraManager(WorldContext, /*PlayerIndex*/ 0);
-UComposableCameraBlueprintLibrary::AddModifier(WorldContext, PCM, SprintModifierAsset);
-// ... later:
-UComposableCameraBlueprintLibrary::RemoveModifier(WorldContext, PCM, SprintModifierAsset);
-```
-
-The PCM's `UComposableCameraModifierManager` handles tag matching, priority resolution, and any reactivation blend.
-
-![[assets/images/CustomModifiers.gif]]
-
-## C++ authoring — when to reach for it
-
-Most modifiers do not need C++. Reach for it when:
-
-- The effect is **performance-sensitive** and runs on many cameras (the BP VM overhead per activation is not per-frame, but you still want C++ if you're allocating in the effect).
-- The effect is **reusable across projects** and you want it shipped in a module rather than as a Blueprint asset.
-- The effect needs **non-trivial math** that's painful to express in BP graph form.
-
-The C++ pattern:
+### C++
 
 ```cpp
 // SprintFOVBumpModifier.h
@@ -128,39 +150,33 @@ void USprintFOVBumpModifier::ApplyModifier_Implementation(
     UComposableCameraCameraNodeBase* Node)
 {
     if (UComposableCameraFieldOfViewNode* FOVNode =
-            Cast<UComposableCameraFieldOfViewNode>(Node))
+        Cast<UComposableCameraFieldOfViewNode>(Node))
     {
         FOVNode->FieldOfView = SprintFOV;
     }
 }
 ```
 
-Then author a `UComposableCameraNodeModifierDataAsset` the same way as the BP flow, adding a default-constructed `USprintFOVBumpModifier` to its `Modifiers` array.
+Then add an instance of `USprintFOVBumpModifier` to a
+`UComposableCameraNodeModifierDataAsset`.
 
-## Priority and tag semantics (restated — these bite)
+## Runtime add and remove
 
-Two modifier groups can both target the same camera and the same node class. When that happens:
+From Blueprint or C++, call `AddModifier` and `RemoveModifier` on
+`UComposableCameraBlueprintLibrary`, or call the same operations directly on an
+`AComposableCameraPlayerCameraManager`.
 
-- Only the **higher-priority** group's modifier fires for that node class on that camera.
-- Priority is per-(camera, node class) pair — a group can win on `FieldOfViewNode` and lose on `ControlRotateNode` simultaneously.
-- There is **no stacking within a single `NodeClass`**.
+The PCM's `UComposableCameraModifierManager` handles tag-query matching,
+priority resolution, reactivation, and in-place value ownership.
 
-If you want additive effects on the same node class (sprint +10° FOV *and* zoom −5° FOV), compose them inside a single modifier's `ApplyModifier` — don't rely on the manager to stack.
+## Priority and stacking
 
-Camera tag matching uses `FGameplayTagContainer::HasAny`, not `HasAll`:
+Two modifier assets can both target the same camera and the same node class.
+Only the higher-priority asset wins for that `(camera, node class)` pair.
 
-- A group tagged `Gameplay.ThirdPerson` applies to any camera whose tag set contains `Gameplay.ThirdPerson`, regardless of what other tags the camera carries.
-- Empty `CameraTags` means "applies to all cameras" — use sparingly, it's an easy way to accidentally tweak a cutscene camera.
-
-## Reactivation transition overrides
-
-Adding or removing a modifier group can cause the running camera to reactivate (because its effective modifier for some node class changed). That reactivation picks a transition through this chain:
-
-1. If adding → `OverrideEnterTransition` on the incoming group, if set.
-2. If removing → `OverrideExitTransition` on the outgoing group, if set.
-3. Otherwise → the [five-tier resolution chain](../user-guide/concepts/transitions.md#the-five-tier-resolution-chain), starting from the target camera's `EnterTransition`.
-
-Use the overrides surgically — they exist so a specific modifier effect can blend differently from the camera's default, without forcing a transition table entry or a caller-supplied override at every add/remove site.
+There is no additive stacking within a single node class. If sprint and zoom
+both need to affect `FieldOfViewNode`, combine that logic into one modifier
+entry or target separate node classes.
 
 ## Folder placement
 
@@ -169,40 +185,41 @@ Use the overrides surgically — they exist so a specific modifier effect can bl
 | Modifier class header | `Source/ComposableCameraSystem/Public/Modifiers/MyModifier.h` |
 | Modifier class source | `Source/ComposableCameraSystem/Private/Modifiers/MyModifier.cpp` |
 
-For project-side modifiers, mirror the `Public/Modifiers` / `Private/Modifiers` layout in your project module.
-
-## Hot-path rule
-
-`ApplyModifier` runs at **activation time**, not every frame. Allocations are allowed here — cache a reference, allocate a buffer, whatever the effect requires. But the node you mutate *will* be ticked every frame afterward, so don't set it up in a way that causes the node's tick to allocate. Prefer scalar assignments over array reallocations on the target node's fields.
+For project-side modifiers, mirror the `Public/Modifiers` and
+`Private/Modifiers` layout in your project module.
 
 ## Testing
 
-1. Construct the modifier asset in the editor and add it to a simple modifier data asset.
-2. In PIE, activate a camera whose tag set matches the modifier's `CameraTags`.
-3. Call `AddModifier` / `RemoveModifier` from a console command or input mapping.
-4. Visually verify the effect, and (optionally) assert on the node's parameter values via a Gameplay Debugger extension.
+1. Create the modifier data asset in the editor.
+2. In PIE, activate a non-transient camera whose `CameraTags` satisfy the
+   asset's `CameraTagQuery`.
+3. Call `AddModifier` and `RemoveModifier` from a console command, input
+   mapping, or gameplay event.
+4. Check `showdebug camera`, `CCS.Debug.Panel 1`, or `CCS.Dump.Camera` to
+   confirm the effective modifier and live node values.
 
-For C++ modifiers, also write a unit-style test that constructs the modifier, constructs the target node, calls `ApplyModifier` directly, and asserts on the mutated fields. No PCM required for that path.
-
-### Verifying with debug tools
-
-Open `showdebug camera` during PIE while the modifier is active. Under **Effective Modifiers**, you should see your modifier listed:
-
-```
-[Camera Node] ComposableCameraFieldOfViewNode:
-    [Modifier] BP_SprintFOVBump_C from [Asset] DA_SprintFOVModifier with priority 10
-```
-
-You can also use `CCS.Dump.Camera` to copy the running camera's full state — including all modifier-affected node parameters — to the clipboard as plain text, which is more convenient when cross-checking parameter values against expected output. When the modifier is removed, the entry disappears from both `showdebug camera` and `CCS.Dump.Camera`. This is the quickest way to confirm tag matching and priority resolution are working as expected.
+For C++ custom modifier classes, also write a unit-style test that constructs
+the modifier, constructs the target node, calls `ApplyModifier` directly, and
+asserts on the mutated fields.
 
 ## Common pitfalls
 
-- **Modifier doesn't apply — camera has no matching tag.** Check `CameraTag` on the type asset and `CameraTags` on the data asset. Empty `CameraTags` means "all cameras" (risky); a specific tag means the camera must carry it.
-- **Modifier applies but snaps instead of blends.** The camera's `EnterTransition` is null, and the data asset's `OverrideEnterTransition` is also null — so the reactivation is a hard cut. Set one of them.
-- **Two modifiers fight — wrong one wins.** Higher `Priority` wins per `(camera, node class)`. There is no stacking. If you need additive effects on the same node class, compose them inside a single `ApplyModifier`.
-- **Modifier applies to the cutscene camera.** `CameraTags` is empty, so it matches everything. Set it to a specific gameplay tag.
-- **Transient camera ignores the modifier.** Transient cameras skip modifier resolution entirely. Clear `bIsTransient` on the activation params if the camera needs to be modifier-aware.
+- **Modifier does not apply.** The camera may be transient, the
+  `CameraTagQuery` may not match, or another active asset may have higher
+  priority for the same node class.
+- **Modifier snaps.** A `ReactivateCamera` asset has no modifier transition and
+  the camera transition chain resolves to null. Set a camera transition or use
+  `ModifyExistingInstance` with a value transition for property-only tuning.
+- **In-place modifier appears ignored.** The property may not be eligible for
+  in-place ownership or continuous blending. Use a checked Node Type override on
+  an editable top-level node property.
+- **Two modifiers fight.** Higher `Priority` wins per node class; effects on
+  the same class do not stack.
+- **A cutscene camera changes unexpectedly.** Empty `CameraTagQuery` matches
+  every camera. Add a stricter query or mark the cutscene activation transient.
 
----
+## See Also
 
-*S
+- [Concepts -> Modifiers](../user-guide/concepts/modifiers.md)
+- [Modifier Catalog](../reference/modifiers.md)
+- [Custom Nodes](custom-nodes.md)

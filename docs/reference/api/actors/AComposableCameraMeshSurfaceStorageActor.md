@@ -1,7 +1,7 @@
-# AComposableCameraIndoorSurfaceStorageActor { #acomposablecameraindoorsurfacestorageactor }
+# AComposableCameraMeshSurfaceStorageActor { #acomposablecamerameshsurfacestorageactor }
 
 ```cpp
-#include <ComposableCameraIndoorSurfaceStorageActor.h>
+#include <ComposableCameraMeshSurfaceStorageActor.h>
 ```
 
 > **Inherits:** `AActor`
@@ -12,19 +12,19 @@ Invisible, tool-owned Level data container. Users do not place or edit this acto
 
 | Return | Name | Description |
 |--------|------|-------------|
-| | [`AComposableCameraIndoorSurfaceStorageActor`](#acomposablecameraindoorsurfacestorageactor-1) | Constructor. |
-| `void` | [`BeginPlay`](#beginplay) `virtual` | Registers the actor with the indoor world subsystem. |
-| `void` | [`EndPlay`](#endplay) `virtual` | Unregisters the actor from the indoor world subsystem. |
-| `const TArray< FComposableCameraIndoorLayerDefinition > &` | [`GetLayers`](#getlayers) `const` `inline` | Returns serialized layer definitions. |
-| `const FComposableCameraIndoorSurfaceRuntimeData &` | [`GetRuntimeData`](#getruntimedata) `const` `inline` | Returns cooked query data. |
-| `bool` | [`QueryLayer`](#querylayer) `const` | Queries the winning indoor layer below a world position. |
+| | [`AComposableCameraMeshSurfaceStorageActor`](#acomposablecamerameshsurfacestorageactor-1) | Constructor. |
+| `void` | [`BeginPlay`](#beginplay) `virtual` | Registers the actor with the mesh world subsystem. |
+| `void` | [`EndPlay`](#endplay) `virtual` | Unregisters the actor from the mesh world subsystem. |
+| `const TArray< FComposableCameraMeshLayerDefinition > &` | [`GetLayers`](#getlayers) `const` `inline` | Returns serialized layer definitions. |
+| `const FComposableCameraMeshSurfaceRuntimeData &` | [`GetRuntimeData`](#getruntimedata) `const` `inline` | Returns cooked query data. |
+| `bool` | [`QueryLayer`](#querylayer) `const` | Queries the winning mesh layer below a world position. |
 
 ---
 
-#### AComposableCameraIndoorSurfaceStorageActor { #acomposablecameraindoorsurfacestorageactor-1 }
+#### AComposableCameraMeshSurfaceStorageActor { #acomposablecamerameshsurfacestorageactor-1 }
 
 ```cpp
-AComposableCameraIndoorSurfaceStorageActor()
+AComposableCameraMeshSurfaceStorageActor()
 ```
 
 ---
@@ -54,7 +54,7 @@ virtual void EndPlay(const EEndPlayReason::Type EndPlayReason)
 `const` `inline`
 
 ```cpp
-inline const TArray< FComposableCameraIndoorLayerDefinition > & GetLayers() const
+inline const TArray< FComposableCameraMeshLayerDefinition > & GetLayers() const
 ```
 
 ---
@@ -64,7 +64,7 @@ inline const TArray< FComposableCameraIndoorLayerDefinition > & GetLayers() cons
 `const` `inline`
 
 ```cpp
-inline const FComposableCameraIndoorSurfaceRuntimeData & GetRuntimeData() const
+inline const FComposableCameraMeshSurfaceRuntimeData & GetRuntimeData() const
 ```
 
 ---
@@ -78,7 +78,7 @@ bool QueryLayer(
     const FVector & WorldPosition,
     double MaxWorldDistance,
     double SameSurfaceTolerance,
-    FComposableCameraIndoorLayerQueryResult & OutResult) const
+    FComposableCameraMeshLayerQueryResult & OutResult) const
 ```
 
 ### Editor-Only Methods
@@ -86,7 +86,7 @@ bool QueryLayer(
 | Return | Name | Description |
 |--------|------|-------------|
 | `bool` | [`IsListedInSceneOutliner`](#islistedinsceneoutliner) `virtual` `const` `inline` | Returns false so the tool-owned actor stays hidden. |
-| `const FComposableCameraIndoorSurfaceAuthoringData &` | [`GetAuthoringData`](#getauthoringdata) `const` `inline` | Returns full-fidelity authoring data. |
+| `const FComposableCameraMeshSurfaceAuthoringData &` | [`GetAuthoringData`](#getauthoringdata) `const` `inline` | Returns full-fidelity authoring data. |
 | `void` | [`SetAuthoringData`](#setauthoringdata) | Copies tool source and rebuilds runtime query data. |
 | `void` | [`RebuildRuntimeData`](#rebuildruntimedata) | Rebuilds cooked runtime data from authoring data. |
 
@@ -107,7 +107,7 @@ virtual inline bool IsListedInSceneOutliner() const
 `const` `inline`
 
 ```cpp
-inline const FComposableCameraIndoorSurfaceAuthoringData & GetAuthoringData() const
+inline const FComposableCameraMeshSurfaceAuthoringData & GetAuthoringData() const
 ```
 
 ---
@@ -116,8 +116,8 @@ inline const FComposableCameraIndoorSurfaceAuthoringData & GetAuthoringData() co
 
 ```cpp
 void SetAuthoringData(
-    const TArray< FComposableCameraIndoorLayerDefinition > & InLayers,
-    const FComposableCameraIndoorSurfaceAuthoringData & InAuthoringData)
+    const TArray< FComposableCameraMeshLayerDefinition > & InLayers,
+    const FComposableCameraMeshSurfaceAuthoringData & InAuthoringData)
 ```
 
 ---

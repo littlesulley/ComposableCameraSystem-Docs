@@ -293,7 +293,7 @@ void ReplaceModifiers(
     TConstArrayView< UComposableCameraNodeModifierDataAsset * > ModifierAssetsToAdd)
 ```
 
-Applies a source-owned modifier-set replacement with one camera refresh. Used by systems such as Indoor Camera Layers that own a current modifier set and need to swap it atomically.
+Applies a source-owned modifier-set replacement with one camera refresh. Used by systems such as Mesh Camera Layers that own a current modifier set and need to swap it atomically.
 
 ---
 

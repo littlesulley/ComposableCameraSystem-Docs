@@ -1,4 +1,3 @@
-
 # UComposableCameraModifierManager { #ucomposablecameramodifiermanager }
 
 ```cpp
@@ -7,16 +6,20 @@
 
 > **Inherits:** `UObject`
 
-An actor managing all camera modifiers.
+An object managing all camera modifiers for a player camera manager.
+
+The manager selects effective modifier assets for the current camera and reports
+whether a change should reactivate the camera or reconcile in-place value
+bindings.
 
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`AddModifier`](#addmodifier)  |  |
-| `void` | [`RemoveModifier`](#removemodifier)  |  |
-| `FComposableCameraModifierData &` | [`GetModifierData`](#getmodifierdata) `inline` |  |
-| `const FComposableCameraModifierData &` | [`GetModifierData`](#getmodifierdata-1) `const` `inline` | Const overload for read-only access (debug tooling / inspectors). Returns the same struct by const reference — callers can iterate the ModifierData / EffectiveModifiers maps but cannot mutate them. |
+| `void` | [`AddModifier`](#addmodifier) | Register a modifier data asset. |
+| `void` | [`RemoveModifier`](#removemodifier) | Remove a previously registered modifier data asset. |
+| `FComposableCameraModifierData &` | [`GetModifierData`](#getmodifierdata) `inline` | Access registered candidates and current effective modifiers. |
+| `const FComposableCameraModifierData &` | [`GetModifierData`](#getmodifierdata-1) `const` `inline` | Const overload for read-only access by debug tooling and inspectors. |
 
 ---
 
@@ -54,13 +57,11 @@ inline FComposableCameraModifierData & GetModifierData()
 inline const FComposableCameraModifierData & GetModifierData() const
 ```
 
-Const overload for read-only access (debug tooling / inspectors). Returns the same struct by const reference — callers can iterate the ModifierData / EffectiveModifiers maps but cannot mutate them.
-
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`AddReferencedObjects`](#addreferencedobjects-5) `static` |  |
+| `void` | [`AddReferencedObjects`](#addreferencedobjects-5) `static` | Adds references for modifier assets stored inside non-reflected nested maps. |
 
 ---
 
@@ -76,7 +77,7 @@ static void AddReferencedObjects(UObject * InThis, FReferenceCollector & Collect
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FComposableCameraModifierData` | [`ModifierData`](#modifierdata)  |  |
+| `FComposableCameraModifierData` | [`ModifierData`](#modifierdata) | Registered and effective modifier storage. |
 
 ---
 

@@ -110,8 +110,8 @@ There is no separate **Push Camera Context** function — pushes happen implicit
 
 | Function | Signature | Purpose |
 |---|---|---|
-| `AddModifier` | `(WorldContextObject, PCM, ModifierAsset)` | Adds a `UComposableCameraNodeModifierDataAsset` to the PCM's modifier manager. If the running camera has a node matching the asset's per-entry `NodeClass`, a seamless reactivation blends into the modified camera. |
-| `RemoveModifier` | `(WorldContextObject, PCM, ModifierAsset)` | Removes a previously-added modifier asset. Reactivation blends back out. |
+| `AddModifier` | `(WorldContextObject, PCM, ModifierAsset)` | Adds a `UComposableCameraNodeModifierDataAsset` to the PCM's modifier manager. Matching assets either reactivate the current camera or mutate checked values in place, depending on `ApplyMode`. |
+| `RemoveModifier` | `(WorldContextObject, PCM, ModifierAsset)` | Removes a previously-added modifier asset and uses the matching camera-pose or value transition for that apply mode. |
 
 Modifiers target a node class — see [Concepts → Modifiers](concepts/modifiers.md) for the full semantics, including priority and tag scoping.
 
@@ -175,7 +175,7 @@ On Sprint Ended
   └─> Remove Modifier (PCM: ↑, Modifier Asset: DA_SprintFOVModifier)
 ```
 
-The modifier data asset wraps one or more `UComposableCameraModifierBase` entries whose `NodeClass` is `FieldOfViewNode` and whose `ApplyModifier` adds +10° to the node's `FieldOfView`. Adding and removing it triggers a seamless reactivation, so the FOV change blends in and out at whatever transition the camera's `EnterTransition` specifies.
+The modifier data asset wraps one or more `UComposableCameraModifierBase` entries targeting `FieldOfViewNode`. In Node Type mode, check `FieldOfView` and set the sprint value on the node template. `ApplyMode = ReactivateCamera` blends through a camera transition; `ApplyMode = ModifyExistingInstance` keeps the same camera and blends the FOV value through the asset's value transition.
 
 ## Calling from C++
 

@@ -1,14 +1,14 @@
-# UComposableCameraIndoorProfile { #ucomposablecameraindoorprofile }
+# UComposableCameraMeshProfile { #ucomposablecamerameshprofile }
 
 ```cpp
-#include <ComposableCameraIndoorProfile.h>
+#include <ComposableCameraMeshProfile.h>
 ```
 
 > **Inherits:** `UDataAsset`
 
-Camera behavior applied while a player stands on an indoor surface layer.
+Camera behavior applied while a player stands on a mesh surface layer.
 
-Each profile owns modifier-asset templates. The indoor world subsystem duplicates those assets per player camera manager before applying them, so profile removal does not unregister an asset instance owned by another gameplay system.
+Each profile owns modifier-asset templates. The mesh world subsystem duplicates those assets per player camera manager before applying them, so profile removal does not unregister an asset instance owned by another gameplay system.
 
 ### Public Attributes
 

@@ -1,10 +1,10 @@
-# FComposableCameraIndoorLayerQueryResult { #fcomposablecameraindoorlayerqueryresult }
+# FComposableCameraMeshLayerQueryResult { #fcomposablecamerameshlayerqueryresult }
 
 ```cpp
-#include <ComposableCameraIndoorSurfaceTypes.h>
+#include <ComposableCameraMeshSurfaceTypes.h>
 ```
 
-Blueprint-visible result for an indoor layer query.
+Blueprint-visible result for a mesh layer query.
 
 ### Public Attributes
 
@@ -13,7 +13,7 @@ Blueprint-visible result for an indoor layer query.
 | `FGuid` | [`LayerId`](#layerid) | Winning layer id. |
 | `FName` | [`LayerName`](#layername) | Winning layer name. |
 | `int32` | [`Priority`](#priority) | Winning layer priority. |
-| `TObjectPtr< UComposableCameraIndoorProfile >` | [`Profile`](#profile) | Profile assigned to the winning layer. |
+| `TObjectPtr< UComposableCameraMeshProfile >` | [`Profile`](#profile) | Profile assigned to the winning layer. |
 | `FVector` | [`SurfacePosition`](#surfaceposition) | World-space surface hit position. |
 | `double` | [`VerticalDistance`](#verticaldistance) | Query distance from origin to surface. |
 
@@ -46,7 +46,7 @@ int32 Priority = 0
 #### Profile { #profile }
 
 ```cpp
-TObjectPtr< UComposableCameraIndoorProfile > Profile
+TObjectPtr< UComposableCameraMeshProfile > Profile
 ```
 
 ---

@@ -112,6 +112,37 @@ enum EComposableCameraActorInputSource
 
 Shared selector used by camera nodes that can either target an explicit actor or automatically follow the controller-controlled pawn.
 
+#### EComposableCameraModifierApplyMode { #ecomposablecameramodifierapplymode }
+
+```cpp
+enum class EComposableCameraModifierApplyMode : uint8
+```
+
+| Value | Description |
+|-------|-------------|
+| `ReactivateCamera` | Existing behavior. Reconstruct the current camera and pose-blend to it. |
+| `ModifyExistingInstance` | Keep the camera instance and transition only the checked node values. |
+
+How runtime changes to a Modifier asset affect the current camera.
+
+#### EComposableCameraModifierBlendFunction { #ecomposablecameramodifierblendfunction }
+
+```cpp
+enum class EComposableCameraModifierBlendFunction : uint8
+```
+
+| Value | Description |
+|-------|-------------|
+| `Linear` | Linear timing. |
+| `SmoothStep` | Smoothstep timing. |
+| `SmootherStep` | Smootherstep timing. |
+| `EaseIn` | Exponent-based ease-in timing. |
+| `EaseOut` | Exponent-based ease-out timing. |
+| `EaseInOut` | Exponent-based ease-in/out timing. |
+| `CustomCurve` | Evaluate an authored normalized `UCurveFloat`. |
+
+Scalar timing functions supported by modifier-value transitions.
+
 #### EComposableCameraLockOnAimPointSource { #ecomposablecameralockonaimpointsource }
 
 ```cpp

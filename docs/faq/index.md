@@ -49,7 +49,7 @@ They target the same `NodeClass`. Only one modifier wins per `(camera, node clas
 Three usual culprits:
 
 - **The camera is transient.** Transient cameras skip modifier resolution entirely. Clear `bIsTransient` on the activation params.
-- **Tag mismatch.** The group's `CameraTags` and the camera's tag set must share at least one tag (`HasAny` semantics). If the group has non-empty tags and the camera has an empty tag set, the group won't apply.
+- **Tag-query mismatch.** The asset's `CameraTagQuery` must match the camera's `CameraTags`. Empty queries match every camera; non-empty `ANY`, `ALL`, and `NONE` expressions follow Unreal's native gameplay tag query semantics.
 - **Priority lost to another group.** Another active group targeting the same node class has a higher `Priority`.
 
 ### I popped a context but nothing blended — the cutscene just disappeared.
@@ -147,6 +147,10 @@ For project-specific plugin changes, keep anonymous-namespace helper functions a
 ### My C++ modifier fails to apply — `Cast<MyNodeClass>(Node)` returns null.
 
 The modifier's `NodeClass` is set to the wrong class, or was never set. Remember: `NodeClass` is a **Class Default Object**-level configuration, not a per-instance edit. Open the modifier class (not an instance), set `NodeClass` in its Details, recompile. The plugin intentionally marks it `EditDefaultsOnly, NoEditInline` to discourage per-instance edits that silently break the manager's indexing.
+
+### My in-place modifier does not blend.
+
+Check the data asset's `ApplyMode`. `ReactivateCamera` uses camera-pose transitions and rebuilds the camera. `ModifyExistingInstance` uses `OverrideEnterValueTransition` / `OverrideExitValueTransition` and can only continuously blend property types that the runtime marks blendable. Other eligible properties switch at the transition's `DiscreteSwitchWeight`.
 
 ## Anything else
 

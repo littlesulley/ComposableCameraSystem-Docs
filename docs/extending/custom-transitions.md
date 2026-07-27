@@ -190,7 +190,7 @@ Once compiled, your transition appears in any of the places a transition can be 
 
 - The target camera type asset's `EnterTransition` / `ExitTransition` fields.
 - A `UComposableCameraTransitionTableDataAsset` row.
-- A `UComposableCameraNodeModifierDataAsset`'s `OverrideEnterTransition` / `OverrideExitTransition`.
+- A `UComposableCameraNodeModifierDataAsset`'s `OverrideEnterTransition` / `OverrideExitTransition` when `ApplyMode = ReactivateCamera`. In-place modifier value transitions use `UComposableCameraModifierTransitionBase` instead.
 - As a `DrivingTransition` inside another composed transition.
 - As a caller-supplied `TransitionOverride` on any activation Blueprint call.
 
