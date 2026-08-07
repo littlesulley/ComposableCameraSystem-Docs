@@ -15,10 +15,11 @@ Concrete data asset. This is the object gameplay code adds and removes.
 | `OverrideEnterTransition` | `UComposableCameraTransitionBase*` | Optional camera-pose transition used when adding a `ReactivateCamera` asset. |
 | `OverrideExitTransition` | `UComposableCameraTransitionBase*` | Optional camera-pose transition used when removing a `ReactivateCamera` asset. |
 | `OverrideEnterValueTransition` | `UComposableCameraModifierTransitionBase*` | Optional value transition used when adding a `ModifyExistingInstance` asset. |
+| `OverrideReplaceValueTransition` | `UComposableCameraModifierTransitionBase*` | Optional value transition used when one in-place asset replaces another on the same property. |
 | `OverrideExitValueTransition` | `UComposableCameraModifierTransitionBase*` | Optional value transition used when removing a `ModifyExistingInstance` asset. |
 | `CameraTagQuery` | `FGameplayTagQuery` | Boolean tag expression selecting which camera tag containers match this asset. Empty matches all cameras. |
 | `CameraTags` | `FGameplayTagContainer` | Deprecated legacy tag list. Migrated to an `ANY` query during load. |
-| `Priority` | `int32` | Higher value wins when multiple matching assets target the same node class. |
+| `Priority` | `int32` | Higher value wins when multiple matching assets target the same node property. |
 
 Registered in the Content Browser under **Composable Camera System -> Node
 Modifier Data Asset**.
@@ -92,12 +93,15 @@ Blueprint mutation.
 ## Matching and Priority
 
 The modifier manager filters active assets through `CameraTagQuery`, then
-resolves one winner per node class by `Priority`. Empty queries match every
-camera. Legacy `CameraTags` data keeps its previous "any of these tags"
-behavior after migration.
+resolves Node Type entries per `(exact node class, property)` by `Priority`.
+Empty queries match every camera. Legacy `CameraTags` data keeps its previous
+"any of these tags" behavior after migration.
 
-There is no additive stacking for the same node class. Put related same-node
-effects in one modifier entry if they need to combine.
+Disjoint checked properties on the same node class can come from different
+modifier assets at the same time. Overlapping properties still elect one winner
+by priority, then registration order. Custom Modifier Class entries remain
+whole-node winners because their Blueprint side effects cannot declare
+per-property ownership.
 
 ## Transitions
 
@@ -106,8 +110,11 @@ For `ReactivateCamera`, add/remove changes use camera-pose transitions:
 transition resolution.
 
 For `ModifyExistingInstance`, add/remove changes use value transitions:
-`OverrideEnterValueTransition`, `OverrideExitValueTransition`, or immediate
-application when no value transition is set.
+`OverrideEnterValueTransition`, `OverrideReplaceValueTransition`,
+`OverrideExitValueTransition`, or immediate application when no value
+transition is set. A null Replace transition preserves the legacy priority
+handoff rule; set a zero-duration Replace transition for an explicitly
+immediate replacement.
 
 ## Non-Transient Cameras Only
 

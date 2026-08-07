@@ -65,8 +65,10 @@ blend than the camera type's normal transition chain.
 `ModifyExistingInstance` keeps the same camera and node instances alive. The
 runtime state writes checked Node Type properties into the live node and can
 blend supported values through `UComposableCameraModifierTransitionBase`. Use
-`OverrideEnterValueTransition` and `OverrideExitValueTransition` for these
-value blends. Leave them unset for immediate changes.
+`OverrideEnterValueTransition`, `OverrideReplaceValueTransition`, and
+`OverrideExitValueTransition` for these value blends. Leave them unset for
+immediate changes, except that a null Replace preserves the legacy priority
+handoff rule.
 
 In-place modification is intended for properties that are safe to retune on a
 live node. It does not add nodes, remove nodes, rebuild the RuntimeDataBlock, or
@@ -172,11 +174,12 @@ priority resolution, reactivation, and in-place value ownership.
 ## Priority and stacking
 
 Two modifier assets can both target the same camera and the same node class.
-Only the higher-priority asset wins for that `(camera, node class)` pair.
+Node Type entries elect winners per checked property, so disjoint properties can
+compose on one node class while overlapping properties still use priority.
 
-There is no additive stacking within a single node class. If sprint and zoom
-both need to affect `FieldOfViewNode`, combine that logic into one modifier
-entry or target separate node classes.
+Custom Modifier Class entries stay on a whole-node lane: if a custom modifier
+wins a node-class bucket, it is not composed with Node Type entries for that
+class.
 
 ## Folder placement
 
@@ -206,15 +209,15 @@ asserts on the mutated fields.
 
 - **Modifier does not apply.** The camera may be transient, the
   `CameraTagQuery` may not match, or another active asset may have higher
-  priority for the same node class.
+  priority for the same checked property.
 - **Modifier snaps.** A `ReactivateCamera` asset has no modifier transition and
   the camera transition chain resolves to null. Set a camera transition or use
   `ModifyExistingInstance` with a value transition for property-only tuning.
 - **In-place modifier appears ignored.** The property may not be eligible for
   in-place ownership or continuous blending. Use a checked Node Type override on
   an editable top-level node property.
-- **Two modifiers fight.** Higher `Priority` wins per node class; effects on
-  the same class do not stack.
+- **Two modifiers fight.** Higher `Priority` wins per checked property. Split
+  effects across disjoint Node Type properties when they should compose.
 - **A cutscene camera changes unexpectedly.** Empty `CameraTagQuery` matches
   every camera. Add a stricter query or mark the cutscene activation transient.
 

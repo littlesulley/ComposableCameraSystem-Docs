@@ -83,13 +83,16 @@ controls which running cameras it can affect.
 ## Priority
 
 When two active modifier assets both target the same camera and the same node
-class, only the higher-priority asset wins for that node class.
+class, Node Type entries resolve independently for each checked property. The
+higher-priority asset wins only for overlapping properties.
 
-Priority is evaluated per `(camera, node class)`. One asset can win for
-`FieldOfViewNode` while another wins for `ControlRotateNode`.
+Priority is evaluated per `(camera, exact node class, property)`. One asset can
+win `FieldOfViewNode.FieldOfView` while another simultaneously wins
+`FieldOfViewNode.FieldOfViewOffsetCurve`, as long as their checked properties do
+not overlap. Equal priority preserves later-registration-wins behavior.
 
-If you need additive behavior on the same node class, combine the effect into
-one modifier entry or split the behavior across different node classes.
+Custom Modifier Class entries remain whole-node winners because arbitrary
+Blueprint side effects cannot declare which properties they own.
 
 ## Transitions
 
@@ -104,8 +107,15 @@ the effective modifier set:
 `ModifyExistingInstance` assets use value transitions instead:
 
 1. `OverrideEnterValueTransition` on the incoming modifier asset, when adding.
-2. `OverrideExitValueTransition` on the outgoing modifier asset, when removing.
-3. Immediate value application.
+2. `OverrideReplaceValueTransition` on the incoming modifier asset, when it
+   replaces another asset for the same checked property.
+3. `OverrideExitValueTransition` on the outgoing modifier asset, when removing.
+4. Immediate value application when the selected transition is unset or has
+   zero duration.
+
+If Replace is unset, the runtime keeps the legacy priority handoff rule:
+incoming Enter is used when the incoming priority is at least the outgoing
+priority; otherwise outgoing Exit is used.
 
 This keeps modifier application deterministic while letting simple property
 tuning avoid full camera reactivation.
@@ -133,8 +143,8 @@ manager, and the PCM replaces the old set with one camera refresh.
   authoring a Blueprint modifier class.
 - Custom Modifier Class mode keeps the older Blueprint/C++ extension path.
 - `CameraTagQuery` scopes modifier assets to camera tag containers.
-- Highest priority wins per node class; modifiers do not stack on the same node
-  class.
+- Highest priority wins per checked property; disjoint Node Type properties on
+  the same node class can compose.
 - `ReactivateCamera` rebuilds and pose-blends the current camera.
 - `ModifyExistingInstance` keeps the live camera and value-blends supported
   properties.

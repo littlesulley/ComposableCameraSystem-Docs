@@ -19,10 +19,11 @@ can only be applied to non-transient cameras.
 | `TObjectPtr< UComposableCameraTransitionBase >` | [`OverrideEnterTransition`](#overrideentertransition) | Camera-pose transition used when this `ReactivateCamera` group is applied; falls back to the camera default when null. |
 | `TObjectPtr< UComposableCameraTransitionBase >` | [`OverrideExitTransition`](#overrideexittransition) | Camera-pose transition used when this `ReactivateCamera` group is removed; falls back to the camera default when null. |
 | `TObjectPtr< UComposableCameraModifierTransitionBase >` | [`OverrideEnterValueTransition`](#overrideentervaluetransition) | Value transition used when this in-place Modifier becomes effective. Null means immediate. |
+| `TObjectPtr< UComposableCameraModifierTransitionBase >` | [`OverrideReplaceValueTransition`](#overridereplacevaluetransition) | Value transition used when this in-place Modifier replaces another owner of the same property. Null uses the legacy priority handoff rule. |
 | `TObjectPtr< UComposableCameraModifierTransitionBase >` | [`OverrideExitValueTransition`](#overrideexitvaluetransition) | Value transition used when this in-place Modifier stops being effective. Null means immediate. |
 | `FGameplayTagQuery` | [`CameraTagQuery`](#cameratagquery) | Boolean gameplay-tag expression selecting cameras. Empty means all cameras. |
 | `FGameplayTagContainer` | [`CameraTags`](#cameratags) | Deprecated exact-match legacy list migrated to an ANY query during `PostLoad`. |
-| `int32` | [`Priority`](#priority) | Higher priority wins when several assets target the same node class. |
+| `int32` | [`Priority`](#priority) | Higher priority wins when several assets target the same node property. |
 
 ---
 
@@ -73,6 +74,20 @@ TObjectPtr< UComposableCameraModifierTransitionBase > OverrideEnterValueTransiti
 ```
 
 Visible only when `ApplyMode == ModifyExistingInstance`.
+
+---
+
+#### OverrideReplaceValueTransition { #overridereplacevaluetransition }
+
+```cpp
+TObjectPtr< UComposableCameraModifierTransitionBase > OverrideReplaceValueTransition
+```
+
+Visible only when `ApplyMode == ModifyExistingInstance`. Used when this asset
+replaces another in-place owner for a property checked by both assets. Null
+preserves legacy selection: the desired Enter transition is used when its
+priority is at least the previous priority; otherwise the previous Exit
+transition is used.
 
 ---
 

@@ -2,6 +2,22 @@
 
 Reverse-chronological log of documentation updates.
 
+## 2026-08-07 - plugin `25baadd..25baadd` local modifier audit
+
+**Plugin commits processed:** no new committed plugin range existed after sync; plugin HEAD still matched `.last-documented-sha` at `25baadd551ddbdb1ccd66472ae4d8c9da60a1361`. The plugin workspace still contains uncommitted in-place Modifier/runtime-state source and internal-doc changes, which were inspected and preserved.
+
+**C++ API reference:** public runtime headers in the local workspace expose `OverrideReplaceValueTransition` alongside Enter/Exit value transitions. Formal Doxygen/moxygen regeneration still could not run because the required executables are not installed, so the generated-style `UComposableCameraNodeModifierDataAsset` page was refreshed manually.
+
+**Prose updates:** refreshed the modifier concept, catalog, extension, and FAQ pages so `ModifyExistingInstance` value transitions include Enter, Replace, and Exit. Updated matching/priority wording from stale one-winner-per-node-class behavior to the current property-local Node Type composition model.
+
+**New-feature documentation decision:** no new standalone page was needed. The audit found stale details within the existing in-place Modifier feature docs, so the fixes remain on the current modifier concept/reference/extension pages.
+
+**Stale-doc fixes / follow-up:** removed contradictory no-stacking guidance for disjoint same-node Node Type properties and clarified Custom Modifier Class whole-node behavior. Manual follow-up: regenerate the full API reference with Doxygen/moxygen when available and verify the local uncommitted Modifier feature in the Unreal Editor after it is committed.
+
+**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
+
+---
+
 ## 2026-07-27 - plugin `7243e28..25baadd` plus local modifier workspace changes
 
 **Plugin commits processed:** `25baadd` (`Add mesh camera layer authoring and runtime`). Fetch/pull was attempted first for both repositories and completed; the plugin repo was already up to date after fetch, and Documentation pull completed after transient GitHub fetch resets. The plugin workspace also contained uncommitted in-place Modifier source/internal-doc work, which was preserved and documented as current workspace state.
