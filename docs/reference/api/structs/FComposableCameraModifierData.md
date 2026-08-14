@@ -12,7 +12,7 @@ effective modifier set.
 | Return | Name | Description |
 |--------|------|-------------|
 | `T_NodeModifierArray` | [`ModifierData`](#modifierdata-1) | All registered candidates grouped by exact target node class. Each candidate's `CameraTagQuery` is evaluated when the active camera changes. |
-| `T_NodeModifier` | [`EffectiveModifiers`](#effectivemodifiers) | Effective modifiers used by the current camera. For each node type, the highest-priority matching modifier is tracked. |
+| `T_EffectiveModifier` | [`EffectiveModifiers`](#effectivemodifiers) | Effective modifiers used by the current camera. Node Type entries are resolved per property; `NAME_None` stores the legacy whole-node Custom Modifier winner. |
 
 ---
 
@@ -27,7 +27,7 @@ T_NodeModifierArray ModifierData
 #### EffectiveModifiers { #effectivemodifiers }
 
 ```cpp
-T_NodeModifier EffectiveModifiers
+T_EffectiveModifier EffectiveModifiers
 ```
 
 ### Public Methods
@@ -35,7 +35,7 @@ T_NodeModifier EffectiveModifiers
 | Return | Name | Description |
 |--------|------|-------------|
 | `FComposableCameraModifierUpdateResult` | [`UpdateEffectiveModifiers`](#updateeffectivemodifiers) | Update `EffectiveModifiers` and classify the change as camera reactivation or in-place value mutation. |
-| `T_NodeModifier &` | [`GetEffectiveModifiers`](#geteffectivemodifiers) `inline` | Get current effective modifiers. |
+| `T_EffectiveModifier &` | [`GetEffectiveModifiers`](#geteffectivemodifiers) `inline` | Get current effective modifiers. |
 
 ---
 
@@ -53,5 +53,5 @@ FComposableCameraModifierUpdateResult UpdateEffectiveModifiers(
 `inline`
 
 ```cpp
-inline T_NodeModifier & GetEffectiveModifiers()
+inline T_EffectiveModifier & GetEffectiveModifiers()
 ```

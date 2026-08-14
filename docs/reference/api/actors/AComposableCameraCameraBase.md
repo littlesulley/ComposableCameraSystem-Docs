@@ -332,8 +332,11 @@ Empty for type-asset cameras activated without any parameter overrides.
 | `void` | [`EndPlay`](#endplay) `virtual` |  |
 | `void` | [`Initialize`](#initialize)  |  |
 | `void` | [`InitializeNodes`](#initializenodes)  | Per-node initialization loop. Walks CameraNodes and ComputeNodes, calls Node->Initialize on each, and wires OnPreTick/OnPostTick delegates for CameraNodes only. Compute nodes are initialized but NOT wired to the per-frame tick multicasts — they only run once, from BeginPlayCamera. |
-| `void` | [`ApplyModifiers`](#applymodifiers)  |  |
-| `void` | [`ReconcileInPlaceModifiers`](#reconcileinplacemodifiers) | Reconcile opt-in in-place Modifier assets without camera reactivation. |
+| `void` | [`ApplyModifiers`](#applymodifiers) | Legacy one-entry-per-node compatibility path for applying effective PCM modifiers during construction/reactivation. |
+| `void` | [`ApplyEffectiveModifiers`](#applyeffectivemodifiers) | Production per-property effective selection path for applying PCM modifiers during construction/reactivation. |
+| `void` | [`ReconcileInPlaceEffectiveModifiersFromAssets`](#reconcileinplaceeffectivemodifiersfromassets) | Production path for reconciling opt-in in-place Modifier assets without camera reactivation. |
+| `void` | [`ReconcileInPlaceModifiersFromAssets`](#reconcileinplacemodifiersfromassets) | Legacy one-entry-per-node compatibility path that resolves value transitions from assets. |
+| `void` | [`ReconcileInPlaceModifiers`](#reconcileinplacemodifiers) | Compatibility/test path forcing one transition for every changed property. |
 | `void` | [`BeginPlayCamera`](#beginplaycamera)  | Runs the BeginPlay compute chain: walks ComputeNodes in order and calls ExecuteBeginPlay on each. Called exactly once per activation from AActor::BeginPlay, after per-node Initialize has run for every node. |
 | `FComposableCameraPose` | [`TickCamera`](#tickcamera)  |  |
 | `void` | [`InvalidateTickCache`](#invalidatetickcache) `inline` | Force the next `TickCamera` (or `TickWithInputPose`) on this camera to walk the node chain even if it has already ticked this frame. |
@@ -422,7 +425,42 @@ void ApplyModifiers(
     bool bApplyLegacyBlueprintModifiers = true)
 ```
 
-Applies effective PCM modifiers. Type-asset construction invokes the node-template path before node initialization; legacy Blueprint modifiers remain applied after initialization through the default call path.
+Legacy one-entry-per-node compatibility path for applying effective PCM modifiers. Type-asset construction invokes the node-template path before node initialization; legacy Blueprint modifiers remain applied after initialization through the default call path.
+
+---
+
+#### ApplyEffectiveModifiers { #applyeffectivemodifiers }
+
+```cpp
+void ApplyEffectiveModifiers(
+    const T_EffectiveModifier & Modifiers,
+    bool bApplyNodeTemplateModifiers = true,
+    bool bApplyLegacyBlueprintModifiers = true)
+```
+
+Production per-property effective selection path for applying PCM modifiers.
+
+---
+
+#### ReconcileInPlaceEffectiveModifiersFromAssets { #reconcileinplaceeffectivemodifiersfromassets }
+
+```cpp
+void ReconcileInPlaceEffectiveModifiersFromAssets(
+    const T_EffectiveModifier & Modifiers)
+```
+
+Reconcile opt-in in-place Modifier assets without camera reactivation. Production path resolves Enter / Replace / Exit timing per property from the old and new effective Modifier assets.
+
+---
+
+#### ReconcileInPlaceModifiersFromAssets { #reconcileinplacemodifiersfromassets }
+
+```cpp
+void ReconcileInPlaceModifiersFromAssets(
+    const T_NodeModifier & Modifiers)
+```
+
+Legacy one-entry-per-node compatibility path that resolves value transitions from assets.
 
 ---
 
@@ -431,10 +469,10 @@ Applies effective PCM modifiers. Type-asset construction invokes the node-templa
 ```cpp
 void ReconcileInPlaceModifiers(
     const T_NodeModifier & Modifiers,
-    UComposableCameraModifierTransitionBase * Transition)
+    UComposableCameraModifierTransitionBase * TransitionOverride)
 ```
 
-Reconcile opt-in in-place Modifier assets without camera reactivation.
+Compatibility/test path forcing one transition for every changed property.
 
 ---
 

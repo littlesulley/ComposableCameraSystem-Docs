@@ -59,13 +59,15 @@ CCS.Debug.Panel 1      ← enable
 CCS.Debug.Panel 0      ← disable (default)
 ```
 
+
+Optional patch cards are controlled separately with `CCS.Debug.Panel.Patches 1`; leave it at `0` when patch overlays are not relevant.
 Implemented by `FComposableCameraDebugPanel`. Renders via `UDebugDrawService`'s `"Game"` channel as a static delegate registered at module startup (`FComposableCameraSystemModule::StartupModule`). While disabled the draw function reads the CVar and early-outs immediately — no meaningful cost.
 
 Available in Debug, Development, and Test builds. Stripped entirely in Shipping (`#if !UE_BUILD_SHIPPING`).
 
 ### Regions
 
-The panel paints five regions top-to-bottom. All data comes from `BuildDebugSnapshot` calls on the context stack and director — the same pipeline that backs `showdebug camera` and the dump commands.
+The panel paints the core camera state top-to-bottom, then the systems currently affecting it. All data comes from `BuildDebugSnapshot` calls on the context stack, director, patch manager, and Sequencer component - the same pipeline that backs `showdebug camera` and the dump commands.
 
 ![[assets/images/Pasted image 20260423101255.png]]
 
@@ -125,22 +127,46 @@ The active context's `Director::RunningCamera`, if any.
 
 #### Camera Actions
 
-Three-line-per-action view for each entry in `PCM::ActiveActions`:
+Structured card view for each entry in `PCM::CameraActions`. The source set has no stable iteration order, so the snapshot is sorted by execution phase, identity, then object path before drawing.
 
-| Line | Contents |
+| Field | Purpose |
 |---|---|
-| 1 | Class name + `(camera-scoped)` or `(persistent)` |
-| 2 | Execution phase (`PreCameraTick` / `PostCameraTick` / `PreNodeTick` / `PostNodeTick`) + target node class for node-scoped phases. Shows `(null — action will be ignored)` when `TargetNodeClass` is unset on a node-scoped action. |
-| 3 | Expiration summary: Duration shows live `Elapsed / Total`; other expiration flags print as tagged words. |
+| Phase badge | `PRE CAMERA`, `PRE NODE`, `POST NODE`, or `POST CAMERA`, with phase color. |
+| Identity | Action class plus `(current)` for current-camera scoped actions or `(persistent)` for persistent actions. |
+| Target | Node target for node-scoped phases. Missing node targets are shown with problem coloring; execution semantics do not change. |
+| Expiration | `Instant`, duration progress, `Manual`, and/or `Condition` summary. |
 
 #### Modifiers
 
-Structured two-section view:
+Structured target-node groups for the current modifier manager. The header reports active effective entries and registered candidates.
 
-- **Effective (N)** — flat list of the per-node-class winning modifier for each camera node. This is the modifier that actually ran.
-- **All (M)** — grouped by `CameraTag → NodeClass → entries`, with a `[*]` marker on the entry that won priority resolution in each bucket.
+Each group is an exact node class. Candidate rows show asset identity, compact camera-tag-query scope, priority, `Reactivate` or `In-Place` apply mode, and the Enter / Replace / Exit blend source. Status labels explain priority and eligibility directly:
 
-Use "Effective" to confirm a modifier applied at all; use "All" to diagnose why a higher-priority modifier might be losing to another entry.
+| Status | Meaning |
+|---|---|
+| `ACTIVE` | Candidate is selected for every authored property it can own. |
+| `PARTIAL` | Candidate won only some authored properties; another asset owns overlapping properties. |
+| `UNSUPPORTED` | Candidate is selected but cannot run, for example a Custom Modifier Class in in-place mode. |
+| `SHADOWED` | Camera tag query matched, but another candidate won priority or registration order. |
+| `FILTERED` | Camera tag query did not match the current camera's tag container. |
+| `NO NODE` | The running camera has no exact target node class. |
+| `DESTROYED` | The stored asset or modifier pointer is stale/null. |
+
+Use this region to diagnose modifier selection without switching to `showdebug camera`: it shows active, partial, filtered, shadowed, and unsupported candidates in one place.
+
+#### Patches
+
+Optional region controlled by `CCS.Debug.Panel.Patches`. It combines Blueprint-library patches from the active director's `PatchManager` with Sequencer patch-track overlays from the current Level Sequence component.
+
+Each patch is drawn as a lifecycle-colored card:
+
+| Field | Purpose |
+|---|---|
+| Phase | `ENTERING`, `ACTIVE`, `EXITING`, or `EXPIRED`. |
+| Identity | Patch asset name, source (`BP` or `SEQ`), layer, and host hint where available. |
+| Alpha | Current patch contribution. |
+| Time | Enter, active-duration, or exit progress when that timing channel is meaningful. |
+| Expiration | Duration, manual, and condition expiration channels for active patches. |
 
 #### Warnings (`FComposableCameraLogCapture`)
 

@@ -2,6 +2,22 @@
 
 Reverse-chronological log of documentation updates.
 
+## 2026-08-14 - plugin `25baadd..25baadd` local debug/modifier audit
+
+**Plugin commits processed:** no new committed plugin range existed after sync; plugin HEAD still matched `.last-documented-sha` at `25baadd551ddbdb1ccd66472ae4d8c9da60a1361`. The plugin workspace still contains uncommitted in-place Modifier/runtime-state, structured Debug Panel, and internal-doc changes, which were inspected and preserved.
+
+**C++ API reference:** public runtime headers in the local workspace still differ from plugin HEAD. Formal Doxygen/moxygen regeneration could not run because the required executables are not installed, so generated-style pages were refreshed manually for `FModifierEntry::RegistrationOrder`, `T_PropertyModifier` / `T_EffectiveModifier`, `FComposableCameraModifierData`, `FComposableCameraModifierUpdateResult`, `UComposableCameraModifierRuntimeState`, and `AComposableCameraCameraBase`.
+
+**Prose updates:** refreshed the Debug Panel workflow/reference pages for structured Camera Action cards, target-node Modifier groups with `ACTIVE` / `PARTIAL` / `UNSUPPORTED` / `SHADOWED` / `FILTERED` / `NO NODE` / `DESTROYED` states, and the optional `CCS.Debug.Panel.Patches` region for Blueprint and Sequencer patches.
+
+**New-feature documentation decision:** no new standalone page was needed. The audit found stale details within the existing Debugging and generated-style API reference pages, so the current update expands those pages instead of adding a separate Debug Panel page.
+
+**Stale-doc fixes / follow-up:** removed stale wording that the Debug Panel shows only a modifier count and that modifier diagnosis lives only in `showdebug camera`. Manual follow-up: regenerate the full API reference with Doxygen/moxygen when available and verify the structured Debug Panel in PIE after the local plugin feature is committed.
+
+**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
+
+---
+
 ## 2026-08-07 - plugin `25baadd..25baadd` local modifier audit
 
 **Plugin commits processed:** no new committed plugin range existed after sync; plugin HEAD still matched `.last-documented-sha` at `25baadd551ddbdb1ccd66472ae4d8c9da60a1361`. The plugin workspace still contains uncommitted in-place Modifier/runtime-state source and internal-doc changes, which were inspected and preserved.

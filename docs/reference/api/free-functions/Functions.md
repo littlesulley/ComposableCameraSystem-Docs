@@ -911,9 +911,10 @@ Used by the Composition Solver via `FShotSolveContext::ViewportAspectRatio` so a
 | Return | Name | Description |
 |--------|------|-------------|
 | `TSubclassOf< UComposableCameraCameraNodeBase >` | [`T_NodeClass`](#t_nodeclass)  |  |
-| `TMap< T_NodeClass, FModifierEntry >` | [`T_NodeModifier`](#t_nodemodifier)  |  |
-| `TMap< T_NodeClass, TArray< FModifierEntry > >` | [`T_NodeModifierArray`](#t_nodemodifierarray)  |  |
-| `TMap< FGameplayTag, T_NodeModifierArray >` | [`T_CameraModifier`](#t_cameramodifier)  |  |
+| `TMap< T_NodeClass, FModifierEntry >` | [`T_NodeModifier`](#t_nodemodifier) | Legacy one-entry-per-node compatibility map. |
+| `TMap< T_NodeClass, TArray< FModifierEntry > >` | [`T_NodeModifierArray`](#t_nodemodifierarray) | Registered candidates grouped by exact target node class. |
+| `TMap< FName, FModifierEntry >` | [`T_PropertyModifier`](#t_propertymodifier) | Effective property winners for one exact node class. `NAME_None` is reserved for the legacy whole-node Custom Modifier winner. |
+| `TMap< T_NodeClass, T_PropertyModifier >` | [`T_EffectiveModifier`](#t_effectivemodifier) | Current effective modifier selection, resolved per exact node class and property. |
 
 ---
 
@@ -931,6 +932,8 @@ TSubclassOf< UComposableCameraCameraNodeBase > T_NodeClass()
 TMap< T_NodeClass, FModifierEntry > T_NodeModifier()
 ```
 
+Legacy one-entry-per-node compatibility map.
+
 ---
 
 #### T_NodeModifierArray { #t_nodemodifierarray }
@@ -941,8 +944,22 @@ TMap< T_NodeClass, TArray< FModifierEntry > > T_NodeModifierArray()
 
 ---
 
-#### T_CameraModifier { #t_cameramodifier }
+#### T_PropertyModifier { #t_propertymodifier }
 
 ```cpp
-TMap< FGameplayTag, T_NodeModifierArray > T_CameraModifier()
+TMap< FName, FModifierEntry > T_PropertyModifier()
 ```
+
+Effective generic modifiers for one exact node class. `NAME_None` stores the
+legacy whole-node Custom Modifier winner.
+
+---
+
+#### T_EffectiveModifier { #t_effectivemodifier }
+
+```cpp
+TMap< T_NodeClass, T_PropertyModifier > T_EffectiveModifier()
+```
+
+Current effective modifier selection, resolved per exact node class and
+property.

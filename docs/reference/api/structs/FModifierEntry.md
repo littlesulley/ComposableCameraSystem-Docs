@@ -11,6 +11,7 @@
 |--------|------|-------------|
 | `TObjectPtr< UComposableCameraModifierBase >` | [`Modifier`](#modifier)  |  |
 | `TObjectPtr< UComposableCameraNodeModifierDataAsset >` | [`Asset`](#asset)  |  |
+| `uint64` | [`RegistrationOrder`](#registrationorder) | Monotonic order assigned by the modifier manager; used as the later-registration tie-breaker for equal priority. |
 
 ---
 
@@ -27,6 +28,17 @@ TObjectPtr< UComposableCameraModifierBase > Modifier
 ```cpp
 TObjectPtr< UComposableCameraNodeModifierDataAsset > Asset
 ```
+
+---
+
+#### RegistrationOrder { #registrationorder }
+
+```cpp
+uint64 RegistrationOrder = 0
+```
+
+Monotonic order assigned by the modifier manager; used as the
+later-registration tie-breaker for equal priority.
 
 ### Public Methods
 

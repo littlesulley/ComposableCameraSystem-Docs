@@ -15,12 +15,28 @@ baselines, transition progress, and cached property bindings.
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`ApplyInitialModifiers`](#applyinitialmodifiers) | Apply effective in-place modifier bindings when the camera is first constructed. |
-| `void` | [`ReconcileModifiers`](#reconcilemodifiers) | Reconcile the live camera against a new effective modifier set. |
+| `void` | [`ApplyInitialEffectiveModifiers`](#applyinitialeffectivemodifiers) | Apply per-property effective in-place modifier bindings when the camera is first constructed. |
+| `void` | [`ApplyInitialModifiers`](#applyinitialmodifiers) | Legacy one-entry-per-node compatibility overload. |
+| `void` | [`ReconcileEffectiveModifiersFromAssets`](#reconcileeffectivemodifiersfromassets) | Reconcile the live camera against a new per-property effective modifier set, resolving Enter / Replace / Exit value transitions from the assets. |
+| `void` | [`ReconcileModifiersFromAssets`](#reconcilemodifiersfromassets) | Legacy one-entry-per-node compatibility overload that resolves transitions from assets. |
+| `void` | [`ReconcileModifiers`](#reconcilemodifiers) | Compatibility/test path that forces one transition override for every changed property. |
 | `void` | [`BeginCameraTick`](#begincameratick) | Advance in-place modifier transition state before node evaluation. |
 | `void` | [`ApplyForNode`](#applyfornode) | Apply active in-place property values for one runtime node. |
 | `void` | [`EndCameraTick`](#endcameratick) | Finish the camera tick and prune released bindings. |
 | `bool` | [`HasBindings`](#hasbindings) `const` | Returns true while this state owns any node properties. |
+
+---
+
+#### ApplyInitialEffectiveModifiers { #applyinitialeffectivemodifiers }
+
+```cpp
+void ApplyInitialEffectiveModifiers(
+    AComposableCameraCameraBase * Camera,
+    const ComposableCameraModifier::T_EffectiveModifier & EffectiveModifiers)
+```
+
+Apply per-property effective in-place modifier bindings when the camera is
+first constructed.
 
 ---
 
@@ -32,6 +48,34 @@ void ApplyInitialModifiers(
     const ComposableCameraModifier::T_NodeModifier & EffectiveModifiers)
 ```
 
+Legacy one-entry-per-node compatibility overload.
+
+---
+
+#### ReconcileEffectiveModifiersFromAssets { #reconcileeffectivemodifiersfromassets }
+
+```cpp
+void ReconcileEffectiveModifiersFromAssets(
+    AComposableCameraCameraBase * Camera,
+    const ComposableCameraModifier::T_EffectiveModifier & EffectiveModifiers)
+```
+
+Reconcile the live camera against a new per-property effective modifier set,
+resolving Enter / Replace / Exit value transitions from the assets.
+
+---
+
+#### ReconcileModifiersFromAssets { #reconcilemodifiersfromassets }
+
+```cpp
+void ReconcileModifiersFromAssets(
+    AComposableCameraCameraBase * Camera,
+    const ComposableCameraModifier::T_NodeModifier & EffectiveModifiers)
+```
+
+Legacy one-entry-per-node compatibility overload that resolves transitions
+from assets.
+
 ---
 
 #### ReconcileModifiers { #reconcilemodifiers }
@@ -40,8 +84,11 @@ void ApplyInitialModifiers(
 void ReconcileModifiers(
     AComposableCameraCameraBase * Camera,
     const ComposableCameraModifier::T_NodeModifier & EffectiveModifiers,
-    UComposableCameraModifierTransitionBase * Transition)
+    UComposableCameraModifierTransitionBase * TransitionOverride)
 ```
+
+Compatibility/test path that forces one transition override for every changed
+property.
 
 ---
 

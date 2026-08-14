@@ -55,7 +55,7 @@ This command activates `STATGROUP_CCS`, the plugin's own stat group. Unlike `sta
 | `Transition Evaluate` | Blend evaluation for an active transition |
 | `ModifierManager UpdateEffective` | Modifier priority resolution (runs once per frame per PCM, not per camera) |
 
-A typical steady-state frame shows `Camera TickCamera` as the tallest bar. During a transition, `EvalTree InnerNode Evaluate` appears alongside it and `Transition Evaluate` shows the blend cost. If `ModifierManager UpdateEffective` is unusually high, you likely have a large number of registered modifiers forcing repeated priority sorting — review the modifier count via `showdebug camera`'s **All Modifiers** section.
+A typical steady-state frame shows `Camera TickCamera` as the tallest bar. During a transition, `EvalTree InnerNode Evaluate` appears alongside it and `Transition Evaluate` shows the blend cost. If `ModifierManager UpdateEffective` is unusually high, you likely have a large number of registered modifiers forcing repeated priority sorting; review the Debug Panel's **Modifiers** region or `showdebug camera`'s modifier sections.
 
 `stat CCS` uses the engine's standard stats infrastructure and is available in Debug, Development, and Test builds. It is compiled out in Shipping (`STATGROUP_CCS` is declared under `STATCAT_Advanced`, which the engine excludes from Shipping stat groups).
 

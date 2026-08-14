@@ -13,7 +13,7 @@ Result of one effective-Modifier selection pass for the current camera.
 | `bool` | [`bChanged`](#bchanged) | True when the selected effective modifier set changed. |
 | `bool` | [`bRequiresCameraReactivation`](#brequirescamerareactivation) | True when the change must rebuild the current camera. |
 | `UComposableCameraTransitionBase *` | [`CameraTransition`](#cameratransition) | Camera-pose transition selected for `ReactivateCamera` changes. |
-| `UComposableCameraModifierTransitionBase *` | [`ModifierTransition`](#modifiertransition) | Value transition selected for `ModifyExistingInstance` changes. |
+| `UComposableCameraModifierTransitionBase *` | [`ModifierTransition`](#modifiertransition) | Compatibility summary for callers that still force one value transition over an entire update. PCM production evaluation derives property-local Enter / Replace / Exit transitions from the effective assets. |
 
 ---
 
@@ -46,3 +46,7 @@ UComposableCameraTransitionBase * CameraTransition = nullptr
 ```cpp
 UComposableCameraModifierTransitionBase * ModifierTransition = nullptr
 ```
+
+Compatibility summary for callers that still force one value transition over an
+entire update. PCM production evaluation derives property-local Enter / Replace
+/ Exit transitions from the effective assets.
