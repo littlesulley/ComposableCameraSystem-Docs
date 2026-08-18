@@ -65,6 +65,7 @@ TSet< FName > OverrideProperties
 | `TSubclassOf< UComposableCameraCameraNodeBase >` | [`GetTargetNodeClass`](#gettargetnodeclass) `const` | Returns the exact node class targeted by the active branch. |
 | `bool` | [`UsesNodeTemplateOverride`](#usesnodetemplateoverride) `const` | True when generic Node Type mode is active. |
 | `void` | [`ApplyModifierToNode`](#applymodifiertonode) | Applies checked template properties, or invokes the legacy Blueprint callback. |
+| `bool` | [`ApplyModifierPropertyToNode`](#applymodifierpropertytonode) | Applies one checked NodeTemplate property to a runtime node. |
 | `bool` | [`IsNodePropertyOverridable`](#isnodepropertyoverridable) `static` | Shared runtime/editor eligibility rule for node properties. |
 | `bool` | [`IsNodePropertyContinuouslyBlendable`](#isnodepropertycontinuouslyblendable) `static` | True when the property has a built-in continuous value blender. |
 | `void` | [`ApplyModifier`](#applymodifier) | Legacy Blueprint event for custom modifier subclasses. |
@@ -96,6 +97,23 @@ bool UsesNodeTemplateOverride() const
 ```cpp
 void ApplyModifierToNode(UComposableCameraCameraNodeBase * Node)
 ```
+
+Applies all checked Node Type properties to the node, or invokes the legacy
+Custom Modifier Class Blueprint callback.
+
+---
+
+#### ApplyModifierPropertyToNode { #applymodifierpropertytonode }
+
+```cpp
+bool ApplyModifierPropertyToNode(
+    UComposableCameraCameraNodeBase * Node,
+    FName PropertyName)
+```
+
+Applies one checked NodeTemplate property. The per-property effective selection
+path uses this during camera construction and reactivation after resolving
+which asset owns each exact `(node class, property)` entry.
 
 ---
 
