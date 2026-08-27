@@ -204,6 +204,7 @@ USTRUCTs — init params, pose records, parameter blocks, etc.
 - [`FComposableCameraLockOnAimPointState`](structs/FComposableCameraLockOnAimPointState.md)
 - [`FComposableCameraMixingCameraNodeCameraDefinition`](structs/FComposableCameraMixingCameraNodeCameraDefinition.md)
 - [`FComposableCameraModifierData`](structs/FComposableCameraModifierData.md)
+- [`FComposableCameraModifierPinOverrideBinding`](structs/FComposableCameraModifierPinOverrideBinding.md)
 - [`FComposableCameraModifierUpdateResult`](structs/FComposableCameraModifierUpdateResult.md)
 - [`FComposableCameraNearestPointsOnRaysResult`](structs/FComposableCameraNearestPointsOnRaysResult.md)
 - [`FComposableCameraNodeDebugEntry`](structs/FComposableCameraNodeDebugEntry.md)

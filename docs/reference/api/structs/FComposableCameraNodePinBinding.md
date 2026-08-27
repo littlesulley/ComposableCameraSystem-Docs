@@ -19,7 +19,7 @@ Only top-level pins matched to a top-level UPROPERTY on the node are recorded he
 | `EComposableCameraPinType` | [`PinType`](#pintype)  | Pin type for typed dispatch at resolve time. |
 | `UScriptStruct *` | [`StructType`](#structtype)  | For PinType == Struct: the specific USTRUCT type. Ignored otherwise. |
 | `TWeakObjectPtr< UEnum >` | [`EnumType`](#enumtype)  | For PinType == Enum: the specific UEnum the pin represents. Ignored otherwise. The data block stores the value as a normalized int64; we use the backing FProperty (by offset) to narrow-cast into the actual storage width (uint8 / int32 / int64) at write time. Held as a weak ref so we don't keep the enum alive via a non-UPROPERTY cache. |
-| `const FProperty *` | [`BackingProperty`](#backingproperty)  | For PinType == Enum: the backing FProperty, captured when the binding table is built. Used to narrow-cast the int64 value from the data block into the property's actual underlying width. nullptr for non-Enum pins. |
+| `const FProperty *` | [`BackingProperty`](#backingproperty)  | Backing FProperty captured when the binding table is built. Enum dispatch uses it to narrow-cast canonical int64 values; object and struct dispatch use it for reflected type validation. |
 | `int32` | [`FieldOffset`](#fieldoffset)  | Byte offset of the backing UPROPERTY into the node UObject (via FProperty::GetOffset_ForInternal). |
 
 ---
@@ -70,7 +70,9 @@ For PinType == Enum: the specific UEnum the pin represents. Ignored otherwise. T
 const FProperty * BackingProperty = nullptr
 ```
 
-For PinType == Enum: the backing FProperty, captured when the binding table is built. Used to narrow-cast the int64 value from the data block into the property's actual underlying width. nullptr for non-Enum pins.
+Backing FProperty captured when the binding table is built. Enum dispatch uses
+it to narrow-cast canonical int64 values; object and struct dispatch use it for
+reflected type validation.
 
 ---
 
