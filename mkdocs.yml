@@ -278,7 +278,9 @@ nav:
             - 'FComposableCameraLockOnAimPointState': reference/api/structs/FComposableCameraLockOnAimPointState.md
             - 'FComposableCameraMixingCameraNodeCameraDefinition': reference/api/structs/FComposableCameraMixingCameraNodeCameraDefinition.md
             - 'FComposableCameraModifierData': reference/api/structs/FComposableCameraModifierData.md
+            - 'FComposableCameraModifierNodeState': reference/api/structs/FComposableCameraModifierNodeState.md
             - 'FComposableCameraModifierPinOverrideBinding': reference/api/structs/FComposableCameraModifierPinOverrideBinding.md
+            - 'FComposableCameraModifierPropertyState': reference/api/structs/FComposableCameraModifierPropertyState.md
             - 'FComposableCameraModifierUpdateResult': reference/api/structs/FComposableCameraModifierUpdateResult.md
             - 'FComposableCameraNearestPointsOnRaysResult': reference/api/structs/FComposableCameraNearestPointsOnRaysResult.md
             - 'FComposableCameraNodeDebugEntry': reference/api/structs/FComposableCameraNodeDebugEntry.md

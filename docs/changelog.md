@@ -2,6 +2,22 @@
 
 Reverse-chronological log of documentation updates.
 
+## 2026-09-05 - plugin `25baadd..25baadd` local modifier runtime-state API audit
+
+**Plugin commits processed:** no new committed plugin range existed after sync; plugin HEAD still matched `.last-documented-sha` at `25baadd551ddbdb1ccd66472ae4d8c9da60a1361`. The plugin workspace still contains uncommitted in-place Modifier/runtime-state, structured Debug Panel, tests, and internal-doc changes, which were inspected and preserved.
+
+**C++ API reference:** public runtime headers in the local workspace still differ from plugin HEAD. Formal Doxygen/moxygen regeneration remains blocked because the required executables are not installed, so generated-style pages were refreshed manually for `FComposableCameraModifierNodeState`, `FComposableCameraModifierPropertyState`, and `EComposableCameraModifierPropertyPhase`.
+
+**Prose updates:** no new hand-authored feature page or section was needed. Existing modifier and Debug Panel docs already cover `ModifyExistingInstance`, Enter/Replace/Exit value transitions, property-local Node Type composition, structured Modifier status groups, Action cards, and optional Patch cards.
+
+**New-feature documentation decision:** no new standalone page was added. The audit found narrow generated-style API omissions for implementation-state types declared in a public header rather than a new user-facing workflow.
+
+**Stale-doc fixes / follow-up:** manual follow-up remains to regenerate the full API reference with Doxygen/moxygen when available and verify the local uncommitted Modifier/debug-panel feature set in PIE after it is committed.
+
+**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
+
+---
+
 ## 2026-08-27 - plugin `25baadd..25baadd` local node pin API audit
 
 **Plugin commits processed:** no new committed plugin range existed after sync; plugin HEAD still matched `.last-documented-sha` at `25baadd551ddbdb1ccd66472ae4d8c9da60a1361`. The plugin workspace still contains uncommitted in-place Modifier/runtime-state, structured Debug Panel, and internal-doc changes, which were inspected and preserved.

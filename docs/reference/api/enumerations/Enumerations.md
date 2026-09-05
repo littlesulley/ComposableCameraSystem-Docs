@@ -143,6 +143,21 @@ enum class EComposableCameraModifierBlendFunction : uint8
 
 Scalar timing functions supported by modifier-value transitions.
 
+#### EComposableCameraModifierPropertyPhase { #ecomposablecameramodifierpropertyphase }
+
+```cpp
+enum class EComposableCameraModifierPropertyPhase : uint8
+```
+
+| Value | Description |
+|-------|-------------|
+| `Entering` | A new in-place Modifier property binding is transitioning from its source value to the incoming target. |
+| `Replacing` | An existing in-place Modifier property owner is transitioning to a different winning asset. |
+| `Active` | The property is owned by the current winning in-place Modifier and is no longer progressing through a value transition. |
+| `Exiting` | The property is transitioning back to the lower pin layer or baseline before ownership is released. |
+
+Lifecycle phase for one cached in-place Modifier property binding.
+
 #### EComposableCameraLockOnAimPointSource { #ecomposablecameralockonaimpointsource }
 
 ```cpp
