@@ -100,6 +100,7 @@ nav:
       - Transitions & Blending: user-guide/transitions-and-blending.md
       - Camera Actions: user-guide/camera-actions.md
       - Camera Patches: user-guide/camera-patches.md
+      - Sequencer Camera Instances: reference/sequencer-camera-instances.md
       - Mesh Camera Layers: user-guide/mesh-camera-layers.md
       - Impulse System: user-guide/impulse-system.md
       - Profiling & Performance: user-guide/profiling.md
@@ -184,6 +185,7 @@ nav:
             - 'UComposableCameraSpiralNode': reference/api/nodes/UComposableCameraSpiralNode.md
             - 'UComposableCameraTwoPointMoveNode': reference/api/nodes/UComposableCameraTwoPointMoveNode.md
             - 'UComposableCameraViewTargetProxyNode': reference/api/nodes/UComposableCameraViewTargetProxyNode.md
+            - 'Composable Camera Math Nodes': reference/api/nodes/UComposableCameraScalarMathNode.md
             - 'UComposableCameraVolumeConstraintNode': reference/api/nodes/UComposableCameraVolumeConstraintNode.md
           - 'Transitions':
             - 'UComposableCameraCubicTransition': reference/api/transitions/UComposableCameraCubicTransition.md
@@ -227,6 +229,8 @@ nav:
             - 'UComposableCameraMeshProfile': reference/api/data-assets/UComposableCameraMeshProfile.md
             - 'UComposableCameraNodeModifierDataAsset': reference/api/data-assets/UComposableCameraNodeModifierDataAsset.md
             - 'UComposableCameraPatchTypeAsset': reference/api/data-assets/UComposableCameraPatchTypeAsset.md
+            - 'UComposableCameraActionTypeAsset': reference/api/data-assets/UComposableCameraActionTypeAsset.md
+            - 'UComposableCameraShotTemplateLibrary': reference/api/data-assets/UComposableCameraShotTemplateLibrary.md
             - 'UComposableCameraProjectSettings': reference/api/data-assets/UComposableCameraProjectSettings.md
             - 'UComposableCameraTransitionDataAsset': reference/api/data-assets/UComposableCameraTransitionDataAsset.md
             - 'UComposableCameraTransitionTableDataAsset': reference/api/data-assets/UComposableCameraTransitionTableDataAsset.md

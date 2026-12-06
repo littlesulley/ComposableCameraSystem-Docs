@@ -142,6 +142,12 @@ To keyframe: move the playhead to `0:00`, expand the float track, right-click th
 !!! tip "No keyframe button visible?"
     If the **Add Key** button is greyed out or absent, the parameter's pin type may not map to a Sequencer channel. Check the pin type of `DollyDistance` in the TypeAsset — only `Float` / `Double` / `Vector` / `Rotator` parameters produce keyframeable tracks. If it's a custom struct, it won't appear here.
 
+## Camera Instance tracks and Shot templates
+
+For a sequence-bound, self-contained camera setup, use **+ Track -> New Camera Shot** to create a transient Camera Instance draft, or create one from the Shot Editor authoring panel. A Camera Instance track owns one configured instance per object binding; its section is the activation interval, while its sibling parameter tracks own keyed values. Keep one instance track per binding rather than layering several instances on the same actor.
+
+When your production repeats framing setups, create a **Composable Camera Shot Template Library** and add named entries that point at existing Shot Assets. Choosing a template copies the referenced Shot by value into the new draft, so subsequent edits stay local and never modify the reusable source asset.
+
 ## 6. Play through the sequence from Blueprint
 
 If you want this sequence to play as a proper CCS cutscene (with enter/exit transitions, context push, and gameplay camera live underneath), wire it into the same **Play Cutscene Sequence** node from the Level Sequence Integration tutorial:

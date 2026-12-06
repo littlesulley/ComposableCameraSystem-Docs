@@ -125,6 +125,12 @@ Modifiers target a node class — see [Concepts → Modifiers](concepts/modifier
 
 Built-in actions include `MoveToAction`, `RotateToAction`, and `ResetPitchAction`. Only one instance of a given action class can be active at a time.
 
+### Asset-backed actions and modifiers
+
+Use **Add Camera Action** to start an authored Composable Camera Action asset. The node duplicates the asset's Action template, so execution state is per invocation. Editable Blueprint-visible properties declared by the action class become optional advanced pins: connected pins override that fresh copy, while unconnected pins retain the asset defaults. Asset-backed actions are useful when designers own the behavior and gameplay only supplies a few values.
+
+Use **Add Camera Modifier** to add a Modifier asset through its dedicated Blueprint node. Modifier settings remain authored on the asset, so this node has no generated override pins. Both nodes accept a Player Camera Manager and work with literal or variable asset references; use a literal asset when you want its action pins to appear in the graph.
+
 ### Context name dropdowns
 ![[assets/images/Pasted image 20260416225927.png]]
 The `ContextName` pin on the `Activate Camera` K2 node and the `ContextName` parameter on `PopCameraContext` use `UPARAM(meta=(GetOptions="ComposableCameraSystem.ComposableCameraProjectSettings.GetContextNames"))` — Blueprint's dropdown is sourced live from **Project Settings → ComposableCameraSystem → Context Names**. Adding a new context in project settings makes it available in the dropdown without recompiling anything.

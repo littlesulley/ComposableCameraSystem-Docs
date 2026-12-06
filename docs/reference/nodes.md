@@ -463,6 +463,20 @@ Because it writes both `CameraPose.Rotation` and `LastFrameCameraPose.Rotation`,
 
 ---
 
+## Math nodes
+
+Math nodes are regular **Start-chain** nodes. They publish a data result when their execution step runs, preserve the incoming camera pose, and are not evaluated on demand merely because another node reads their output. Put each producer before its consumers in the graph.
+
+### Scalar operators
+
+`Math: Scalar` performs Add, Subtract, Multiply, Divide, Minimum, Maximum, or Absolute on float inputs. Division uses its authored fallback when the divisor is near zero, and non-finite results become zero. `Math: Clamp`, `Math: Remap Range`, `Math: Lerp`, `Math: Sample Curve`, and `Math: Select` provide the corresponding per-frame float operations. Clamp and remap accept reversed ranges; Remap can clamp its input; and Sample Curve uses its fallback when no curve is assigned.
+
+### Float and double conversion
+
+`Math: Float To Double` and `Math: Double To Float` make precision changes explicit. Connect them whenever a float pin feeds a double pin or the reverse: mixed-precision wires are build-validation errors. Double-to-float saturates finite values to the float range and outputs zero for non-finite input.
+
+---
+
 ## Node base class
 
 ### `UComposableCameraCameraNodeBase`

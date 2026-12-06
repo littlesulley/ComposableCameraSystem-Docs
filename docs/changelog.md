@@ -2,6 +2,15 @@
 
 Reverse-chronological log of documentation updates.
 
+## 2026-12-06 — plugin `25baadd..09d5fc7`
+
+- Processed editor, Sequencer, mesh-camera, graph, Blueprint, validation, lifecycle, and modifier/runtime changes through `09d5fc7`.
+- Added author-facing coverage for Start-chain Math nodes, asset-backed **Add Camera Action** and **Add Camera Modifier** Blueprint nodes, and the Sequencer Camera Instance / Shot Template workflow.
+- Added manual API reference pages for `UComposableCameraActionTypeAsset`, `UComposableCameraShotTemplateLibrary`, and the Math-node family; added them to API navigation.
+- Updated the documented plugin marker. Full Doxygen/moxygen regeneration requires those executables; the repository workflow files remain available for a future formal regeneration.
+
+---
+
 ## 2026-09-05 - plugin `25baadd..25baadd` local modifier runtime-state API audit
 
 **Plugin commits processed:** no new committed plugin range existed after sync; plugin HEAD still matched `.last-documented-sha` at `25baadd551ddbdb1ccd66472ae4d8c9da60a1361`. The plugin workspace still contains uncommitted in-place Modifier/runtime-state, structured Debug Panel, tests, and internal-doc changes, which were inspected and preserved.
