@@ -4,7 +4,7 @@ The Evaluation Tree is **Tier 2**: it produces a single pose per frame for one c
 
 ## The Director
 
-A Director is a thin manager sitting above the tree. It tracks:
+A Director tracks three things for its context.
 
 - the **running camera** (the current rightmost leaf — the one the player is ultimately being handed off to),
 - the **last evaluated pose** (what the player just saw), and
@@ -12,11 +12,9 @@ A Director is a thin manager sitting above the tree. It tracks:
 
 The last two are important because transitions use `(Last - Previous) / DeltaTime` to recover an initial velocity when they start — which is what makes inertialized transitions feel physically plausible (see [Transitions](transitions.md)).
 
-Directors don't blend on their own. They delegate to the tree.
-
 ## Three node types
 
-Tree nodes come in exactly three shapes:
+Each kind of tree node produces a pose.
 
 - **Leaf** — wraps one `AComposableCameraCameraBase`. Evaluating it ticks the camera (walking its ordered node list) and returns the camera's pose.
 - **Reference leaf** — wraps a `UComposableCameraDirector*` from *another* context. Evaluating it calls that other Director's `Evaluate()` and returns whatever pose comes back. Used only during inter-context transitions; see [Context Stack](context-stack.md#inter-context-transitions-why-the-old-context-keeps-evaluating).
@@ -73,7 +71,7 @@ flowchart TB
     Inner --> B["Leaf: CamB"]
 ```
 
-The left child is a reference leaf pointing at the Director that just got popped; the right is the resumed camera. The transition runs just like any other transition — it doesn't know or care that its left input comes from a different context.
+The reference leaf supplies the popped Director's live pose. The right leaf supplies the resumed camera's pose. The transition blends those two inputs.
 
 ## The collapse rule — why trees stay small
 
@@ -83,7 +81,7 @@ After evaluation each frame, the system calls `CollapseFinishedTransitions` on t
 - **Inner node whose transition is not yet finished** → recurse into the left subtree only. The right subtree is the target — it's the one "we're heading to" and it should remain stable. But the left might itself be a chain of inner nodes from rapid-fire activations, and any of *those* that have finished should collapse.
 - **Leaf or reference leaf** → nothing to do.
 
-The effect is a "right grows, left collapses" pattern. The rightmost path always leads to the running camera. The tree never grows unbounded even under pathological activation sequences — finished blends are reaped on the very next frame.
+Follow the rightmost path to find the running camera. Older blends may build up on the left during rapid switches, then collapse as they finish.
 
 ## Node-inside-camera evaluation
 
@@ -110,6 +108,6 @@ Tree nodes are held by `TSharedPtr`, but the UObjects inside them (cameras, tran
 
 ## In summary
 
-A Director's Evaluation Tree is a binary tree whose leaves produce poses and whose inner nodes blend poses. Activating a new camera rewrites the tree by inserting a new inner node at the root. Finished transitions collapse themselves one frame later. The tree never inspects what's inside its children — it only sees poses — which is why transitions generalize across contexts without special-casing.
+Leaves provide poses and inner nodes blend them. While a blend is active, the target is the rightmost camera and the source may include earlier blends or another context.
 
 Next: [what transitions actually do between those two input poses](transitions.md).

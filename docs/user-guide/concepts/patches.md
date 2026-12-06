@@ -1,8 +1,6 @@
 # Camera Patches
 
-Camera Patches are short-lived, additively-composable overlays that sit **above** the normal camera evaluation tree. The Director evaluates the active camera's node chain first to produce a base pose; Patches then run in layer order on top of it — each Patch reads the upstream pose, runs its own node graph, and contributes a blended result.
-
-Use a Patch when you need a temporary, time-bounded effect that overlays the running camera without changing its configuration: a hit-reaction shake, a scope-zoom push, a recoil impulse, or any gameplay-triggered effect that should fade in, do its job, and fade out.
+A Camera Patch runs a separate node graph on the current camera pose, then blends in its result. Use one to add a hit reaction, scope zoom, or recoil with its own fade in and fade out.
 
 ## Per-frame evaluation flow
 
@@ -64,7 +62,7 @@ Key points from the diagram:
 | **Layered by index (multiple at once)** | No | No | No | Yes |
 | **Works in Sequencer timeline** | No | No | No | Yes |
 
-Actions fill the "per-frame logic, no graph" niche. Patches fill the "full node graph, time-bounded, envelope-blended" niche. When the effect is complex enough to need its own graph (e.g. a spring-damped offset that references a pivot actor), a Patch is the right tool.
+Use an Action for an effect you can express in one callback. Use a Patch when the effect needs its own graph, such as a spring-damped offset that follows a pivot actor.
 
 ## Lifecycle
 
@@ -98,7 +96,7 @@ A Patch can expire through any combination of:
 - **Condition** — when the asset's `CanRemain()` override returns `false`.
 - **OnCameraChange** — when the Director's running camera changes (per-call flag on `FComposableCameraPatchActivateParams`).
 
-The first channel to fire flips the Patch to Exiting via the exit envelope ramp. Channels stack additively.
+The first enabled channel to fire starts the exit ramp.
 
 ## Two surfaces
 

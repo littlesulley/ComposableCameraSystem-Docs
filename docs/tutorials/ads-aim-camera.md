@@ -1,21 +1,15 @@
 # Tutorial: ADS / Aim Camera
 
-Push an aim-down-sights camera when the player holds the aim button — tighter boom, lower FOV, slower input — then pop back to the gameplay camera on release. Both directions blend smoothly via inertialized transitions.
-
-This tutorial assumes you have a gameplay camera running (the [Follow Camera](follow-camera.md) tutorial produces one). The aim camera sits in its own context, so activating it doesn't destroy the gameplay camera underneath — it suspends it, exactly like the [Cutscene Context](cutscene-context.md) tutorial, but driven by a held input instead of a trigger overlap.
+Hold aim to move the camera closer over the shoulder, narrow its FOV, and slow the look input. Release to blend back to the normal follow distance. Start with a working gameplay camera from [Follow Camera](follow-camera.md).
 
 ## 0. What we're actually building
-
-From the player's perspective: they hold the aim button, the camera tightens over the right shoulder and zooms in, and when they release, the view eases back to the normal follow distance. The transition is smooth in both directions — no snapping, no pop.
-
-From the system's perspective:
 
 1. At `BeginPlay`, the PCM creates a `Gameplay` context and activates the follow camera in it (same as the [Follow Camera](follow-camera.md) tutorial).
 2. On aim-button press, gameplay code calls `Activate Camera` with `Context Name = Aim`. Because `Aim` isn't on the stack yet, activation auto-pushes it.
 3. The PCM installs a reference leaf pointing at the gameplay director, so the gameplay camera keeps evaluating live under the aim camera.
-4. On aim-button release, gameplay code calls `TerminateCurrentCamera`. The stack pops back to `Gameplay` with an inertialized transition.
+4. On aim-button release, `TerminateCurrentCamera` blends back to `Gameplay`.
 
-You author steps 2 and 4, plus the aim camera type asset. The PCM handles the rest.
+You'll build the aim camera asset and wire the press and release events. The [Cutscene Context](cutscene-context.md) tutorial uses the same stack behavior with a trigger.
 
 ## 1. Declare the `Aim` context name
 
@@ -63,7 +57,7 @@ Drop these nodes in the graph editor and wire the exec chain from Start through 
 | ControlRotate | `VerticalSpeed`   | `1`               | `0.75`         | Slower pitch too                                                 |
 | FieldOfView   | `FieldOfView`     | `79`              | `65`           | Zoomed in — the "scope" feel                                     |
 
-Adjust these to taste. The key design principle is that the aim camera is the same structural composition as the gameplay camera but with tighter, slower, more focused parameters.
+Use these as starting values and tune them in PIE.
 
 ### Expose `FollowTarget`
 
@@ -75,21 +69,21 @@ Wire the `FollowTarget` parameter into `ControlRotateNode`'s `RotationInputActor
 
 In the type asset's Details panel (click empty canvas to deselect all nodes), set:
 
-- `EnterTransition` = a new `InertializedTransition` instance, `TransitionDuration = 0.2`. Short and snappy — ADS should feel responsive.
+- Set **Enter Transition** to an `InertializedTransition` with **Transition Time** of `0.2` seconds.
 
-The exit transition (used when popping back to gameplay) falls back to the gameplay camera's own `EnterTransition` via the [five-tier resolution chain](../user-guide/concepts/transitions.md#the-five-tier-resolution-chain). If you want a different duration for the pop-out, set `ExitTransition` on `CT_AimDownSights` as well (this is tier 3 in the chain and takes precedence over the gameplay camera's enter).
+The screenshot also sets a `0.5`-second **Cubic** exit transition. Set **Exit Transition** for a separate release blend, or leave it empty to let the [transition resolution chain](../user-guide/concepts/transitions.md#the-five-tier-resolution-chain) choose.
 
 ![[assets/images/Pasted image 20260417155611.png]]
 
 ### Tag the camera
 
-In the Details panel, add `Gameplay.ADS` (or a tag that makes sense for your project) to `CameraTags`. This lets [modifiers](../user-guide/concepts/modifiers.md) target this camera specifically through `CameraTagQuery` - for example, a weapon-specific FOV modifier that only applies during ADS.
+In Details, add `Camera.ADS` to `CameraTags`. A weapon-specific FOV [modifier](../user-guide/concepts/modifiers.md) can match that tag through `CameraTagQuery`.
 
 Save the asset.
 
 ## 3. Wire up aim input in Blueprint
 
-Open your character (or player controller) Blueprint. You need two events: aim start and aim end.
+Open your character or player controller Blueprint and wire the two aim events.
 
 **Aim start:**
 
@@ -102,8 +96,6 @@ On Aim Started (InputAction IA_Aim, Started)
         Transition Override:  None
         Follow Target:       Self
 ```
-
-Because `Aim` wasn't on the stack before, activation auto-pushes it. The gameplay camera is suspended but continues evaluating live (reference leaf).
 
 **Aim end:**
 
@@ -122,7 +114,7 @@ On Aim Released (InputAction IA_Aim, Completed)
 
 ## 4. Play and verify
 
-Enter PIE. Aim. You should see:
+Enter PIE and hold aim.
 
 1. A quick inertialized blend from the gameplay camera's wide view to the tighter ADS position.
 2. The aim camera holds for as long as the button is held — tighter offset, slower sensitivity, zoomed FOV.
@@ -150,9 +142,9 @@ Context Stack (depth 1)
 
 A few adjustments once you see it running:
 
-- **Transition feels sluggish.** Shorten `EnterTransition.TransitionDuration` on `CT_AimDownSights`. For a snappy shooter, 0.1–0.15s is typical; for a cinematic third-person game, 0.25–0.4s.
+- **Transition feels sluggish.** Shorten **Transition Time** on the aim camera's **Enter Transition**. Try 0.1–0.15 seconds for a snappier feel, or 0.25–0.4 seconds for a slower blend.
 - **Pop-out is too slow.** Set an explicit `ExitTransition` on `CT_AimDownSights` with a shorter duration, or add a `TransitionOverride` on the `TerminateCurrentCamera` Blueprint call.
-- **Want different FOV per weapon.** Use a [modifier](../extending/custom-modifiers.md): create a `DA_SniperFOVModifier` with `CameraTagQuery = ANY(Gameplay.ADS)` and a Node Type override that sets `FieldOfView = 35`. For a full camera-pose rebuild, keep `ApplyMode = ReactivateCamera`; for a live FOV retune, use `ApplyMode = ModifyExistingInstance` with an enter/exit value transition.
+- **Want different FOV per weapon.** Create a [modifier](../extending/custom-modifiers.md) with `CameraTagQuery = ANY(Camera.ADS)` and a Node Type override such as `FieldOfView = 35`. Use `ModifyExistingInstance` with enter and exit value transitions to retune FOV live. Use `ReactivateCamera` for a full camera-pose rebuild.
 - **Camera fights the gameplay camera during blend.** The reference leaf keeps the gameplay camera evaluating live — this is correct and expected. If the gameplay camera's `ControlRotateNode` is fighting the aim camera's rotation during the blend, both cameras are reading the same input and diverging. Consider disabling input on the gameplay camera's `ControlRotateNode` while the aim context is on top (set the `RotationInputActor` to null via an internal variable, or use a modifier).
 - **Collision pushback behaves differently in ADS.** The shorter boom means the camera is closer to the character, so `CollisionPushNode` traces are shorter and may interact with geometry differently. Tune the trace channel or collision push distance specifically for the aim camera.
 
@@ -161,4 +153,4 @@ A few adjustments once you see it running:
 - [Cutscene Context](cutscene-context.md) — same context-push pattern, but driven by a trigger overlap instead of a held button.
 - [Concepts → Context Stack](../user-guide/concepts/context-stack.md) — the full conceptual model for context pushing, popping, and inter-context blending.
 - [Custom Modifiers](../extending/custom-modifiers.md) — for weapon-specific FOV overrides and other gameplay-driven parameter tweaks that layer on top of the aim camera.
-- [Blueprint API](../user-guide/blueprint-api
+- [Blueprint API](../user-guide/blueprint-api.md) — activation and context controls.

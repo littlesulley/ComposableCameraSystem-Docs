@@ -1,6 +1,6 @@
 # The Graph Editor
 
-The camera type asset editor is a bespoke `UEdGraph` — it looks like Unreal's Blueprint graph but runs on a custom schema with custom nodes, custom pin rules, and a custom sync/rebuild pipeline. This page is the visual tour.
+The Camera Type Asset editor uses Unreal's graph UI with CCS nodes and wiring rules.
 
 ## Layout
 
@@ -64,7 +64,7 @@ The schema assigns a colour per pin type, roughly following UE's Blueprint conve
 | Object | Cyan |
 | Struct | Dark magenta |
 
-Float and Double are interchangeable — you can wire a Float output into a Double input without casting, and vice versa.
+Float and Double pins connect through an explicit [Math conversion node](../reference/nodes.md#float-and-double-conversion).
 
 ## Palette and context menu
 
@@ -133,7 +133,7 @@ Saving the asset (`Ctrl+S`) runs the Build pass. Results appear in the **Build M
 - Compute nodes with no incoming exec wire (will never run at BeginPlay).
 - Camera nodes outside a non-empty camera exec chain. Fully unwired camera chains are allowed and use the canvas-order fallback described above.
 
-Clicking a message jumps selection to the offending node, so the "find and fix" loop is Alt+Tab between Build Messages and Node Graph.
+Click a build message to select its node in the graph.
 
 ## Round-trip: why the graph is the source of truth
 
@@ -142,6 +142,4 @@ The type asset stores two kinds of data:
 - **Durable fields** — `NodeTemplates`, `ExposedParameters`, `InternalVariables`, `ExposedVariables`, `PinConnections`, `FullExecChain`, layout metadata. These are serialized with the asset and are what the runtime reads at activation.
 - **The EdGraph** — `Transient`, rebuilt every time the editor opens the asset. It is a pure derived view.
 
-`SyncToTypeAsset` writes from the graph into the durable fields whenever the graph changes. `RebuildFromTypeAsset` reconstructs the graph from the durable fields on editor open. The invariant is that any graph state that isn't captured in the durable fields will not survive a close-and-reopen — so if you find yourself asking "where is this stored?", the answer is always "somewhere in the durable fields, or it's ephemeral".
-
-The practical effect: edits inside the editor are safe to experiment with (the graph is the live working copy), saves flush into the asset, and reopening reconstructs the graph from the asset. Collaborators working from version control see the serialized asset — no `.uasset` merge pain from graph layout.
+`SyncToTypeAsset` copies graph edits into the serialized fields. When you reopen the asset, `RebuildFromTypeAsset` recreates the graph from those fields. State outside those fields lasts only for the editing session.

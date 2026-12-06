@@ -6,7 +6,7 @@ gameplay guidance.
 
 ## `UComposableCameraNodeModifierDataAsset`
 
-Concrete data asset. This is the object gameplay code adds and removes.
+Add or remove this data asset from gameplay code.
 
 | Field | Type | Purpose |
 |---|---|---|
@@ -26,16 +26,9 @@ Modifier Data Asset**.
 
 ## Apply Modes
 
-`ReactivateCamera` is the default and existing behavior. When the effective
-modifier set changes, the PCM reconstructs the current camera from its source
-type asset, applies the selected modifier values before initialization, and
-blends from the old camera pose to the new camera pose.
+`ReactivateCamera` is the default. When the active overrides change, the camera manager rebuilds the camera from its type asset, applies the modifier values before initialization, and blends to the new pose.
 
-`ModifyExistingInstance` keeps the current camera actor and node instances
-alive. It takes ownership of checked node properties, writes them into the live
-node, and optionally blends supported property values through a modifier value
-transition. This mode is for retuning properties on nodes that are already in
-the graph; it never inserts nodes into the Evaluation Tree.
+`ModifyExistingInstance` retunes the checked properties on live nodes. Use a value transition to blend supported properties without rebuilding the camera.
 
 Continuous value transitions are available only for property types with built-in
 interpolation support. Discrete properties switch when the value transition
@@ -43,8 +36,7 @@ weight reaches `DiscreteSwitchWeight`.
 
 ## `UComposableCameraModifierTransitionBase`
 
-Stateless timing template for `ModifyExistingInstance` value transitions. It
-does not evaluate camera poses and is not a `UComposableCameraTransitionBase`.
+Stateless timing template for property values in `ModifyExistingInstance` mode.
 
 | Field | Purpose |
 |---|---|
@@ -97,11 +89,7 @@ resolves Node Type entries per `(exact node class, property)` by `Priority`.
 Empty queries match every camera. Legacy `CameraTags` data keeps its previous
 "any of these tags" behavior after migration.
 
-Disjoint checked properties on the same node class can come from different
-modifier assets at the same time. Overlapping properties still elect one winner
-by priority, then registration order. Custom Modifier Class entries remain
-whole-node winners because their Blueprint side effects cannot declare
-per-property ownership.
+Different assets can override different properties on the same node class. For an overlapping property, priority and then registration order determine the winner. Custom Modifier Class entries win for the whole node because their Blueprint logic has no per-property ownership.
 
 ## Transitions
 

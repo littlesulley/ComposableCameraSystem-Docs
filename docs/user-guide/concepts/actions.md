@@ -1,8 +1,6 @@
 # Actions
 
-Actions are lightweight, fire-and-forget behaviors that hook into the camera's per-frame tick. Unlike [nodes](../../reference/nodes.md), actions don't live inside the camera's permanent chain — they run alongside it, and unlike [modifiers](modifiers.md), they execute their own per-frame logic rather than overriding an existing node's parameters.
-
-Use an action when you need a temporary, self-contained behavior that operates on the camera pose and expires on its own: a smooth one-shot move, a timed rotation, a pitch reset after a cutscene, or any gameplay-triggered impulse that shouldn't outlive its moment.
+An action runs alongside the camera's node chain and can change its pose. Use one for a temporary move, a timed rotation, or a pitch reset after a cutscene. The table shows how actions relate to [nodes](../../reference/nodes.md) and [modifiers](modifiers.md).
 
 ## The three tools compared
 
@@ -22,7 +20,7 @@ Every action is a `UComposableCameraActionBase` subclass with two overridable ho
 - **`CanExecute(DeltaTime, CurrentPose)`** — a predicate, called each frame when the action uses condition-based expiration. Return `false` to expire.
 - **`OnExecute(DeltaTime, CurrentPose, OutPose)`** — the main logic. Reads the current pose, does its work, and writes the modified pose back.
 
-Actions declare **when** they run relative to the camera tick (`PreCameraTick` or `PostCameraTick`) and **how** they expire:
+An action can run before or after the whole camera tick, or around a node of a chosen class. Its expiration mode controls when it stops.
 
 - `Instant` — one frame, then done.
 - `Duration` — runs for a fixed number of seconds.
@@ -35,10 +33,8 @@ These flags combine as a bitmask — `Duration | Condition` means "whichever lim
 
 The `bOnlyForCurrentCamera` flag controls whether the action survives a camera switch:
 
-- **Camera-scoped** (default) — the action auto-expires when the running camera changes. A "smooth rotate to target" action won't linger after a transition blends to a different camera.
-- **Persistent** — the action survives camera switches. Use this for effects that should span an entire gameplay session or context.
-
-Camera-scoped actions are the common case and the safer default. Prefer them unless you have a specific reason for the effect to outlive the current camera.
+- **Camera-scoped** — it stays with the camera active when you add it, including while that camera supplies a transition's source pose.
+- **Persistent** — the action follows camera switches.
 
 ## Shipped actions
 
@@ -56,13 +52,10 @@ All three default to `PostCameraTick` — they layer on top of whatever the node
 
 From Blueprint, use `Add Action` and `Expire Action` on `UComposableCameraBlueprintLibrary` (see [Blueprint API](../blueprint-api.md#actions)). From C++, call the same library or go through the PCM directly.
 
-Only one instance of a given action class can be active at a time — adding a second `MoveToAction` replaces the first.
+Multiple instances of a class can be active together. Use **Remove Action Instance** with the object returned by the add node to stop just that instance.
 
 ## In summary
 
-- Actions are temporary, self-contained per-frame behaviors that run alongside the node chain.
-- They expire automatically via duration, condition, or manual removal — no cleanup code required for the common case.
-- Camera-scoped actions auto-expire on camera switch; persistent ones survive.
-- Use them for one-shot effects that don't belong in the permanent node composition.
+Choose the execution point and expiration rule when you author the action. Use current-camera scope to keep the effect on one camera.
 
 For the full authoring guide (including how to write custom actions), see [Camera Actions](../camera-actions.md). For the C++ class interface, see [`UComposableCameraActionBase`](../../reference/api/actions/UComposableCameraActionBase.md).

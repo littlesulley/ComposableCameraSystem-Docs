@@ -1,18 +1,18 @@
 # Custom Nodes
 
-A custom camera node is a C++ class derived from `UComposableCameraCameraNodeBase` that runs on the camera chain every frame to produce or mutate the pose. This is the densest extension recipe — start here if you want a general feel for the authoring model, even if you're ultimately writing a transition or modifier instead.
+A camera node runs on the camera chain each frame. In C++, derive from `UComposableCameraCameraNodeBase` to read or update the pose.
 
 ## When to write a node
 
-Write a node when the effect is **always part of this camera's behavior** and **operates per frame on the pose**. Examples: reading input to drive rotation, resolving collision, applying an offset, snapping to a screen-space bound.
+Write a node for a behavior that belongs in the graph, such as rotating in response to input, resolving collisions, or keeping a subject inside a screen-space bound. Use a [modifier](custom-modifiers.md) to retune an existing node and a [transition](custom-transitions.md) to blend two poses.
 
-If the effect is *conditional* on runtime gameplay state (sprint FOV bump, aim pitch damping) or needs to reach into an existing node's parameters, write a [modifier](custom-modifiers.md) instead. If the effect is *pose-to-pose blending* (easing, physics-plausible recovery), write a [transition](custom-transitions.md).
+For a Blueprint node, choose **Blueprint Camera Node** (`ComposableCameraBlueprintCameraNode`) in **Pick Parent Class**, as shown below.
 
 ![[assets/images/Pasted image 20260426202816.png]]
 
 ## The two-method contract
 
-Every camera node implements two `BlueprintNativeEvent`-style hooks. The base class provides non-virtual `Initialize()` / `TickNode()` wrappers — you override the `_Implementation` methods.
+Override the `_Implementation` methods of these `BlueprintNativeEvent` hooks in C++. The base class calls them through `Initialize()` and `TickNode()`.
 
 - `OnInitialize_Implementation()` — runs once after pin resolution and subobject pin value application, before the first tick. Read static configuration, preallocate buffers, cache references.
 - `OnTickNode_Implementation(float DeltaTime, const FComposableCameraPose& CurrentPose, FComposableCameraPose& OutPose)` — runs every frame on the camera chain. Reads `CurrentPose`, writes `OutPose`. **Must not allocate.**
@@ -66,15 +66,11 @@ void UMyOffsetNode::OnTickNode_Implementation(
 }
 ```
 
-That's a working node. Drop it into a camera type asset, wire the pin (`Offset` auto-exposes because it's a `UPROPERTY`), and it participates in the chain.
-
-You can do this in blueprint following the same process above.
+Add **My Offset** to a Camera Type graph and wire its `Offset` pin. To build the same node in Blueprint, override **Tick Node** and add the offset to a copy of the incoming pose.
 
 ## Pins — what gets exposed, and how
 
-Pins are how a node talks to the rest of the graph. There are two kinds of pin sources:
-
-**Reflection-driven pins.** Every `UPROPERTY` on the node becomes an input pin whose type is derived from the `UProperty` via `TryMapPropertyToPinType`. Supported types: `bool`, `int32`, `float`, `double`, `FVector2D`, `FVector`, `FVector4`, `FRotator`, `FTransform`, `AActor*`, `UObject*`, and authored `USTRUCT`s and `Delegate`s. This is the path for 95% of pins — you don't write any pin declaration code.
+**Reflection-driven inputs.** `TryMapPropertyToPinType` maps eligible `UPROPERTY` fields to input pins. Supported types include `bool`, `int32`, `float`, `double`, `FVector2D`, `FVector`, `FVector4`, `FRotator`, `FTransform`, `AActor*`, `UObject*`, reflected structs, and delegates.
 
 **Custom output pins (via `GetPinDeclarations`).** If your node produces values other nodes consume (a computed pivot position, a resolved aim direction), declare them with `GetPinDeclarations_Implementation`:
 
@@ -148,7 +144,7 @@ public:
 };
 ```
 
-Compute nodes are the right choice when the result is stable across the camera's lifetime — "where did I spawn relative to the target", "which of these two spawn points should I use". If the value needs to recompute each frame, use a camera node.
+Use a compute node to capture a value at activation, such as the starting distance to a target. Use a camera node for a value that updates each frame.
 
 ## Folder placement
 
@@ -183,7 +179,11 @@ public:
 };
 ```
 
+For Blueprint nodes, open **Class Defaults → Node Metadata → Palette Category**. In the example below, `Custom1|Custom2` creates two nested categories.
+
 ![[assets/images/Pasted image 20260426202631.png]]
+
+After compiling, look for **Node Test** under **Camera Nodes → Custom 1 → Custom 2**.
 
 ![[assets/images/Pasted image 20260426203042.png]]
 
@@ -200,11 +200,8 @@ The built-in nodes use these categories (pick whichever fits, or invent your own
 | `Collision & Occlusion` | Collision push, occlusion fade |
 | `Post Process` | Full post-process override nodes |
 | `Composition` | Mixing / blending camera sub-trees |
-| `Math` | Compute nodes that produce numeric outputs for downstream wiring |
+| `Math` | Numeric operators and precision conversions |
 | `Misc` | Default — anything that doesn't fit the above |
-
-!!! note "Blueprint subclasses use Class Defaults, not the constructor"
-    C++ nodes set `PaletteCategory` in the constructor because that initialises the CDO. Blueprint-derived nodes (from `UComposableCameraBlueprintCameraNode`) cannot set UCLASS meta at all — instead, open the Blueprint's **Class Defaults** panel and set the `Palette Category` property there. The schema reads the CDO either way.
 
 !!! note "`NoPinExposure` keeps it off the graph"
     `PaletteCategory` is tagged `meta = (NoPinExposure)`, so it never appears as a pin in the camera graph even though it's a `UPROPERTY`. You never need to wire it.
@@ -212,14 +209,7 @@ The built-in nodes use these categories (pick whichever fits, or invent your own
 
 ## Node vs modifier — when to pick which
 
-The question comes up often enough to restate: **is the effect always on, or is it gameplay-conditional?**
-
-- Always on → node. You're adding an operator to the camera's chain.
-- Conditional (sprint, aim, stun, debug) → modifier. You're tweaking an existing node's parameters when some predicate is true.
-
-A modifier can only *mutate* an existing node's parameters. If the effect requires new per-frame work (a new kind of collision trace, a new kind of input reading), no modifier will do — write the node.
-
-See [Custom Modifiers](custom-modifiers.md) if you decide the answer is "modifier".
+Add a node for new per-frame behavior, such as a custom collision trace. Use a [modifier](custom-modifiers.md) when gameplay only needs to change an existing node's settings, such as FOV while sprinting.
 
 ## Testing in isolation
 

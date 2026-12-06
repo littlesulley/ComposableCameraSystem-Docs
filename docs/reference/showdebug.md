@@ -1,3 +1,3 @@
 # ShowDebug
 
-This page has moved. See **[Reference → Debugging → ShowDebug](debugging/showdebug.md)**.
+See the [ShowDebug reference](debugging/showdebug.md).

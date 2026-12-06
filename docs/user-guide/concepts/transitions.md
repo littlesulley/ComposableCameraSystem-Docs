@@ -1,8 +1,6 @@
 # Transitions
 
-A transition is a **pose-only blender**. Each frame of its lifetime it receives two input poses — the source pose (what the player was just seeing) and the target pose (what the player is heading toward) — and produces one output pose. That's the whole contract.
-
-A transition never holds a pointer to the cameras it's blending. It never knows which directors are involved. It cannot reach up into the Context Stack. It works entirely from poses and a bit of initialization data. This is deliberate and is what makes transitions universally reusable — the same `InertializedTransition` instance blends gameplay-to-cutscene, cutscene-to-gameplay, or one gameplay camera to another, with no special cases.
+A transition blends the source and target poses into one output each frame. The same transition class works when switching cameras in one context or blending across contexts.
 
 ## Lifecycle
 
@@ -28,9 +26,7 @@ OnFinished()                     — once, when RemainingTime ≤ 0
 - **`PreviousSourcePose`** — what the player saw the frame before (the Director's `PreviousEvaluatedPose`).
 - **`DeltaTime`** — the frame delta at the moment of creation.
 
-Velocity-aware transitions — inertialization, path-guided, any custom physically-plausible blender — need these two poses. Initial velocity is `(Current - Previous) / DeltaTime`. Without it, a blend that starts while the source camera is mid-motion would appear to "kink" at the start as velocity discontinuously snaps to zero.
-
-Transitions that don't care about velocity (linear, cubic, smooth) can ignore InitParams entirely.
+Velocity-aware transitions use `(Current - Previous) / DeltaTime` to carry the source camera's motion into the blend. Linear, cubic, and smooth transitions can ignore these values.
 
 ## Locked rotation paths
 
@@ -84,6 +80,6 @@ Because transitions never touch cameras or Directors, these things all work with
 - stacking blends (the source might itself be a blend in progress — the transition's left input is just a pose either way),
 - pausing the source camera's node evaluation — the transition wouldn't notice as long as it still gets a pose.
 
-This is also why authoring a new transition is a small, self-contained task. Your `OnEvaluate` receives two poses and a blend percentage, and returns a pose. Everything else — tree rewriting, collapse, cross-context fan-out — is the system's job. See [Extending → Custom Transitions](../../extending/custom-transitions.md).
+To write your own blend, implement `OnEvaluate` with the two poses and the blend percentage. See [Custom Transitions](../../extending/custom-transitions.md).
 
 Next: [how modifiers tweak a camera's behavior without building new cameras](modifiers.md).

@@ -1,13 +1,10 @@
 # API Reference
 
-Auto-generated C++ reference for the ComposableCameraSystem plugin runtime module.
-
-!!! info "Regeneration"
-    This section is regenerated from the plugin headers via Doxygen + moxygen. The source of truth is the code; this page mirrors it.
+C++ types and functions from the plugin's runtime headers. For examples of when to use them, start with the [User Guide](../../user-guide/index.md).
 
 ## Core Runtime
 
-Context stack, evaluation tree, director, modifier manager.
+Context stack, evaluation tree, and camera director.
 
 - [`UComposableCameraContextStack`](core/UComposableCameraContextStack.md)
 - [`UComposableCameraDirector`](core/UComposableCameraDirector.md)
@@ -28,7 +25,7 @@ Context stack, evaluation tree, director, modifier manager.
 
 ## Camera Nodes
 
-Every `UComposableCamera*Node` — the building blocks of composed cameras.
+Nodes for composing a camera graph.
 
 - [`UComposableCameraAutoRotateNode`](nodes/UComposableCameraAutoRotateNode.md)
 - [`UComposableCameraBeginPlaySetRotationNode`](nodes/UComposableCameraBeginPlaySetRotationNode.md)
@@ -66,6 +63,7 @@ Every `UComposableCamera*Node` — the building blocks of composed cameras.
 - [`UComposableCameraTwoPointMoveNode`](nodes/UComposableCameraTwoPointMoveNode.md)
 - [`UComposableCameraViewTargetProxyNode`](nodes/UComposableCameraViewTargetProxyNode.md)
 - [`UComposableCameraVolumeConstraintNode`](nodes/UComposableCameraVolumeConstraintNode.md)
+- [Math nodes](nodes/UComposableCameraScalarMathNode.md)
 
 ## Transitions
 
@@ -132,12 +130,14 @@ Async Blueprint-latent curve evaluators.
 
 ## Data Assets
 
-Type assets, transition tables, project settings, node modifier data.
+Assets for authoring cameras, shots, actions, transitions, and modifiers.
 
+- [`UComposableCameraActionTypeAsset`](data-assets/UComposableCameraActionTypeAsset.md)
 - [`UComposableCameraMeshProfile`](data-assets/UComposableCameraMeshProfile.md)
 - [`UComposableCameraNodeModifierDataAsset`](data-assets/UComposableCameraNodeModifierDataAsset.md)
 - [`UComposableCameraPatchTypeAsset`](data-assets/UComposableCameraPatchTypeAsset.md)
 - [`UComposableCameraProjectSettings`](data-assets/UComposableCameraProjectSettings.md)
+- [`UComposableCameraShotTemplateLibrary`](data-assets/UComposableCameraShotTemplateLibrary.md)
 - [`UComposableCameraTransitionDataAsset`](data-assets/UComposableCameraTransitionDataAsset.md)
 - [`UComposableCameraTransitionTableDataAsset`](data-assets/UComposableCameraTransitionTableDataAsset.md)
 - [`UComposableCameraTypeAsset`](data-assets/UComposableCameraTypeAsset.md)

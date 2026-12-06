@@ -1,6 +1,6 @@
 # Installation
 
-This page covers getting the plugin files into your project. Enabling it and pointing your project at the new player camera manager is covered in [Enabling the Plugin](enabling-plugin.md).
+Install from Fab, copy the source into your project, or add it as a Git submodule. Then follow [Enabling the Plugin](enabling-plugin.md) to configure your camera manager.
 
 ## Requirements
 
@@ -15,13 +15,11 @@ Supported platforms are **Win64, Android, Linux, and LinuxArm64**, matching the 
 
 ## Plugin dependencies
 
-The plugin depends on three engine plugins that are bundled with UE 5.6:
+UE 5.6 ships with all three dependencies and enables them when you enable ComposableCameraSystem:
 
 - `EngineCameras` — Epic's built-in camera framework; used for a handful of shared base types.
 - `EnhancedInput` — the default input system.
 - `ActorSequence` — used by a couple of shipped nodes for in-camera sequence playback.
-
-Each of these is shipped with the engine, so you do not need to install anything separately. They will be auto-enabled as transitive dependencies when ComposableCameraSystem itself is enabled.
 
 ## Installing the plugin
 
@@ -29,11 +27,7 @@ Choose **one** of the options below.
 
 ### Option A - install from Fab
 
-The plugin is available on Fab:
-
-[ComposableCameraSystem on Fab](https://www.fab.com/listings/7a7e0805-247c-4630-b961-791811c8ebbd)
-
-Use this path if you want the marketplace-managed package and updates through Epic's launcher/Fab workflow. After installation, enable the plugin in your project and continue with [Regenerating project files](#regenerating-project-files) if your project needs IDE files refreshed.
+Install [ComposableCameraSystem on Fab](https://www.fab.com/listings/7a7e0805-247c-4630-b961-791811c8ebbd) to receive updates through Epic's launcher. If your IDE needs a refresh, see [Regenerating project files](#regenerating-project-files).
 
 ### Option B — download and drop in
 

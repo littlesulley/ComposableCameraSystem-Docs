@@ -1,8 +1,6 @@
 # Editor Hooks
 
-Most extension work does not need editor code. The runtime already handles reflection-driven pin generation, subobject pin exposure, and standard `UPROPERTY` rendering in the Details panel — which covers the overwhelming majority of cases. This page covers the remaining cases: when you genuinely need a custom Slate widget, a custom Details-panel row, or a graph-node tweak, and which hooks to use.
-
-If you're writing your first extension, you probably don't need anything here. Skim the section titles and come back when you hit something the defaults can't express.
+Reflection supplies the standard pins and Details fields, including properties on instanced subobjects. Add editor code for controls or interactions those defaults can't express.
 
 ## When you actually need editor code
 
@@ -14,23 +12,15 @@ If you're writing your first extension, you probably don't need anything here. S
 | A type asset needs editor-only actions (validate, reimport, migrate schema) | `UAssetDefinition` or `FAssetTypeActions_Base` with a context-menu entry |
 | A Blueprint function library needs K2 node customization (dynamic pin counts, tooltip changes) | `UK2Node` subclass in the `UncookedOnly` module |
 
-If your case isn't on this list, the reflection-driven defaults probably handle it. Try without customization first.
-
 ## Runtime ↔ editor separation — the module discipline
-
-The plugin is three modules for a reason:
 
 - `ComposableCameraSystem` — runtime. No editor-only includes. Ships in packaged builds.
 - `ComposableCameraSystemEditor` — editor. Slate, detail customizations, asset tools, toolkits, graph nodes. Loaded as `Editor` in `.uplugin`.
 - `ComposableCameraSystemUncookedOnly` — K2 nodes, editor-only helpers that must exist in PIE but not in shipping.
 
-When adding a customization, **the customization code lives in `ComposableCameraSystemEditor`**, even if it targets a runtime class. Runtime code never `#include`s editor headers and never `DECLARE_MODULE_DEPENDENCY`s the editor module.
-
-If a runtime class genuinely needs to expose something *to* the editor (a callback, a computed status), put the runtime side behind `#if WITH_EDITOR` and the editor-side consumer in the editor module. The plugin's `EditorHooks/` subfolder under the runtime module is the one place where these runtime-side editor hooks live.
+Put Slate, Details, and asset customizations in `ComposableCameraSystemEditor`, even when they edit a runtime class. Keep runtime dependencies editor-free. For runtime callbacks or status needed only in the editor, use `#if WITH_EDITOR` and follow the runtime module's `EditorHooks/` pattern.
 
 ## Detail customization — the common case
-
-Most "I need a richer Details panel" situations resolve to one of:
 
 **`IPropertyTypeCustomization`** — per-`USTRUCT` customization. Register in the editor module's `StartupModule`:
 
@@ -56,7 +46,7 @@ Unregister in `ShutdownModule`. The customization implements `CustomizeHeader` (
 
 ## Custom pin widgets — `SGraphPin` subclasses
 
-The graph editor renders each pin via an `SGraphPin` widget. For typed pins (Object, String, Vector) there are specialized subclasses. To inject a custom pin widget — a class picker with asset filtering, a constrained combo box, a slider-for-scalar — subclass the appropriate one and register a factory.
+Subclass `SGraphPin` or the relevant typed widget to customize a pin's inline control. Register a factory to choose that widget for matching pins.
 
 ```cpp
 class FMyPinFactory : public FGraphPanelPinFactory
@@ -84,19 +74,17 @@ FEdGraphUtilities::RegisterVisualPinFactory(MakeShared<FMyPinFactory>());
 
 ## Graph node customization
 
-The plugin's camera graph uses custom `UEdGraphNode` subclasses with bespoke slate widgets. For 99% of extensions you do not touch these — the schema auto-generates pin widgets from `FComposableCameraNodePinDeclaration`. Touch them when:
+The schema builds pin widgets from `FComposableCameraNodePinDeclaration`. Customize the graph node when you need something on the node itself.
 
 - You need a preview widget in the node body (a mini 3D preview, a waveform, a color swatch).
 - You need per-node actions in the header (a "reset to defaults" button, a pin-refresh button).
 - You need a node-level status indicator (error state, warning, validation pass).
 
-The pattern is `SGraphNode` subclass → `FGraphPanelNodeFactory` → register in `StartupModule`. Keep the widget focused; node bodies get dense fast.
+Create an `SGraphNode` subclass, then register its `FGraphPanelNodeFactory` in `StartupModule`.
 
 ## K2 node customization (UncookedOnly module)
 
-If your runtime exposes a Blueprint-callable function library with *dynamic* behavior (pin count depends on an enum input, tooltip changes based on a wildcard type), write a `UK2Node` subclass in the `UncookedOnly` module. K2 nodes are editor-only at compile time but still exist during PIE, so they participate in BP compilation but not packaged builds.
-
-The plugin does this sparingly — most BP integration uses plain `UFUNCTION(BlueprintCallable)` with good tooltips, which needs no K2 work.
+Start with `UFUNCTION(BlueprintCallable)` for ordinary Blueprint functions. For dynamic pins or tooltips, use a `UK2Node` subclass in the `UncookedOnly` module. It participates in Blueprint compilation and is available in PIE.
 
 ## Asset actions
 
@@ -138,4 +126,4 @@ Without the tag you get `LNK2019` at link time when the editor module tries to r
 
 ## Gameplay-tags, category strings, and palette ordering
 
-Node and transition classes are discovered via reflection walks, not via a central registry. The editor's palette groups them by `UCLASS(ClassGroup = ComposableCameraSystem)` and sub-categorizes by `meta = (Category = "Offset")` on the class or per-property. Use these consistently — a misspelled category creates a one-member group in the palette that's easy to miss.
+The editor discovers node and transition classes through reflection. The camera graph reads `PaletteCategory` from each node's class defaults to group entries. See the [palette example](custom-nodes.md#editor-palette-category) for C++ and Blueprint setup.

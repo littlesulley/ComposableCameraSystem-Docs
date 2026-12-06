@@ -1,31 +1,23 @@
 # Your First Camera
 
-By the end of this page you'll have:
-
-- a **Camera Type Asset** — the data asset that defines a camera's behavior,
-- a small **graph** inside it that makes the camera follow a target and look at it, and
-- a **Blueprint call** that activates the camera at runtime.
-
-It assumes you've finished [Enabling the Plugin](enabling-plugin.md) and that `showdebug camera` prints an overlay in PIE.
+Build a follow camera in a **Camera Type Asset**, then activate it from Blueprint. Before you start, finish [Enabling the Plugin](enabling-plugin.md) and check that `showdebug camera` shows an overlay in PIE.
 
 !!! info "Heads up"
-    The screenshots and graph editor details here describe the **dev-v1** iteration of the editor. The editor is still evolving; minor UI changes may be out of sync. File an issue on GitHub if anything is drastically different from what you see.
+    The screenshots show the **dev-v1** editor. Your version may use slightly different labels or layouts.
 
 ## 1. Create a Camera Type Asset
 
 In the Content Browser:
 
 1. Right-click an empty area → **Composable Camera → Camera Type Asset**.
-2. Name it `CT_ThirdPersonFollow` (or whatever you like — the `CT_` prefix is a suggestion, not a requirement).
+2. Name it `CT_ThirdPersonFollow`.
 3. Double-click the asset to open the **Graph Editor**.
 
 You'll see an empty graph canvas with a single output node on the right labeled **Camera Output**. This is where the camera's final pose comes from each frame.
 
 ## 2. Add a target pivot actor
 
-A follow camera needs to know **who** to follow. ComposableCameraSystem exposes this via **Exposed Variables** on the type asset — these become pins on the Blueprint activation node.
-
-For the simplest player-only camera you can skip this variable and set actor source fields such as `PivotActorSource` and `RotationInputActorSource` to **Controller Controlled Pawn**. This tutorial keeps the explicit `ExposedPivotActor` path because it also works for AI, cutscenes, and non-possessed actors.
+Add an **Exposed Variable** to pass a target actor in from Blueprint. An explicit actor works for players, AI, cutscenes, and unpossessed actors. For a player-only setup, you can instead set the relevant actor source fields to **Controller Controlled Pawn**.
 
 1. In the **Exposed Variables** panel (usually on the right), click **+ Add**.
 2. Set its **Name** to `ExposedPivotActor`.
@@ -33,16 +25,17 @@ For the simplest player-only camera you can skip this variable and set actor sou
 
 ![[assets/images/Pasted image 20260416132203.png]]
 
-The variable now can appear as a named node in the graph palette; right-click and find it under **Variables->Get/Set->Exposed**, drag it onto the canvas. This will drive downstream nodes.
+Right-click the graph and add the variable from **Variables → Get/Set → Exposed**.
+
 ![[assets/images/Pasted image 20260416132231.png]]
 
 ## 3. Wire up the minimal node chain
 
-For a minimal follow camera we need to answer three questions every frame: *what point is the camera tracking*, *where does the camera sit relative to that point*, and *where is the camera looking*. Three shipped nodes cover those one-to-one, plus a fourth to author the lens:
+These four nodes determine what the camera follows, where it sits, how it rotates, and how wide it sees.
 
 | Node                  | Role                                                                 |
 | --------------------- | -------------------------------------------------------------------- |
-| **ReceivePivotActor** | Reads `FollowTarget`'s world position and publishes it as the pivot. |
+| **ReceivePivotActor** | Publishes `ExposedPivotActor`'s world position as the pivot.       |
 | **CameraOffset**      | Moves the camera to a fixed offset from the pivot.                   |
 | **ControlRotate**     | Rotates the camera according to player input.                        |
 | **FieldOfView**       | Authors the final lens FOV.                                          |
@@ -50,31 +43,33 @@ For a minimal follow camera we need to answer three questions every frame: *what
 1. Drag a **ControlRotate** node onto the canvas. Wire the `ExposedPivotActor` variable into its **Rotation Input Actor** input pin. Also set up the **Rotate Action** node parameter to the one that reads mouse input.
 	![[assets/images/Pasted image 20260416132656.png]]
 2. Drag a **FieldOfView** node and set its **Field Of View** value.
-3. Drag a **ReceivePivotActor** node onto the canvas. Wire the `ExposedPivotActor` variable into its **PivotActor** pin.
+3. Add **Receive Pivot Actor** and wire `ExposedPivotActor` into **Pivot Actor**.
 	![[assets/images/Pasted image 20260416132843.png]]
-4. Drop a **CameraOffset** node after it. In Details, set **CameraOffset**  to `(-500, 0, 50)` — 5m behind the pivot, slightly above. Wire the previous node's pose output into its pose input.
-5. Wire the **CameraOffset** node to the **Output** node, completing our setup.
+4. Add **Camera Offset**. In Details, set **Camera Offset** to `(-500, 0, 50)` to put the camera 5 m behind the pivot and slightly above it. Connect **Pivot Position** from **Receive Pivot Actor** to **Camera Offset**.
+5. Connect the white execution pins from **Start** through **Control Rotate**, **Field of View**, **Receive Pivot Actor**, and **Camera Offset** to **Output**.
 	![[assets/images/Pasted image 20260416133133.png]]
 
-Save the asset (`Ctrl+S`). The asset‘s **Build Messages** window should show a green message "Build Succeeded"; any errors will also be shown in the window.
+Save with `Ctrl+S`, then check **Build Messages** for the green **Build Succeeded** message or any errors.
 
 !!! tip "This is the bare minimum — real cameras do more"
-    The [Follow Camera tutorial](../tutorials/follow-camera.md) expands this into a production-grade chain with pivot damping, stick-driven orbit input, rotation clamping, and collision pushback. Come back to it after you've got this minimal version running.
+    Once this camera works, add pivot damping, stick input, pitch limits, and collision pushback in the [Follow Camera tutorial](../tutorials/follow-camera.md).
 
 ## 4. Activate the camera from a Blueprint
 
-Open your player character or player controller Blueprint and find a convenient place — for example, the `BeginPlay` event.
+Open your player character or player controller Blueprint and find `BeginPlay`.
 
 1. Right-click the graph, search for **Activate Camera**, and place the node.
-2. The node has two *static* pins:
+2. Set these pins:
     - **Camera Type Asset** — set this to your new `CT_ThirdPersonFollow`.
     - **Player Index** — `0` for single-player.
-3. Once the type asset is set, the node **rebuilds its pins** to match the variables you defined. Right-click the node, find **Add Override Pin**, select `ExposedPivotActor`, then the pin will show in the node. Wire your character actor (or `Get Player Pawn`) into it.
+3. Once you've chosen the asset, right-click the node and choose **Add Override Pin → ExposedPivotActor**. Wire your character actor or `Get Player Pawn` into **Exposed Pivot Actor**.
 4. Connect the execution pin from `BeginPlay` into the node.
 	![[assets/images/Pasted image 20260416133732.png]]
 
+The example uses a different camera asset name. Look for the **Exposed Pivot Actor** connection on the right.
+
 !!! note "Custom K2 node"
-    `Activate Camera` is a custom K2 node (`UK2Node_ActivateComposableCamera`). It introspects the selected type asset and builds matching pins for each exposed variable. If you change the variables on the type asset, right-click the K2 node and pick **Refresh Node** to pull in the updated pin list.
+    **Activate Camera** (`UK2Node_ActivateComposableCamera`) reads the asset's exposed variables. If you edit them, right-click the Blueprint node and choose **Refresh Node**.
 
 ## 5. Play
 
@@ -92,8 +87,6 @@ Press **Play**. Your camera should snap to the configured offset behind the targ
 - **Camera pops to the new position with no blend** — that's expected for a first activation. Blending is driven by **transitions**, which are covered in [Transitions & Blending](../user-guide/transitions-and-blending.md) in the User Guide.
 
 ## Where next
-
-You now have the full end-to-end loop: plugin installed, PCM swapped, type asset authored, activated from Blueprint. Recommended next reads:
 
 - **[Concepts](../user-guide/concepts/index.md)** — understand what the Context Stack, Director, and Evaluation Tree are actually doing during that `BeginPlay` call.
 - **[Authoring Camera Types](../user-guide/authoring-camera-types.md)** — the full tour of the graph editor, parameters, variables, and subgraphs.

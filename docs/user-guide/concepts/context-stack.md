@@ -1,6 +1,6 @@
 # Context Stack
 
-The Context Stack is **Tier 1**: it decides *which mode the player is in*, and lets modes stack on top of each other without destroying what's below.
+The Context Stack is **Tier 1**. It lets a mode such as a cutscene take over while keeping the previous mode available to resume.
 
 A **context** is a named slot — typically something like `Gameplay`, `Cutscene`, or `UI`. Each context owns its own [Director](evaluation-tree.md#the-director), which in turn owns its own [Evaluation Tree](evaluation-tree.md). The stack itself is LIFO: only the top context is evaluated each frame; contexts below it are suspended.
 
@@ -19,7 +19,7 @@ Contexts are manipulated by the system, not by user code directly. When gameplay
 - If the context **is already on top** → return its Director unchanged.
 
 !!! warning "'Ensure' means 'move to top'"
-    A surprisingly common bug is assuming that *"the context exists"* is the same as *"the context is active"*. In this system it isn't — the stack's position is load-bearing. `EnsureContext` specifically includes the move-to-top step so that issuing a gameplay camera activation while a cutscene is on top doesn't silently queue behind the cutscene.
+    Activating a `Gameplay` camera while `Cutscene` is on top brings `Gameplay` to the top immediately.
 
 Popping works through `TerminateCurrentCamera`, `PopCameraContext(Name)`, or automatic pop (below). When the popped context is the current top, the PCM doesn't immediately throw it away — it sets up an **inter-context transition** first, described below.
 ![[assets/images/Pasted image 20260416170800.png]]
@@ -33,9 +33,7 @@ Transient cameras **always live in their own context**. The system refuses to sh
 
 ## Inter-context transitions: why the old context keeps evaluating
 
-The most important detail of the Context Stack is what happens when you pop a cutscene back to gameplay, with a transition.
-
-If the stack just snapped back to the gameplay pose at the moment of the pop, the transition would blend from a *frozen* frame — which is jarring when the cutscene camera was still moving. Instead, the system resumes the underlying context with a **reference leaf** pointing at the *outgoing* Director:
+When a cutscene pops back to gameplay, a **reference leaf** keeps the outgoing camera moving through the blend.
 
 1. The gameplay context's Director activates a new camera with `ActivateNewCameraWithReferenceSource`.
 2. Its Evaluation Tree gets a new inner node whose:
@@ -59,11 +57,6 @@ Explicit pop calls are rare — transient cameras auto-pop, and `TerminateCurren
 
 ## In summary
 
-The Context Stack gives you:
-
-- Named, declarative modes with their own Director and Evaluation Tree.
-- Non-destructive layering — pushing does not invalidate what's below.
-- Seamless pop-back transitions, because the outgoing context keeps evaluating live through a reference leaf until the blend finishes.
-- Automatic cleanup of one-shot cameras via the transient auto-pop mechanism.
+Use contexts for modes you want to suspend and resume. Give a one-shot camera a transient lifetime when you want its context to pop automatically.
 
 Next: [how one context produces a single pose each frame, by walking its Evaluation Tree](evaluation-tree.md).

@@ -1,8 +1,6 @@
 # Mesh Camera Layers
 
-Mesh Camera Layers let designers paint Level-local floor regions that apply camera modifier profiles while a player stands on them. Use them for room-specific camera behavior, combat/non-combat mesh tuning, tight corridors, storefronts, stairwells, and other spaces where a full camera type switch would be too heavy.
-
-The system has two authoring surfaces:
+Paint floor regions to define where a camera effect applies. A narrow hallway can adjust the boom, for example, while a storefront can switch to an authored camera.
 
 | Command | Location | Purpose |
 |---|---|---|
@@ -11,38 +9,37 @@ The system has two authoring surfaces:
 
 ## Runtime Model
 
-A mesh layer stores a reference to a `Mesh Profile`. The profile contains modifier assets. At runtime, `UComposableCameraMeshWorldSubsystem` queries the pawn position downward against loaded mesh surface data. When the winning profile changes, it duplicates that profile's modifier assets for the player's `AComposableCameraPlayerCameraManager` and replaces the previous mesh modifier set with one camera refresh.
+Each layer points to a Mesh Profile. When gameplay updates a local player with a ground hit, the subsystem checks which enabled layers cover that point at the same height. Entering a layer starts its effect and leaving it releases the effect it owns. Overlapping layers can remain active together.
 
-Modifier assets still use their own `CameraTagQuery`. A single profile can therefore hold separate modifier assets for combat, exploration, aim, or cutscene camera tags without switching camera type assets.
+## Create a Mesh Profile
 
-## Create an Mesh Profile
+Create a `ComposableCameraMeshProfile` data asset, choose one **Type**, and configure its settings.
 
-1. Create a `ComposableCameraMeshProfile` data asset.
-2. Add one or more `Node Modifier Data Asset` entries to `ModifierAssets`.
-3. Configure each modifier asset's `CameraTagQuery` so it only affects the intended cameras.
-
-The profile does not define camera types. It only supplies modifier assets.
+| Type | Use it to |
+|---|---|
+| Camera Type | Activate a camera in a temporary context. Leaving the layer pops that context. |
+| Modifier | Apply one or more modifier assets. Each asset's `CameraTagQuery` and property priority still apply. |
+| Action | Start a configured Camera Action on entry. |
+| Patch | Start a Camera Patch on entry and let it fade out on exit. |
 
 ## Paint Layers
 
 1. Open the Level you want to author.
 2. Choose **Tools -> Composable Camera System -> Edit Mesh Camera Layers**.
 3. Add or select a Layer row.
-4. Set the Layer's name, priority, profile, enabled state, and debug color.
-5. Paint with the left mouse button. Hold **Shift + left mouse** to erase.
+4. Set the layer's name, profile, channel, enabled state, and debug color.
+5. Drag with **Brush** to paint, or use **Rectangle**, **Circle**, or **Polygon** to mark a region. Hold **Shift + left mouse** in Brush mode to erase.
 6. Click **Save** in the tool when the Level-local document is ready.
 
-The tool creates and maintains a hidden `AComposableCameraMeshSurfaceStorageActor` in the current Level. Users should not place or edit that actor manually. Its transform anchors the painted data to the owning Level, so streamed Levels and Level Instances keep their local mesh document.
+The tool saves coverage in a hidden `AComposableCameraMeshSurfaceStorageActor`. Its transform keeps the region attached to its Level or Level Instance. Edit the region through the tool.
 
 ## Layer Priority
 
-If two enabled layers cover the same surface, the higher `Priority` wins. Disabled layers are ignored and reveal the next enabled layer beneath them.
-
-The edit and preview overlays resolve coverage before drawing. Repeated paint stamps do not make the same layer darker, and lower-priority layers do not bleed through a higher-priority winner at the same surface location.
+Use **Up** and **Down** to reorder the list. The highest enabled row at a point appears on top in the overlay and is the first query result. Runtime updates still apply every matching layer's effect.
 
 ## Brush Projection
 
-The paint brush projects a ring onto compatible floor collision. It can cross collision-component seams, so Landscape components and modular floor pieces do not create artificial gaps. Samples still need a valid collision hit within the projection distance and must satisfy the minimum floor-normal threshold.
+The brush projects onto floor collision using the layer's **Channel**. It can cross component seams, provided each sample hits within projection distance and passes the floor-normal threshold.
 
 ## Preview
 
@@ -50,16 +47,12 @@ Use **Show Mesh Camera Layers** to render all loaded mesh surfaces without openi
 
 ## Data Boundaries
 
-Mesh surface data has separate authoring and runtime forms:
-
-- Authoring data keeps full-fidelity triangles and stable Layer GUIDs.
-- Runtime data stores compact indexed triangles and Layer indices for query.
-- Save/bake flows from authoring data to runtime data only.
-
-Future simplification or acceleration should only replace runtime output. Do not round-trip simplified geometry back into authoring data.
+The level stores editable geometry and stable layer IDs. Saving bakes indexed triangles for runtime queries. The editor continues to use the original authoring data.
 
 ## Blueprint Query
 
-`UComposableCameraMeshWorldSubsystem::QueryMeshLayer` can be called from Blueprint or C++ for diagnostics and custom gameplay. It returns the winning layer id, layer name, priority, profile, surface position, and vertical query distance.
+Pass a valid blocking `GroundHit` from your movement or floor-detection code. Queries use `ImpactPoint` and `SurfaceTolerance` to distinguish floors above or below the hit.
 
-The normal camera behavior path does not require manual query calls. The world subsystem ticks local players automatically in PIE and game worlds.
+- **Query Mesh Layer** reads the top matching layer. **Query Mesh Layers** reads all matches. Both leave camera effects alone.
+- **Update Mesh Layers** reconciles effects for the supplied local Player Controller. An invalid hit or one outside painted coverage releases the previous effects.
+- **Clear Mesh Layers** releases the player's layer-owned effects when your integration stops sending updates.

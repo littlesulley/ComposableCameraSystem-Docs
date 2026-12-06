@@ -1,8 +1,6 @@
 # Project Settings
 
-`UComposableCameraProjectSettings` is the plugin's **project-wide configuration**. It lives under **Project Settings → Plugins → Composable Camera System** in the editor and is persisted into `DefaultGame.ini` in your project's `Config/` folder.
-
-The class derives from `UDeveloperSettings` with `Config = Game, DefaultConfig` and ships with just two fields — but both are load-bearing: they drive transition resolution and the context name dropdown that appears throughout the system.
+Open **Project Settings → Plugins → Composable Camera System** to set the project's transition table and context names. `UComposableCameraProjectSettings` derives from `UDeveloperSettings` with `Config = Game, DefaultConfig`.
 
 ## Fields
 
@@ -11,22 +9,18 @@ The class derives from `UDeveloperSettings` with `Config = Game, DefaultConfig` 
 | `TransitionTable` | `TSoftObjectPtr<UComposableCameraTransitionTableDataAsset>` | Project-wide routing table consulted during transition resolution. |
 | `ContextNames` | `TArray<FName>` | Declared context names that can be pushed on the [Context Stack](../user-guide/concepts/context-stack.md). **First entry is the base context.** |
 
-Both fields are `Config, EditAnywhere, BlueprintReadOnly` — they can be edited in the details panel, they persist to `DefaultGame.ini`, and gameplay Blueprint can read them at runtime (but not write them).
+Both fields are `Config, EditAnywhere, BlueprintReadOnly`. Edit them in Project Settings or read them from Blueprint.
 
 ## `TransitionTable` — the project-wide routing layer
 
-The transition table is **tier 2** in the [five-tier resolution chain](../user-guide/transitions-and-blending.md#five-tier-resolution-chain-in-practice) — it sits between the target camera's defaults and any caller-supplied override. When a camera activation triggers a transition, the PCM consults the table (if set) for an entry matching the `(SourceTypeAsset, TargetTypeAsset)` pair before falling back to the target camera's `EnterTransition`.
-
-Leaving `TransitionTable` unset is fine — the tier simply no-ops and resolution cascades to the target camera's per-field defaults. Most projects start without a table and introduce one later, once recurring `(Source, Target)` patterns emerge that would be tedious to override at every call site.
-
-Because the field is a `TSoftObjectPtr`, the table asset is only loaded on first use, not at engine startup. That keeps the cost of having the field populated close to zero.
+The table is **tier 2** in the [five-tier resolution chain](../user-guide/transitions-and-blending.md#five-tier-resolution-chain-in-practice). The camera manager checks caller overrides first, then looks for a matching `(SourceTypeAsset, TargetTypeAsset)` pair in the table before falling back to the target camera's defaults. You can leave the table unset. If assigned, the soft reference loads it on first use.
 
 !!! note "One table per project"
     Only one transition table is consulted, and it's the one named here. If you need per-feature or per-map tables, you'll need to swap the asset out and back through a custom mechanism — the plugin does not support multiple simultaneously-active tables.
 
 ## `ContextNames` — declaring what can be pushed
 
-The [Context Stack](../user-guide/concepts/context-stack.md) rejects any name that isn't in this list. This is a deliberate guardrail: context names are typed via `FName` and a typo at a call site would otherwise silently push a brand-new context nobody else knows about.
+The [Context Stack](../user-guide/concepts/context-stack.md) accepts only the `FName` values listed here.
 
 ```
 ContextNames:
@@ -41,7 +35,7 @@ The list has two constraints:
 1. **The first entry is the base context.** It is initialized automatically before any actor's `BeginPlay`, and it cannot be popped. By convention this is `Gameplay`, but the name itself is not special — whatever sits at index 0 is treated as the base.
 2. **All names must be unique.** Duplicate entries are ignored silently; prefer to validate in the editor.
 
-The static helper `GetContextNames()` exposes this list for editor UI — specifically, the `Context Name` pin on the `Activate Camera` node uses `meta=(GetOptions=...)` to show a dropdown sourced from this array, preventing typos at the Blueprint authoring site.
+`GetContextNames()` supplies the list for editor dropdowns such as the **Context Name** pin on **Activate Camera**, which uses `meta=(GetOptions=...)`.
 
 !!! warning "Changing context names is a schema change"
     Renaming an entry in `ContextNames` does **not** rename references in Blueprint graphs or C++ call sites. If you rename `Gameplay` → `World`, every BP node that activated into `Gameplay` will fail its runtime lookup until you update the pin value. Treat this list like an enum declaration: add freely, but rename with care.

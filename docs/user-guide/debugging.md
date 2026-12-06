@@ -1,6 +1,6 @@
 # Debugging
 
-CCS ships six distinct debug surfaces that complement each other rather than duplicate. Understanding what each one covers helps you reach for the right tool instead of hunting through them all.
+Choose a tool based on what you need to inspect, from a live camera pose to a frame in a recorded session.
 
 | Tool                                                      | How to activate                                 | Best for                                                                             |
 | --------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------ |
@@ -41,7 +41,7 @@ CCS.Debug.Panel 1      ← enable
 CCS.Debug.Panel 0      ← disable
 ```
 
-The Debug Panel is a 2D HUD overlay rendered via `UDebugDrawService`'s `"Game"` channel. It updates every frame and can be toggled without leaving PIE — it persists across camera transitions and context switches so you can watch the tree evolve in real time.
+Toggle the Debug Panel during PIE to watch the pose and evaluation tree as you switch cameras or contexts.
 
 ![[assets/images/Pasted image 20260423100516.png]]
 
@@ -61,11 +61,11 @@ The panel is organized into core camera-state regions followed by the systems cu
 
 **Warnings** - any `Warning` or `Error` emitted by `LogComposableCameraSystem` or `LogComposableCameraSystemEditor` appears here in amber or red, with an elapsed-time label ("2s ago") and a repeat badge when the same message fires multiple times. This surfaces silent runtime errors that would otherwise require an open Output Log window to notice. The ring buffer holds the 16 most recent distinct entries; older entries are evicted from the front.
 
-There is also a `CCS.Debug.Panel.PoseHistory` command to preview camera pose history. This only includes camera rotation and position. This can be quite useful if you want to detect when and where the camera pops or jitters.
+Toggle `CCS.Debug.Panel.PoseHistory` to see position and rotation over time. Look for abrupt changes when diagnosing a pop or jitter.
 
 ![[assets/images/Pasted image 20260423100926.png]]
 
-Use `CCS.Debug.Panel.PoseHistory.Freeze` to freeze the history panel, and then press F8 or Shift+F1 to display the mouse the hover above graph. It will show you the concrete information of the camera pose at that timestamp.
+Freeze the history with `CCS.Debug.Panel.PoseHistory.Freeze`. Press F8 or Shift+F1 to free the cursor, then hover over the graph to read the pose, FOV, and context at that point.
 
 ![[assets/images/Pasted image 20260423101130.png]]
 ## Viewport Debug (`CCS.Debug.Viewport`)
@@ -126,7 +126,7 @@ Use Rewind Debugger when a camera pop, bad transition marker, or Sequencer proje
 
 ## Dump Commands (`CCS.Dump`)
 
-Dump commands produce a formatted plain-text snapshot. The text goes simultaneously to `LogComposableCameraSystem` at `Display` verbosity (so it appears in Output Log without raising the log verbosity) and to the system clipboard. They capture state at a single point in time — ideal for bug reports and for diffing before/after states when fixing a regression.
+Dump commands write a plain-text snapshot to the clipboard and the Output Log (`LogComposableCameraSystem`, `Display`). Paste the result into a bug report or compare two snapshots in a diff tool.
 
 ### `CCS.Dump.Stack`
 
@@ -152,9 +152,7 @@ Both forms copy the result to the clipboard. Paste directly into a bug report or
 
 ## Choosing the right tool
 
-The surfaces are designed to be used together — there is no wrong answer. A typical debugging session might start with the **Debug Panel** (leave it on in your dev build; it costs nothing when the CVar is 0) to notice something is wrong, switch to **Viewport Debug** to see the spatial geometry of the problem, and finish with **`CCS.Dump.Camera`** to copy a precise snapshot into a bug report.
-
-`showdebug camera` remains the right choice for quick one-off checks in contexts where you don't want the always-on panel, or in a packaged Development build where a second viewport is impractical. It draws from the same data sources as the panel, so the two never disagree.
+For a camera that jumps, start with **Debug Panel** to check for a transition, then use **Viewport Debug** to see where the camera and its targets are. Run `CCS.Dump.Camera` when you need to share the current state. For a quick check in a packaged Development build, use `showdebug camera`.
 
 ## See also
 

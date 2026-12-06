@@ -1,9 +1,6 @@
 # Custom Modifiers
 
-A modifier changes selected properties on an existing camera node class while a
-non-transient camera is running. Most modifier assets should use the built-in
-Node Type override workflow; write a custom modifier class only when a static
-property copy is not expressive enough.
+Use a modifier to change properties on a non-transient camera's existing nodes. Start with a **Node Type** override. Write a custom class if the override needs procedural logic.
 
 ## When to write a modifier
 
@@ -25,19 +22,13 @@ needs new per-frame behavior, [write a new node](custom-nodes.md).
 
 ## The authoring model
 
-There are two runtime objects involved:
+Gameplay adds and removes a `UComposableCameraNodeModifierDataAsset`. It stores the apply mode, priority, camera tag query, transition overrides, and modifier entries.
 
-`UComposableCameraNodeModifierDataAsset` is the Content Browser asset gameplay
-code adds and removes. It owns routing metadata: `ApplyMode`, priority, camera
-tag query, transition overrides, and the list of modifier entries.
-
-`UComposableCameraModifierBase` is each entry in the asset's `Modifiers` array.
-It either uses Node Type override mode or delegates to a custom modifier class.
+Each `UComposableCameraModifierBase` entry in `Modifiers` either copies values from a Node Type template or calls a custom modifier class.
 
 ## Node Type override mode
 
-Use this path first. It is designer-friendly, serializes cleanly, and supports
-both camera reactivation and in-place value transitions.
+Node Type overrides support both camera reactivation and in-place value transitions.
 
 1. Content Browser -> right-click -> **Composable Camera System -> Node
    Modifier Data Asset**.
@@ -52,9 +43,6 @@ Only editable, non-transient, non-deprecated top-level node properties are
 eligible. Properties marked with `NoModifierOverride` are intentionally hidden.
 
 ## Apply mode
-
-The asset's `ApplyMode` controls how an effective-set change reaches the live
-camera.
 
 `ReactivateCamera` is the default. Adding or removing the asset reconstructs the
 current type-asset camera, applies the modifier values during construction, and
@@ -173,13 +161,7 @@ priority resolution, reactivation, and in-place value ownership.
 
 ## Priority and stacking
 
-Two modifier assets can both target the same camera and the same node class.
-Node Type entries elect winners per checked property, so disjoint properties can
-compose on one node class while overlapping properties still use priority.
-
-Custom Modifier Class entries stay on a whole-node lane: if a custom modifier
-wins a node-class bucket, it is not composed with Node Type entries for that
-class.
+Different assets can override different properties on the same node class. When they target the same property, priority decides the winner. A winning **Custom Modifier Class** entry owns the entire node class.
 
 ## Folder placement
 

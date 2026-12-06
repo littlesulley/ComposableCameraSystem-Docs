@@ -1,23 +1,17 @@
 # Custom Actions
 
-A custom action is a class derived from `UComposableCameraActionBase` that hooks into the camera's pre- or post-tick delegates. Actions sit outside the node chain — they don't produce or transform the pose the way nodes do. Instead, they read the current pose, run arbitrary logic, and optionally write back a modified pose. Use them for transient effects that don't belong in the permanent node composition: smooth one-shot moves, timed rotations, pitch resets, or any gameplay-triggered behavior that should expire on its own.
+Derive from `UComposableCameraActionBase` to run a temporary camera behavior before or after a camera or node tick. An action reads the pose and can write a new one. Use it for a one-shot move, timed turn, or pitch reset.
 
 ## When to write an action
 
-Write an action when the effect is:
-
-- **Temporary** — it should expire after some duration, condition, or when the camera switches.
-- **Self-contained** — it doesn't need to modify node parameters (that's a [modifier](custom-modifiers.md)) or add per-frame evaluation logic to the camera's permanent chain (that's a [node](custom-nodes.md)).
-- **Fire-and-forget** — gameplay code triggers it with `AddAction` and never touches it again; the action manages its own lifecycle.
-
-If the effect is always part of this camera's behavior, write a node. If the effect mutates an existing node's parameters conditionally, write a modifier.
+Use an action when gameplay needs to trigger an effect for a frame, a fixed duration, or until a condition changes. Use a [modifier](custom-modifiers.md) to change an existing node's settings or a [node](custom-nodes.md) to add a permanent graph step.
 
 ## The action contract
 
 Every action subclass has two overridable hooks:
 
-- **`CanExecute(DeltaTime, CurrentPose) → bool`** — a predicate called each frame when the action's `ExpirationType` includes `Condition`. Return `false` to expire the action.
-- **`OnExecute(DeltaTime, CurrentPose, OutPose)`** — the main logic. Reads the current camera pose, does its work, and writes `OutPose`. Called every frame the action is alive.
+- **`CanExecute(DeltaTime, CurrentPose) → bool`** checks a `Condition` action against the executing camera's pose. Return `false` to end the action. During a blend, a persistent action checks the running camera's pose.
+- **`OnExecute(DeltaTime, CurrentPose, OutPose)`** receives the pose at the selected tick phase and writes its result to `OutPose`.
 
 Both are `BlueprintNativeEvent`s, so they work in C++ and Blueprint.
 
@@ -47,16 +41,16 @@ Combine flags for "whichever comes first" behavior — `Duration | Condition` me
 
 ## Camera-scoped vs. persistent
 
-The `bOnlyForCurrentCamera` flag (default `true`) controls lifetime across camera switches:
+`bOnlyForCurrentCamera` controls which cameras the action can affect. Both **Add Camera Action** and the Blueprint library's `AddAction` default to `false`.
 
-- **Camera-scoped** (`true`): the action auto-expires when the running camera changes. A smooth-rotate action targeting the current camera won't linger after a transition.
-- **Persistent** (`false`): the action survives camera switches. Use this for effects that should span the entire gameplay session or context.
+- **Camera-scoped** (`true`) binds the action to the current camera. It can still run on that camera as it blends out.
+- **Persistent** (`false`) also binds the action to incoming cameras, so the effect follows a camera switch.
 
-Only one instance of a given action class can be active at a time. `AddAction` returns `nullptr` if the same class is already registered.
+Multiple instances of one class can run at once. Keep the returned instance if you need to remove that specific action.
 
 ## C++ authoring
 
-Actions are the extension type most likely to involve per-frame math, so C++ is the natural fit. The pattern:
+The action below turns toward a target at a constant speed, then stops when it reaches the angle tolerance or runs out of time.
 
 ```cpp
 // LookAtTargetAction.h
@@ -172,8 +166,6 @@ The base class is `Blueprintable`, so the same action is achievable without C++:
 4. Override **Can Execute** — compute the angle, return `AngleDeg > AngleTolerance`.
 5. Override **On Execute** — compute the desired rotation, interpolate, write `OutPose`.
 
-The logic is identical; the only difference is the authoring surface.
-
 ## Triggering from gameplay
 
 Wire `AddAction` and configure the returned instance:
@@ -190,7 +182,7 @@ On Item Picked Up (or On Enemy Spotted, etc.)
           └─> Set Duration = 1.0
 ```
 
-`AddAction` returns the created action instance, so you can configure its `UPROPERTY` fields immediately after creation. Setting `bOnlyForCurrentCamera = true` means the action auto-expires if the camera transitions away before the turn finishes.
+Set the returned action instance's properties after creation. To tune defaults in an asset, use **Add Camera Action** with an [Action asset](../user-guide/blueprint-api.md#asset-backed-actions-and-modifiers).
 
 ## Folder placement
 
@@ -223,11 +215,11 @@ Alternatively, enable `CCS.Debug.Panel 1` for an always-on overlay — the **Cam
 - **Turn feels too mechanical.** `RInterpConstantTo` produces constant-speed rotation. Switch to `FMath::RInterpTo` with a speed of `~6.0` for an exponential-decay feel (fast start, slow settle). Or use `FQuat::Slerp` with a custom alpha curve for full control.
 - **Camera fights the node chain.** The action runs `PostCameraTick`, so it writes *after* the node chain. If the node chain includes a `LookAtNode` with a hard constraint, the next frame's node chain will snap the rotation back. Either soften the `LookAtNode` constraint during the action, or set `ExecutionType = PreCameraTick` so the action runs first and the node chain corrects after.
 - **Want the turn to survive a camera switch.** Set `bOnlyForCurrentCamera = false`. Be aware that a persistent action keeps rotating even on cameras that don't expect it.
-- **Need to cancel the action early from code.** Call `ExpireAction` on the Blueprint library, or call `ExpireAction()` on the action instance directly.
+- **Need to cancel a specific action early.** Pass the returned instance to `RemoveActionInstance`. The class-based `ExpireAction` targets one matching action and requires the `Manual` flag.
 
 ## Common pitfalls
 
-- **Action doesn't run.** `AddAction` returns `nullptr` — another instance of the same class is already active. Only one action per class is allowed at a time. Expire the old one first, or use a different class for concurrent targets.
+- **Action doesn't run.** If `AddAction` returns `nullptr`, check the camera manager and action class. An action using `Duration` needs a positive duration when registered.
 - **Camera snaps back after the action finishes.** The node chain's `LookAtNode` or `ControlRotateNode` immediately reasserts its rotation on the next frame. This is expected — the action is a temporary overlay, not a permanent change.
 - **Action doesn't expire when `CanExecute` returns false.** `ExpirationType` doesn't include `Condition`. The condition check only fires if the `Condition` flag is set in the bitmask.
 - **Persistent action keeps rotating on a cutscene camera.** `bOnlyForCurrentCamera = false` means the action survives camera switches. Set it to `true` unless you explicitly need cross-camera persistence.

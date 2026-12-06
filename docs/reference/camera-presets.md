@@ -1,12 +1,12 @@
 # Camera Presets
 
-The plugin ships a small set of starter assets under:
+Find the starter assets in the plugin's Content folder.
 
 ```text
 ComposableCameraSystem/Content/CameraPresets/
 ```
 
-Enable **Show Plugin Content** in the Content Browser if the folder is hidden. Treat these presets as editable starting points: duplicate them into your project content before heavy changes, then tune the copied asset for your own character scale, input setup, and cinematic language.
+If the folder is hidden, enable **Show Plugin Content** in the Content Browser. Duplicate a preset into your project before tuning it.
 
 ## Camera Type presets
 
@@ -27,7 +27,7 @@ These assets live in `CameraPresets/Preset_Cameras` and are regular `UComposable
 | `Camera_DirectionalMove` | A simple straight camera move. | Demonstrates `DirectionalMoveNode`: move from an initial transform along a local-space direction, optionally clamped by duration. |
 | `Camera_TwoPointMove` | A one-shot move between two authored transforms. | Demonstrates `TwoPointMoveNode`: interpolate from source to target over a duration, with an optional curve. |
 
-Use Camera Type presets with normal activation paths: Blueprint `Activate Camera`, DataTable-driven activation, Sequencer `AComposableCameraLevelSequenceActor`, or direct C++ activation.
+Activate Camera Type presets from Blueprint, a DataTable, or C++. In Sequencer, assign one to an `AComposableCameraLevelSequenceActor`.
 
 ## Shot presets
 
@@ -59,12 +59,9 @@ transitions, or Sequencer shot overlap transitions.
 
 ## Choosing a preset
 
-Start with a Camera Type preset when you need a runnable camera graph. Start
-with a Shot preset when Sequencer should solve framing from targets using the
-Shot Editor and Composition Solver. Start with a Transition preset when you want
-to reuse one tuned blend across multiple camera pairs or activation calls.
-
-For gameplay cameras, duplicate a Camera Type preset and wire project-specific actor inputs, Enhanced Input actions, and collision settings. For cinematic framing, duplicate or reference a Shot preset, bind its targets in Sequencer, then tune Placement, Aim, Lens, Focus, and transition overlap in the Shot workflow.
+- **Camera Type** gives you a runnable graph. Wire your actor inputs, Enhanced Input actions, and collision settings.
+- **Shot** gives you a framing setup. Bind its targets in Sequencer, then tune Placement, Aim, Lens, Focus, and overlap in the Shot Editor.
+- **Transition** gives you a tuned blend to reuse across camera pairs or activation calls.
 
 ## Related pages
 

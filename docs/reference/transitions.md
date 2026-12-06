@@ -1,6 +1,6 @@
 # Transition Catalog
 
-Each shipped transition, what it does, and what parameters drive it. See [Concepts → Transitions](../user-guide/concepts/transitions.md) for the pose-only contract, the four-phase lifecycle, and the five-tier resolution chain; [User Guide → Transitions & Blending](../user-guide/transitions-and-blending.md) for authoring guidance.
+Compare the built-in transitions by the path, timing, and motion you want. For setup, see [Transitions & Blending](../user-guide/transitions-and-blending.md). For lifecycle and resolution order, see [Transition Concepts](../user-guide/concepts/transitions.md).
 
 Every transition inherits from `UComposableCameraTransitionBase`, which provides:
 
@@ -9,7 +9,7 @@ Every transition inherits from `UComposableCameraTransitionBase`, which provides
 
 The `OnEvaluate` contract is the same across every subclass: receive live source and target poses plus a normalized `Percentage` in `[0, 1]`, return the blended pose.
 
-Built-in transitions now lock the rotation path chosen on their first evaluation frame. Source and target poses still update live every frame, but later endpoint rotation changes are accumulated as source/target offsets and faded by the current blend weight. This prevents a moving source or target from making the blend recalculate a different shortest rotation path mid-transition. `CylindricalTransition` uses the same locked path unless `bLockToPivot` is enabled, in which case it explicitly looks at the derived pivot.
+Built-in transitions lock their rotation path on the first frame. Source and target poses keep updating live, and the blend weight fades in or out the rotation changes at each end. With `bLockToPivot` enabled, `CylindricalTransition` faces the derived pivot for the duration of the arc.
 
 ## `LinearTransition`
 
@@ -51,7 +51,7 @@ Hermite smoothstep or smootherstep — a classic S-curve blend with zero derivat
 
 ## `CylindricalTransition`
 
-Arcs the camera around a pivot derived from the intersection of the source and target look-at rays, instead of cutting a straight path between the two positions. The result reads like an orbital sweep rather than a teleport.
+Sweeps the camera around a pivot derived from the source and target look-at rays.
 
 | Field | Type | Default | Purpose |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Arcs the camera around a pivot derived from the intersection of the source and t
 
 ## `InertializedTransition`
 
-Physics-plausible 5th-order polynomial blend. The polynomial is constructed so that, at the start of the transition, position and rotation match the source with the correct velocity (recovered from `InitParams` via `(CurrentSourcePose − PreviousSourcePose) / DeltaTime`); and at the end, position and rotation reach the target with zero velocity *and* zero acceleration. This produces a blend that visually respects the source camera's momentum instead of snapping to zero velocity at `t=0`.
+Carries the source camera's momentum into the blend. A fifth-order polynomial starts from the source position and rotation at their measured velocity and brings the offset to zero with zero velocity and acceleration at the target. The blend estimates the initial velocity from `(CurrentSourcePose − PreviousSourcePose) / DeltaTime`.
 
 | Field | Type | Default | Purpose |
 |---|---|---|---|
@@ -80,7 +80,7 @@ See [Concepts → Transitions → InitParams](../user-guide/concepts/transitions
 
 ## `SplineTransition`
 
-The camera follows a computed spline from source to target. The spline shape is authored directly as tangents, control points, or an arc descriptor — there's no external rail actor involved (unlike `PathGuidedTransition`).
+The camera follows a spline from source to target. Shape the spline with tangents, control points, or an arc.
 
 | Field | Type | Default | Purpose |
 |---|---|---|---|
@@ -99,7 +99,7 @@ The camera follows a computed spline from source to target. The spline shape is 
 
 ## `PathGuidedTransition`
 
-Three-phase cinematic: enter from source onto a rail, follow the rail, exit to the target. An intermediate camera is spawned on the rail as a carrier. Uses two internal `InertializedTransition`s (for enter and exit) around a rail-follow middle phase.
+Moves from the source onto a rail, follows it, then blends to the target. An intermediate camera rides the rail, with inertialized blends handling entry and exit.
 
 | Field | Type | Default | Purpose |
 |---|---|---|---|
@@ -115,10 +115,7 @@ Three-phase cinematic: enter from source onto a rail, follow the rail, exit to t
 
 ## `CompositionPreservingTransition`
 
-Wrapper transition for subject-centric blends. It lets a nested `DrivingTransition`
-choose the rotation and timing curve, while the wrapper rebuilds camera position
-so a chosen subject keeps the composition it had at the start of the source
-camera.
+Keeps a subject framed during a blend. The nested `DrivingTransition` supplies rotation and timing, and this wrapper moves the camera to preserve the starting composition.
 
 | Field | Type | Default | Purpose |
 |---|---|---|---|
@@ -153,10 +150,7 @@ A wrapper around another transition. Each frame it casts one or more "feeler" ra
 
 ## `ViewTargetTransition`
 
-!!! note "Auto-drafted from header — please review"
-    This entry was generated by the auto-updater from the class's doc comment. Expand with usage notes, pin descriptions, and an example when you have a moment.
-
-Internal-only transition — not intended for placement in transition data assets by designers. Created programmatically by the PCM's `SetViewTarget` override when external code (engine CameraCut handler, gameplay Possess, `SetViewTargetWithBlend`, etc.) calls `SetViewTarget` with non-zero `FViewTargetTransitionParams`. Delegates blend-curve evaluation to `FViewTargetTransitionParams::GetBlendAlpha()`, making every `EViewTargetBlendFunction` the engine supports automatically available through CCS's pose-only transition system.
+The camera manager creates this internal transition when external code, such as `SetViewTargetWithBlend`, supplies nonzero blend parameters. `FViewTargetTransitionParams::GetBlendAlpha()` evaluates Unreal's selected blend function inside the CCS pose blend.
 
 **Header:** `ComposableCameraViewTargetTransition.h`
 **C++ reference:** [`UComposableCameraViewTargetTransition`](api/transitions/UComposableCameraViewTargetTransition.md)

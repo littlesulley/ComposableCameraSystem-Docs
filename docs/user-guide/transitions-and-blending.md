@@ -1,10 +1,10 @@
 # Transitions & Blending
 
-The [Concepts → Transitions](concepts/transitions.md) page covers what a transition *is* — a pose-only blender with a four-phase lifecycle, velocity-aware via InitParams, resolved through a five-tier priority chain. This page is about the authoring side: picking the right transition for a given cut, configuring duration and easing, and populating the transition table for pair-specific routing.
+Start by choosing a blend that fits the cut. Set reusable defaults on the camera assets and use the transition table for specific camera pairs. For the runtime details, see [Transitions](concepts/transitions.md).
 
 ## Picking a transition
 
-The plugin ships a set of built-in transition classes. Rough guidance:
+Choose based on what you want the player to see.
 
 | If you want… | Use | Why |
 |---|---|---|
@@ -46,7 +46,7 @@ Four authoring surfaces produce transitions:
 	![[assets/images/Pasted image 20260416230341.png]]
 4. **Caller-supplied override** — the `TransitionOverride` pin on `Activate Camera`, `TerminateCurrentCamera`, and `PopCameraContext`.
 
-At activation, the PCM walks these in priority order — caller override first, then table, then source's `ExitTransition`, then target's `EnterTransition`. The first non-null result wins. If none produces a transition, the activation is a hard cut.
+At activation, the first match in the chain below wins.
 
 ## Five-tier resolution chain in practice
 
@@ -64,7 +64,7 @@ Target EnterTransition  specific to this target camera
 Hard cut               fallback — the new camera appears instantly
 ```
 
-The design intent: **each tier is for a narrower scope than the one below it.** Authors set per-camera defaults on most assets; specific pair-routing goes in the table when two particular cameras need a different blend than either's defaults; caller overrides cover one-shot gameplay events.
+Set defaults on the assets first. Use the table when a particular pair needs its own blend, and a caller override when one activation needs special timing.
 
 ### When to set what
 
@@ -96,7 +96,7 @@ The table's editor runs a validation pass on save: null source or target emits a
 
 Sometimes you want to reference a configured transition from multiple places — a `TransitionOverride` wired to three different BP nodes, or a transition used both in a table entry and on a type asset's `EnterTransition`. Rather than duplicating the configured transition at each site, wrap it in a **Transition Data Asset**:
 ![[assets/images/Pasted image 20260416230540.png]]
-1. Content Browser → right-click → **Composable Camera System → Camera Transition.
+1. Content Browser → right-click → **Composable Camera System → Camera Transition**.
 2. Set its inner `Transition` to an instanced transition of the desired class (e.g. `InertializedTransition` with `Transition Time = 0.8`).
 3. Reference the data asset wherever a transition is expected.
 ![[assets/images/Pasted image 20260416230601.png]]
@@ -116,7 +116,7 @@ None of these patterns need special-case transition types. Any transition — li
 
 - **A transition that feels "kinked" at the start** usually means the source camera was mid-motion but the transition doesn't use `InitParams`. Switch to `InertializedTransition`, or author a custom transition that reads `PreviousSourcePose` and `CurrentSourcePose` from `FComposableCameraTransitionInitParams`.
 - **A transition that doesn't fire** — activation appears to hard-cut — means none of the five tiers resolved a transition. Check that *something* is set: the target's `EnterTransition` is the usual catch-all.
-- **The wrong transition fires** when a table entry is present — the table is walked in declaration order; an earlier entry for a superset pair may be winning. Reorder entries, or remove the more-general one.
+- **The wrong transition fires.** Check for a caller override first, then look for duplicate entries for the exact camera pair. The first matching entry wins.
 - **A transition overshoots the target** — this is the inertialized transition's 5th-order polynomial responding to a large initial velocity in a short requested duration. Either raise `TransitionDuration`, or lower `MaxAcceleration` so the auto-extend kicks in and gives the blend more time.
 
 ## Authoring your own transition

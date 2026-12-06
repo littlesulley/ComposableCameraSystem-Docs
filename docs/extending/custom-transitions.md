@@ -1,10 +1,10 @@
 # Custom Transitions
 
-A custom transition is a C++ class derived from `UComposableCameraTransitionBase` that blends two input poses into one output pose each frame. This is the smallest of the four recipes — the pose-only contract keeps the authoring surface narrow, which makes transitions both easy to write and genuinely reusable across any camera pair and any context boundary.
+Derive from `UComposableCameraTransitionBase` to blend two camera poses each frame. The same transition can work across camera pairs and context changes.
 
 ## When to write a transition
 
-Write a transition when your feature is **"how to get from pose A to pose B"** — a new easing curve, a new physics-plausible blend, a context-aware modulation of an existing blend. If your feature authors or mutates a pose per frame *without* blending between two poses, write a [node](custom-nodes.md) instead.
+Use a transition when you need a new blend curve or camera path between two poses. Use a [node](custom-nodes.md) to change the pose during normal camera evaluation.
 
 ## The four-phase lifecycle
 
@@ -60,9 +60,7 @@ FComposableCameraPose UMyEaseTransition::OnEvaluate_Implementation(
 }
 ```
 
-That's the whole transition. No hooks into the PCM, no director awareness, no context-stack plumbing. The base class drives lifecycle; you contribute the math.
-
-All C++ code can be translated into blueprint implementation.
+The base class owns timing and lifecycle. The same blend can be implemented in Blueprint.
 
 ## Working with `InitParams` — velocity and source snapshots
 
@@ -107,9 +105,7 @@ void UMyInertializedTransition::OnBeginPlay_Implementation(
 
 ## Live source, live target
 
-A frequent source of confusion: `CurrentSourcePose` and `CurrentTargetPose` passed to `OnEvaluate_Implementation` are **live** — re-evaluated every frame by their owning cameras. If you cache the source pose once in `OnBeginPlay_Implementation` and blend against that cached value, you're blending to a stale source. That's sometimes correct (spline transitions *intentionally* snapshot their control points once), but usually you should treat both inputs as live.
-
-`InitParams` is the snapshot; the `OnEvaluate` arguments are the live values. Pick accordingly.
+`OnEvaluate_Implementation` receives the current source and target poses each frame. Use those arguments to follow moving cameras. Use `InitParams` for values that must stay fixed at the start, such as a spline's initial control points.
 
 ## The pose-blend helper
 
@@ -119,7 +115,7 @@ For full control (e.g. inertialization uses the result of a polynomial as the bl
 
 ## Wrapping another transition (the `DrivingTransition` pattern)
 
-Some transitions take another transition as input and post-process its output. `DynamicDeocclusionTransition` does this — it delegates the base blend to a `DrivingTransition` and then pushes the output off occluders. You can do the same:
+A wrapper can adjust the output of a nested blend. For example, `DynamicDeocclusionTransition` uses a `DrivingTransition` for the base pose, then pushes that pose away from occluders.
 
 ```cpp
 UCLASS()
@@ -170,15 +166,13 @@ The base is declared `UCLASS(Abstract, DefaultToInstanced, EditInlineNew, ClassG
 
 ## Testing in isolation
 
-A new transition is the easiest of the extension types to unit-test because it has no external dependencies:
+Test a transition with two synthetic poses and a fixed duration.
 
 1. Construct via `NewObject`.
 2. Populate an `FComposableCameraTransitionInitParams` by hand.
 3. Call `TransitionEnabled(InitParams)` then `SetTransitionTime(1.0f)`.
 4. Construct synthetic source/target poses and drive `Evaluate(DeltaTime, Source, Target)` in a loop.
 5. Assert on the returned pose at specific `GetPercentage()` values (0, 0.25, 0.5, 0.75, 1.0).
-
-No PCM, no cameras, no level required.
 
 ## Hot-path rule
 
@@ -198,7 +192,7 @@ There is no registration step — the class is discovered via reflection once it
 
 ## Worked example: bounce-and-settle transition
 
-This section walks through a complete transition implementation — a bounce-and-settle blend where the output overshoots the target slightly around 70% progress, then settles back. We'll also unit-test it and wire it into the transition table.
+This blend passes the target around 70% of the way through, then settles back. Test it with synthetic poses and assign it to a camera pair in the transition table.
 
 ### Pick the blend shape
 
@@ -329,7 +323,7 @@ Authoring per-camera `EnterTransition` is fine for "whenever any source enters t
     - `Transition` = new `UComposableCameraBounceTransition` instance, `OvershootAmount = 0.35`, `TransitionDuration = 1.2`.
 3. **Project Settings → ComposableCameraSystem → TransitionTable** → assign `DT_TransitionTable`.
 
-The resolution chain lands on tier 2 (transition table) for that pair *before* it falls through to tier 4 (target's EnterTransition). Other sources entering `CT_StatueOrbit` continue to get the plain EnterTransition; only the follow → orbit path uses the bounce.
+The follow-to-orbit pair uses the table's bounce transition (tier 2). Other sources can still use the orbit camera's `EnterTransition` (tier 4).
 
 !!! note "No wildcards in the table — by design"
     The table does exact-match only on `(Source, Target)`. If you want "any source → this target", use the target's `EnterTransition` (tier 4). If you want "this source → any target", use the source's `ExitTransition` (tier 3). Wildcards would silently shadow those per-asset defaults.

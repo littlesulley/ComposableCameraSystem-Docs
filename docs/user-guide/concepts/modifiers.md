@@ -1,9 +1,6 @@
 # Modifiers
 
-A modifier is a runtime-added override that targets a specific camera node class
-and changes selected node parameters. Modifiers let gameplay states change how a
-non-transient camera behaves without creating a new camera type or editing the
-active type asset.
+Use a modifier to change selected parameters on an existing node class while a non-transient camera is running. The camera type asset stays intact.
 
 Examples:
 
@@ -35,13 +32,7 @@ A wrapper has two authoring modes:
 | Node Type | You only need to override properties on an existing node class. | Choose a node type, enable the properties to override, then edit their values directly. |
 | Custom Modifier Class | You need Blueprint or C++ logic. | Choose a `UComposableCameraModifierBase` subclass and implement `ApplyModifier`. |
 
-The Node Type mode is the normal path for most gameplay camera tuning. It copies
-only the checked properties from a template node. Runtime wires, exposed
-parameters, and default pin values still exist, but checked modifier properties
-win while the modifier owns that field.
-
-Use Custom Modifier Class when the override needs procedural logic or
-compatibility with an older Blueprint modifier asset.
+In Node Type mode, each checked property takes precedence over its wire, exposed parameter, or default while the modifier owns it. Custom Modifier Class also supports older Blueprint modifier assets.
 
 ## Apply Modes
 
@@ -122,31 +113,16 @@ tuning avoid full camera reactivation.
 
 ## Adding and Removing at Runtime
 
-From Blueprint, use the `Add Modifier` and `Remove Modifier` functions in
-`UComposableCameraBlueprintLibrary`. Both take a resolved
-`AComposableCameraPlayerCameraManager` and a
-`UComposableCameraNodeModifierDataAsset`.
+In Blueprint, use **Add Camera Modifier** and **Remove Modifier**. Both take a resolved `AComposableCameraPlayerCameraManager` and a `UComposableCameraNodeModifierDataAsset`.
 
 From C++, prefer the same library when you need world/player resolution. If you
 already own a PCM reference, `AddModifier` and `RemoveModifier` are available
 directly on the PCM.
 
-Mesh Camera Layers use the same system internally: a mesh profile supplies
-modifier assets, the world subsystem duplicates those assets per player camera
-manager, and the PCM replaces the old set with one camera refresh.
+A Modifier profile in [Mesh Camera Layers](../mesh-camera-layers.md) uses the same priority rules. Each active layer contributes its own modifier instances.
 
 ## In Summary
 
-- Modifier assets are the runtime unit; individual wrapper entries are not
-  registered directly.
-- Node Type mode lets designers override checked node properties without
-  authoring a Blueprint modifier class.
-- Custom Modifier Class mode keeps the older Blueprint/C++ extension path.
-- `CameraTagQuery` scopes modifier assets to camera tag containers.
-- Highest priority wins per checked property; disjoint Node Type properties on
-  the same node class can compose.
-- `ReactivateCamera` rebuilds and pose-blends the current camera.
-- `ModifyExistingInstance` keeps the live camera and value-blends supported
-  properties.
+Add or remove the asset as a unit. Choose Node Type for property tuning, then use the tag query, priority, and apply mode to control where and how those values take effect.
 
 Next: [lightweight, self-expiring per-frame behaviors via Actions](actions.md).

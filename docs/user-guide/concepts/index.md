@@ -4,7 +4,7 @@ title: Concepts
 
 # Concepts
 
-This section explains **how ComposableCameraSystem works** — enough that you can predict what will happen when you activate a camera, push a cutscene context, add a modifier, or wire up a transition. It is not a walkthrough of the editor (that's [Authoring Camera Types](../authoring-camera-types.md)) and it is not a catalog of shipped nodes (that's [Reference](../../reference/index.md)).
+Start here to understand what happens when you activate a camera, enter a cutscene, or add a modifier. For a walkthrough, see [Authoring Camera Types](../authoring-camera-types.md). To look up a node or setting, open the [Reference](../../reference/index.md).
 
 ## Read these pages in order
 
@@ -18,10 +18,6 @@ This section explains **how ComposableCameraSystem works** — enough that you c
 
 ## The two ideas to internalize
 
-If you skim nothing else, hold onto these two:
+**Cameras are built from nodes.** A third-person follow camera can use `ReceivePivotActorNode` to find the target, `CameraOffsetNode` to position the camera, and `CollisionPushNode` to clear walls. Combine nodes in a camera type asset to create a new behavior.
 
-**Composition, not inheritance.** A camera is a lightweight actor that owns an ordered list of nodes. A "third-person follow camera" is not a subclass — it's a particular composition of `ReceivePivotActorNode → PivotOffsetNode → CameraOffsetNode → ControlRotateNode → CollisionPushNode → LookAtNode → FieldOfViewNode`. New behaviors come from combining nodes, not writing new camera classes. The camera base class is deliberately marked `NotBlueprintable` to enforce this.
-
-**Two tiers, cleanly separated.** Tier 1 (the **Context Stack**) decides *which mode we're in*. Tier 2 (the **Evaluation Tree**) decides *how two cameras inside that mode blend into one pose*. Pushing a cutscene context does not kill the gameplay camera — it suspends it. Popping the cutscene resumes gameplay. Transitions live entirely at Tier 2 and never reference cameras directly, so the same transition type works whether you're switching cameras within a context or crossing a context boundary.
-
-Keep these two ideas in mind as you read the rest.
+**Contexts choose the mode, trees blend the cameras.** The **Context Stack** suspends gameplay while a cutscene context is active. When the cutscene ends, the **Evaluation Tree** blends back to gameplay using the same transition types it uses within one context.

@@ -1,14 +1,12 @@
 # ShowDebug
 
-The in-game debug overlay for the plugin. In PIE (or in a packaged build launched with a development configuration), open the console and type:
+Open the console in PIE or a Development build and run:
 
 ```
 showdebug camera
 ```
 
-The command toggles a multi-section overlay anchored to the top-left of the viewport. Each section covers a subsystem of the PCM — camera pose, the running camera, the context stack, active actions, and modifiers. This page documents what each section prints and how to read it.
-
-The overlay is implemented by `AComposableCameraPlayerCameraManager::DisplayDebug`. Calling `showdebug` with any custom category routes through Unreal's `DebugDisplay` dispatch and that override is where all the output comes from — so if you're staring at unexpected text, the canonical reference is `ComposableCameraPlayerCameraManager.cpp`.
+The overlay in the upper-left shows the final pose, running camera, context stack, active actions, and modifiers. Run the command again to hide it. The output comes from `AComposableCameraPlayerCameraManager::DisplayDebug`.
 
 !!! tip "More debug tools are available"
     `showdebug camera` is one of four debug surfaces in CCS. The newer tools offer richer real-time views and clipboard dumps without leaving PIE:
@@ -19,7 +17,11 @@ The overlay is implemented by `AComposableCameraPlayerCameraManager::DisplayDebu
     - **`CCS.Dump.Stack` / `CCS.Dump.Tree` / `CCS.Dump.Camera`** — one-shot plain-text dumps to Output Log and clipboard, ideal for bug reports.
 
     See the [Debug Panel & Dump Commands reference](debug-panel.md) and [User Guide → Debugging](../../user-guide/debugging.md) for full details.
+
 ![showdebug overlay](../assets/images/Pasted image 20260417083751.png)
+
+The highlighted area is the CCS output beneath Unreal's own debug information.
+
 ## Color schema
 
 The overlay uses four colors to separate structure from data:
@@ -68,7 +70,7 @@ Running Camera: CCS_FollowCamera
     [ 3] Field Of View
   Compute Nodes (2)
     [ 0] Compute Distance To Actor
-    [ 1] Compute Random Offset
+    [ 1] Compute Position Between Actors
   Exposed Parameters (3)
     FOV                      = 85.0
     OffsetDistance           = 350.0
@@ -101,9 +103,7 @@ Context Stack & Evaluation Tree
       └─ (reference-leaf tree)
 ```
 
-The exact format is controlled by `UComposableCameraContextStack::BuildDebugString` — the PCM just forwards the lines it produces. That's where to look if you want to understand a specific line; this section does not add interpretation.
-
-This is the section you use to diagnose **context leaks** (a UI context you thought was popped still showing up on the stack) and **stuck reference leaves** (a `pending destroy` entry that should've collapsed after a transition finished but didn't).
+`UComposableCameraContextStack::BuildDebugString` supplies these lines. Check this section when a context you popped is still on the stack, or a `pending destroy` entry stays after its transition finishes.
 
 ### Camera Actions
 
@@ -117,8 +117,8 @@ Camera Actions
 
 Each entry shows the class name and whether `bOnlyForCurrentCamera` is true:
 
-- `(camera-scoped)` — the action will expire when the current camera transitions away.
-- `(persistent)` — the action survives camera transitions and keeps running until completion or explicit cancellation.
+- `(camera-scoped)` stays bound to its original camera and can run while that camera blends out.
+- `(persistent)` also binds to incoming cameras and keeps running until completion or cancellation.
 
 `(none)` means the action list is empty.
 
@@ -130,35 +130,28 @@ Printed by `BuildModifierDebugString`. Has two sub-sections:
 
 #### All Modifiers
 
-Every modifier currently registered with the manager, grouped by camera tag → node class → individual modifier entry.
+Registered modifiers are grouped by target node class. Each row shows the asset, priority, and tag query.
 
 ```
 All Modifiers
-    [Camera Tag] Gameplay.ThirdPerson:
-            [Camera Node] ComposableCameraFieldOfViewNode:
-                    [Modifier] BP_SprintFOVBump_C from [Asset]DA_Sprint with priority 10
-                    [Modifier] BP_ZoomFOV_C from [Asset]DA_Zoom with priority 5
-            [Camera Node] ComposableCameraControlRotateNode:
-                    [Modifier] BP_AimRotateDamping_C from [Asset]DA_Aim with priority 20
+    [Camera Node] ComposableCameraFieldOfViewNode:
+        [Modifier] SprintFOV from [Asset] DA_Sprint with priority 10, query: All Cameras
+        [Modifier] ZoomFOV from [Asset] DA_Zoom with priority 5, query: All Cameras
 ```
 
-This is the **raw registration view** — all modifiers the manager knows about, not just the ones currently winning their priority contest. Useful for checking that a modifier asset was actually added via `AddModifier`.
+Check here first to confirm that `AddModifier` registered the asset.
 
 #### Effective Modifiers
 
-The resolved set — one winning modifier per node class on the currently running camera.
+Each row shows the winner for a property on the running camera. A custom modifier that owns an entire node appears as `Whole Node`.
 
 ```
 Effective Modifiers
     [Camera Node] ComposableCameraFieldOfViewNode:
-            [Modifier] BP_SprintFOVBump_C from [Asset] DA_Sprint with priority 10
-    [Camera Node] ComposableCameraControlRotateNode:
-            [Modifier] BP_AimRotateDamping_C from [Asset] DA_Aim with priority 20
+        [Property] FieldOfView -> [Modifier] SprintFOV from [Asset] DA_Sprint with priority 10
 ```
 
-Compare to **All Modifiers** above: `BP_ZoomFOV_C` is registered but loses the priority contest on `FieldOfViewNode`, so it doesn't appear here.
-
-This is the section to check when a modifier seems registered but isn't affecting the pose — if it's in **All Modifiers** but not **Effective Modifiers**, a higher-priority modifier is shadowing it.
+In this example, both assets are registered, and `DA_Sprint` wins the `FieldOfView` override. For a modifier missing from **Effective Modifiers**, check its tag query, whether the running camera has the target node, and which asset owns the property.
 
 ## Tips
 

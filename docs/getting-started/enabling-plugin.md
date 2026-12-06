@@ -1,6 +1,6 @@
 # Enabling the Plugin
 
-At this point you should have the plugin compiled into your project from [Installation](installation.md). This page turns it on and wires your project up to actually use it.
+After [installing the plugin](installation.md), enable it and configure your project's Player Camera Manager.
 
 ## 1. Enable the plugin in Project Settings
 
@@ -10,13 +10,11 @@ At this point you should have the plugin compiled into your project from [Instal
 4. Tick the **Enabled** checkbox next to the plugin.
 5. Click **Restart Now** when prompted.
 
-After the restart, verify that the plugin is live by looking at **Edit → Plugins → Installed → Other**; you should see `ComposableCameraSystem` marked as enabled, along with its three transitive dependencies (`EngineCameras`, `EnhancedInput`, `ActorSequence`) which are auto-enabled by UE.
+After restarting, check that ComposableCameraSystem is enabled under **Edit → Plugins → Installed → Other**. Unreal also enables `EngineCameras`, `EnhancedInput`, and `ActorSequence`.
 
 ## 2. Swap in the Composable Camera Player Camera Manager
 
-ComposableCameraSystem runs through a custom subclass of `APlayerCameraManager` called `AComposableCameraPlayerCameraManager`. Any PlayerController that should use the new camera system needs to be pointed at it.
-
-The recommended way is to set it **on your default PlayerController class**, so every player in your project picks it up automatically.
+Set `AComposableCameraPlayerCameraManager` on your default PlayerController class so that each player uses CCS.
 
 ### If you're using a Blueprint PlayerController
 
@@ -54,11 +52,12 @@ You'll need a custom one for this setup. The quickest path is to create a small 
 
 ### Setups for the Composable Camera Player Camera Manager
 
-The recommended way is to create a new PCM class from `AComposableCameraPlayerCameraManager` so that you can tweak some of its parameters inside. Currently the only parameter of a `AComposableCameraPlayerCameraManager` class you can tune is `bSyncToControlRotation`:
+To change `bSyncToControlRotation`, create a Blueprint subclass of `AComposableCameraPlayerCameraManager`. In Class Defaults, look for **Camera Manager → Sync to Control Rotation**.
 
 ![[assets/images/Pasted image 20260509135001.png]]
 
-The default value is `true`. If you want to turn it off, the only way is to create your own PCM class inheriting `AComposableCameraPlayerCameraManager` and toggle it in blueprint.
+It defaults to `true`. To turn it off, clear the checkbox and set the new subclass as your PlayerController's **Player Camera Manager Class**.
+
 ## 3. Verify in PIE
 
 1. Open any level in your project.
@@ -87,6 +86,4 @@ If the overlay doesn't appear:
 - a **Director** per context, and
 - an **Evaluation Tree** per director that blends cameras and nodes into the final pose each frame.
 
-You don't interact with those directly yet — activating a camera (the next page) handles the plumbing. For the full picture see [Concepts](../user-guide/concepts/index.md).
-
-Once the debug overlay is printing, you're ready to [author your first camera](your-first-camera.md).
+Camera activation sets up this pipeline for you. Once the overlay appears, [author your first camera](your-first-camera.md) or read how the parts fit together in [Concepts](../user-guide/concepts/index.md).

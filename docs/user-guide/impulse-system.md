@@ -1,6 +1,6 @@
 # Impulse System (In Progress)
 
-The **impulse system** lets level-placed volumes push the camera around. Drop a `AComposableCameraImpulseSphere` or `AComposableCameraImpulseBox` in the world, give it a force curve, and any camera whose node chain contains a `UComposableCameraImpulseResolutionNode` will be nudged by the volume's force field while it's inside the bounds.
+A level volume can push the camera while it overlaps. Place an `AComposableCameraImpulseSphere` or `AComposableCameraImpulseBox`, give it a force curve, and add `UComposableCameraImpulseResolutionNode` to the camera graph.
 
 Typical uses:
 
@@ -8,7 +8,7 @@ Typical uses:
 - **Explosive shockwaves** — a short-lived sphere spawned at the explosion origin with a strong, quickly-decaying force.
 - **Environmental hazards** — magnetic fields, gravity wells, supernatural "pushback" zones in boss arenas.
 
-The system is intentionally small: two shape actors, one resolution node, one interface. There is no scripting layer — shapes register themselves via collision overlap, and the node accumulates their forces each frame.
+The volumes register on collision overlap. The resolution node adds their forces each frame.
 
 ## Architecture
 
@@ -47,7 +47,7 @@ A radial impulse source. Force points from the sphere's origin outward toward th
 | `Radius` | `float` (default 100) | Radius of the overlapping sphere component. Editing this in the editor auto-syncs the underlying `USphereComponent`. |
 | `ForceCurve` | `FRuntimeFloatCurve` | Distance → force magnitude. Practically `F(0)` should be largest and `F(Radius)` should drop to zero. |
 
-The shape is marked `Placeable, NotBlueprintable` — drop it into levels from the **Place Actors** panel, tune it in the details panel, and don't bother subclassing it. If you need custom force logic, author a new shape class (see below).
+Add the sphere from **Place Actors** and tune it in Details. For custom force logic, implement the shape interface described below.
 
 ### `AComposableCameraImpulseBox`
 
@@ -104,14 +104,14 @@ A camera gets an impulse node through the graph editor like any other node — d
 
 ## Putting it together — a worked example
 
-**Scenario:** the player enters a fan-blown corridor. You want the camera (not the character — just the camera) to drift sideways while inside.
+A fan in a corridor pushes the camera sideways as the player walks through.
 
 1. **Place the box.** Drop `AComposableCameraImpulseBox` in the corridor. Size the `UBoxComponent` to cover the walkable volume. Set `DistanceType = XAxis` if the corridor runs along X. Set `ForceCurve` to `(0 → 500, 100 → 100)` — strongest near the axis, fading with distance.
 2. **Author the camera.** In your camera type asset, add `UComposableCameraImpulseResolutionNode` into the evaluation chain, between your pose nodes and any `CollisionPushNode`. Set `VelocityDamping = 1.0` (start neutral), pick a spring-damper `Interpolator` with a moderate stiffness.
 3. **Collision setup.** Make sure the camera actor's collision is set to overlap the impulse box's collision channel. Without an overlap event, `AddImpulseShape` is never called.
 4. **Test in PIE.** Walk the character through the corridor. The camera should drift sideways while inside and decay back to neutral on exit.
 
-If the camera snaps instead of drifts, the interpolator stiffness is too high. If nothing happens, open `showdebug camera` (see the [showdebug reference](../reference/debugging/showdebug.md)) or enable `CCS.Debug.Panel 1` (see the [Debug Panel reference](../reference/debugging/debug-panel.md)) and verify the impulse resolution node appears in the running camera's node list — if it does, the shape overlap is the problem; if it doesn't, the node isn't wired into the chain.
+If the camera snaps, try lowering the interpolator stiffness. If it stays still, look for the resolution node in [`showdebug camera`](../reference/debugging/showdebug.md) or the [Debug Panel](../reference/debugging/debug-panel.md) (`CCS.Debug.Panel 1`). If it's present, check collision overlap. Otherwise, check the execution wiring.
 
 ## Limits and sharp edges
 

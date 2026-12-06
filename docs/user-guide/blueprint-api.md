@@ -1,12 +1,12 @@
 # Blueprint API
 
-Everything you can do at runtime — activate cameras, pop contexts, switch between type assets, add and remove modifiers, attach actions — is reachable from Blueprint. Most of it goes through either the custom **Activate Camera** K2 node or through `UComposableCameraBlueprintLibrary`.
+Start a camera with **Activate Camera**. Use the other CCS Blueprint nodes to end a context, change modifiers, or start an action.
 
 ## Activate Camera (K2 node)
 
 This is the primary way gameplay code starts a camera. Right-click in any Blueprint graph and search **Activate Camera** — the node is registered under *ComposableCameraSystem*.
 ![[assets/images/Pasted image 20260416223700.png]]
-At compile time this K2 node expands into a call to `UComposableCameraBlueprintLibrary::ActivateComposableCameraFromTypeAsset`. The library entry point itself is hidden from the palette (`BlueprintInternalUseOnly`) because the K2 node provides a strictly better, typed-parameter-pin authoring experience.
+The node uses the selected asset to offer typed parameter pins and compiles to `UComposableCameraBlueprintLibrary::ActivateComposableCameraFromTypeAsset`.
 
 ### Pin layout
 
@@ -39,7 +39,7 @@ Opted-in pins can be removed at any time via right-click on the pin → **Remove
 
 For each dynamic pin, the K2 node's compiled output reads the pin's current value (connected wire or unconnected default), writes it into the `FComposableCameraParameterBlock`, and passes the block to the runtime. The runtime then walks `ExposedParameters` → `InternalVariables` → `ExposedVariables` in order and applies each value to the right slot.
 
-Anything the author didn't opt in and didn't override is absent from the block — the runtime sees "no value for `FieldOfView`" and falls back to the type asset's `DefaultValueString` (for exposed parameters) or `InitialValueString` (for exposed variables). Nothing extra is required on the K2 node or at the call site.
+For a missing value, the runtime uses the asset's `DefaultValueString` for a parameter or `InitialValueString` for a variable.
 
 ### Auto-refresh when the asset changes
 
@@ -106,6 +106,9 @@ Returns `nullptr` if the player index is out of range or the PCM isn't a `ACompo
 There is no separate **Push Camera Context** function — pushes happen implicitly through `Activate Camera` when you pass a `ContextName` that isn't currently on the stack.
 
 ### Modifiers
+
+The screenshot shows the original **Add Modifier** library node next to **Remove Modifier**. In new graphs, use [Add Camera Modifier](#asset-backed-actions-and-modifiers).
+
 ![[assets/images/Pasted image 20260416225819.png]]
 
 | Function | Signature | Purpose |
@@ -120,16 +123,17 @@ Modifiers target a node class — see [Concepts → Modifiers](concepts/modifier
 
 | Function | Signature | Purpose |
 |---|---|---|
-| `AddAction` | `(WorldContextObject, PCM, ActionClass, bOnlyForCurrentCamera = false) → UComposableCameraActionBase*` | Attaches a `UComposableCameraActionBase` subclass to the PCM. If `bOnlyForCurrentCamera` is true, the action auto-expires when the current camera blends out. |
-| `ExpireAction` | `(WorldContextObject, PCM, ActionClass)` | Removes a persistent action by class. Camera-scoped actions auto-expire — no manual removal needed. |
+| `AddAction` | `(WorldContextObject, PCM, ActionClass, bOnlyForCurrentCamera = false) → UComposableCameraActionBase*` | Creates an action from a class. Enable `bOnlyForCurrentCamera` to keep it bound to the current camera. |
+| `ExpireAction` | `(WorldContextObject, PCM, ActionClass)` | Requests manual expiration for the first matching action of that class. |
+| `RemoveActionInstance` | `(Action)` | Removes the specific instance returned by an add node. |
 
-Built-in actions include `MoveToAction`, `RotateToAction`, and `ResetPitchAction`. Only one instance of a given action class can be active at a time.
+Built-in actions include `MoveToAction`, `RotateToAction`, and `ResetPitchAction`. Each call creates a separate instance. Keep the return value for **Remove Action Instance**. If the action uses `Manual` expiration, you can also call **Expire Action** on the returned object.
 
 ### Asset-backed actions and modifiers
 
-Use **Add Camera Action** to start an authored Composable Camera Action asset. The node duplicates the asset's Action template, so execution state is per invocation. Editable Blueprint-visible properties declared by the action class become optional advanced pins: connected pins override that fresh copy, while unconnected pins retain the asset defaults. Asset-backed actions are useful when designers own the behavior and gameplay only supplies a few values.
+**Add Camera Action** copies the template in a Composable Camera Action asset on each call. Select the asset directly on the node to see optional pins for supported action properties. Connected pins override the copy and unconnected pins keep the asset defaults.
 
-Use **Add Camera Modifier** to add a Modifier asset through its dedicated Blueprint node. Modifier settings remain authored on the asset, so this node has no generated override pins. Both nodes accept a Player Camera Manager and work with literal or variable asset references; use a literal asset when you want its action pins to appear in the graph.
+**Add Camera Modifier** uses the values configured on its Modifier asset. Both nodes take a Player Camera Manager and accept a literal or variable asset reference.
 
 ### Context name dropdowns
 ![[assets/images/Pasted image 20260416225927.png]]

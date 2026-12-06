@@ -1,20 +1,10 @@
 # Tutorial: Authoring a CCS Camera in Sequencer
 
-The [Level Sequence Integration](level-sequence-camera.md) tutorial covers one direction: **playing** an existing ULevelSequence (built with standard `CineCameraActors`) as a CCS-managed cutscene, letting the plugin handle context pushing and camera cut bridging automatically.
-
-This tutorial covers the other direction: **authoring** a CCS camera *inside* Sequencer — the camera is a `AComposableCameraLevelSequenceActor` Spawnable binding, its TypeAsset's exposed parameters become keyframeable tracks, and Sequencer drives CCS-native behaviour (pivot follow, damping curves, FOV ramps, offset sweeps) frame by frame through the standard Sequencer timeline.
-
-The two paths are complementary. If your cutscene just needs standard CineCamera motion keyframed on a Sequencer transform track, use the existing tutorial. If you want the camera to run CCS nodes (collision push, screen-space constraints, spring-damped pivots, etc.) and expose their parameters to the Sequencer timeline, use this one.
+Build a CCS camera that runs its node graph as you scrub Sequencer. You'll keyframe a dolly move and a FOV change on an `AComposableCameraLevelSequenceActor`. For playback of a sequence built with standard CineCameraActors, see [Level Sequence Integration](level-sequence-camera.md).
 
 ## 0. What we're actually building
 
-A three-second cinematic shot where a CCS third-person-style camera dollies forward and changes FOV at a keyframed rate, driven entirely from the Sequencer timeline. Under the hood:
-
-1. The Level Sequence has a Spawnable binding for `AComposableCameraLevelSequenceActor`.
-2. The bound component references a `CT_SequencerDolly` TypeAsset that exposes a `DollyDistance` float parameter and an `FovOverride` float parameter.
-3. We add two float tracks (one for each parameter) under the binding and keyframe them.
-4. A CameraCut track targets the actor — Sequencer's Camera Cut machinery calls `SetViewTarget` on the PCM at the section start, and CCS creates a proxy camera that relays the component's per-tick pose into the context stack.
-5. We wrap the sequence in a **Play Cutscene Sequence** node so the resulting shot blends into and out of gameplay cleanly.
+Over three seconds, Sequencer animates `DollyDistance` (a vector) and `FovOverride` (a float). The **Camera Cut** track selects the camera, and **Play Cutscene Sequence** blends the shot into and out of gameplay.
 
 ## Prerequisites
 
@@ -22,9 +12,9 @@ A three-second cinematic shot where a CCS third-person-style camera dollies forw
 - The [Level Sequence Integration](level-sequence-camera.md) tutorial done — you need an `AComposableCameraPlayerCameraManager` wired up and a working **Play Cutscene Sequence** trigger.
 - `showdebug camera` prints the expected overlay in PIE (or `CCS.Debug.Panel 1` for the always-on panel).
 
-## 1. Author a TypeAsset with exposed parameters
+## 1. Author a TypeAsset with exposed variables { #1-author-a-typeasset-with-exposed-parameters }
 
-The Sequencer authoring path works with any TypeAsset — you expose parameters, Sequencer keyframes them, and the component applies them to the internal camera each tick. For this tutorial we'll build a minimal dolly camera.
+Sequencer can animate both exposed parameters and exposed variables. This dolly example uses variables to match the graph and track menus in the screenshots.
 
 ### 1a. Create the TypeAsset
 
@@ -40,11 +30,11 @@ ReceivePivotActorNode
 
 ![[assets/images/Pasted image 20260421082605.png]]
 
-`ReceivePivotActorNode` requires a `FollowTarget` actor variable. In the Sequencer path the component drives the camera PCM-independently — there's no PlayerController — so `FollowTarget` should be set to the cinematic subject (e.g. the character actor) either as a level actor reference or via a parameter.
+The component evaluates without a PlayerController, so bind `FollowTarget` explicitly to the cinematic subject.
 
-### 1b. Expose the parameters
+### 1b. Expose the variables { #1b-expose-the-parameters }
 
-In the **Exposed Parameters** panel:
+In **Exposed Variables**, add these inputs and wire their **Get** nodes as shown below.
 
 | Name            | Type            | Notes                                        |
 | --------------- | --------------- | -------------------------------------------- |
@@ -54,13 +44,7 @@ In the **Exposed Parameters** panel:
 
 ![[assets/images/Pasted image 20260421082945.png]]
 
-!!! note "Variables ... or parameters."
-	 Actually you can also directly expose the pins (node parameters). They are also keyframeable in Sequencer.
-
-These are what will appear as keyframeable tracks in Sequencer. `FollowTarget` can be set once in the Details panel and left un-keyframed; `DollyDistance` and `FovOverride` are the ones you'll animate.
-
-!!! tip "Which parameters are keyframeable?"
-    Any exposed parameter whose pin type maps cleanly to a Sequencer channel is keyframeable: `Float`, `Double`, `Integer`, `Boolean`, `Vector`, `Rotator`, `Transform`, and most UE structs. `Actor Reference` and `Object Reference` parameters appear in the Details panel for one-time binding but are not keyframeable by Sequencer (they show no add-key button).
+Animate `DollyDistance` and `FovOverride`. Set `FollowTarget` once as an actor reference. You can also expose input pins directly and find them under **Camera Parameters**.
 
 Compile and save `CT_SequencerDolly`.
 
@@ -82,7 +66,7 @@ Click the `LevelSequenceComponent` row in the Sequencer Outliner. In the **Detai
 
 ![[assets/images/Pasted image 20260421084008.png]]
 
-As soon as you select the TypeAsset, the component's `PostEditChangeProperty` fires `RebuildBagsFromTypeAsset`. The two parameter bags (`Parameters` and `Variables`) are now populated with typed properties matching `DollyDistance`, `FovOverride`, and `FollowTarget`.
+The component reads the asset and fills the **Variables** bag with `DollyDistance`, `FovOverride`, and `FollowTarget`.
 
 ## 4. Add a CameraCut section
 
@@ -94,7 +78,7 @@ Before adding parameter tracks, wire the CameraCut:
 
 ![[assets/images/Pasted image 20260421084140.png]]
 
-The CameraCut track is what tells the engine — and CCS — which camera is active at each frame. When playback reaches the section start, Sequencer fires `SetViewTarget` on the PCM using the bound actor. Because `AComposableCameraLevelSequenceActor` has a `UCineCameraComponent` as its root, the PCM's `SetViewTarget` recognizes it on the same fast path as a standard `ACineCameraActor`, creates a transient proxy camera, and activates it in the CCS context.
+At the start of the cut, Sequencer calls `SetViewTarget` with this binding. During gameplay, the PCM creates a proxy that relays the actor's CineCamera pose into CCS.
 
 ### Key Spawn Tracks from Camera Cuts
 
@@ -108,21 +92,21 @@ CCS.Editor.KeySpawnTracksFromCameraCuts
 
 This is now the preferred lifetime model for CCS Sequencer cameras. While the actor exists, its Level Sequence component evaluates; when the Spawn Track disables it, the component and its transient internal camera are torn down with the spawned actor.
 
-## 5. Add and keyframe parameter tracks
+## 5. Add and keyframe tracks { #5-add-and-keyframe-parameter-tracks }
 
-Now add keyframeable tracks for `DollyDistance` and `FovOverride`:
+Add the animation tracks and bind your subject.
 
 1. Right click **+ Track** on the `ComposableCameraLevelSequenceActor` → `LevelSequenceComponent`.
 
 	![[assets/images/Pasted image 20260421084311.png]]
 
 2. In the Sequencer Outliner, expand the `LevelSequenceComponent` row.
-3. Click **+ Track** (the small `+` next to the component row) → **Camera Parameters → DollyDistance**. A float track appears.
+3. Click the small **+** next to the component row, then select **Camera Variables → Dolly Distance**. Expand the vector track to see X, Y, and Z.
 
 	![[assets/images/Pasted image 20260421084401.png]]
 	
-4. Repeat for **Camera Parameters → FovOverride/FollowTarget**.
-5. Bind your character to **FollowTarget**.
+4. Under **Camera Variables**, add **Fov Override** and **Follow Target**.
+5. In the **Follow Target** row, choose your character.
 
 ![[assets/images/Pasted image 20260421084451.png]]
 
@@ -130,23 +114,21 @@ With the tracks added, keyframe them:
 
 | Time | DollyDistance | FovOverride |
 | ---- | ------------- | ----------- |
-| 0:00 | (-300, 0, 75) | 70          |
-| 0:03 | (-150, 0, 75) | 55          |
+| 0:00 | (-300, 0, 80) | 70          |
+| 0:03 | (-150, 0, 80) | 55          |
 
-A medium close-up: the camera dollies forward 150 units while the FOV tightens from 70° to 55°.
-
-To keyframe: move the playhead to `0:00`, expand the float track, right-click the value field → **Add Key**. Move to `0:05`, change the value, add another key. Set the interpolation to **Auto (cubic)** for a natural ease-in / ease-out feel.
+At `0:00`, expand the tracks and add the starting keys. Move to `0:03`, enter the end values, and add the second set of keys. Use **Auto (cubic)** interpolation to ease into and out of the move.
 
 ![[assets/images/Pasted image 20260421085443.png]]
 
 !!! tip "No keyframe button visible?"
-    If the **Add Key** button is greyed out or absent, the parameter's pin type may not map to a Sequencer channel. Check the pin type of `DollyDistance` in the TypeAsset — only `Float` / `Double` / `Vector` / `Rotator` parameters produce keyframeable tracks. If it's a custom struct, it won't appear here.
+    Check that the input uses a type Sequencer can animate, such as Float or Vector. The actor-reference row shows a binding picker.
 
 ## Camera Instance tracks and Shot templates
 
-For a sequence-bound, self-contained camera setup, use **+ Track -> New Camera Shot** to create a transient Camera Instance draft, or create one from the Shot Editor authoring panel. A Camera Instance track owns one configured instance per object binding; its section is the activation interval, while its sibling parameter tracks own keyed values. Keep one instance track per binding rather than layering several instances on the same actor.
+For a sequence-bound draft, use **+ Track → New Camera Shot** in Sequencer or the Shot Editor's authoring panel. A binding has one Camera Instance track. Its sections control activation, and sibling parameter tracks hold the keys.
 
-When your production repeats framing setups, create a **Composable Camera Shot Template Library** and add named entries that point at existing Shot Assets. Choosing a template copies the referenced Shot by value into the new draft, so subsequent edits stay local and never modify the reusable source asset.
+A **Composable Camera Shot Template Library** offers named starting points. Picking one copies its Shot into the new draft, where you can edit it independently. See [Sequencer Camera Instances](../reference/sequencer-camera-instances.md).
 
 ## 6. Play through the sequence from Blueprint
 
@@ -160,13 +142,7 @@ On Trigger Overlap Begin
         Enter Transition:    InertializedTransition (0.5s)
 ```
 
-The flow is identical to the existing tutorial:
-
-1. `Play Cutscene Sequence` pushes a `Cutscene` context onto the CCS stack.
-2. Sequencer starts playback. When the CameraCut section begins, `SetViewTarget` fires on the PCM with the `AComposableCameraLevelSequenceActor`.
-3. The PCM creates a proxy camera in the cutscene context. From this point the component's `TickComponent` runs the TypeAsset's node chain each frame, applies the current keyframed parameter values, and projects the resulting pose onto the CineCamera. The proxy relays that pose to the context stack.
-4. The parameter tracks animate `DollyDistance` and `FovOverride` each frame.
-5. The sequence ends → the cutscene context pops → inter-context transition back to gameplay.
+The component applies the keyed values and runs the node chain each frame. The PCM's proxy relays the resulting pose until the sequence ends and the gameplay camera blends back in.
 
 ![[assets/images/Cutscene.gif]]
 
@@ -179,8 +155,6 @@ During authoring you can preview directly in Sequencer without wiring Blueprint:
 3. Scrub the timeline. The viewport updates in real time — the CCS node chain runs, the TypeAsset parameters animate, and you see the final CCS pose, including any collision response or screen-space constraints baked into the TypeAsset.
 
 ![[assets/images/Cutscene_preview.gif]]
-
-This is the fastest iteration loop for tuning the keyframe values.
 
 ### Keying from the active viewport
 
@@ -207,7 +181,7 @@ Mechanically the distinction is the same as in the runtime activation path: para
 ## Common pitfalls
 
 - **Actor doesn't appear in the class picker.** Search for "Composable Camera Level Sequence Actor" — the display name. The actor is placeable and can also be used as a Sequencer Spawnable or Possessable; if it is missing, confirm the plugin's editor module is loaded and the sequence is not filtering the class picker.
-- **No parameter tracks show up under the component.** The TypeAsset isn't set yet, or the TypeAsset has no Exposed Parameters. Open the TypeAsset and verify that the parameters are listed in the Exposed Parameters panel and compiled.
+- **No tracks show up under the component.** Check that the component points to the TypeAsset, then save the asset and confirm the inputs appear in **Exposed Variables** or **Exposed Parameters**.
 - **Camera Cut Track doesn't see the actor.** Make sure the CameraCut section references the Spawnable binding (not a level-placed actor). Right-click the CameraCut section → **Set Camera** and confirm the binding name matches.
 - **Parameter keyframes have no effect at runtime.** The per-frame parameter application is done in `TickComponent` via `ApplyParameterBlock`. The component evaluates while its owning Spawnable exists. Confirm the Spawn Track keeps the actor spawned across the keyframed range, or run **Key Spawn Tracks From Camera Cuts** after changing Camera Cut timing.
 - **Camera snaps at CameraCut boundary instead of blending.** Supply an `Enter Transition` to **Play Cutscene Sequence**, or set a default Enter Transition on the `CT_SequencerDolly` TypeAsset. The CCS proxy-camera activation goes through the same transition resolution chain as any other camera activation.

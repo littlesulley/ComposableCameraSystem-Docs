@@ -1,6 +1,6 @@
 # Tutorial: Follow Camera
 
-Build a standard third-person follow camera — pivot locked to a target actor, camera offset behind and slightly above, stick-driven yaw/pitch, soft collision pushback. By the end you'll have a single `UComposableCameraTypeAsset` that runs on any character and activates from a one-line Blueprint call.
+Build a third-person camera that follows a character, orbits with the right stick, and pulls in when a wall gets in the way. Keep the rig in one `UComposableCameraTypeAsset` and activate it from Blueprint.
 
 The chain we're building:
 
@@ -15,7 +15,7 @@ ReceivePivotActorNode        reads FollowTarget, publishes PivotPosition
   → FieldOfViewNode          author FOV
 ```
 
-Each of these is a shipped node documented in the [Node Catalog](../reference/nodes.md). The tutorial steps through authoring the asset, exposing parameters, wiring input, and activating it.
+Find the settings for each node in the [Node Catalog](../reference/nodes.md).
 
 ![[assets/images/Pasted image 20260419210534.png]]
 
@@ -31,15 +31,13 @@ The canvas starts empty with a single **Output** node on the right — that's wh
 
 ## 2. Declare a `FollowTarget` variable
 
-A follow camera needs to know which actor to follow. We expose that as a **context variable** so callers can pass it in on activation.
-
-If this camera will only ever follow the locally controlled player pawn, you can skip this variable and set the actor-source fields on `ControlRotate`, `ReceivePivotActor`, `PivotOffset`, and `CollisionPush` to **Controller Controlled Pawn**. The explicit `FollowTarget` variable is still the most portable setup, so the tutorial uses it.
+Use an **exposed variable** to pass the target actor in when you activate the camera. For a pawn-only camera, you can set the actor-source fields on `ControlRotate`, `ReceivePivotActor`, `PivotOffset`, and `CollisionPush` to **Controller Controlled Pawn** instead.
 
 1. Open the **Exposed Variables** panel (right side of the editor).
 2. Click **+ Add**.
 3. Set **Name** to `FollowTarget`, **Type** to `Actor Reference`.
 
-This variable now appears as a variable node in the palette and — crucially — it will become a pin on the `Activate Camera` K2 node in Blueprint.
+You can now read `FollowTarget` in the graph and expose it as an override pin on **Activate Camera**.
 
 ![[assets/images/Pasted image 20260417092546.png]]
 
@@ -68,9 +66,7 @@ Drop these three nodes onto the canvas, left to right:
 - **PivotOffset** — set `OffsetSpace` to **Actor Space**, `Offset` to `(0, 0, 80)` for shoulder height. Wire the receive node's `PivotPosition` output into the offset node's `PivotPosition` input.
 - **PivotDamping** — add an Instanced `IIRInterpolator` in its `Interpolator` slot, `Speed = 1`, `bUseFixedStep = true`. Wire the previous node's output in.
 
-The three nodes handle *what point the camera is tracking*. They don't touch camera position or rotation yet.
-
-`ReceivePivotActor` and `PivotOffset` both have actor-source fields. Leaving them on `ExplicitActor` keeps the graph driven by `FollowTarget`; switching them to `ControllerControlledPawn` removes the need for the variable in a pawn-only gameplay camera.
+These nodes set the pivot the camera will track. Leave the actor-source fields on `ExplicitActor` to use `FollowTarget`.
 
 ![[assets/images/Pasted image 20260419210725.png]]
 
@@ -87,7 +83,7 @@ Wire the previous node's output pose into its input. The camera now sits at a fi
 
 ## 6. Collision
 
-Drop a **CollisionPush** node. This is the largest single node in the shipped set — it handles two collision modes simultaneously:
+Add **CollisionPush** to handle both kinds of collision:
 
 - **Trace collision** — a line/sphere trace from pivot to camera each frame; if something blocks it, the camera is pushed toward the pivot along the trace direction.
 - **Self collision** — a sphere around the camera; if something overlaps it, the camera is pushed to the *far side* via a reverse sphere sweep from beyond the camera back toward the pivot.
@@ -109,7 +105,7 @@ Finally, drop a **FieldOfView** node. Set `FieldOfView` = `70`. Wire its output 
 
 ## 8. Save and build
 
-`Ctrl+S`. The asset header should show a green checkmark. If it's red, hover for the error — typically an unconnected exec pin or a dangling parameter reference.
+Save with `Ctrl+S` and look for a green checkmark. If it turns red, hover over it for the error. Check for unconnected exec pins and dangling parameter references.
 
 The final graph looks like a straight pipeline: parameter → 8 nodes → Output.
 
@@ -118,13 +114,15 @@ The final graph looks like a straight pipeline: parameter → 8 nodes → Output
 Open your character Blueprint. On `BeginPlay`:
 
 1. Right-click → search **Activate Camera**. Place the node.
-2. Set **Camera Type Asset** = `CT_ThirdPersonFollow`. The node rebuilds its pins — you'll see a `Follow Target` pin appear (generated from your parameter).
+2. Set **Camera Type Asset** to `CT_ThirdPersonFollow`. Right-click the node and choose **Add Override Pin → FollowTarget**.
 3. Wire the character's `Self` into `Follow Target`, and `Player Index` = `0`.
 4. Connect the exec pin from `BeginPlay`.
 
 ![[assets/images/Pasted image 20260417103122.png]]
 
-That's the entire activation path. Compile, play, and the camera snaps to your character with stick-driven orbit and collision-aware pushback.
+The screenshot shows the **Follow Target** connection on an earlier example asset. **Transition Override** and **Activation Params** are optional for this setup.
+
+Compile and play. Test the right stick, then walk near a wall to check that the camera pulls in.
 
 ## Tuning notes
 

@@ -1,21 +1,15 @@
 # Tutorial: Cutscene Context
 
-Push a `Cutscene` context during a scripted moment, run a cinematic camera inside it, then pop back to the gameplay camera — with a clean blend in both directions, and the gameplay camera kept *live* under the cutscene the whole time so the return blend is seamless rather than a snap-back to a stale pose.
-
-This tutorial assumes you already have a gameplay camera running (the [Follow Camera](follow-camera.md) tutorial produces one). If you don't, either finish that tutorial first or use any camera you've authored — the specifics of the gameplay camera don't matter for this walkthrough.
+Blend from a gameplay camera into a three-second orbit around a statue and back. You can use the camera from [Follow Camera](follow-camera.md) or any working gameplay camera.
 
 ## 0. What we're actually building
-
-From the player's perspective: they walk up to a door trigger, the world fades into a scripted shot that orbits around a statue for three seconds, then the shot blends back to their third-person gameplay camera — which has been tracking them the entire time, so when control returns, the camera is already exactly where it should be.
-
-From the system's perspective:
 
 1. At `BeginPlay`, the PCM creates a `Gameplay` context and activates the follow camera in it.
 2. The trigger calls `Activate Camera` with `Context Name = Cutscene`. Because `Cutscene` isn't on the stack yet, activation **auto-pushes** it onto the top — there is no separate `PushCameraContext` function, pushing is implicit in activation.
 3. The PCM installs a **reference leaf node** pointing at the gameplay context's director inside the `Cutscene` director's evaluation tree. That means while the cutscene is running, the gameplay tree is still being evaluated live on each frame.
 4. A timer fires `TerminateCurrentCamera` (or `PopCameraContext("Cutscene")`), which triggers an [inter-context transition](../user-guide/concepts/context-stack.md#inter-context-transitions-why-the-old-context-keeps-evaluating) back to gameplay.
 
-You don't author steps 1, 3, or the transition plumbing — the PCM does that. You author steps 2 and 4, plus the cutscene camera itself.
+You'll author the cinematic camera and wire up the trigger and timer.
 
 ## 1. Declare the `Cutscene` context name
 
@@ -34,15 +28,15 @@ Context names must be declared up front — you cannot push a context whose name
 
 ## 2. Author the cinematic camera
 
-The cinematic shot for this tutorial is a simple rail orbit — camera rides a spline around the statue, looks at the statue the whole time. We'll reuse the shipped nodes.
+The camera follows a spline around the statue and keeps looking at it.
 
 Content Browser → right-click → **Composable Camera System → Camera Type Asset**. Name it `CT_StatueOrbit`.
 
 In the graph editor:
 
-- Declare one parameter: `FocusActor` (Actor Reference) — the statue.
-- Drop a **Spline** node. In Details, set `SplineType` = **BuiltInSpline**, and assign a `USplineComponent`-carrying actor (a `BP_OrbitRail` you've placed near the statue in the level). Or you can expose this `Rail` pin so that callers can provide a Rail actor. Set `Duration` = `3.0` so it completes the orbit in 3 seconds.
-- Drop a **LookAt** node after it. `LookAtType` = **By Actor**, wire `FocusActor` into `TargetActor`, `ConstraintType` = **Hard** (the cutscene fully owns rotation — no player input).
+- Add an exposed Actor Reference variable named `FocusActor` for the statue.
+- Add a **Spline** node and set `SplineType` to **BuiltInSpline**. Expose its `Rail` pin for the level actor that carries the spline, and set `Duration` to `3.0` seconds.
+- Add **Look At**, set its type to **By Actor**, and connect **Get FocusActor** to **Look At Actor**. Use a **Hard** constraint so the shot controls rotation.
 - Drop a **FieldOfView** node. `FieldOfView` = `45` for a tighter cinematic lens.
 - Wire the last node's output into the Output node.
 
@@ -70,20 +64,16 @@ This is a Blueprint call. Find or create a trigger actor with a `BoxComponent` f
 2. Get the statue actor reference (level-placed `BP_Statue`).
 3. Drop an **Activate Camera** node from the palette. Wire:
     - `Player Index` = `0`
-    - `Camera Type` = `CT_StatueOrbit`
+    - `Camera Type Asset` = `CT_StatueOrbit`
     - `Context Name` = `Cutscene` (dropdown — sourced from Project Settings)
     - `Transition Override` = leave empty (we'll let the type asset's `EnterTransition` drive it)
-    - `Activatio Params` = `Preserve Camera Pose = true`, `IsTransient = true`, `Life Time = 3`.
-    - `Rail` = The spline on which the camera will move on.
-    - `Focus Actor` = the statue reference. (This pin appears because of the context parameter you declared on the type asset.)
+    - `Activation Params` = enable **Preserve Camera Pose** and **Is Transient**, then set **Life Time** to `5.0`. The **Delay** in the next step ends the shot after three seconds.
+    - `Rail` = the level actor that carries the spline.
+    - `Focus Actor` = the statue. Add it through **Add Override Pin** if the pin isn't visible.
 
 ![[assets/images/Pasted image 20260417114851.png]]
 
-That's it — there is no separate "Push Camera Context" node. The PCM handles the push implicitly:
-
-- `EnsureContext("Cutscene")` adds or moves-to-top the `Cutscene` context.
-- Activates `CT_StatueOrbit` in that context.
-- Resolves the enter transition — tier 4 of the resolution chain picks up `CT_StatueOrbit.EnterTransition` (the 0.8s inertialized blend you authored), because nothing higher-priority (caller override, transition table, source's exit transition) is set.
+Activation brings `Cutscene` to the top of the stack. When the higher-priority transition slots are empty, CCS uses `CT_StatueOrbit.EnterTransition`.
 
 ## 5. Trigger the pop
 
@@ -98,13 +88,7 @@ For this tutorial, just fire the pop on a timer three seconds in. In the same tr
 
 ![[assets/images/Pasted image 20260417115019.png]]
 
-When the pop fires, the PCM:
-
-- Consults `CT_StatueOrbit.ExitTransition` (tier 3) if it's set — in this case it is (`0.6s inertialized`).
-- Installs an inter-context blend: a new transition wrapping **live reference leaves** on both sides — the outgoing `Cutscene` director on the left, the gameplay director (which has been running the whole time) on the right.
-- As the blend proceeds, *both* directors keep evaluating. The player sees the orbit camera smoothly hand off to the gameplay camera tracking the character's *current* position and facing.
-
-This is the payoff of keeping the gameplay tree live under the cutscene: when control returns, the follow camera is already where it should be. No catch-up frame, no snap.
+CCS uses `CT_StatueOrbit.ExitTransition` if no higher-priority transition wins. Both cameras keep evaluating during the blend, so the follow camera returns to the character's current position and facing.
 
 ## 6. Play
 
@@ -134,4 +118,4 @@ The in-game overlay (`showdebug camera`) or the Debug Panel's **Context Stack & 
 
 - [Custom Transitions](../extending/custom-transitions.md) — authoring a bespoke blend shape (includes a worked bounce-and-settle example) and wiring it into the transition table for a specific `(gameplay, cutscene)` pair.
 - [Transitions & Blending](../user-guide/transitions-and-blending.md) — the full authoring guide for enter/exit transitions and the transition table.
-- [Context Stack](../user-guide/concepts/context-stack.md) — the deep concept page, including th
+- [Context Stack](../user-guide/concepts/context-stack.md) — context lifetimes and how suspended cameras keep evaluating.

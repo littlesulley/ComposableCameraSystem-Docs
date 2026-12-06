@@ -1,13 +1,13 @@
 # Sequencer Camera Instances
 
-A **Camera Instance** is a sequence-bound, configurable CCS camera associated with one Sequencer object binding. Its Instance track owns setup and activation; one or more sections mark the intervals in which that same instance is active. Parameter tracks next to it carry the keyed inputs, rather than creating additional camera instances.
+A **Camera Instance** belongs to one Sequencer object binding. Configure it on the Instance track, use sections to choose when it runs, and key its inputs on sibling Parameter tracks.
 
-Create a draft from **+ Track -> New Camera Shot** in Sequencer or from the Shot Editor authoring panel. The editor creates a transient draft bound to the selected sequence context; complete the placement, aim, lens, targets, and parameter keys, then save it as a reusable Shot Asset when appropriate.
+Start a draft with **+ Track → New Camera Shot** in Sequencer or from the Shot Editor authoring panel. The draft uses the selected sequence context. Set its placement, aim, lens, and targets, then key the inputs you want to animate.
 
 ## Reusing shot templates
 
-`Composable Camera Shot Template Library` assets provide named choices that reference existing Shot Assets. Selecting a template during draft creation copies the Shot data by value. This lets a team standardize establishing shots or coverage patterns without making a new sequence edit the source asset.
+A **Composable Camera Shot Template Library** lists named Shot Assets. Choose one to copy its framing into a draft. For example, start each conversation with the same over-the-shoulder setup, then adjust the draft for that scene. Those edits stay local to the draft.
 
-Use a template when its initial framing is a starting point. Use a Shot Asset reference when the sequence should deliberately share the same asset. Target bindings and section-local overrides remain sequence-specific in either case.
+Use a Shot Asset reference when the sequence needs to keep a reference to the shared asset. Target bindings and section overrides are local to the sequence.
 
 See [CCS Camera in Sequencer](../tutorials/level-sequence-authoring.md) for the authoring flow and [Shot-Based Keyframing](../tutorials/shot-based-keyframing.md) for Shot setup and target binding.

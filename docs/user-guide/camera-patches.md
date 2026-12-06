@@ -1,8 +1,6 @@
 # Camera Patches
 
-Camera Patches are time-bounded, additively-composable overlays that layer on top of the running camera's output pose. The camera's evaluation tree runs first (producing the base pose for this frame); the PatchManager then iterates active Patches in layer order, ticking each one's node graph with the upstream pose and blending the result back in at the Patch's current envelope alpha.
-
-This page covers everything from asset creation to runtime management to Sequencer-timeline authoring.
+A Camera Patch runs its own graph on top of the running camera. The camera produces the base pose first, then each active Patch blends its result in layer order. Use one for recoil, a temporary zoom, or a keyed effect in Sequencer.
 
 ---
 
@@ -12,7 +10,7 @@ In the Content Browser, right-click → **ComposableCameraSystem → Camera Patc
 
 ![[assets/images/Pasted image 20260426203337.png]]
 
-The graph works identically to a regular camera graph: wire nodes, set parameters, expose parameters or variables as pins. The key difference is **how the root node receives its input**: in a regular camera the root synthesizes a pose from scratch; in a Patch the root receives the upstream pose from the running camera as its starting point and modifies it. Nodes that synthesize a pose from scratch (e.g. `RelativeFixedPoseNode`, `MixingCameraNode`, `ViewTargetProxyNode`) will compile but produce incorrect results as Patch nodes — you'll see a build warning on those nodes in a future validation pass.
+Wire the graph and expose parameters as you would for a regular camera. A Patch starts from the upstream pose, so use nodes that can modify it. Build validation reports incompatible nodes such as `RelativeFixedPoseNode`, `MixingCameraNode`, and `ViewTargetProxyNode`.
 
 ### Patch-specific asset settings
 
@@ -98,15 +96,13 @@ Channels combine: `Duration | Manual` expires on whichever fires first. Multiple
 
 ### Layer ordering
 
-Multiple simultaneous Patches are evaluated in **(LayerIndex ascending, push order ascending)** order. Lower layer indices run earlier — their output becomes the upstream pose for higher-layer Patches. The final output of the last Patch becomes the frame's output pose from the Director.
-
-This means Patches compose additively in a defined order, not in a random pile. A recoil Patch at layer 0 and a scope-zoom Patch at layer 1 will always apply recoil first, then zoom on top of the recoiled pose.
+Patches run from lowest to highest `LayerIndex`, with earlier additions first at the same index. Each Patch receives the previous layer's output. Put recoil at layer 0 and scope zoom at layer 1 to apply zoom after recoil.
 
 ---
 
 ## Sequencer timeline path
 
-The Sequencer path is suited for authored cinematic overlays: you know the timing ahead of time, you want to key parameters in the Sequencer UI, and you want the result to preview live in the editor viewport.
+Use the Sequencer track when you want to time an effect, key its parameters, and preview it in the editor viewport.
 
 ### Setup
 
@@ -140,7 +136,7 @@ Exposed parameters on the Patch asset can be promoted to keyable channels:
 3. The parameter is promoted to a channel — it now appears as a sub-row under the section, just like a material parameter on a Material Parameter Track.
 4. Set keyframes normally. The channel takes priority over the bag default value for that parameter on every frame.
 
-Parameters that are not promoted to a channel continue to use the bag default value from the Details panel. This lets you set most parameters once in the Details panel and key only the ones that need to animate.
+Set constant values in Details and give a channel to each parameter you want to animate.
 
 ### Editor preview vs. PIE
 

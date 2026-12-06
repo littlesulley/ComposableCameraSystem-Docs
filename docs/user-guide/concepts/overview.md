@@ -1,6 +1,6 @@
 # Architecture Overview
 
-Every frame, your player sees the output of one logical camera — a single pose (position, rotation, FOV, projection, physical-lens parameters) applied to the viewport. ComposableCameraSystem produces that pose by running a layered pipeline. This page walks the layers from outermost to innermost.
+Each frame, ComposableCameraSystem sends a single pose to the viewport. That pose includes position, rotation, field of view, projection, and physical lens settings. The context stack chooses the active mode, and that mode's evaluation tree produces the pose.
 
 ## The layered picture
 
@@ -43,7 +43,7 @@ Read it top-down:
 - **Camera Node** is a single-responsibility operator. It reads the input pose, applies its logic, and writes an output pose. Nodes also talk to each other through a typed pin system routed by a flat `RuntimeDataBlock`. See [Node Catalog](../../reference/nodes.md).
 - **Transition** is a pose-only blender. Each frame it receives two input poses (source and target) and outputs one blended pose. It never references the source/target cameras directly. See [Transitions](transitions.md).
 - **Modifier** targets a specific *node class* and overrides its parameters at runtime. Highest priority wins; changes may trigger a seamless camera reactivation. See [Modifiers](modifiers.md).
-- **Action** is a lightweight, fire-and-forget behavior that hooks into the camera's pre- or post-tick. Actions don't transform the pose through the node chain — they run alongside it, with built-in expiration (instant, duration, manual, or condition-based). Camera-scoped actions auto-expire on camera switch; persistent ones survive. See [Camera Actions](../camera-actions.md).
+- **Action** runs before or after the camera or a chosen node. It uses its own expiration rule and can stay bound to one camera or follow switches. See [Camera Actions](../camera-actions.md).
 
 ## What happens on one frame
 
@@ -70,14 +70,12 @@ flowchart TB
     Post --> Final["Convert pose → FMinimalViewInfo → viewport"]
 ```
 
-The recursive tree walk is the heart of the system. A leaf produces a pose by ticking its camera (which itself walks its ordered node list). An inner node produces a pose by blending its two children. A reference leaf produces a pose by evaluating a different Director entirely — that's how a gameplay camera keeps animating live while a cutscene is blending in on top.
-
-After the pose comes out, `CollapseFinishedTransitions` walks the tree one more time and promotes any inner node whose transition is done, so the tree stays small.
+A camera leaf ticks its ordered node list. A reference leaf evaluates another Director so its camera can keep moving through a cross-context blend. Inner nodes blend those poses. After evaluation, `CollapseFinishedTransitions` removes completed blends.
 
 ## Where each subsystem is explained
 
 - The LIFO, push/pop semantics, auto-pop for transient cameras, and inter-context resume → [Context Stack](context-stack.md).
 - Tree shape, activation rewrites, reference leaves, the collapse rule → [Evaluation Tree](evaluation-tree.md).
 - Lifecycle (`TransitionEnabled → OnBeginPlay → OnEvaluate → OnFinished`), velocity-aware inertialization, the five-tier resolution chain → [Transitions](transitions.md).
-- Priority-per-node-class, reactivation with transition, the difference from UE's built-in `UCameraModifier` → [Modifiers](modifiers.md).
+- Per-property priority, camera reactivation, and in-place value blends → [Modifiers](modifiers.md).
 - Temporary per-frame behaviors with built-in expiration, camera-scoped vs. persistent → [Actions](actions.md).

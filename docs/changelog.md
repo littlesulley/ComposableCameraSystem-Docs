@@ -4,90 +4,46 @@ Reverse-chronological log of documentation updates.
 
 ## 2026-12-06 — plugin `25baadd..09d5fc7`
 
-- Processed editor, Sequencer, mesh-camera, graph, Blueprint, validation, lifecycle, and modifier/runtime changes through `09d5fc7`.
-- Added author-facing coverage for Start-chain Math nodes, asset-backed **Add Camera Action** and **Add Camera Modifier** Blueprint nodes, and the Sequencer Camera Instance / Shot Template workflow.
-- Added manual API reference pages for `UComposableCameraActionTypeAsset`, `UComposableCameraShotTemplateLibrary`, and the Math-node family; added them to API navigation.
-- Updated the documented plugin marker. Full Doxygen/moxygen regeneration requires those executables; the repository workflow files remain available for a future formal regeneration.
+- Documented Sequencer Camera Instances, Shot Templates, Start-chain Math nodes, and the **Add Camera Action** and **Add Camera Modifier** Blueprint nodes.
+- Added API reference pages for the Action asset, Shot Template Library, and Math nodes. These pages were written by hand pending a Doxygen/moxygen rebuild.
 
 ---
 
 ## 2026-09-05 - plugin `25baadd..25baadd` local modifier runtime-state API audit
 
-**Plugin commits processed:** no new committed plugin range existed after sync; plugin HEAD still matched `.last-documented-sha` at `25baadd551ddbdb1ccd66472ae4d8c9da60a1361`. The plugin workspace still contains uncommitted in-place Modifier/runtime-state, structured Debug Panel, tests, and internal-doc changes, which were inspected and preserved.
+Added reference entries for `FComposableCameraModifierNodeState`, `FComposableCameraModifierPropertyState`, and `EComposableCameraModifierPropertyPhase`. The existing Modifier and Debug Panel guides already covered the workflow.
 
-**C++ API reference:** public runtime headers in the local workspace still differ from plugin HEAD. Formal Doxygen/moxygen regeneration remains blocked because the required executables are not installed, so generated-style pages were refreshed manually for `FComposableCameraModifierNodeState`, `FComposableCameraModifierPropertyState`, and `EComposableCameraModifierPropertyPhase`.
-
-**Prose updates:** no new hand-authored feature page or section was needed. Existing modifier and Debug Panel docs already cover `ModifyExistingInstance`, Enter/Replace/Exit value transitions, property-local Node Type composition, structured Modifier status groups, Action cards, and optional Patch cards.
-
-**New-feature documentation decision:** no new standalone page was added. The audit found narrow generated-style API omissions for implementation-state types declared in a public header rather than a new user-facing workflow.
-
-**Stale-doc fixes / follow-up:** manual follow-up remains to regenerate the full API reference with Doxygen/moxygen when available and verify the local uncommitted Modifier/debug-panel feature set in PIE after it is committed.
-
-**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
+The plugin marker stayed at `25baadd`. The API pages were updated by hand from local headers. A full Doxygen/moxygen rebuild and PIE verification were still pending.
 
 ---
 
 ## 2026-08-27 - plugin `25baadd..25baadd` local node pin API audit
 
-**Plugin commits processed:** no new committed plugin range existed after sync; plugin HEAD still matched `.last-documented-sha` at `25baadd551ddbdb1ccd66472ae4d8c9da60a1361`. The plugin workspace still contains uncommitted in-place Modifier/runtime-state, structured Debug Panel, and internal-doc changes, which were inspected and preserved.
+Added the `FComposableCameraModifierPinOverrideBinding` reference and corrected `FComposableCameraNodePinBinding::BackingProperty` to cover reflected object and struct validation as well as enums.
 
-**C++ API reference:** public runtime headers in the local workspace still differ from plugin HEAD. Formal Doxygen/moxygen regeneration was attempted through the existing docs workflow but remains blocked because the required executables are not installed, so generated-style pages were refreshed manually for `FComposableCameraModifierPinOverrideBinding` and the expanded `FComposableCameraNodePinBinding::BackingProperty` contract.
-
-**Prose updates:** no new hand-authored feature page or section was needed. Existing modifier and Debug Panel docs already cover `ModifyExistingInstance`, Enter/Replace/Exit value transitions, property-local Node Type composition, structured Modifier status groups, Action cards, and optional Patch cards.
-
-**New-feature documentation decision:** no new standalone page was added. The audit found narrow API-reference omissions around node pin/override binding helpers rather than a new user-facing workflow.
-
-**Stale-doc fixes / follow-up:** fixed stale enum-only wording for `BackingProperty` now that object and struct pin dispatch also use it for reflected validation. Manual follow-up: regenerate the full API reference with Doxygen/moxygen when available and verify the local uncommitted Modifier/debug-panel feature set in PIE after it is committed.
-
-**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
+The plugin marker stayed at `25baadd`. The API pages were updated by hand from local headers.
 
 ---
 
 ## 2026-08-18 - plugin `25baadd..25baadd` local modifier API audit
 
-**Plugin commits processed:** no new committed plugin range existed after sync; plugin HEAD still matched `.last-documented-sha` at `25baadd551ddbdb1ccd66472ae4d8c9da60a1361`. The plugin workspace still contains uncommitted in-place Modifier/runtime-state, structured Debug Panel, and internal-doc changes, which were inspected and preserved.
-
-**C++ API reference:** public runtime headers in the local workspace still differ from plugin HEAD. Formal Doxygen/moxygen regeneration could not run because the required executables are not installed, so the generated-style `UComposableCameraModifierBase` page was refreshed manually for `ApplyModifierPropertyToNode`.
-
-**Prose updates:** no new hand-authored feature page or section was needed. Existing modifier and Debug Panel docs already cover `ModifyExistingInstance`, Enter/Replace/Exit value transitions, property-local Node Type composition, structured Modifier status groups, Action cards, and optional Patch cards.
-
-**New-feature documentation decision:** no new standalone page was added. The audit found a narrow API-reference omission in the existing Modifier reference surface rather than a new user-facing workflow.
-
-**Stale-doc fixes / follow-up:** fixed the missing generated-style API entry for the per-property modifier application helper. Manual follow-up: regenerate the full API reference with Doxygen/moxygen when available and verify the local uncommitted Modifier/debug-panel feature set in PIE after it is committed.
-
-**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
+Documented the per-property helper `UComposableCameraModifierBase::ApplyModifierPropertyToNode` from the local headers. The plugin marker stayed at `25baadd`.
 
 ---
 
 ## 2026-08-14 - plugin `25baadd..25baadd` local debug/modifier audit
 
-**Plugin commits processed:** no new committed plugin range existed after sync; plugin HEAD still matched `.last-documented-sha` at `25baadd551ddbdb1ccd66472ae4d8c9da60a1361`. The plugin workspace still contains uncommitted in-place Modifier/runtime-state, structured Debug Panel, and internal-doc changes, which were inspected and preserved.
+Updated the Debug Panel guides for Action cards, grouped Modifier status, and the optional `CCS.Debug.Panel.Patches` region. The Modifier reference now covers registration order, effective modifiers, runtime state, and in-place camera updates.
 
-**C++ API reference:** public runtime headers in the local workspace still differ from plugin HEAD. Formal Doxygen/moxygen regeneration could not run because the required executables are not installed, so generated-style pages were refreshed manually for `FModifierEntry::RegistrationOrder`, `T_PropertyModifier` / `T_EffectiveModifier`, `FComposableCameraModifierData`, `FComposableCameraModifierUpdateResult`, `UComposableCameraModifierRuntimeState`, and `AComposableCameraCameraBase`.
-
-**Prose updates:** refreshed the Debug Panel workflow/reference pages for structured Camera Action cards, target-node Modifier groups with `ACTIVE` / `PARTIAL` / `UNSUPPORTED` / `SHADOWED` / `FILTERED` / `NO NODE` / `DESTROYED` states, and the optional `CCS.Debug.Panel.Patches` region for Blueprint and Sequencer patches.
-
-**New-feature documentation decision:** no new standalone page was needed. The audit found stale details within the existing Debugging and generated-style API reference pages, so the current update expands those pages instead of adding a separate Debug Panel page.
-
-**Stale-doc fixes / follow-up:** removed stale wording that the Debug Panel shows only a modifier count and that modifier diagnosis lives only in `showdebug camera`. Manual follow-up: regenerate the full API reference with Doxygen/moxygen when available and verify the structured Debug Panel in PIE after the local plugin feature is committed.
-
-**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
+The plugin marker stayed at `25baadd`. The API pages were updated by hand from local headers.
 
 ---
 
 ## 2026-08-07 - plugin `25baadd..25baadd` local modifier audit
 
-**Plugin commits processed:** no new committed plugin range existed after sync; plugin HEAD still matched `.last-documented-sha` at `25baadd551ddbdb1ccd66472ae4d8c9da60a1361`. The plugin workspace still contains uncommitted in-place Modifier/runtime-state source and internal-doc changes, which were inspected and preserved.
+Updated the Modifier guide, catalog, extension guide, and FAQ for per-property priority and Enter, Replace, and Exit value transitions. Added `OverrideReplaceValueTransition` to the Modifier asset API page.
 
-**C++ API reference:** public runtime headers in the local workspace expose `OverrideReplaceValueTransition` alongside Enter/Exit value transitions. Formal Doxygen/moxygen regeneration still could not run because the required executables are not installed, so the generated-style `UComposableCameraNodeModifierDataAsset` page was refreshed manually.
-
-**Prose updates:** refreshed the modifier concept, catalog, extension, and FAQ pages so `ModifyExistingInstance` value transitions include Enter, Replace, and Exit. Updated matching/priority wording from stale one-winner-per-node-class behavior to the current property-local Node Type composition model.
-
-**New-feature documentation decision:** no new standalone page was needed. The audit found stale details within the existing in-place Modifier feature docs, so the fixes remain on the current modifier concept/reference/extension pages.
-
-**Stale-doc fixes / follow-up:** removed contradictory no-stacking guidance for disjoint same-node Node Type properties and clarified Custom Modifier Class whole-node behavior. Manual follow-up: regenerate the full API reference with Doxygen/moxygen when available and verify the local uncommitted Modifier feature in the Unreal Editor after it is committed.
-
-**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
+The plugin marker stayed at `25baadd`. The API page was updated by hand from local headers.
 
 ---
 
@@ -103,8 +59,6 @@ Reverse-chronological log of documentation updates.
 
 **Stale-doc fixes / follow-up:** removed stale `CameraTags`/`HasAny` advice from public docs, replaced Blueprint-subclass-first modifier guidance with Node Type first authoring, clarified that modifier transitions can be camera-pose transitions or value transitions depending on `ApplyMode`, and updated ADS FOV guidance. Manual follow-up: regenerate the full API reference with Doxygen/moxygen when available and verify `ModifyExistingInstance` behavior in the Unreal Editor after the local plugin feature is committed.
 
-**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
-
 ---
 
 ## 2026-07-20 - plugin `5852a95..7243e28` plus local mesh workspace changes
@@ -118,8 +72,6 @@ Reverse-chronological log of documentation updates.
 **New-feature documentation decision:** data-driven modifier authoring belongs in the existing modifier concept/reference pages rather than a new standalone page. The runtime graph inspector is part of the existing debugging surface, so it belongs in Debugging and Debug Panel reference. Mesh Camera Layers are a new Level Editor authoring and runtime workflow, so they received a dedicated user-guide page and linked API coverage.
 
 **Stale-doc fixes / follow-up:** replaced stale `CameraTags`/`HasAny` modifier prose with `CameraTagQuery` semantics, replaced Blueprint-subclass-first modifier wording with current wrapper/Node Type guidance, and linked the new mesh workflow from Reference. Manual follow-up: regenerate the full API reference with Doxygen/moxygen when available and verify the Mesh Camera Layer tool in the Unreal Editor after the local plugin feature is committed.
-
-**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
 
 ---
 
@@ -135,8 +87,6 @@ Reverse-chronological log of documentation updates.
 
 **Stale-doc fixes / follow-up:** fixed the stale compute-node base API cross-link. Manual follow-up: run the Unreal editor automation tests from the IDE/editor when convenient; this run only validates the MkDocs documentation site.
 
-**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
-
 ---
 
 ## 2026-07-03 - plugin `470c907..5852a95`
@@ -150,8 +100,6 @@ Reverse-chronological log of documentation updates.
 **New-feature documentation decision:** this is a user-facing debug-panel behavior correction, not a new debug surface, console command, camera node, transition, modifier, Blueprint/K2 node, setting, editor tool, or asset workflow. It belongs in the existing Debugging guide/reference and API wording instead of a new page.
 
 **Stale-doc fixes / follow-up:** replaced stale wording that implied `Nodes.All` blindly enables or lists every node gizmo type. Manual follow-up: compile and run `System.Engine.ComposableCameraSystem.Debug.ViewportLegend.MatchesRuntimeClasses` plus the IDE unity compile check from Rider / Visual Studio / Unreal Editor.
-
-**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
 
 ---
 
@@ -167,8 +115,6 @@ Reverse-chronological log of documentation updates.
 
 **Stale-doc fixes / follow-up:** replaced stale `DrawNodeDebug(UWorld*, ...)` and transition debug signatures with the `FComposableCameraDebugDrawSink&` contract, updated the custom-gizmo instructions to mention sink emission, and refreshed the Level Sequence projection API return type for trace status. Manual follow-up: run the Unreal editor automation tests for Rewind trace playback, primitive round-trip coverage, compute-node graph reload, and Set Rotation behavior from the IDE/editor.
 
-**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
-
 ---
 
 ## 2026-06-13 - plugin `e97a33f..7e4c33e`
@@ -182,8 +128,6 @@ Reverse-chronological log of documentation updates.
 **New-feature documentation decision:** the Shot Editor layout polish is a designer-facing authoring workflow change, but it refines the existing Shot-Based Keyframing workflow rather than adding a new asset type, camera node, transition, modifier, Blueprint/K2 node, setting, console command, or standalone tool. It therefore belongs in the existing Sequencer Shot tutorial instead of a new public page. Internal implementation details for Quick controls, status-bar priority, mode-sensitive details visibility, and menu filtering remain in the internal `Docs/TechDoc.md` / `Docs/EditorDesignDoc.md` rather than public API reference.
 
 **Stale-doc fixes / follow-up:** replaced the stale modal-style Free-exit wording with the current status-bar action flow, noted that the persistent left Shot outliner was replaced by the Shot dropdown, and fixed typo-level stale text in the preset-shot walkthrough. Manual follow-up: run the new/updated Unreal editor automation tests from the IDE/editor for Shot Editor status bar state, viewport toolbar action state, and details visibility.
-
-**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
 
 ---
 
@@ -199,8 +143,6 @@ Reverse-chronological log of documentation updates.
 
 **Stale-doc fixes / follow-up:** refreshed transition lists so they no longer omit the new built-in transition. Manual follow-up remains to regenerate the full C++ API reference when Doxygen/moxygen are available and to run Unreal automation tests from the IDE/editor for the new transition and SimpleSpring regression tests.
 
-**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
-
 ---
 
 ## 2026-06-10 - plugin `3b8d32e..708d3f7`
@@ -214,8 +156,6 @@ Reverse-chronological log of documentation updates.
 **New-feature documentation decision:** pitch-based forward offset is an added field on an existing camera node, not a new node, asset workflow, editor panel, Blueprint/K2 node, setting, console command, transition, or modifier. It fits the existing Node Catalog and API page rather than a standalone guide.
 
 **Stale-doc fixes / follow-up:** existing tutorials that describe `CameraOffset` as a fixed offset remain accurate for the default/unkeyed case, so they were left unchanged. Manual follow-up remains to regenerate the full C++ API reference when Doxygen/moxygen are available and to verify/push once repository/network blockers are cleared.
-
-**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
 
 ---
 
@@ -231,8 +171,6 @@ Reverse-chronological log of documentation updates.
 
 **Stale-doc fixes / follow-up:** removed stale Stage 1 / Phase E/F / V1 wording from the touched API pages. Manual follow-up remains to regenerate the full C++ API reference when Doxygen/moxygen are available and to verify/push once repository/network blockers are cleared.
 
-**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
-
 ---
 
 ## 2026-06-01 - plugin `21214d7` audit
@@ -244,8 +182,6 @@ Reverse-chronological log of documentation updates.
 **Prose updates:** refreshed stale API text that still described LS Shot Section integration as a future Phase E workflow, clarified that the Shot Editor hook now serves runtime buttons and LS Shot Section context menus, and fixed a typo in the Shot-Based Keyframing tutorial.
 
 **New-feature documentation decision:** no new user-facing feature, node, transition, modifier, Blueprint/K2 node, editor tool, setting, console command, or asset workflow was found in this run. The changes are stale-doc cleanup only, so no new page was needed.
-
-**Validation / deployment:** validation and commit/push status are tracked by the automation run summary.
 
 ---
 
@@ -578,7 +514,7 @@ Reverse-chronological log of documentation updates.
 
 ---
 
-## 2026-04-21 — plugin `62ebee2..${SHORT_NEW}`
+## 2026-04-21 — plugin `62ebee2..716769c`
 
 **Plugin commits** ([compare](https://github.com/littlesulley/ComposableCameraSystem/compare/62ebee2245d253eab08cf193b39be1f8f6d1041c...716769c2e4c709e9dec4677b877eebba8a8ae92c))
 
@@ -597,7 +533,7 @@ Reverse-chronological log of documentation updates.
 
 ---
 
-## 2026-04-20 — plugin `b3d3e0a..${SHORT_NEW}`
+## 2026-04-20 — plugin `b3d3e0a..62ebee2`
 
 **Plugin commits** ([compare](https://github.com/littlesulley/ComposableCameraSystem/compare/b3d3e0a28d7fbf4e35f46d29919b1de34aff5a14...62ebee2245d253eab08cf193b39be1f8f6d1041c))
 
@@ -637,10 +573,6 @@ Reverse-chronological log of documentation updates.
 - `LevelSequence` subsystem adds a new public module folder; consider adding a dedicated User Guide page for the LS authoring path.
 
 ---
-
-Reverse-chronological log of documentation updates. Each entry corresponds to a batch of plugin changes that the auto-updater skill (`ccs-docs-updater`) processed.
-
-Entries are written automatically; feel free to edit them if you want to reword or add context.
 
 ## 2026-04-18 — plugin `92c6051..b4521a0`
 

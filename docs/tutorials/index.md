@@ -4,7 +4,7 @@ title: Tutorials
 
 # Tutorials
 
-End-to-end walkthroughs that take a realistic goal and build it from an empty project slot. Each tutorial picks one concrete outcome, names the nodes or classes involved, and shows the full wiring — graph, Blueprint calls, and any C++ when required. The intent is to connect the vocabulary from the [Concepts](../user-guide/concepts/index.md) tour and the cataloged behavior from [Reference](../reference/index.md) into something that *runs*.
+Build a follow camera, blend into a cutscene, or frame a shot in Sequencer. Each walkthrough shows the graph and Blueprint wiring for a working camera. Look up unfamiliar terms in [Concepts](../user-guide/concepts/index.md) or [Reference](../reference/index.md).
 
 ## Prerequisites
 
@@ -13,8 +13,6 @@ All six tutorials assume you've finished [Getting Started](../getting-started/in
 - The plugin is installed and compiled into a C++ project.
 - `AComposableCameraPlayerCameraManager` is your `GameMode`'s PCM class (or your `PlayerController`'s override).
 - `showdebug camera` prints the in-game overlay during PIE. `CCS.Debug.Panel 1` enables a richer always-on overlay — either works for the verification steps in the tutorials.
-
-You do not need to have read the full User Guide. Each tutorial links back to the concepts it leans on so you can drill down as needed.
 
 ## The six walkthroughs
 
@@ -72,13 +70,9 @@ Author cinematic framing as Shot data rather than direct camera transforms. Add 
 
 ---
 
-## What's *not* a tutorial
+## Related guides { #whats-not-a-tutorial }
 
-Tutorials focus on realistic end-to-end flows. A few things that might *sound* like tutorials but live elsewhere:
-
-- **Authoring custom nodes, transitions, modifiers, and actions.** Those are extension recipes — see [Extending](../extending/index.md).
-- **A walkthrough of the graph editor UI.** That's [The Graph Editor](../user-guide/graph-editor.md) in the User Guide — a UI tour rather than a build-this-thing recipe.
-- **Reference for every node's parameters.** That's the [Node Catalog](../reference/nodes.md) plus the per-class [C++ API Reference](../reference/api/index.md).
-- **A deep dive on the Context Stack's implementation.** That's [Concepts → Context Stack](../user-guide/concepts/context-stack.md).
-
-If
+- Write custom nodes, transitions, modifiers, and actions in [Extending](../extending/index.md).
+- Find editor controls in [The Graph Editor](../user-guide/graph-editor.md).
+- Look up nodes and parameters in the [Node Catalog](../reference/nodes.md) and [C++ API Reference](../reference/api/index.md).
+- Read how camera contexts work in [Context Stack](../user-guide/concepts/context-stack.md).

@@ -1,8 +1,6 @@
 # Authoring Camera Types
 
-A **camera type asset** (`UComposableCameraTypeAsset`) is the data-driven description of one camera. It owns a graph of nodes, the exposed parameters callers can set when activating it, any camera-scoped variables its nodes read and write, and the transition the system uses when entering or leaving it by default. There is no camera subclassing — the same base `AComposableCameraCameraBase` class is spawned for every type and populated from the asset at runtime.
-
-This page walks through authoring one from scratch.
+A **camera type asset** (`UComposableCameraTypeAsset`) holds the graph, exposed parameters, camera variables, and default transitions. At runtime, the plugin creates an `AComposableCameraCameraBase` and configures it from the asset.
 
 ## Creating the asset
 
@@ -50,11 +48,11 @@ Every node has two kinds of pins.
 - `ReceivePivotActorNode` has an output pin `PivotPosition` (Vector3D). Wire it into the `PivotPosition` input on `PivotOffsetNode`, and the offset node acts on the pivot the receive node just published.
 - `ControlRotateNode` has outputs like `Yaw` and `Pitch` (Float). Wire them into other nodes that need to know the current orbit rotation.
 
-Data wires can go in any direction between camera nodes as long as types match — Float to Double is allowed (the engine treats them as interchangeable under `PC_Real`), Struct pins must carry the same USTRUCT, Object pins follow inheritance rules. The schema will refuse incompatible wires and tell you why in a tooltip.
+Data pins need compatible types. For Float and Double, insert a [Math conversion node](../reference/nodes.md#float-and-double-conversion). Struct pins must use the same USTRUCT, and Object pins follow inheritance rules. When a wire is rejected, hover for the reason.
 
 ## Exposing parameters
 
-Most camera behaviour should not be hard-coded into the asset. A third-person rig that targets one specific actor is useless for anyone except that actor; a rig that exposes `FollowTarget` as a parameter works for every character.
+Expose inputs that vary by activation. For example, exposing `FollowTarget` lets several characters reuse the same third-person rig.
 
 To expose an input pin:
 
@@ -76,9 +74,7 @@ Exposed parameters are **one-shot inputs**: the caller's value is applied once a
 
 ## Camera-level variables
 
-Some camera behaviour needs to accumulate state across frames, or share a value that multiple nodes read without drawing a web of data wires. That's what variables are for.
-
-Two flavours, both authored in the Details panel under their respective arrays:
+Use variables to keep state across frames or share a value among nodes. Both kinds are available in the Details panel.
 
 - **Internal Variables** — the caller cannot touch them. Initial value comes from the `InitialValueString` you type in. Reset every frame by ticking `bResetEveryFrame`, or persist across frames by leaving it off.
 - **Exposed Variables** — the caller *may* override the initial value at activation, through the same parameter-block keyspace as exposed parameters. If the caller omits the value, `InitialValueString` is still the fallback.
@@ -140,6 +136,6 @@ The previewer keeps the controlled pawn around the preview origin, mirrors skele
 
 ## Saving and building
 
-Saves are standard `Ctrl+S`. On save, the editor runs a **Build** pass that validates the graph: checks for missing exec wires, type mismatches on data pins, orphaned exposed-parameter entries, and so on. The **Build Messages** tab at the bottom of the editor shows results. A warning here doesn't block the save, but a red error does — fix the error before relying on the asset at runtime.
+Press `Ctrl+S` to save and validate the graph. Check **Build Messages** for issues such as missing exec wires, incompatible data pins, and orphaned parameters. The asset still saves when validation reports errors, so fix them before using it at runtime.
 
 Once the asset compiles cleanly, it's ready to be referenced from a K2 `Activate Camera` node, a DataTable row, or C++ — see [Blueprint API](blueprint-api.md) for the activation side.

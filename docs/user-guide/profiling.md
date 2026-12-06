@@ -1,6 +1,6 @@
 # Profiling & Performance
 
-Camera evaluation runs every frame on the game thread, so even small inefficiencies compound quickly — especially on mobile or when blending multiple cameras simultaneously. This page covers how to measure camera cost, where to look for bottlenecks, and how to keep the system within budget.
+Camera evaluation runs on the game thread every frame. Measure it on your target hardware, both with one camera and during a blend.
 
 ## The budget
 
@@ -10,11 +10,9 @@ These numbers are a guideline, not a hard limit — your project's overall frame
 
 ## Quick checks before profiling
 
-Before reaching for heavyweight tools, try these:
-
 ### Debug overlay tools
 
-CCS ships several complementary overlays for quick state inspection — none of which require stopping PIE or opening Unreal Insights. They share the same data source, so they are interchangeable for the questions below; pick the one that fits your workflow.
+Start with a live overlay to check active nodes, transitions, and actions before you record a trace.
 
 **`showdebug camera`** (see [reference](../reference/debugging/showdebug.md)) toggles a color-coded HUD overlay anchored to the top-left of the viewport. It shows the active camera's node chain, context stack, and modifier state but does not give timing numbers.
 
@@ -62,7 +60,7 @@ A typical steady-state frame shows `Camera TickCamera` as the tallest bar. Durin
 
 ## Unreal Insights
 
-For detailed per-function timing, Unreal Insights is the tool. The plugin's evaluation path is instrumented with standard UE trace markers, so it shows up in Insights without any plugin-side setup.
+Use Unreal Insights for per-function timing. The camera evaluation scopes appear automatically in a CPU trace.
 
 ### Recording a trace
 
@@ -109,7 +107,7 @@ If the bar stays wide after a transition should have finished, a transition is s
 
 Rapid-fire camera activations during gameplay (e.g. quick weapon switching, rapid context pushes) create a chain of inner nodes in the evaluation tree. Each in-progress transition evaluates both its children. Three concurrent transitions mean six leaf evaluations per frame instead of one.
 
-The system collapses finished transitions on the next frame, so this is self-healing — but during the pile-up, the cost spikes. If your gameplay triggers very frequent activations, consider whether a hard cut (no transition) is acceptable for rapid switches, reserving smooth transitions for deliberate camera changes.
+Finished transitions collapse and the cost returns to baseline. For frequent switches, use a hard cut where it suits the effect.
 
 ### Blueprint nodes on the hot path
 
@@ -154,6 +152,6 @@ A quick list to run through before shipping:
 
 - [`showdebug camera`](../reference/debugging/showdebug.md) — the in-game overlay for live state inspection
 - [Debug Panel & Dump Commands](../reference/debugging/debug-panel.md) — richer real-time overlay and clipboard dumps
-- [User Guide → Debugging](debugging.md) — overview of all four debug surfaces and when to use each
+- [User Guide → Debugging](debugging.md) — when to use each debug tool
 - [Custom Nodes → Hot-Path Rule](../extending/custom-nodes.md#the-hot-path-rule-repeated-because-it-matters) — the allocation constraint and how to comply
 - [FAQ → Performance](../faq/index.md#performance) — common performance questions and answers

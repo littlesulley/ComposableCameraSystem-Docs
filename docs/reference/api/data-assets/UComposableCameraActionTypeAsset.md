@@ -1,15 +1,15 @@
 # UComposableCameraActionTypeAsset { #ucomposablecameraactiontypeasset }
 
-An authored, asset-backed camera Action template. Each activation duplicates `ActionTemplate`, applies only caller-supplied parameter values, and registers the resulting Action with the Player Camera Manager. The asset remains the source of defaults and lifecycle configuration.
+Stores the default settings and lifecycle of a camera Action. On activation, the Player Camera Manager registers a fresh copy of the template with the caller's overrides applied.
 
 | Type | Name | Description |
 | --- | --- | --- |
-| `UComposableCameraActionBase*` | `ActionTemplate` | Instanced Action template duplicated for each activation. |
+| `TObjectPtr<UComposableCameraActionBase>` | `ActionTemplate` | Instanced template. |
 
 ## Blueprint authoring
 
-The **Add Camera Action** K2 node exposes compatible editable Blueprint-visible properties declared below `UComposableCameraActionBase` as optional pins. Linked pins override the new copy; unlinked pins preserve the values authored in this asset. Base lifecycle fields stay asset-owned.
+**Add Camera Action** gives compatible editable, Blueprint-visible subclass properties optional pins. Connect a pin to override that value on the copy. The asset supplies unconnected values and base lifecycle fields.
 
 ## Validation
 
-Asset validation reports an invalid or missing Action template before the asset is used at runtime.
+Unreal's asset validation reports missing or invalid templates.

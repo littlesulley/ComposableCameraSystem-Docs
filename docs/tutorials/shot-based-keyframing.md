@@ -4,37 +4,21 @@ title: Shot-Based Keyframing in Sequencer
 
 # Tutorial: Shot-Based Keyframing in Sequencer
 
-Shot-Based Keyframing lets you author cinematic framing as data instead of
-keyframing a CineCamera transform directly. A Shot describes the targets,
-where the camera should be placed, where it should aim, how the lens should
-solve, and how focus should follow. Sequencer decides *when* each Shot is
-active; the CCS Composition Solver decides the camera pose every frame.
+A Shot tells the camera whom to frame, where to sit, where to aim, and how to
+set the lens and focus. Sequencer decides when the Shot is active. The
+Composition Solver updates the pose as the subjects move.
 
 ![[assets/images/Pasted image 20260613232702.png]]
 
-Use this workflow when the subject can move, spawn, or be rebound per
-sequence, but the composition should stay stable: over-the-shoulder shots,
-close-ups, two-shots, dialogue coverage, boss reveals, and shots that need
-dead-zone or soft-zone damping while the actor keeps moving.
+Use Shots for close-ups, two-shots, or over-the-shoulder framing that should
+hold as subjects move or change between sequences.
 
 ## What we're building
 
-A Level Sequence with a `AComposableCameraLevelSequenceShotActor`, one
-Composable Camera Shot Track, and two overlapping Shot Sections. The first
-Shot frames a wide two-shot. The second Shot frames a close-up. The overlap
-between the sections becomes the transition zone.
-
-Under the hood:
-
-1. The Shot Actor owns a CineCamera root and an internal one-node TypeAsset
-   whose node is `CompositionFramingNode`.
-2. Each Shot Section pushes an `FComposableCameraShot` into that node while
-   the section is active.
-3. The Composition Solver runs the Placement, Aim, Lens, and Focus passes.
-4. If two Shot Sections overlap, both Shots solve and the incoming section's
-   `EnterTransition` blends the resulting poses across the overlap window.
-5. The Level Sequence component projects the solved pose onto the actor's
-   CineCamera, so the normal Camera Cut track can view it.
+Create a wide two-shot and a close-up on one Composable Camera Shot Track.
+Both Shots solve during the overlap, and the incoming section's
+`EnterTransition` blends the poses. View the result through a standard
+Camera Cut targeting the Shot Actor.
 
 ## Prerequisites
 
@@ -50,14 +34,11 @@ Actor** as either a Spawnable or a Possessable.
 
 ![[assets/images/Pasted image 20260512143709.png]]
 
-Prefer the Shot Actor for this workflow. It is a subclass of
-`AComposableCameraLevelSequenceActor` that auto-creates the default internal
-TypeAsset containing a `CompositionFramingNode`, so you do not need to build a
-camera graph before adding Shot Sections.
+The Shot Actor creates its own camera type with a `CompositionFramingNode`.
+You can add Shot Sections as soon as the actor is in the sequence.
 
-Add or verify a Camera Cut section that targets the Shot Actor. The Shot Track
-drives framing data, but the Camera Cut track is still what makes the actor's
-CineCamera the active viewport camera.
+Set the Camera Cut section to the Shot Actor. The Shot Track supplies framing,
+and the Camera Cut selects the CineCamera that shows it.
 
 ![[assets/images/Pasted image 20260512143820.png]]
 
@@ -69,9 +50,10 @@ evaluating.
 
 ![[assets/images/Pasted image 20260512143812.png]]
 
-It should look like this if you finish:
+The binding, Camera Cut, and Spawn track should now look like this.
 
 ![[assets/images/Pasted image 20260512143845.png]]
+
 ## 2. Add a Shot Track
 
 In Sequencer, click the **+ button** on the track to create a **Composable Camera Shot Track**. The track is binding-scoped, not root-level, so it only
@@ -100,42 +82,29 @@ The Shot Editor edits the active Shot source:
 
 ![[assets/images/Pasted image 20260512144114.png]]
 
-Asset-backed sections are intentionally copy-on-pick. Choosing a Shot Asset copies the asset's Shot into the section, and later edits in Sequencer affect only that section. The shared Shot Asset remains the template used for new sections.
+Picking a Shot Asset copies its data into the section. Edits in Sequencer
+stay in that local copy.
 
-The editor viewport has three modes:
-
-| Mode | Purpose |
-| --- | --- |
-| Drag | move interactive Placement and Aim handles in screen space |
-| Free | fly the preview camera manually |
-| Lock | inspect the solved camera without accidental edits |
+The screenshot below shows the older Shot Editor with **Drag**, **Free**,
+**Lock**, and the **Quick** strip. The current editor calls the two working
+modes **Compose** and **Inspect**.
 
 ![[assets/images/Pasted image 20260613232744.png]]
 
-The top bar contains the asset commands, active Shot breadcrumb, Sequencer
-Shot dropdown, Recent dropdown, and Drag / Free / Lock mode selector. Use the
-Shot dropdown to jump between sibling Shot Sections in the same Level Sequence;
-it replaces the older persistent side outliner with a searchable grouped menu.
+In the current editor, use **Compose** (`1`) to move framing handles and
+**Inspect** (`2`) to navigate the preview camera. Use **Edit** for common
+settings and **Advanced** for the full details. The **Shots** menu switches
+between Shot Sections in the active Level Sequence.
 
-The right pane combines the full Shot Details panel with a collapsed-by-default
-Quick strip for common fields: distance, manual FOV, roll, placement screen
-position, and aim screen position. Quick writes the same Shot data as Details,
-so use it for fast numeric passes and use Details when you need the complete
-Placement, Aim, Lens, Focus, target, and transition surface. The Details panel
-hides rows ignored by the current mode instead of disabling them; hidden values
-are preserved and reappear when you switch back to a mode that uses them.
+In the floating **Tools** menu, **HUD** shows diagnostics and **Guides**
+shows the framing overlays. In **Inspect**, **Reset** returns the preview
+camera to the solved pose.
 
-The viewport's floating **Tools** control owns Reset, HUD, and Guides. Reset is
-available only in Free mode and snaps the preview camera back to the current
-solved Shot pose without changing Shot data. HUD toggles the viewport diagnostic
-readout, and Guides toggles handles, zones, and bounds wireframes.
-
-When leaving Free mode, the editor queues the requested Drag or Lock mode and
-shows **Save**, **Discard**, and **Stay** in the status bar below the top bar.
-Save reverse-solves the current view back into the Shot fields that the active
-modes read, Discard leaves the Shot unchanged, and Stay keeps the viewport in
-Free mode. If reverse-solve is unavailable, the same status bar explains which
-anchor or Shot context must be fixed first.
+After moving the camera in **Inspect**, switch to **Compose** to see
+**Save**, **Discard**, or **Stay**. Save solves the current view back into
+the relevant Shot fields. Discard returns to the authored pose, and Stay
+keeps you in Inspect. If the editor can't solve the view, the status bar
+explains what needs attention.
 
 ## 4. Author targets
 
@@ -144,10 +113,8 @@ an Actor reference plus optional bone, offset, and bounds data.
 
 ![[assets/images/Pasted image 20260512144305.png]]
 
-Targets are pure world-space identity. They do not carry screen positions.
-Placement, Aim, and Focus each reference target indices through their anchor
-settings. This keeps the same target list reusable across close-ups, wide
-shots, and focus pulls.
+Targets tell the Shot which subjects exist in world space. Placement, Aim,
+and Focus choose targets from that list through their anchor settings.
 
 For skeletal subjects, enable bone pivoting and pick a bone or socket from
 the searchable combo. For bounds-fit lens solving, use component bounds or
@@ -200,9 +167,9 @@ Most cinematic shots use `LookAtAnchor`. Pick the target to look at, then
 drag the cyan Aim handle to compose the subject on screen. Aim zones work like
 Placement zones but affect rotation rather than camera translation.
 
-Use Shot `Roll` for dutch angles or rolled compositions. The solver preserves
-authored screen positions under roll, and the Shot Editor can round-trip roll
-from Free mode.
+Use Shot `Roll` for a tilted composition. The solver keeps the authored
+screen positions, and the Shot Editor can save roll from Inspect (called
+Free in older screenshots).
 
 ![[assets/images/Pasted image 20260512144556.png]]
 
@@ -236,13 +203,9 @@ Section's right-click menu:
 
 ![[assets/images/Pasted image 20260512144652.png]]
 
-This writes a per-section override. At evaluation time, the section starts
-from the inline Shot or the asset-seeded `ShotOverrides` copy, then
-substitutes the target actor from the running Sequencer binding. The
-underlying Shot Asset is not mutated.
-
-Use binding overrides for Spawnables, reusable Shot Assets, or sequences that
-reuse the same framing preset with different actors.
+The section resolves the actor from its own binding at playback time.
+Use this for Spawnables or to share the same Shot Asset across sequences
+with different subjects.
 
 ## 9. Blend between Shots
 
@@ -308,9 +271,10 @@ Right click the second shot and select a transition for it.
 
 ![[assets/images/Pasted image 20260512145944.png]]
 
-Now, play and enjoy your work!
+Play the sequence to check the framing and the blend.
 
 ![[assets/images/shotsection 1.gif]]
+
 ## Common pitfalls
 
 - **The Shot Track menu is missing.** Select the Shot Actor binding row. The

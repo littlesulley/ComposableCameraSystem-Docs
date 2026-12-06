@@ -1,21 +1,13 @@
 # Tutorial: Level Sequence Integration
 
-Use the **Play Cutscene Sequence** node to play a ULevelSequence as a CCS-managed cutscene — the plugin handles context pushing, camera cuts, inter-context transitions, and cleanup automatically. The sequence's own CameraCut track drives which camera is active at any moment, and each LS camera is wrapped into a CCS proxy camera so it blends cleanly with gameplay cameras and participates in the composable pipeline.
-
-This tutorial assumes you have a gameplay camera running (the [Follow Camera](follow-camera.md) tutorial produces one) and a ULevelSequence authored in Sequencer with at least one CineCameraActor and a CameraCut track. If you haven't used Sequencer before, the Unreal documentation covers creating a level sequence and adding a camera cut track.
+Use **Play Cutscene Sequence** to blend from gameplay into a Level Sequence and back. Start with a [working gameplay camera](follow-camera.md). The walkthrough also shows how to set up a Level Sequence with a CineCameraActor and a Camera Cut track.
 
 ## 0. What we're actually building
-
-From the player's perspective: they step into a trigger, the camera smoothly blends from their third-person view into a pre-authored cinematic shot (a dolly move, a crane sweep, a multi-camera edited sequence — whatever the LS contains), plays to completion, then blends back to gameplay.
-
-From the system's perspective:
 
 1. Blueprint calls **Play Cutscene Sequence**, which pushes a cutscene context onto the CCS context stack.
 2. The LS player starts. Each CameraCut section in the sequence fires `SetViewTarget` on the PCM, which creates a transient proxy camera and activates it in the cutscene context — with CCS transitions converted from `FViewTargetTransitionParams`.
 3. The gameplay camera continues evaluating live underneath (reference leaf), so the return blend is seamless.
 4. When the sequence finishes, the action pops the cutscene context automatically, triggering an inter-context transition back to gameplay.
-
-You don't manually create camera type assets or wire context pushes — **Play Cutscene Sequence** handles all of that.
 
 ## 1. Author the level sequence
 
@@ -34,8 +26,6 @@ If you already have a suitable level sequence, skip to step 2. Otherwise:
 
 ## 2. Wire up the Blueprint
 
-The **Play Cutscene Sequence** K2 node is the single entry point. It takes care of context pushing, LS playback, and cleanup.
-
 ### Activation (trigger enter)
 
 In a trigger actor's `OnComponentBeginOverlap`:
@@ -53,12 +43,7 @@ On Trigger Overlap Begin
 
 ![[assets/images/Pasted image 20260419151117.png]]
 
-That's it — one node. The action:
-
-1. Pushes a `Cutscene` context onto the CCS context stack (with the gameplay camera live underneath via reference leaf).
-2. Creates a `ULevelSequencePlayer` and starts playback.
-3. When the LS's CameraCut track fires, the PCM's overridden `SetViewTarget` creates proxy cameras in the cutscene context with appropriate transitions.
-4. When the sequence finishes, pops the cutscene context and cleans up.
+Keep the **Cutscene Action** output if players can skip the sequence or dismiss a shot that holds on its last frame.
 
 ### Stopping early
 
@@ -83,7 +68,7 @@ If you want the camera to hold on the sequence's last frame after playback ends 
 
 ![[assets/images/Pasted image 20260419151212.png]]
 
-With `bPauseAtEnd = true`, the sequence player pauses on the last frame and the cutscene context stays alive, so the camera holds its final pose until you explicitly stop.
+The cutscene context stays active on the last frame until you call **Stop Cutscene Sequence**.
 
 ## 3. Context name setup
 
@@ -119,7 +104,7 @@ Context Stack (depth 2)
 
 ## 5. Enter and exit transitions
 
-The **Enter Transition** pin on the K2 node controls the inter-context blend from gameplay into the cutscene. Pass a `UComposableCameraTransitionDataAsset` — an `InertializedTransition` with `TransitionDuration = 0.6` is a good default. Inertialized preserves the gameplay camera's velocity at the blend start, avoiding a visible kink.
+The **Enter Transition** pin controls the blend from gameplay into the cutscene. Try an `InertializedTransition` asset with **Transition Time** of `0.6` seconds. It carries the gameplay camera's motion into the blend.
 
 The **Exit Transition** pin on `StopCutsceneSequence` controls the blend back to gameplay when the cutscene ends. If left empty, the system falls back to the resume camera's default enter transition via the [five-tier resolution chain](../user-guide/concepts/transitions.md#the-five-tier-resolution-chain).
 
@@ -144,4 +129,4 @@ For sequences that should loop indefinitely (e.g. an ambient camera in a menu sc
 
 - [Cutscene Context](cutscene-context.md) — manual context pushing with a hand-authored camera type asset, for cases where you want full control over the cutscene camera's node composition.
 - [Concepts → Context Stack](../user-guide/concepts/context-stack.md) — full conceptual model for context pushing and inter-context blending.
-- [Blueprint API](../user-guide/blueprint-api.md) — reference for `Activate Camera`, `TerminateCurrentCam
+- [Blueprint API](../user-guide/blueprint-api.md) — activation and context controls.

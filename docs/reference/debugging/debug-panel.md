@@ -1,20 +1,16 @@
 # Debug Panel & Dump Commands
 
-Technical reference for the CCS debug tools introduced alongside `showdebug camera`. See [User Guide → Debugging](../../user-guide/debugging.md) for a workflow-oriented introduction.
+Inspect a live camera in the editor, draw debug overlays in gameplay, or copy a snapshot of camera state. See the [debugging guide](../../user-guide/debugging.md) for when to use each tool.
 
 ---
 
 ## Runtime Previewer
 
-The Runtime Previewer is an editor-only `SEditorViewport` dock tab registered by the Camera Type Asset editor. Open it from **Window -> Runtime Previewer**. It is created lazily, so projects that never open the tab pay no Slate or preview-scene cost.
-
-The tab consumes the same runtime camera binding as the editor toolbar **Debug** picker. During PIE, the toolkit polls the bound camera's `SnapshotDebugState()`, resolves the owning player camera manager and controlled pawn, then sends a compact preview payload to the viewport. The preview payload contains final camera pose, FOV, context name, active-camera flag, subject transform, and pawn velocity.
+In the Camera Type Asset editor, open **Window → Runtime Previewer**. During PIE, choose a live camera from the toolbar's **Debug** picker. The docked preview shows the camera's pose and frustum relative to the controlled pawn.
 
 ![[assets/images/Pasted image 20260603154605.png]]
 
-The viewport owns an `FAdvancedPreviewScene` and an editor-only observer camera. It draws the controlled pawn near the preview origin, mirrors skeletal pose into a transient preview proxy when a compatible skeletal mesh exists, falls back to static/fallback mesh proxies otherwise, and draws the runtime camera marker, frustum, and movement direction in subject-relative space. Mouse input only manipulates the observer view; it never writes back to the PIE pawn or runtime camera.
-
-Empty states are explicit:
+Mouse input moves the preview's observer camera. The preview mirrors the pawn's skeletal pose when it can, otherwise it displays a static or fallback mesh. The tab reports one of four states.
 
 | Status | Meaning |
 |---|---|
@@ -67,9 +63,11 @@ Available in Debug, Development, and Test builds. Stripped entirely in Shipping 
 
 ### Regions
 
-The panel paints the core camera state top-to-bottom, then the systems currently affecting it. All data comes from `BuildDebugSnapshot` calls on the context stack, director, patch manager, and Sequencer component - the same pipeline that backs `showdebug camera` and the dump commands.
+The panel shows the final pose, running camera, and systems affecting it. It reads snapshots from the context stack, Director, patch manager, and Sequencer component.
 
 ![[assets/images/Pasted image 20260423101255.png]]
+
+This screenshot shows the original panel layout. Current builds group pose fields into two columns, use cards for Actions, and group Modifiers by target node.
 
 #### Current Pose
 
@@ -196,12 +194,7 @@ CCS.Debug.Viewport.Nodes.All 1           ← OR-enable all node gizmos
 CCS.Debug.Viewport.Transitions.All 1     ← OR-enable all transition gizmos
 ```
 
-The Debug Panel's bottom Legend uses the same shared color metadata as the 3D gizmos, but it is not just a raw palette dump. Rows must pass both checks:
-
-- the matching per-node/per-transition CVar is enabled, or the corresponding `*.All` CVar is enabled;
-- the entry is relevant to the current frame: node rows must match a node class on the current running camera, and transition rows must match an active `InnerTransition` in the active context tree.
-
-Universal **Source pose** and **Target pose** swatches appear only when at least one relevant transition row can draw. With `CCS.Debug.Viewport.Nodes.All 1`, a simple camera therefore shows only the debug-capable node types it actually contains, not every node color known to the plugin.
+The Legend shows enabled gizmos for nodes on the running camera and active transitions in the current context. Enable a specific gizmo or its matching `*.All` switch. **Source pose** and **Target pose** appear when a relevant transition can draw.
 
 Per-node gizmos (all default 0):
 
@@ -223,7 +216,7 @@ Per-transition gizmos (all default 0):
 
 ### Rendering pathway
 
-Implemented by `FComposableCameraViewportDebug`. Draws via `FTSTicker::GetCoreTicker()` delegate, not `UDebugDrawService`. The ticker fires every frame regardless of which viewport is active; `DrawDebug*` calls go to the world's `LineBatcher`, which is rendered by every viewport drawing that world. This is the reason gizmos appear in the editor viewport during F8 eject — `UDebugDrawService`'s `"Game"` hook does not fire from the editor viewport, which was the blocking issue that motivated the switch to the ticker + line batcher.
+`FComposableCameraViewportDebug` uses a core ticker and sends `DrawDebug*` calls to the world's `LineBatcher`. Every viewport showing that world can draw the gizmos, including the editor viewport after F8 eject.
 
 ### Frustum auto-hide
 
@@ -374,7 +367,7 @@ No arguments. Dumps the active director's `BuildDebugSnapshot` — running camer
 | `CCS.Dump.Camera` | Active context's `Director::GetRunningCamera()` |
 | `CCS.Dump.Camera <tag>` | First live context whose running camera's `CameraTag` matches `tag` (case-insensitive) |
 
-Source-side cameras that are the source (Left) of a mid-transition blend are not included in the scan — they live inside evaluation-tree leaves, not on `Director::RunningCamera`. This is acceptable for the diagnostic use case; active transitions are visible in `CCS.Dump.Stack` and `CCS.Dump.Tree`.
+Use `CCS.Dump.Stack` or `CCS.Dump.Tree` to inspect source cameras that are still blending out in evaluation-tree leaves.
 
 Output structure:
 
@@ -424,7 +417,7 @@ Iterates every currently-open Camera Type Asset editor via `UAssetEditorSubsyste
 | Variable node records | Per-variable-node GUID mapping + wired pins |
 | Default transitions | `DefaultEnterTransition` / `DefaultExitTransition` references |
 
-Primary use case: "graph doesn't save correctly" bug reports. The before/after dump is greppable and diffable, so users can paste it into a GitHub issue without attaching the `.uasset` binary.
+If a graph looks different after saving and reopening, compare dumps from before and after. Paste the difference into a bug report.
 
 ---
 
