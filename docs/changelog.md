@@ -2,6 +2,14 @@
 
 Reverse-chronological log of documentation updates.
 
+## 2026-12-07 — plugin `09d5fc7..c243514`
+
+- Expanded the Mesh Camera Layers guide for correct staircase projection: adjacent treads keep separate heights, thin verified coverage is retained, and unresolved surfaces remain partial rather than being bridged.
+- Clarified the Blueprint query contract for UE 5.6 Character Movement: validate the ground hit's actual `ImpactPoint`, especially at stair edges; increasing `SurfaceTolerance` does not fix XY coverage.
+- No public runtime headers changed in this committed range, so API regeneration was not required. The uncommitted plugin workspace was audited and preserved; its compiled-layout, post-process pooling, lifecycle, and dispatch changes do not add a new public authoring workflow.
+
+---
+
 ## 2026-12-06 — plugin `25baadd..09d5fc7`
 
 - Documented Sequencer Camera Instances, Shot Templates, Start-chain Math nodes, and the **Add Camera Action** and **Add Camera Modifier** Blueprint nodes.

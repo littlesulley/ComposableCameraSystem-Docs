@@ -41,6 +41,8 @@ Use **Up** and **Down** to reorder the list. The highest enabled row at a point 
 
 The brush projects onto floor collision using the layer's **Channel**. It can cross component seams, provided each sample hits within projection distance and passes the floor-normal threshold.
 
+On a staircase, the tool keeps separately verified tread faces at their own heights instead of bridging them with a sloped triangle. A very thin supported side of a stair boundary can still be retained; ambiguous, missing, or unsupported samples remain partial coverage. Repaint older staircase regions after upgrading if their former projection omitted tread-edge coverage.
+
 ## Preview
 
 Use **Show Mesh Camera Layers** to render all loaded mesh surfaces without opening the edit tool. If the edit mode is active, the command closes it first and then enables preview. Closing the edit-mode tab also exits the mode and clears the overlay.
@@ -52,6 +54,8 @@ The level stores editable geometry and stable layer IDs. Saving bakes indexed tr
 ## Blueprint Query
 
 Pass a valid blocking `GroundHit` from your movement or floor-detection code. Queries use `ImpactPoint` and `SurfaceTolerance` to distinguish floors above or below the hit.
+
+For Character Movement, make sure the hit's `ImpactPoint` is the actual underfoot contact before passing it on. In UE 5.6, a line-trace floor update can retain an earlier capsule-sweep impact point while replacing its normal and component; a walkable floor result alone can therefore be wrong at stair edges. Increasing `SurfaceTolerance` does not repair an XY coverage miss and can select a neighboring storey.
 
 - **Query Mesh Layer** reads the top matching layer. **Query Mesh Layers** reads all matches. Both leave camera effects alone.
 - **Update Mesh Layers** reconciles effects for the supplied local Player Controller. An invalid hit or one outside painted coverage releases the previous effects.
