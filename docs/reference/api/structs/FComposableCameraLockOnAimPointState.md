@@ -1,21 +1,26 @@
+
 # FComposableCameraLockOnAimPointState { #fcomposablecameralockonaimpointstate }
 
 ```cpp
 #include <ComposableCameraLockOnAimPoint.h>
 ```
 
-Runtime state for `ComposableCameraSystem::ComputeLockOnAimPoint`.
+```cpp
+struct FComposableCameraLockOnAimPointState
+```
+
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraLockOnAimPoint.h:7
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `bool` | [`bInModify`](#binmodify) | True while the follow/aim pair is inside the correction radius. |
-| `bool` | [`bHasCurrentAddition`](#bhascurrentaddition) | True while a correction offset is active or blending out. |
-| `FVector` | [`CurrentAddition`](#currentaddition) | Current correction offset added to the raw aim point. |
-| `bool` | [`bIsBlendingOut`](#bisblendingout) | True while the previous correction offset is fading back to zero. |
-| `float` | [`BlendOutElapsedTime`](#blendoutelapsedtime) | Elapsed blend-out time in seconds. |
-| `FVector` | [`BlendOutStartAddition`](#blendoutstartaddition) | Correction offset captured when blend-out began. |
+| `bool` | [`bInModify`](#binmodify)  |  |
+| `bool` | [`bHasCurrentAddition`](#bhascurrentaddition)  |  |
+| `FVector` | [`CurrentAddition`](#currentaddition)  |  |
+| `bool` | [`bIsBlendingOut`](#bisblendingout)  |  |
+| `float` | [`BlendOutElapsedTime`](#blendoutelapsedtime)  |  |
+| `FVector` | [`BlendOutStartAddition`](#blendoutstartaddition)  |  |
 
 ---
 
@@ -25,7 +30,7 @@ Runtime state for `ComposableCameraSystem::ComputeLockOnAimPoint`.
 bool bInModify = false
 ```
 
-True while the follow/aim pair is inside the correction radius.
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraLockOnAimPoint.h:9
 
 ---
 
@@ -35,7 +40,7 @@ True while the follow/aim pair is inside the correction radius.
 bool bHasCurrentAddition = false
 ```
 
-True while a correction offset is active or blending out.
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraLockOnAimPoint.h:10
 
 ---
 
@@ -45,7 +50,7 @@ True while a correction offset is active or blending out.
 FVector CurrentAddition = FVector::ZeroVector
 ```
 
-Current correction offset added to the raw aim point.
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraLockOnAimPoint.h:11
 
 ---
 
@@ -55,7 +60,7 @@ Current correction offset added to the raw aim point.
 bool bIsBlendingOut = false
 ```
 
-True while the previous correction offset is fading back to zero.
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraLockOnAimPoint.h:12
 
 ---
 
@@ -65,7 +70,7 @@ True while the previous correction offset is fading back to zero.
 float BlendOutElapsedTime = 0.f
 ```
 
-Elapsed blend-out time in seconds.
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraLockOnAimPoint.h:13
 
 ---
 
@@ -75,4 +80,4 @@ Elapsed blend-out time in seconds.
 FVector BlendOutStartAddition = FVector::ZeroVector
 ```
 
-Correction offset captured when blend-out began.
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraLockOnAimPoint.h:14

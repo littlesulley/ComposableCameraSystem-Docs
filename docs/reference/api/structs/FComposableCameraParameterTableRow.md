@@ -5,6 +5,12 @@
 #include <ComposableCameraParameterTableRow.h>
 ```
 
+```cpp
+struct FComposableCameraParameterTableRow
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:83
+
 > **Inherits:** `FTableRowBase`
 
 DataTable row describing a camera-type activation. One row = one callable "camera preset": the camera type to activate, the context to activate into, an optional transition override, pose preservation, and the serialized values for each exposed parameter on that type.
@@ -15,11 +21,11 @@ Parameter values are stored as strings inside [FComposableCameraExposedParameter
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TSoftObjectPtr< UComposableCameraTypeAsset >` | [`CameraType`](#cameratype)  | The camera type this row activates. Soft-referenced so DataTable assets don't force-load every camera type in the project at boot. |
+| TSoftObjectPtr< [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) > | [`CameraType`](#cameratype)  | The camera type this row activates. Soft-referenced so DataTable assets don't force-load every camera type in the project at boot. |
 | `FName` | [`ContextName`](#contextname-3)  | Context to activate into. If NAME_None, the active context is used. |
-| `TSoftObjectPtr< UComposableCameraTransitionDataAsset >` | [`TransitionOverride`](#transitionoverride)  | Optional transition override. If null, the type asset's default transition is used. |
-| `FComposableCameraActivateParams` | [`ActivationParams`](#activationparams)  | Activation parameters forwarded to the context stack when this row is used. Contains pose preservation, initial transform, transient settings, etc. — identical to the struct exposed on the K2 node. |
-| `FComposableCameraExposedParameterValues` | [`Parameters`](#parameters)  | Per-parameter values for this row's CameraType. The wrapper struct exists so the editor can hang an IPropertyTypeCustomization off it — customizations do not fire at the root of FStructureDetailsView, only on child struct properties. |
+| TSoftObjectPtr< [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) > | [`TransitionOverride`](#transitionoverride)  | Optional transition override. If null, the type asset's default transition is used. |
+| [`FComposableCameraActivateParams`](FComposableCameraActivateParams.md#fcomposablecameraactivateparams) | [`ActivationParams`](#activationparams-1)  | Activation parameters forwarded to the context stack when this row is used. Contains pose preservation, initial transform, transient settings, etc.. Identical to the struct exposed on the K2 node. |
+| [`FComposableCameraExposedParameterValues`](FComposableCameraExposedParameterValues.md#fcomposablecameraexposedparametervalues) | [`Parameters`](#parameters-2)  | Per-parameter values for this row's CameraType. The wrapper struct exists so the editor can hang an IPropertyTypeCustomization off it - customizations do not fire at the root of FStructureDetailsView, only on child struct properties. |
 
 ---
 
@@ -28,6 +34,10 @@ Parameter values are stored as strings inside [FComposableCameraExposedParameter
 ```cpp
 TSoftObjectPtr< UComposableCameraTypeAsset > CameraType
 ```
+
+Type: TSoftObjectPtr< [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) >
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:90
 
 The camera type this row activates. Soft-referenced so DataTable assets don't force-load every camera type in the project at boot.
 
@@ -39,6 +49,8 @@ The camera type this row activates. Soft-referenced so DataTable assets don't fo
 FName ContextName
 ```
 
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:95
+
 Context to activate into. If NAME_None, the active context is used.
 
 ---
@@ -49,24 +61,66 @@ Context to activate into. If NAME_None, the active context is used.
 TSoftObjectPtr< UComposableCameraTransitionDataAsset > TransitionOverride
 ```
 
+Type: TSoftObjectPtr< [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) >
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:100
+
 Optional transition override. If null, the type asset's default transition is used.
 
 ---
 
-#### ActivationParams { #activationparams }
+#### ActivationParams { #activationparams-1 }
 
 ```cpp
 FComposableCameraActivateParams ActivationParams
 ```
 
-Activation parameters forwarded to the context stack when this row is used. Contains pose preservation, initial transform, transient settings, etc. — identical to the struct exposed on the K2 node.
+Type: [`FComposableCameraActivateParams`](FComposableCameraActivateParams.md#fcomposablecameraactivateparams)
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:106
+
+Activation parameters forwarded to the context stack when this row is used. Contains pose preservation, initial transform, transient settings, etc.. Identical to the struct exposed on the K2 node.
 
 ---
 
-#### Parameters { #parameters }
+#### Parameters { #parameters-2 }
 
 ```cpp
 FComposableCameraExposedParameterValues Parameters
 ```
 
-Per-parameter values for this row's CameraType. The wrapper struct exists so the editor can hang an IPropertyTypeCustomization off it — customizations do not fire at the root of FStructureDetailsView, only on child struct properties.
+Type: [`FComposableCameraExposedParameterValues`](FComposableCameraExposedParameterValues.md#fcomposablecameraexposedparametervalues)
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:114
+
+Per-parameter values for this row's CameraType. The wrapper struct exists so the editor can hang an IPropertyTypeCustomization off it - customizations do not fire at the root of FStructureDetailsView, only on child struct properties.
+
+### Public Methods
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `void` | [`BuildParameterBlock`](#buildparameterblock-2) `const` | Build the typed runtime parameter block represented by this row. |
+
+---
+
+#### BuildParameterBlock { #buildparameterblock-2 }
+
+`const`
+
+```cpp
+void BuildParameterBlock(const UComposableCameraTypeAsset & TypeAsset, FComposableCameraParameterBlock & OutParameters, const FString & SourceDescription) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:128
+
+Build the typed runtime parameter block represented by this row.
+
+Shared by DataTable activation and any asset that embeds this row schema (for example an Mesh Profile). Row overrides are parsed first; missing values fall back to CameraType defaults. Parse failures also attempt the corresponding type-asset default before leaving the slot unset.
+
+##### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `TypeAsset` | const [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) & | Resolved CameraType used for parameter type information. |
+| `OutParameters` | [`FComposableCameraParameterBlock`](FComposableCameraParameterBlock.md#fcomposablecameraparameterblock) & | Fresh output block. Existing contents are cleared. |
+| `SourceDescription` | `const FString &` | Human-readable source used by diagnostic logs. |

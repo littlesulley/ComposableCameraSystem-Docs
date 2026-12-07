@@ -5,6 +5,12 @@
 #include <ComposableCameraProjectSettings.h>
 ```
 
+```cpp
+class UComposableCameraProjectSettings
+```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraProjectSettings.h:14
+
 > **Inherits:** `UDeveloperSettings`
 
 Developer settings for composable camera system.
@@ -13,8 +19,8 @@ Developer settings for composable camera system.
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TSoftObjectPtr< UComposableCameraTransitionTableDataAsset >` | [`TransitionTable`](#transitiontable)  | Optional project-wide transition routing table. Consulted when switching between camera types to resolve the transition before falling back to per-camera-type defaults. **See also**: [UComposableCameraTransitionTableDataAsset](UComposableCameraTransitionTableDataAsset.md#ucomposablecameratransitiontabledataasset) for the resolution chain. |
-| `TArray< FName >` | [`ContextNames`](#contextnames)  | Named camera contexts that can be used with ActivateCamera. Each entry is just a name (e.g., "Gameplay", "UI", "LevelSequence"). The first entry is treated as the base context — it is always present and cannot be popped. The context stack is strict LIFO: contexts push on top and pop from top. |
+| TSoftObjectPtr< [`UComposableCameraTransitionTableDataAsset`](UComposableCameraTransitionTableDataAsset.md#ucomposablecameratransitiontabledataasset) > | [`TransitionTable`](#transitiontable)  | Optional project-wide transition routing table. Consulted when switching between camera types to resolve the transition before falling back to per-camera-type defaults. **See also**: [UComposableCameraTransitionTableDataAsset](UComposableCameraTransitionTableDataAsset.md#ucomposablecameratransitiontabledataasset) for the resolution chain. |
+| `TArray< FName >` | [`ContextNames`](#contextnames)  | Named camera contexts that can be used with ActivateCamera. Each entry is just a name (e.g., "Gameplay", "UI", "LevelSequence"). The first entry is treated as the base context - it is always present and cannot be popped. The context stack is strict LIFO: contexts push on top and pop from top. |
 
 ---
 
@@ -23,6 +29,10 @@ Developer settings for composable camera system.
 ```cpp
 TSoftObjectPtr< UComposableCameraTransitionTableDataAsset > TransitionTable
 ```
+
+Type: TSoftObjectPtr< [`UComposableCameraTransitionTableDataAsset`](UComposableCameraTransitionTableDataAsset.md#ucomposablecameratransitiontabledataasset) >
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraProjectSettings.h:24
 
 Optional project-wide transition routing table. Consulted when switching between camera types to resolve the transition before falling back to per-camera-type defaults. **See also**: [UComposableCameraTransitionTableDataAsset](UComposableCameraTransitionTableDataAsset.md#ucomposablecameratransitiontabledataasset) for the resolution chain.
 
@@ -34,7 +44,9 @@ Optional project-wide transition routing table. Consulted when switching between
 TArray< FName > ContextNames
 ```
 
-Named camera contexts that can be used with ActivateCamera. Each entry is just a name (e.g., "Gameplay", "UI", "LevelSequence"). The first entry is treated as the base context — it is always present and cannot be popped. The context stack is strict LIFO: contexts push on top and pop from top.
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraProjectSettings.h:33
+
+Named camera contexts that can be used with ActivateCamera. Each entry is just a name (e.g., "Gameplay", "UI", "LevelSequence"). The first entry is treated as the base context - it is always present and cannot be popped. The context stack is strict LIFO: contexts push on top and pop from top.
 
 ### Public Methods
 
@@ -51,6 +63,8 @@ Named camera contexts that can be used with ActivateCamera. Each entry is just a
 ```cpp
 inline bool IsValidContextName(FName ContextName) const
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraProjectSettings.h:36
 
 Returns true if the given name is a registered context.
 
@@ -69,5 +83,7 @@ Returns true if the given name is a registered context.
 ```cpp
 static inline TArray< FName > GetContextNames()
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraProjectSettings.h:43
 
 Get all context names as a list (for dropdowns / GetOptions).

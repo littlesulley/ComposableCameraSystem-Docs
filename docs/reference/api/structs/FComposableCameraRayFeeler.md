@@ -5,6 +5,12 @@
 #include <ComposableCameraDynamicDeocclusionTransition.h>
 ```
 
+```cpp
+struct FComposableCameraRayFeeler
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:13
+
 ### Public Attributes
 
 | Return | Name | Description |
@@ -24,6 +30,8 @@
 float Yaw { 0.f }
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:19
+
 ---
 
 #### Pitch { #pitch }
@@ -31,6 +39,8 @@ float Yaw { 0.f }
 ```cpp
 float Pitch { 0.f }
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:22
 
 ---
 
@@ -40,6 +50,8 @@ float Pitch { 0.f }
 float Length { 100.f }
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:25
+
 ---
 
 #### Radius { #radius }
@@ -47,6 +59,8 @@ float Length { 100.f }
 ```cpp
 float Radius { 0.f }
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:28
 
 ---
 
@@ -56,6 +70,8 @@ float Radius { 0.f }
 FVector Offset { FVector::ZeroVector }
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:31
+
 ---
 
 #### StrengthCurve { #strengthcurve }
@@ -63,6 +79,8 @@ FVector Offset { FVector::ZeroVector }
 ```cpp
 TObjectPtr< UCurveFloat > StrengthCurve { nullptr }
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:34
 
 ### Public Methods
 
@@ -81,6 +99,8 @@ TObjectPtr< UCurveFloat > StrengthCurve { nullptr }
 inline FVector GetRayStartPosition(const FComposableCameraPose & Pose) const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:37
+
 ---
 
 #### GetRayEndPosition { #getrayendposition }
@@ -90,3 +110,5 @@ inline FVector GetRayStartPosition(const FComposableCameraPose & Pose) const
 ```cpp
 inline FVector GetRayEndPosition(const FComposableCameraPose & Pose) const
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:42

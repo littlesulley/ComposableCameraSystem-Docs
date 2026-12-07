@@ -1,10 +1,13 @@
 # API Reference
 
-C++ types and functions from the plugin's runtime headers. For examples of when to use them, start with the [User Guide](../../user-guide/index.md).
+Auto-generated C++ reference for the ComposableCameraSystem plugin runtime module.
+
+!!! info "Regeneration"
+    This section is regenerated from the plugin headers via Doxygen + moxygen. The source of truth is the code; this page mirrors it.
 
 ## Core Runtime
 
-Context stack, evaluation tree, and camera director.
+Context stack, evaluation tree, director, modifier manager.
 
 - [`UComposableCameraContextStack`](core/UComposableCameraContextStack.md)
 - [`UComposableCameraDirector`](core/UComposableCameraDirector.md)
@@ -16,36 +19,40 @@ Context stack, evaluation tree, and camera director.
 
 - [`AComposableCameraCameraBase`](actors/AComposableCameraCameraBase.md)
 - [`AComposableCameraGeneralThirdPersonCamera`](actors/AComposableCameraGeneralThirdPersonCamera.md)
-- [`AComposableCameraMeshSurfaceStorageActor`](actors/AComposableCameraMeshSurfaceStorageActor.md)
 - [`AComposableCameraImpulseBox`](actors/AComposableCameraImpulseBox.md)
 - [`AComposableCameraImpulseSphere`](actors/AComposableCameraImpulseSphere.md)
 - [`AComposableCameraLevelSequenceActor`](actors/AComposableCameraLevelSequenceActor.md)
-- [`AComposableCameraLevelSequenceShotActor`](actors/AComposableCameraLevelSequenceShotActor.md)
+- [`AComposableCameraMeshSurfaceStorageActor`](actors/AComposableCameraMeshSurfaceStorageActor.md)
 - [`AComposableCameraPlayerCameraManager`](actors/AComposableCameraPlayerCameraManager.md)
 
 ## Camera Nodes
 
-Nodes for composing a camera graph.
+Every `UComposableCamera*Node` — the building blocks of composed cameras.
 
 - [`UComposableCameraAutoRotateNode`](nodes/UComposableCameraAutoRotateNode.md)
 - [`UComposableCameraBeginPlaySetRotationNode`](nodes/UComposableCameraBeginPlaySetRotationNode.md)
 - [`UComposableCameraBlueprintCameraNode`](nodes/UComposableCameraBlueprintCameraNode.md)
 - [`UComposableCameraCameraOffsetNode`](nodes/UComposableCameraCameraOffsetNode.md)
+- [`UComposableCameraClampNode`](nodes/UComposableCameraClampNode.md)
 - [`UComposableCameraCollisionPushNode`](nodes/UComposableCameraCollisionPushNode.md)
 - [`UComposableCameraCompositionFramingNode`](nodes/UComposableCameraCompositionFramingNode.md)
 - [`UComposableCameraComputeDistanceToActorNode`](nodes/UComposableCameraComputeDistanceToActorNode.md)
 - [`UComposableCameraComputePositionBetweenActorsNode`](nodes/UComposableCameraComputePositionBetweenActorsNode.md)
 - [`UComposableCameraControlRotateNode`](nodes/UComposableCameraControlRotateNode.md)
+- [`UComposableCameraCurveSampleNode`](nodes/UComposableCameraCurveSampleNode.md)
 - [`UComposableCameraDirectionalMoveNode`](nodes/UComposableCameraDirectionalMoveNode.md)
+- [`UComposableCameraDoubleToFloatNode`](nodes/UComposableCameraDoubleToFloatNode.md)
 - [`UComposableCameraExposureNode`](nodes/UComposableCameraExposureNode.md)
 - [`UComposableCameraFieldOfViewNode`](nodes/UComposableCameraFieldOfViewNode.md)
 - [`UComposableCameraFilmbackNode`](nodes/UComposableCameraFilmbackNode.md)
+- [`UComposableCameraFloatToDoubleNode`](nodes/UComposableCameraFloatToDoubleNode.md)
 - [`UComposableCameraFocusPullNode`](nodes/UComposableCameraFocusPullNode.md)
 - [`UComposableCameraHitchcockZoomNode`](nodes/UComposableCameraHitchcockZoomNode.md)
 - [`UComposableCameraImpulseResolutionNode`](nodes/UComposableCameraImpulseResolutionNode.md)
 - [`UComposableCameraLensNode`](nodes/UComposableCameraLensNode.md)
-- [`UComposableCameraLookAtNode`](nodes/UComposableCameraLookAtNode.md)
+- [`UComposableCameraLerpNode`](nodes/UComposableCameraLerpNode.md)
 - [`UComposableCameraLockOnAimPointNode`](nodes/UComposableCameraLockOnAimPointNode.md)
+- [`UComposableCameraLookAtNode`](nodes/UComposableCameraLookAtNode.md)
 - [`UComposableCameraMixingCameraNode`](nodes/UComposableCameraMixingCameraNode.md)
 - [`UComposableCameraOcclusionFadeNode`](nodes/UComposableCameraOcclusionFadeNode.md)
 - [`UComposableCameraOrthographicNode`](nodes/UComposableCameraOrthographicNode.md)
@@ -56,26 +63,29 @@ Nodes for composing a camera graph.
 - [`UComposableCameraPostProcessNode`](nodes/UComposableCameraPostProcessNode.md)
 - [`UComposableCameraReceivePivotActorNode`](nodes/UComposableCameraReceivePivotActorNode.md)
 - [`UComposableCameraRelativeFixedPoseNode`](nodes/UComposableCameraRelativeFixedPoseNode.md)
+- [`UComposableCameraRemapNode`](nodes/UComposableCameraRemapNode.md)
+- [`UComposableCameraScalarMathNode`](nodes/UComposableCameraScalarMathNode.md)
 - [`UComposableCameraScreenSpaceConstraintsNode`](nodes/UComposableCameraScreenSpaceConstraintsNode.md)
 - [`UComposableCameraScreenSpacePivotNode`](nodes/UComposableCameraScreenSpacePivotNode.md)
+- [`UComposableCameraSelectNode`](nodes/UComposableCameraSelectNode.md)
 - [`UComposableCameraSetRotationNode`](nodes/UComposableCameraSetRotationNode.md)
 - [`UComposableCameraSpiralNode`](nodes/UComposableCameraSpiralNode.md)
 - [`UComposableCameraTwoPointMoveNode`](nodes/UComposableCameraTwoPointMoveNode.md)
 - [`UComposableCameraViewTargetProxyNode`](nodes/UComposableCameraViewTargetProxyNode.md)
 - [`UComposableCameraVolumeConstraintNode`](nodes/UComposableCameraVolumeConstraintNode.md)
-- [Math nodes](nodes/UComposableCameraScalarMathNode.md)
 
 ## Transitions
 
 Pose-blending transitions (`UComposableCamera*Transition`).
 
+- [`UComposableCameraCompositionPreservingTransition`](transitions/UComposableCameraCompositionPreservingTransition.md)
 - [`UComposableCameraCubicTransition`](transitions/UComposableCameraCubicTransition.md)
 - [`UComposableCameraCylindricalTransition`](transitions/UComposableCameraCylindricalTransition.md)
-- [`UComposableCameraCompositionPreservingTransition`](transitions/UComposableCameraCompositionPreservingTransition.md)
 - [`UComposableCameraDynamicDeocclusionTransition`](transitions/UComposableCameraDynamicDeocclusionTransition.md)
 - [`UComposableCameraEaseTransition`](transitions/UComposableCameraEaseTransition.md)
 - [`UComposableCameraInertializedTransition`](transitions/UComposableCameraInertializedTransition.md)
 - [`UComposableCameraLinearTransition`](transitions/UComposableCameraLinearTransition.md)
+- [`UComposableCameraModifierTransitionBase`](transitions/UComposableCameraModifierTransitionBase.md)
 - [`UComposableCameraPathGuidedTransition`](transitions/UComposableCameraPathGuidedTransition.md)
 - [`UComposableCameraSmoothTransition`](transitions/UComposableCameraSmoothTransition.md)
 - [`UComposableCameraSplineTransition`](transitions/UComposableCameraSplineTransition.md)
@@ -84,12 +94,11 @@ Pose-blending transitions (`UComposableCamera*Transition`).
 
 ## Modifiers
 
-Player-camera-level modifier selection, node-property overrides, and in-place
-value transitions.
+Player-camera-level modifiers applied after evaluation.
 
 - [`UComposableCameraModifierBase`](modifiers/UComposableCameraModifierBase.md)
 - [`UComposableCameraModifierManager`](modifiers/UComposableCameraModifierManager.md)
-- [`UComposableCameraModifierTransitionBase`](modifiers/UComposableCameraModifierTransitionBase.md)
+- [`UComposableCameraModifierRuntimeState`](modifiers/UComposableCameraModifierRuntimeState.md)
 
 ## Interpolators
 
@@ -104,12 +113,6 @@ Spring, damper, and IIR interpolator primitives.
 
 Spline types used by spline-guided nodes and transitions.
 
-- [`UComposableCameraBezierSpline`](splines/UComposableCameraBezierSpline.md)
-- [`UComposableCameraBuiltInSpline`](splines/UComposableCameraBuiltInSpline.md)
-- [`UComposableCameraCubicHermiteSpline`](splines/UComposableCameraCubicHermiteSpline.md)
-- [`UComposableCameraNURBSpline`](splines/UComposableCameraNURBSpline.md)
-- [`UComposableCameraSplineBase`](splines/UComposableCameraSplineBase.md)
-- [`UComposableCameraSplineInterface`](splines/UComposableCameraSplineInterface.md)
 - [`UComposableCameraSplineNode`](splines/UComposableCameraSplineNode.md)
 
 ## Actions
@@ -130,14 +133,12 @@ Async Blueprint-latent curve evaluators.
 
 ## Data Assets
 
-Assets for authoring cameras, shots, actions, transitions, and modifiers.
+Type assets, transition tables, project settings, node modifier data.
 
 - [`UComposableCameraActionTypeAsset`](data-assets/UComposableCameraActionTypeAsset.md)
-- [`UComposableCameraMeshProfile`](data-assets/UComposableCameraMeshProfile.md)
 - [`UComposableCameraNodeModifierDataAsset`](data-assets/UComposableCameraNodeModifierDataAsset.md)
 - [`UComposableCameraPatchTypeAsset`](data-assets/UComposableCameraPatchTypeAsset.md)
 - [`UComposableCameraProjectSettings`](data-assets/UComposableCameraProjectSettings.md)
-- [`UComposableCameraShotTemplateLibrary`](data-assets/UComposableCameraShotTemplateLibrary.md)
 - [`UComposableCameraTransitionDataAsset`](data-assets/UComposableCameraTransitionDataAsset.md)
 - [`UComposableCameraTransitionTableDataAsset`](data-assets/UComposableCameraTransitionTableDataAsset.md)
 - [`UComposableCameraTypeAsset`](data-assets/UComposableCameraTypeAsset.md)
@@ -153,7 +154,6 @@ Blueprint function library and Blueprint-authorable camera node base.
 `UINTERFACE` / `IInterface` contract types.
 
 - [`IComposableCameraImpulseShapeInterface`](interfaces/IComposableCameraImpulseShapeInterface.md)
-- [`IComposableCameraSplineInterface`](interfaces/IComposableCameraSplineInterface.md)
 
 ## Templates
 
@@ -162,55 +162,85 @@ Template helpers and typed interpolator wrappers.
 - [`TCameraInterpolator`](templates/TCameraInterpolator.md)
 - [`TIIRInterpolator`](templates/TIIRInterpolator.md)
 - [`TIIRInterpolatorTraits`](templates/TIIRInterpolatorTraits.md)
+- [`TParameterStructType`](templates/TParameterStructType.md)
 - [`TSimpleSpringInterpolator`](templates/TSimpleSpringInterpolator.md)
 - [`TSimpleSpringInterpolatorTraits`](templates/TSimpleSpringInterpolatorTraits.md)
 - [`TSpringDamperInterpolator`](templates/TSpringDamperInterpolator.md)
 - [`TSpringDamperInterpolatorTraits`](templates/TSpringDamperInterpolatorTraits.md)
-- [`TStructOpsTypeTraits< FComposableCameraParameterBlock >`](templates/TStructOpsTypeTraits.md)
+- [`TStructOpsTypeTraits< FComposableCameraPose >`](templates/TStructOpsTypeTraits.md)
 - [`TValueTypeWrapper`](templates/TValueTypeWrapper.md)
 
 ## Structs
 
 USTRUCTs — init params, pose records, parameter blocks, etc.
 
+- [`FActiveLayerState`](structs/FActiveLayerState.md)
 - [`FComposableCameraActivateParams`](structs/FComposableCameraActivateParams.md)
+- [`FComposableCameraActiveTraceFrame`](structs/FComposableCameraActiveTraceFrame.md)
 - [`FComposableCameraAnchorSpec`](structs/FComposableCameraAnchorSpec.md)
 - [`FComposableCameraAnchorTargetWeight`](structs/FComposableCameraAnchorTargetWeight.md)
 - [`FComposableCameraBuildMessage`](structs/FComposableCameraBuildMessage.md)
+- [`FComposableCameraCompiledBoolInput`](structs/FComposableCameraCompiledBoolInput.md)
+- [`FComposableCameraCompiledDoubleInput`](structs/FComposableCameraCompiledDoubleInput.md)
+- [`FComposableCameraCompiledExecStep`](structs/FComposableCameraCompiledExecStep.md)
+- [`FComposableCameraCompiledFloatInput`](structs/FComposableCameraCompiledFloatInput.md)
+- [`FComposableCameraCompiledInt64Input`](structs/FComposableCameraCompiledInt64Input.md)
+- [`FComposableCameraCompiledLayout`](structs/FComposableCameraCompiledLayout.md)
+- [`FComposableCameraCompiledMathPayload`](structs/FComposableCameraCompiledMathPayload.md)
+- [`FComposableCameraCompiledNodeSpan`](structs/FComposableCameraCompiledNodeSpan.md)
+- [`FComposableCameraCompiledOutputPinSlot`](structs/FComposableCameraCompiledOutputPinSlot.md)
+- [`FComposableCameraCompiledPinCopyOp`](structs/FComposableCameraCompiledPinCopyOp.md)
+- [`FComposableCameraCompiledVariableRead`](structs/FComposableCameraCompiledVariableRead.md)
 - [`FComposableCameraContextEntry`](structs/FComposableCameraContextEntry.md)
 - [`FComposableCameraContextSnapshot`](structs/FComposableCameraContextSnapshot.md)
 - [`FComposableCameraContextStackSnapshot`](structs/FComposableCameraContextStackSnapshot.md)
-- [`FComposableCameraActiveTraceFrame`](structs/FComposableCameraActiveTraceFrame.md)
 - [`FComposableCameraDebugDrawSink`](structs/FComposableCameraDebugDrawSink.md)
 - [`FComposableCameraDebugPanel`](structs/FComposableCameraDebugPanel.md)
 - [`FComposableCameraDebugPrimitive`](structs/FComposableCameraDebugPrimitive.md)
-- [`FComposableCameraDebugSnapshot`](structs/FComposableCameraDebugSnapshot.md)
+- [`FComposableCameraEvaluationCameraLifetime`](structs/FComposableCameraEvaluationCameraLifetime.md)
 - [`FComposableCameraEvaluationTraceFrame`](structs/FComposableCameraEvaluationTraceFrame.md)
+- [`FComposableCameraEvaluationTransitionLifetime`](structs/FComposableCameraEvaluationTransitionLifetime.md)
 - [`FComposableCameraEvaluationTreeInnerNodeWrapper`](structs/FComposableCameraEvaluationTreeInnerNodeWrapper.md)
 - [`FComposableCameraEvaluationTreeLeafNodeWrapper`](structs/FComposableCameraEvaluationTreeLeafNodeWrapper.md)
 - [`FComposableCameraEvaluationTreeNode`](structs/FComposableCameraEvaluationTreeNode.md)
 - [`FComposableCameraEvaluationTreeReferenceLeafNodeWrapper`](structs/FComposableCameraEvaluationTreeReferenceLeafNodeWrapper.md)
+- [`FComposableCameraEvaluator`](structs/FComposableCameraEvaluator.md)
 - [`FComposableCameraExecEntry`](structs/FComposableCameraExecEntry.md)
 - [`FComposableCameraExposedParameter`](structs/FComposableCameraExposedParameter.md)
 - [`FComposableCameraExposedParameterValues`](structs/FComposableCameraExposedParameterValues.md)
 - [`FComposableCameraHitResult`](structs/FComposableCameraHitResult.md)
-- [`FComposableCameraMeshLayerDefinition`](structs/FComposableCameraMeshLayerDefinition.md)
-- [`FComposableCameraMeshLayerQueryResult`](structs/FComposableCameraMeshLayerQueryResult.md)
-- [`FComposableCameraMeshSurfaceAuthoringData`](structs/FComposableCameraMeshSurfaceAuthoringData.md)
-- [`FComposableCameraMeshSurfaceRuntimeData`](structs/FComposableCameraMeshSurfaceRuntimeData.md)
+- [`FComposableCameraInstanceBinding`](structs/FComposableCameraInstanceBinding.md)
+- [`FComposableCameraInstanceChannel`](structs/FComposableCameraInstanceChannel.md)
+- [`FComposableCameraInstanceField`](structs/FComposableCameraInstanceField.md)
+- [`FComposableCameraInstanceTime`](structs/FComposableCameraInstanceTime.md)
 - [`FComposableCameraInternalVariable`](structs/FComposableCameraInternalVariable.md)
+- [`FComposableCameraLensViewConfig`](structs/FComposableCameraLensViewConfig.md)
+- [`FComposableCameraLiveDebugDrawSink`](structs/FComposableCameraLiveDebugDrawSink.md)
+- [`FComposableCameraLockOnAimPointState`](structs/FComposableCameraLockOnAimPointState.md)
 - [`FComposableCameraLogCapture`](structs/FComposableCameraLogCapture.md)
 - [`FComposableCameraLogEntry`](structs/FComposableCameraLogEntry.md)
-- [`FComposableCameraLockOnAimPointState`](structs/FComposableCameraLockOnAimPointState.md)
+- [`FComposableCameraMeshActionConfig`](structs/FComposableCameraMeshActionConfig.md)
+- [`FComposableCameraMeshAuthoredShape`](structs/FComposableCameraMeshAuthoredShape.md)
+- [`FComposableCameraMeshEraseStamp`](structs/FComposableCameraMeshEraseStamp.md)
+- [`FComposableCameraMeshGroundQueryParams`](structs/FComposableCameraMeshGroundQueryParams.md)
+- [`FComposableCameraMeshLayerDefinition`](structs/FComposableCameraMeshLayerDefinition.md)
+- [`FComposableCameraMeshLayerQueryResult`](structs/FComposableCameraMeshLayerQueryResult.md)
+- [`FComposableCameraMeshParameterBinding`](structs/FComposableCameraMeshParameterBinding.md)
+- [`FComposableCameraMeshPatchConfig`](structs/FComposableCameraMeshPatchConfig.md)
+- [`FComposableCameraMeshPreviewCell`](structs/FComposableCameraMeshPreviewCell.md)
+- [`FComposableCameraMeshPreviewPatch`](structs/FComposableCameraMeshPreviewPatch.md)
+- [`FComposableCameraMeshSurfaceAuthoringData`](structs/FComposableCameraMeshSurfaceAuthoringData.md)
+- [`FComposableCameraMeshSurfaceEditorPreview`](structs/FComposableCameraMeshSurfaceEditorPreview.md)
+- [`FComposableCameraMeshSurfaceRuntimeData`](structs/FComposableCameraMeshSurfaceRuntimeData.md)
 - [`FComposableCameraMixingCameraNodeCameraDefinition`](structs/FComposableCameraMixingCameraNodeCameraDefinition.md)
 - [`FComposableCameraModifierData`](structs/FComposableCameraModifierData.md)
 - [`FComposableCameraModifierNodeState`](structs/FComposableCameraModifierNodeState.md)
 - [`FComposableCameraModifierPinOverrideBinding`](structs/FComposableCameraModifierPinOverrideBinding.md)
+- [`FComposableCameraModifierPropertyDebugSnapshot`](structs/FComposableCameraModifierPropertyDebugSnapshot.md)
 - [`FComposableCameraModifierPropertyState`](structs/FComposableCameraModifierPropertyState.md)
+- [`FComposableCameraModifierPropertyValue`](structs/FComposableCameraModifierPropertyValue.md)
 - [`FComposableCameraModifierUpdateResult`](structs/FComposableCameraModifierUpdateResult.md)
 - [`FComposableCameraNearestPointsOnRaysResult`](structs/FComposableCameraNearestPointsOnRaysResult.md)
-- [`FComposableCameraNodeDebugEntry`](structs/FComposableCameraNodeDebugEntry.md)
-- [`FComposableCameraNodeParameterDebugValue`](structs/FComposableCameraNodeParameterDebugValue.md)
 - [`FComposableCameraNodePinBinding`](structs/FComposableCameraNodePinBinding.md)
 - [`FComposableCameraNodePinBindingTable`](structs/FComposableCameraNodePinBindingTable.md)
 - [`FComposableCameraNodePinDeclaration`](structs/FComposableCameraNodePinDeclaration.md)
@@ -227,33 +257,38 @@ USTRUCTs — init params, pose records, parameter blocks, etc.
 - [`FComposableCameraPinOverride`](structs/FComposableCameraPinOverride.md)
 - [`FComposableCameraPose`](structs/FComposableCameraPose.md)
 - [`FComposableCameraPoseHistoryEntry`](structs/FComposableCameraPoseHistoryEntry.md)
+- [`FComposableCameraPrimitiveCaptureSink`](structs/FComposableCameraPrimitiveCaptureSink.md)
 - [`FComposableCameraRayDefinition`](structs/FComposableCameraRayDefinition.md)
 - [`FComposableCameraRayFeeler`](structs/FComposableCameraRayFeeler.md)
 - [`FComposableCameraRuntimeDataBlock`](structs/FComposableCameraRuntimeDataBlock.md)
 - [`FComposableCameraScreenSpaceRotationParams`](structs/FComposableCameraScreenSpaceRotationParams.md)
 - [`FComposableCameraScreenSpaceTranslationParams`](structs/FComposableCameraScreenSpaceTranslationParams.md)
 - [`FComposableCameraSequencerPatchOverlay`](structs/FComposableCameraSequencerPatchOverlay.md)
-- [`FComposableCameraSequencerShotEntry`](structs/FComposableCameraSequencerShotEntry.md)
 - [`FComposableCameraShot`](structs/FComposableCameraShot.md)
 - [`FComposableCameraShotTarget`](structs/FComposableCameraShotTarget.md)
-- [`FComposableCameraShotTargetActorOverride`](structs/FComposableCameraShotTargetActorOverride.md)
+- [`FComposableCameraShotTemplate`](structs/FComposableCameraShotTemplate.md)
 - [`FComposableCameraShotZoneOverlay`](structs/FComposableCameraShotZoneOverlay.md)
 - [`FComposableCameraSystemModule`](structs/FComposableCameraSystemModule.md)
 - [`FComposableCameraTargetInfo`](structs/FComposableCameraTargetInfo.md)
+- [`FComposableCameraTracePose`](structs/FComposableCameraTracePose.md)
 - [`FComposableCameraTransitionInitParams`](structs/FComposableCameraTransitionInitParams.md)
 - [`FComposableCameraTransitionTableEntry`](structs/FComposableCameraTransitionTableEntry.md)
 - [`FComposableCameraTreeNodeSnapshot`](structs/FComposableCameraTreeNodeSnapshot.md)
-- [`FComposableCameraTracePose`](structs/FComposableCameraTracePose.md)
 - [`FComposableCameraTypeAssetReference`](structs/FComposableCameraTypeAssetReference.md)
 - [`FComposableCameraVariableNodeRecord`](structs/FComposableCameraVariableNodeRecord.md)
 - [`FComposableCameraVariablePinConnection`](structs/FComposableCameraVariablePinConnection.md)
 - [`FComposableCameraViewportDebug`](structs/FComposableCameraViewportDebug.md)
+- [`FComposableCameraViewportDebugColors`](structs/FComposableCameraViewportDebugColors.md)
+- [`FComposableCameraViewportDebugLegendEntry`](structs/FComposableCameraViewportDebugLegendEntry.md)
 - [`FGetActiveEditorViewport`](structs/FGetActiveEditorViewport.md)
 - [`FGetEditorSequencerPlaybackDeltaTime`](structs/FGetEditorSequencerPlaybackDeltaTime.md)
-- [`FIsSimulatingInEditor`](structs/FIsSimulatingInEditor.md)
 - [`FModifierEntry`](structs/FModifierEntry.md)
+- [`FMutationRequest`](structs/FMutationRequest.md)
 - [`FOpenShotEditor`](structs/FOpenShotEditor.md)
+- [`FPlayerLayerState`](structs/FPlayerLayerState.md)
+- [`FProfilePreloadState`](structs/FProfilePreloadState.md)
 - [`FResolvedVolume`](structs/FResolvedVolume.md)
+- [`FSample`](structs/FSample.md)
 - [`FShotAim`](structs/FShotAim.md)
 - [`FShotFocus`](structs/FShotFocus.md)
 - [`FShotLens`](structs/FShotLens.md)
@@ -264,6 +299,7 @@ USTRUCTs — init params, pose records, parameter blocks, etc.
 - [`FShotSolveContext`](structs/FShotSolveContext.md)
 - [`FShotSolveResult`](structs/FShotSolveResult.md)
 - [`FSlotShape`](structs/FSlotShape.md)
+- [`FSpatialNode`](structs/FSpatialNode.md)
 - [`FTransitionDebugSnapshot`](structs/FTransitionDebugSnapshot.md)
 
 ## Other UObjects
@@ -274,27 +310,46 @@ UObject-derived types that don't fit a more specific category.
 - [`UComposableCameraCameraNodeBase`](uobjects-other/UComposableCameraCameraNodeBase.md)
 - [`UComposableCameraComputeNodeBase`](uobjects-other/UComposableCameraComputeNodeBase.md)
 - [`UComposableCameraImpulseShapeInterface`](uobjects-other/UComposableCameraImpulseShapeInterface.md)
+- [`UComposableCameraImpulseSphereComponent`](uobjects-other/UComposableCameraImpulseSphereComponent.md)
+- [`UComposableCameraInstance`](uobjects-other/UComposableCameraInstance.md)
+- [`UComposableCameraInstanceData`](uobjects-other/UComposableCameraInstanceData.md)
 - [`UComposableCameraLevelSequenceComponent`](uobjects-other/UComposableCameraLevelSequenceComponent.md)
-- [`UComposableCameraModifierRuntimeState`](uobjects-other/UComposableCameraModifierRuntimeState.md)
+- [`UComposableCameraMeshProfile`](uobjects-other/UComposableCameraMeshProfile.md)
+- [`UComposableCameraMeshWorldSubsystem`](uobjects-other/UComposableCameraMeshWorldSubsystem.md)
 - [`UComposableCameraPatchHandle`](uobjects-other/UComposableCameraPatchHandle.md)
 - [`UComposableCameraPatchInstance`](uobjects-other/UComposableCameraPatchInstance.md)
 - [`UComposableCameraPatchManager`](uobjects-other/UComposableCameraPatchManager.md)
 - [`UComposableCameraRotationConstraints`](uobjects-other/UComposableCameraRotationConstraints.md)
+- [`UComposableCameraScalarNodeBase`](uobjects-other/UComposableCameraScalarNodeBase.md)
 - [`UComposableCameraShotAsset`](uobjects-other/UComposableCameraShotAsset.md)
+- [`UComposableCameraShotTemplateLibrary`](uobjects-other/UComposableCameraShotTemplateLibrary.md)
+- [`UMovieSceneComposableCameraInstanceParameterTrack`](uobjects-other/UMovieSceneComposableCameraInstanceParameterTrack.md)
+- [`UMovieSceneComposableCameraInstanceSection`](uobjects-other/UMovieSceneComposableCameraInstanceSection.md)
+- [`UMovieSceneComposableCameraInstanceTrack`](uobjects-other/UMovieSceneComposableCameraInstanceTrack.md)
 - [`UMovieSceneComposableCameraPatchSection`](uobjects-other/UMovieSceneComposableCameraPatchSection.md)
 - [`UMovieSceneComposableCameraPatchTrack`](uobjects-other/UMovieSceneComposableCameraPatchTrack.md)
-- [`UMovieSceneComposableCameraShotSection`](uobjects-other/UMovieSceneComposableCameraShotSection.md)
-- [`UMovieSceneComposableCameraShotTrack`](uobjects-other/UMovieSceneComposableCameraShotTrack.md)
 
 ## Helpers
 
 Non-reflected helper classes and inertializer primitives.
 
+- [`Classes`](helpers/Classes.md)
+- [`ComposableCameraDebug`](helpers/ComposableCameraDebug.md)
 - [`ComposableCameraIndependentPositionalInertializer`](helpers/ComposableCameraIndependentPositionalInertializer.md)
 - [`ComposableCameraInitializer`](helpers/ComposableCameraInitializer.md)
+- [`ComposableCameraModifier`](helpers/ComposableCameraModifier.md)
 - [`ComposableCameraPolynomial`](helpers/ComposableCameraPolynomial.md)
-- [`ComposableCameraPositionalInertializer`](helpers/ComposableCameraPositionalInertializer.md)
 - [`ComposableCameraRotationalInertializer`](helpers/ComposableCameraRotationalInertializer.md)
+- [`ComposableCameraSystem`](helpers/ComposableCameraSystem.md)
+- [`ComposableCameras`](helpers/ComposableCameras.md)
+- [`ExposedBag`](helpers/ExposedBag.md)
+- [`Get())> >`](helpers/Get______.md)
+- [`Macros`](helpers/Macros.md)
+- [`Namespaces`](helpers/Namespaces.md)
+- [`PatchEnvelope`](helpers/PatchEnvelope.md)
+- [`Private`](helpers/Private.md)
+- [`ShotSolver`](helpers/ShotSolver.md)
+- [`Typedefs`](helpers/Typedefs.md)
 
 ## Enumerations
 

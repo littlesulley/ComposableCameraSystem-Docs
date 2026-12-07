@@ -5,6 +5,12 @@
 #include <ComposableCameraDirector.h>
 ```
 
+```cpp
+class UComposableCameraDirector
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:20
+
 > **Inherits:** `UObject`
 
 ### Public Methods
@@ -12,20 +18,18 @@
 | Return | Name | Description |
 |--------|------|-------------|
 |  | [`UComposableCameraDirector`](#ucomposablecameradirector-1)  |  |
-| `AComposableCameraCameraBase *` | [`ResumeCamera`](#resumecamera)  |  |
-| `AComposableCameraCameraBase *` | [`CreateNewCamera`](#createnewcamera)  |  |
-| `AComposableCameraCameraBase *` | [`ActivateNewCamera`](#activatenewcamera)  |  |
-| `AComposableCameraCameraBase *` | [`ActivateNewCamera`](#activatenewcamera-1)  | Activate a new camera using a raw transition instance (not wrapped in a DataAsset). Used by ActivateNewCameraFromTypeAsset when the type asset provides its own DefaultTransition as an instanced UComposableCameraTransitionBase*. The transition is duplicated into the Director's context before use. |
-| `AComposableCameraCameraBase *` | [`ActivateNewCameraWithReferenceSource`](#activatenewcamerawithreferencesource)  | Activate a new camera with a reference to another Director as the transition source. Used for inter-context transitions: the reference leaf evaluates the source Director live. |
-| `AComposableCameraCameraBase *` | [`ActivateNewCameraWithReferenceSource`](#activatenewcamerawithreferencesource-1)  | Inter-context activation using a raw transition instance. Used by ActivateNewCameraFromTypeAsset when the type asset provides a DefaultTransition. |
-| `AComposableCameraCameraBase *` | [`ResumeCurrentCameraWithReferenceSource`](#resumecurrentcamerawithreferencesource)  | Resume this director's ALREADY-RUNNING camera with an inter-context transition whose source is `SourceDirector`'s output. |
-| `AComposableCameraCameraBase *` | [`ReactivateCurrentCamera`](#reactivatecurrentcamera)  |  |
-| `FComposableCameraPose` | [`Evaluate`](#evaluate)  |  |
-| `AComposableCameraCameraBase *` | [`GetRunningCamera`](#getrunningcamera) `const` `inline` | Get the currently running (target) camera in this Director's evaluation tree. |
-| `UComposableCameraEvaluationTree *` | [`GetEvaluationTree`](#getevaluationtree) `const` `inline` | Read-only access to the director's evaluation tree. Intended for debug tooling (viewport debug transition walker, snapshot builders, tests). Returns the raw pointer — do not cache it across activations, since the tree is torn down with the director. |
-| `UComposableCameraPatchManager *` | [`GetPatchManager`](#getpatchmanager) `const` `inline` | Access to this director's PatchManager. Owns active camera patches and applies them after the evaluation tree. |
-| `const FComposableCameraPose &` | [`GetLastEvaluatedPose`](#getlastevaluatedpose) `const` `inline` | Get the last evaluated (blended) pose from this Director. |
-| `const FComposableCameraPose &` | [`GetPreviousEvaluatedPose`](#getpreviousevaluatedpose) `const` `inline` | Get the previous frame's evaluated (blended) pose from this Director. |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ActivateNewCamera`](#activatenewcamera)  | Create and activate a camera. Returns this request's new camera only while it remains this tree's target; failure or a superseding callback returns nullptr. |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ActivateNewCameraWithReferenceSource`](#activatenewcamerawithreferencesource)  |  |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ActivateNewCameraFromTypeAsset`](#activatenewcamerafromtypeasset)  |  |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ActivateNewCameraFromTypeAssetWithReferenceSource`](#activatenewcamerafromtypeassetwithreferencesource)  |  |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ResumeCurrentCameraWithReferenceSource`](#resumecurrentcamerawithreferencesource)  |  |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ReactivateCurrentCamera`](#reactivatecurrentcamera)  | Recreate the current camera; returns the new instance only if it remains the tree's target. |
+| [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`Evaluate`](#evaluate) `nodiscard` |  |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`GetRunningCamera`](#getrunningcamera) `const` `inline` | Get the currently running (target) camera in this Director's evaluation tree. |
+| [`UComposableCameraEvaluationTree`](UComposableCameraEvaluationTree.md#ucomposablecameraevaluationtree) * | [`GetEvaluationTree`](#getevaluationtree) `const` `inline` | Read-only access to the director's evaluation tree. Intended for debug tooling (viewport debug transition walker, snapshot builders, tests). Returns the raw pointer. Do not cache it across activations, since the tree is torn down with the director. |
+| [`UComposableCameraPatchManager`](../uobjects-other/UComposableCameraPatchManager.md#ucomposablecamerapatchmanager) * | [`GetPatchManager`](#getpatchmanager) `const` `inline` | Access to this director's PatchManager. Owns active camera patches and applies them after the evaluation tree. |
+| const [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) & | [`GetLastEvaluatedPose`](#getlastevaluatedpose) `const` `inline` | Get the last evaluated (blended) pose from this Director. |
+| const [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) & | [`GetPreviousEvaluatedPose`](#getpreviousevaluatedpose) `const` `inline` | Get the previous frame's evaluated (blended) pose from this Director. |
 | `void` | [`DestroyAllCameras`](#destroyallcameras)  | Destroy all cameras in this Director's evaluation tree. Called when a context is popped. |
 | `void` | [`BuildDebugSnapshot`](#builddebugsnapshot) `const` | Populate the context snapshot's director-owned fields: RunningCameraDisplay, LastPose, and the flattened TreeNodes (via the evaluation tree). The ContextName / active / base / pending-destroy flags are populated by the caller ([UComposableCameraContextStack::BuildDebugSnapshot](UComposableCameraContextStack.md#builddebugsnapshot-1)) since only the stack knows its own structure. |
 
@@ -37,106 +41,83 @@
 UComposableCameraDirector(const FObjectInitializer & ObjectInitializer)
 ```
 
----
-
-#### ResumeCamera { #resumecamera }
-
-```cpp
-AComposableCameraCameraBase * ResumeCamera(AComposableCameraCameraBase * ResumeCamera, UComposableCameraTransitionBase * Transition, const FTransform & Transform)
-```
-
----
-
-#### CreateNewCamera { #createnewcamera }
-
-```cpp
-AComposableCameraCameraBase * CreateNewCamera(AComposableCameraPlayerCameraManager * PlayerCameraManager, TSubclassOf< AComposableCameraCameraBase > CameraClass, const FComposableCameraActivateParams & ActivationParams)
-```
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:25
 
 ---
 
 #### ActivateNewCamera { #activatenewcamera }
 
 ```cpp
-AComposableCameraCameraBase * ActivateNewCamera(AComposableCameraPlayerCameraManager * PlayerCameraManager, TSubclassOf< AComposableCameraCameraBase > CameraClass, UComposableCameraTransitionDataAsset * TransitionDataAsset, const FComposableCameraActivateParams & ActivationParams, FOnCameraFinishConstructed OnPreBeginplayEvent)
+UComposableCameraInstance * ActivateNewCamera(AComposableCameraPlayerCameraManager * PlayerCameraManager, TSubclassOf< AComposableCameraCameraBase > CameraClass, UComposableCameraTransitionBase * TransitionInstance, const FComposableCameraActivateParams & ActivationParams, FOnCameraFinishConstructed OnPreBeginplayEvent)
 ```
 
----
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:31
 
-#### ActivateNewCamera { #activatenewcamera-1 }
-
-```cpp
-AComposableCameraCameraBase * ActivateNewCamera(AComposableCameraPlayerCameraManager * PlayerCameraManager, TSubclassOf< AComposableCameraCameraBase > CameraClass, UComposableCameraTransitionBase * TransitionInstance, const FComposableCameraActivateParams & ActivationParams, FOnCameraFinishConstructed OnPreBeginplayEvent)
-```
-
-Activate a new camera using a raw transition instance (not wrapped in a DataAsset). Used by ActivateNewCameraFromTypeAsset when the type asset provides its own DefaultTransition as an instanced UComposableCameraTransitionBase*. The transition is duplicated into the Director's context before use.
+Create and activate a camera. Returns this request's new camera only while it remains this tree's target; failure or a superseding callback returns nullptr.
 
 ---
 
 #### ActivateNewCameraWithReferenceSource { #activatenewcamerawithreferencesource }
 
 ```cpp
-AComposableCameraCameraBase * ActivateNewCameraWithReferenceSource(AComposableCameraPlayerCameraManager * PlayerCameraManager, TSubclassOf< AComposableCameraCameraBase > CameraClass, UComposableCameraTransitionDataAsset * TransitionDataAsset, const FComposableCameraActivateParams & ActivationParams, FOnCameraFinishConstructed OnPreBeginplayEvent, UComposableCameraDirector * SourceDirector, UComposableCameraTransitionBase ** OutTransition)
+UComposableCameraInstance * ActivateNewCameraWithReferenceSource(AComposableCameraPlayerCameraManager * PlayerCameraManager, TSubclassOf< AComposableCameraCameraBase > CameraClass, UComposableCameraTransitionBase * TransitionInstance, const FComposableCameraActivateParams & ActivationParams, FOnCameraFinishConstructed OnPreBeginplayEvent, UComposableCameraDirector * SourceDirector)
 ```
 
-Activate a new camera with a reference to another Director as the transition source. Used for inter-context transitions: the reference leaf evaluates the source Director live.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:38
 
 ---
 
-#### ActivateNewCameraWithReferenceSource { #activatenewcamerawithreferencesource-1 }
+#### ActivateNewCameraFromTypeAsset { #activatenewcamerafromtypeasset }
 
 ```cpp
-AComposableCameraCameraBase * ActivateNewCameraWithReferenceSource(AComposableCameraPlayerCameraManager * PlayerCameraManager, TSubclassOf< AComposableCameraCameraBase > CameraClass, UComposableCameraTransitionBase * TransitionInstance, const FComposableCameraActivateParams & ActivationParams, FOnCameraFinishConstructed OnPreBeginplayEvent, UComposableCameraDirector * SourceDirector, UComposableCameraTransitionBase ** OutTransition)
+UComposableCameraInstance * ActivateNewCameraFromTypeAsset(AComposableCameraPlayerCameraManager * PlayerCameraManager, UComposableCameraTypeAsset * TypeAsset, const FComposableCameraParameterBlock & Parameters, UComposableCameraTransitionBase * TransitionInstance, const FComposableCameraActivateParams & ActivationParams)
 ```
 
-Inter-context activation using a raw transition instance. Used by ActivateNewCameraFromTypeAsset when the type asset provides a DefaultTransition.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:46
 
-`OutTransition` (optional): the duplicated transition instance installed in the tree's new Inner. Callers that need to bind cleanup to the activation's lifecycle (e.g. the context stack, which demotes non-top transient contexts to PendingDestroyEntries and clears them from this transition's `OnTransitionFinishesDelegate`) read it via this out-parameter.
+---
+
+#### ActivateNewCameraFromTypeAssetWithReferenceSource { #activatenewcamerafromtypeassetwithreferencesource }
+
+```cpp
+UComposableCameraInstance * ActivateNewCameraFromTypeAssetWithReferenceSource(AComposableCameraPlayerCameraManager * PlayerCameraManager, UComposableCameraTypeAsset * TypeAsset, const FComposableCameraParameterBlock & Parameters, UComposableCameraTransitionBase * TransitionInstance, const FComposableCameraActivateParams & ActivationParams, UComposableCameraDirector * SourceDirector)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:53
 
 ---
 
 #### ResumeCurrentCameraWithReferenceSource { #resumecurrentcamerawithreferencesource }
 
 ```cpp
-AComposableCameraCameraBase * ResumeCurrentCameraWithReferenceSource(AComposableCameraPlayerCameraManager * PlayerCameraManager, UComposableCameraTransitionBase * TransitionInstance, UComposableCameraDirector * SourceDirector, bool bFreezeSourceCamera)
+UComposableCameraInstance * ResumeCurrentCameraWithReferenceSource(UComposableCameraTransitionBase * TransitionInstance, UComposableCameraDirector * SourceDirector, bool bFreezeSourceCamera = false)
 ```
 
-Resume this director's ALREADY-RUNNING camera with an inter-context transition whose source is `SourceDirector`'s output.
-
-Unlike `ActivateNewCameraWithReferenceSource`, this path does NOT spawn a new camera and does NOT destroy the current one — the existing `RunningCamera` stays in place and keeps all its per-node state (damping, interpolator, spline progress, etc.). The only mutation to the tree is wrapping its current `RootNode` as the right child of a new Inner node holding the pop transition + a `RefLeaf→SourceDirector` as the left child.
-
-This is the correct code path for context-stack pops: the camera that was running before the push should resume with no state reset. Treat `ActivateNewCameraWithReferenceSource` as the "switch to a
-fresh instance" path (used for pushes / new activations) and this as the "preserve existing instance" path.
-
-**Parameters**
-
-* `PlayerCameraManager` Owning PCM, used for DeltaTime on transition init. 
-
-* `TransitionInstance` Already-duplicated transition (caller owns the DuplicateObject). 
-
-* `SourceDirector` The popped director to reference as the blend source. 
-
-* `bFreezeSourceCamera` If true, the RefLeaf returns SourceDirector's cached LastEvaluatedPose every frame instead of re-evaluating — use when the source context is about to be destroyed and its live evaluation would be wasted work. 
-
-**Returns**
-
-The resumed (unchanged) camera, or nullptr if the tree had no camera to resume.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:61
 
 ---
 
 #### ReactivateCurrentCamera { #reactivatecurrentcamera }
 
 ```cpp
-AComposableCameraCameraBase * ReactivateCurrentCamera(AComposableCameraPlayerCameraManager * PlayerCameraManager, TSubclassOf< AComposableCameraCameraBase > CameraClass, UComposableCameraTransitionBase * Transition, const FOnCameraFinishConstructed & OnPreBeginplayEvent)
+UComposableCameraInstance * ReactivateCurrentCamera(AComposableCameraPlayerCameraManager * PlayerCameraManager, UComposableCameraTransitionBase * Transition, const FOnCameraFinishConstructed & LegacyOnPreBeginplayEvent = FOnCameraFinishConstructed())
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:67
+
+Recreate the current camera; returns the new instance only if it remains the tree's target.
 
 ---
 
 #### Evaluate { #evaluate }
 
+`nodiscard`
+
 ```cpp
-FComposableCameraPose Evaluate(float DeltaTime)
+[[nodiscard]] FComposableCameraPose Evaluate(float DeltaTime)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:72
 
 ---
 
@@ -145,8 +126,10 @@ FComposableCameraPose Evaluate(float DeltaTime)
 `const` `inline`
 
 ```cpp
-inline AComposableCameraCameraBase * GetRunningCamera() const
+inline UComposableCameraInstance * GetRunningCamera() const
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:75
 
 Get the currently running (target) camera in this Director's evaluation tree.
 
@@ -160,7 +143,9 @@ Get the currently running (target) camera in this Director's evaluation tree.
 inline UComposableCameraEvaluationTree * GetEvaluationTree() const
 ```
 
-Read-only access to the director's evaluation tree. Intended for debug tooling (viewport debug transition walker, snapshot builders, tests). Returns the raw pointer — do not cache it across activations, since the tree is torn down with the director.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:81
+
+Read-only access to the director's evaluation tree. Intended for debug tooling (viewport debug transition walker, snapshot builders, tests). Returns the raw pointer. Do not cache it across activations, since the tree is torn down with the director.
 
 ---
 
@@ -171,6 +156,8 @@ Read-only access to the director's evaluation tree. Intended for debug tooling (
 ```cpp
 inline UComposableCameraPatchManager * GetPatchManager() const
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:85
 
 Access to this director's PatchManager. Owns active camera patches and applies them after the evaluation tree.
 
@@ -184,6 +171,8 @@ Access to this director's PatchManager. Owns active camera patches and applies t
 inline const FComposableCameraPose & GetLastEvaluatedPose() const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:88
+
 Get the last evaluated (blended) pose from this Director.
 
 ---
@@ -196,6 +185,8 @@ Get the last evaluated (blended) pose from this Director.
 inline const FComposableCameraPose & GetPreviousEvaluatedPose() const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:91
+
 Get the previous frame's evaluated (blended) pose from this Director.
 
 ---
@@ -205,6 +196,8 @@ Get the previous frame's evaluated (blended) pose from this Director.
 ```cpp
 void DestroyAllCameras()
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:94
 
 Destroy all cameras in this Director's evaluation tree. Called when a context is popped.
 
@@ -217,6 +210,8 @@ Destroy all cameras in this Director's evaluation tree. Called when a context is
 ```cpp
 void BuildDebugSnapshot(FComposableCameraContextSnapshot & OutSnapshot) const
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:101
 
 Populate the context snapshot's director-owned fields: RunningCameraDisplay, LastPose, and the flattened TreeNodes (via the evaluation tree). The ContextName / active / base / pending-destroy flags are populated by the caller ([UComposableCameraContextStack::BuildDebugSnapshot](UComposableCameraContextStack.md#builddebugsnapshot-1)) since only the stack knows its own structure.
 
@@ -236,33 +231,43 @@ Populate the context snapshot's director-owned fields: RunningCameraDisplay, Las
 static void AddReferencedObjects(UObject * InThis, FReferenceCollector & Collector)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:108
+
 Walk UObject references inside the non-UPROPERTY cached poses `LastEvaluatedPose` / `PreviousEvaluatedPose`. Both poses' embedded `FPostProcessSettings` carries TObjectPtr references to materials / textures / WeightedBlendables that would otherwise be GC-blind here (the poses are not reflected fields on this UObject).
 
 ### Private Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `UComposableCameraEvaluationTree *` | [`EvaluationTree`](#evaluationtree)  |  |
-| `AComposableCameraCameraBase *` | [`RunningCamera`](#runningcamera)  |  |
-| `TObjectPtr< UComposableCameraPatchManager >` | [`PatchManager`](#patchmanager)  |  |
-| `FComposableCameraPose` | [`LastEvaluatedPose`](#lastevaluatedpose)  | Cached blended pose from the last [Evaluate()](#evaluate) call — represents the Director's actual output. |
-| `FComposableCameraPose` | [`PreviousEvaluatedPose`](#previousevaluatedpose)  | Previous frame's blended pose — used for velocity estimation in transitions. |
+| TObjectPtr< [`UComposableCameraEvaluationTree`](UComposableCameraEvaluationTree.md#ucomposablecameraevaluationtree) > | [`EvaluationTree`](#evaluationtree)  |  |
+| TObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) > | [`RunningCamera`](#runningcamera)  |  |
+| TObjectPtr< [`UComposableCameraPatchManager`](../uobjects-other/UComposableCameraPatchManager.md#ucomposablecamerapatchmanager) > | [`PatchManager`](#patchmanager)  |  |
+| [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`LastEvaluatedPose`](#lastevaluatedpose)  |  |
+| [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`PreviousEvaluatedPose`](#previousevaluatedpose)  |  |
 
 ---
 
 #### EvaluationTree { #evaluationtree }
 
 ```cpp
-UComposableCameraEvaluationTree * EvaluationTree { nullptr }
+TObjectPtr< UComposableCameraEvaluationTree > EvaluationTree { nullptr }
 ```
+
+Type: TObjectPtr< [`UComposableCameraEvaluationTree`](UComposableCameraEvaluationTree.md#ucomposablecameraevaluationtree) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:112
 
 ---
 
 #### RunningCamera { #runningcamera }
 
 ```cpp
-AComposableCameraCameraBase * RunningCamera { nullptr }
+TObjectPtr< UComposableCameraInstance > RunningCamera { nullptr }
 ```
+
+Type: TObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:115
 
 ---
 
@@ -272,6 +277,10 @@ AComposableCameraCameraBase * RunningCamera { nullptr }
 TObjectPtr< UComposableCameraPatchManager > PatchManager
 ```
 
+Type: TObjectPtr< [`UComposableCameraPatchManager`](../uobjects-other/UComposableCameraPatchManager.md#ucomposablecamerapatchmanager) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:118
+
 ---
 
 #### LastEvaluatedPose { #lastevaluatedpose }
@@ -280,7 +289,9 @@ TObjectPtr< UComposableCameraPatchManager > PatchManager
 FComposableCameraPose LastEvaluatedPose
 ```
 
-Cached blended pose from the last [Evaluate()](#evaluate) call — represents the Director's actual output.
+Type: [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose)
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:120
 
 ---
 
@@ -290,18 +301,6 @@ Cached blended pose from the last [Evaluate()](#evaluate) call — represents th
 FComposableCameraPose PreviousEvaluatedPose
 ```
 
-Previous frame's blended pose — used for velocity estimation in transitions.
+Type: [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose)
 
-### Private Methods
-
-| Return | Name | Description |
-|--------|------|-------------|
-| `void` | [`ForceCameraPoses`](#forcecameraposes)  |  |
-
----
-
-#### ForceCameraPoses { #forcecameraposes }
-
-```cpp
-void ForceCameraPoses(AComposableCameraCameraBase * Camera, const FTransform & Transform)
-```
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:121

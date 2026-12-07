@@ -1,34 +1,39 @@
+
 # FGetEditorSequencerPlaybackDeltaTime { #fgeteditorsequencerplaybackdeltatime }
 
 ```cpp
 #include <EditorHooks.h>
 ```
 
-Runtime-side hook used by `UComposableCameraLevelSequenceComponent` to query editor Sequencer playback delta without linking the runtime module against editor-only Sequencer APIs.
+```cpp
+struct FGetEditorSequencerPlaybackDeltaTime
+```
 
-Runtime Level Sequence playback can resolve a `UMovieSceneSequencePlayer` directly. Pure editor preview is driven by `ISequencer`, which lives in the editor module. The editor module binds this delegate and scales world delta by Sequencer playback speed, or returns zero when the editor Sequencer is not playing.
+Defined in Source/ComposableCameraSystem/Public/EditorHooks/EditorHooks.h:101
 
 ### Public Static Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FGetEditorSequencerPlaybackDelta` | [`GetDeltaTimeDelegate`](#getdeltatimedelegate) `static` | Editor-module callback. Unbound in cooked/non-editor builds. |
+| `FGetEditorSequencerPlaybackDelta` | [`GetDeltaTimeDelegate`](#getdeltatimedelegate) `static` |  |
 
 ---
 
 #### GetDeltaTimeDelegate { #getdeltatimedelegate }
 
+`static`
+
 ```cpp
 FGetEditorSequencerPlaybackDelta GetDeltaTimeDelegate
 ```
 
-Editor-module callback. The runtime module calls it only through `TryGetDeltaTime`.
+Defined in Source/ComposableCameraSystem/Public/EditorHooks/EditorHooks.h:104
 
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `bool` | [`TryGetDeltaTime`](#trygetdeltatime) `static` `inline` | Runtime helper. Returns true and fills `OutDeltaTime` only when the editor delegate is bound and recognizes the spawned actor. |
+| `bool` | [`TryGetDeltaTime`](#trygetdeltatime) `static` `inline` |  |
 
 ---
 
@@ -37,7 +42,7 @@ Editor-module callback. The runtime module calls it only through `TryGetDeltaTim
 `static` `inline`
 
 ```cpp
-static bool TryGetDeltaTime(const AActor * SpawnedActor, float WorldDeltaTime, float & OutDeltaTime)
+static inline bool TryGetDeltaTime(const AActor * SpawnedActor, float WorldDeltaTime, float & OutDeltaTime)
 ```
 
-Runtime helper. Routes through the delegate iff bound and in an editor build; silently returns false otherwise.
+Defined in Source/ComposableCameraSystem/Public/EditorHooks/EditorHooks.h:106

@@ -5,6 +5,12 @@
 #include <EditorHooks.h>
 ```
 
+```cpp
+struct FGetActiveEditorViewport
+```
+
+Defined in Source/ComposableCameraSystem/Public/EditorHooks/EditorHooks.h:66
+
 ### Public Static Attributes
 
 | Return | Name | Description |
@@ -21,6 +27,8 @@
 FGetActiveEditorViewportSize GetSizeDelegate
 ```
 
+Defined in Source/ComposableCameraSystem/Public/EditorHooks/EditorHooks.h:69
+
 ### Public Static Methods
 
 | Return | Name | Description |
@@ -36,5 +44,7 @@ FGetActiveEditorViewportSize GetSizeDelegate
 ```cpp
 static inline bool TryGetSize(FIntPoint & OutSize)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/EditorHooks/EditorHooks.h:73
 
 Runtime-side helper. Routes through the delegate iff bound and we're in an editor build; silently returns false otherwise.

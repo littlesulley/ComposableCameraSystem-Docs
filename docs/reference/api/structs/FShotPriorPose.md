@@ -5,33 +5,41 @@
 #include <ComposableCameraShotSolver.h>
 ```
 
-Optional prior camera pose handed to `SolveShot` so the zone path has a base to project anchors through. Lightweight (Pos + Rot, FOV reuses `Context.PreviousFrameFOV`) — the Solver header stays free of `[FComposableCameraPose](FComposableCameraPose.md#fcomposablecamerapose)` (which lives one module-folder away in `[Cameras/ComposableCameraCameraBase.h](#composablecameracamerabaseh)`).
+```cpp
+struct FShotPriorPose
+```
+
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:34
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FVector` | [`Position`](#position-4)  |  |
-| `FRotator` | [`Rotation`](#rotation-4)  |  |
-| `float` | [`LastDistance`](#lastdistance)  | Last frame's effective `Distance` (after V2.2 damping + 1cm clamp). `< 0` ⇒ no prior, solver skips Distance damping and uses the authored value. Set by the caller from `[FShotSolveResult::EffectiveDistance](FShotSolveResult.md#effectivedistance)` after a successful solve. |
-| `float` | [`LastFOV`](#lastfov)  | Last frame's effective FOV (degrees, post-damping + post-clamp). `< 0` ⇒ no prior, solver skips FOV damping and uses the freshly-solved value. Caller sets this from `[FShotSolveResult::FieldOfView](FShotSolveResult.md#fieldofview-2)` after a successful solve. |
-| `float` | [`LastRoll`](#lastroll)  | Last frame's effective Roll (degrees, post-damping). Sentinel is `FLT_MAX` — Roll legitimately spans the entire `[-180, 180]` range incl. 0, so a numeric-zero default would be ambiguous. Caller sets this from `FShotSolveResult::CameraRotation.Roll` after a successful solve. |
+| `FVector` | [`Position`](#position-5)  |  |
+| `FRotator` | [`Rotation`](#rotation-7)  |  |
+| `float` | [`LastDistance`](#lastdistance)  |  |
+| `float` | [`LastFOV`](#lastfov)  |  |
+| `float` | [`LastRoll`](#lastroll)  |  |
 
 ---
 
-#### Position { #position-4 }
+#### Position { #position-5 }
 
 ```cpp
 FVector Position = FVector::ZeroVector
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:36
+
 ---
 
-#### Rotation { #rotation-4 }
+#### Rotation { #rotation-7 }
 
 ```cpp
 FRotator Rotation = FRotator::ZeroRotator
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:37
 
 ---
 
@@ -41,7 +49,7 @@ FRotator Rotation = FRotator::ZeroRotator
 float LastDistance = -1.f
 ```
 
-Last frame's effective `Distance` (after V2.2 damping + 1cm clamp). `< 0` ⇒ no prior, solver skips Distance damping and uses the authored value. Set by the caller from `[FShotSolveResult::EffectiveDistance](FShotSolveResult.md#effectivedistance)` after a successful solve.
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:38
 
 ---
 
@@ -51,7 +59,7 @@ Last frame's effective `Distance` (after V2.2 damping + 1cm clamp). `< 0` ⇒ no
 float LastFOV = -1.f
 ```
 
-Last frame's effective FOV (degrees, post-damping + post-clamp). `< 0` ⇒ no prior, solver skips FOV damping and uses the freshly-solved value. Caller sets this from `[FShotSolveResult::FieldOfView](FShotSolveResult.md#fieldofview-2)` after a successful solve.
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:39
 
 ---
 
@@ -61,4 +69,4 @@ Last frame's effective FOV (degrees, post-damping + post-clamp). `< 0` ⇒ no pr
 float LastRoll = TNumericLimits<float>::Max()
 ```
 
-Last frame's effective Roll (degrees, post-damping). Sentinel is `FLT_MAX` — Roll legitimately spans the entire `[-180, 180]` range incl. 0, so a numeric-zero default would be ambiguous. Caller sets this from `FShotSolveResult::CameraRotation.Roll` after a successful solve.
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:40

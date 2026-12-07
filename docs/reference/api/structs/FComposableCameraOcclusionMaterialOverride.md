@@ -5,16 +5,19 @@
 #include <ComposableCameraOcclusionFadeNode.h>
 ```
 
-Per-primitive record of materials replaced while the primitive is in the faded set. Stored as a USTRUCT on the node so GC keeps the original-materials array alive until we restore it, which avoids a dangling-pointer risk the moment a mesh's only remaining reference to its original material is this record.
+```cpp
+struct FComposableCameraOcclusionMaterialOverride
+```
 
-OverrideMaterials is kept in lockstep with OriginalMaterials for symmetry and debug inspection — it also pins the MID we created from the user's OcclusionMaterial, so that reloading / hot-reloading the source material doesn't immediately invalidate our swap.
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraOcclusionFadeNode.h:25
+
+Per-primitive record of materials replaced while the primitive is in the faded set. The shared slot-ownership registry retains original materials and all owners' overrides through FGCObject. This node record identifies its acquired slots and also pins its override materials through UPROPERTY.
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TWeakObjectPtr< UPrimitiveComponent >` | [`Component`](#component)  | The primitive whose material slots we swapped. Weak ref so actor destruction (e.g. NPC pooled away) cleans itself up — we prune stale entries each tick. |
-| `TArray< TObjectPtr< UMaterialInterface > >` | [`OriginalMaterials`](#originalmaterials)  | Original UMaterialInterface per element index, captured at swap time. |
+| `TWeakObjectPtr< UPrimitiveComponent >` | [`Component`](#component)  | The primitive whose material slots we swapped. Weak ref so actor destruction (e.g. NPC pooled away) cleans itself up. We prune stale entries each tick. |
 | `TArray< TObjectPtr< UMaterialInterface > >` | [`OverrideMaterials`](#overridematerials)  | MIDs we created from the occlusion material per element index. Recorded so the node holds a hard GC reference to them for the lifetime of the override. |
 
 ---
@@ -25,17 +28,9 @@ OverrideMaterials is kept in lockstep with OriginalMaterials for symmetry and de
 TWeakObjectPtr< UPrimitiveComponent > Component
 ```
 
-The primitive whose material slots we swapped. Weak ref so actor destruction (e.g. NPC pooled away) cleans itself up — we prune stale entries each tick.
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraOcclusionFadeNode.h:33
 
----
-
-#### OriginalMaterials { #originalmaterials }
-
-```cpp
-TArray< TObjectPtr< UMaterialInterface > > OriginalMaterials
-```
-
-Original UMaterialInterface per element index, captured at swap time.
+The primitive whose material slots we swapped. Weak ref so actor destruction (e.g. NPC pooled away) cleans itself up. We prune stale entries each tick.
 
 ---
 
@@ -44,5 +39,7 @@ Original UMaterialInterface per element index, captured at swap time.
 ```cpp
 TArray< TObjectPtr< UMaterialInterface > > OverrideMaterials
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraOcclusionFadeNode.h:39
 
 MIDs we created from the occlusion material per element index. Recorded so the node holds a hard GC reference to them for the lifetime of the override.

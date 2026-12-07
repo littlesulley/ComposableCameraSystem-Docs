@@ -5,6 +5,13 @@
 #include <ComposableCameraInertializedTransition.h>
 ```
 
+```cpp
+template<size_t Order, typename ElementType>
+class ComposableCameraPolynomial
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:14
+
 ### Public Methods
 
 | Return | Name | Description |
@@ -22,6 +29,8 @@
 template<class... CoefficientTypes> inline ComposableCameraPolynomial(CoefficientTypes &&... coefficients)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:18
+
 ---
 
 #### Evaluate { #evaluate-1 }
@@ -31,6 +40,8 @@ template<class... CoefficientTypes> inline ComposableCameraPolynomial(Coefficien
 ```cpp
 inline ElementType Evaluate(float TimeStamp)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:23
 
 ### Private Attributes
 
@@ -45,3 +56,5 @@ inline ElementType Evaluate(float TimeStamp)
 ```cpp
 TStaticArray< ElementType, Order+1 > Coefficients
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:34

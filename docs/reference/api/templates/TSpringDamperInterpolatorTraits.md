@@ -5,12 +5,19 @@
 #include <ComposableCameraSpringDamperInterpolator.h>
 ```
 
+```cpp
+template<typename ValueType>
+struct TSpringDamperInterpolatorTraits
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSpringDamperInterpolator.h:10
+
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TValueTypeWrapper< ValueType > &` | [`ConvertTo`](#convertto) `static` `inline` |  |
-| `TValueTypeWrapper< ValueType > &` | [`ConvertFrom`](#convertfrom) `static` `inline` |  |
+| [`TValueTypeWrapper`](TValueTypeWrapper.md#tvaluetypewrapper)< ValueType > & | [`ConvertTo`](#convertto) `static` `inline` |  |
+| [`TValueTypeWrapper`](TValueTypeWrapper.md#tvaluetypewrapper)< ValueType > & | [`ConvertFrom`](#convertfrom) `static` `inline` |  |
 
 ---
 
@@ -22,6 +29,8 @@
 static inline TValueTypeWrapper< ValueType > & ConvertTo(TValueTypeWrapper< ValueType > & WrappedValue)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSpringDamperInterpolator.h:14
+
 ---
 
 #### ConvertFrom { #convertfrom }
@@ -31,6 +40,8 @@ static inline TValueTypeWrapper< ValueType > & ConvertTo(TValueTypeWrapper< Valu
 ```cpp
 static inline TValueTypeWrapper< ValueType > & ConvertFrom(TValueTypeWrapper< ValueType > & WrappedValue)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSpringDamperInterpolator.h:19
 
 ### Public Types
 
@@ -43,21 +54,29 @@ static inline TValueTypeWrapper< ValueType > & ConvertFrom(TValueTypeWrapper< Va
 #### IntermediateValueType { #intermediatevaluetype-1 }
 
 ```cpp
-ValueType IntermediateValueType()
+using IntermediateValueType = ValueType
 ```
 
-## TSpringDamperInterpolatorTraits< FQuat > { #tspringdamperinterpolatortraitsfquat }
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSpringDamperInterpolator.h:12
+
+## TSpringDamperInterpolatorTraits< FRotator > { #tspringdamperinterpolatortraitsfrotator }
 
 ```cpp
 #include <ComposableCameraSpringDamperInterpolator.h>
 ```
 
+```cpp
+struct TSpringDamperInterpolatorTraits< FRotator >
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSpringDamperInterpolator.h:26
+
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TValueTypeWrapper< FVector >` | [`ConvertTo`](#convertto-1) `static` `inline` |  |
-| `TValueTypeWrapper< FQuat >` | [`ConvertFrom`](#convertfrom-1) `static` `inline` |  |
+| [`TValueTypeWrapper`](TValueTypeWrapper.md#tvaluetypewrapper)< FVector > | [`ConvertTo`](#convertto-1) `static` `inline` |  |
+| [`TValueTypeWrapper`](TValueTypeWrapper.md#tvaluetypewrapper)< FRotator > | [`ConvertFrom`](#convertfrom-1) `static` `inline` |  |
 
 ---
 
@@ -66,8 +85,10 @@ ValueType IntermediateValueType()
 `static` `inline`
 
 ```cpp
-static inline TValueTypeWrapper< FVector > ConvertTo(TValueTypeWrapper< FQuat > & WrappedValue)
+static inline TValueTypeWrapper< FVector > ConvertTo(TValueTypeWrapper< FRotator > & WrappedValue)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSpringDamperInterpolator.h:30
 
 ---
 
@@ -76,8 +97,10 @@ static inline TValueTypeWrapper< FVector > ConvertTo(TValueTypeWrapper< FQuat > 
 `static` `inline`
 
 ```cpp
-static inline TValueTypeWrapper< FQuat > ConvertFrom(TValueTypeWrapper< FVector > & WrappedValue)
+static inline TValueTypeWrapper< FRotator > ConvertFrom(TValueTypeWrapper< FVector > & WrappedValue)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSpringDamperInterpolator.h:36
 
 ### Public Types
 
@@ -90,52 +113,7 @@ static inline TValueTypeWrapper< FQuat > ConvertFrom(TValueTypeWrapper< FVector 
 #### IntermediateValueType { #intermediatevaluetype-2 }
 
 ```cpp
-FVector IntermediateValueType()
+using IntermediateValueType = FVector
 ```
 
-## TSpringDamperInterpolatorTraits< FRotator > { #tspringdamperinterpolatortraitsfrotator }
-
-```cpp
-#include <ComposableCameraSpringDamperInterpolator.h>
-```
-
-### Public Static Methods
-
-| Return | Name | Description |
-|--------|------|-------------|
-| `TValueTypeWrapper< FVector >` | [`ConvertTo`](#convertto-2) `static` `inline` |  |
-| `TValueTypeWrapper< FRotator >` | [`ConvertFrom`](#convertfrom-2) `static` `inline` |  |
-
----
-
-#### ConvertTo { #convertto-2 }
-
-`static` `inline`
-
-```cpp
-static inline TValueTypeWrapper< FVector > ConvertTo(TValueTypeWrapper< FRotator > & WrappedValue)
-```
-
----
-
-#### ConvertFrom { #convertfrom-2 }
-
-`static` `inline`
-
-```cpp
-static inline TValueTypeWrapper< FRotator > ConvertFrom(TValueTypeWrapper< FVector > & WrappedValue)
-```
-
-### Public Types
-
-| Name | Description |
-|------|-------------|
-| [`IntermediateValueType`](#intermediatevaluetype-3)  |  |
-
----
-
-#### IntermediateValueType { #intermediatevaluetype-3 }
-
-```cpp
-FVector IntermediateValueType()
-```
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSpringDamperInterpolator.h:28

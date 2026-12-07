@@ -5,14 +5,18 @@
 #include <ComposableCameraShotSolver.h>
 ```
 
-Per-frame inputs the solver needs from the runtime — viewport state + the previous frame's FOV (used as the projection FOV when the Shot is in SolvedFromBoundsFit mode).
+```cpp
+struct FShotSolveContext
+```
+
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:17
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `float` | [`ViewportAspectRatio`](#viewportaspectratio)  | Viewport aspect ratio (width / height). |
-| `float` | [`PreviousFrameFOV`](#previousframefov)  | Previous frame's FOV in degrees. Used as projection FOV in the bounds-fit pass; Manual mode uses ManualFOV instead. |
+| `float` | [`ViewportAspectRatio`](#viewportaspectratio)  |  |
+| `float` | [`PreviousFrameFOV`](#previousframefov)  |  |
 
 ---
 
@@ -22,7 +26,7 @@ Per-frame inputs the solver needs from the runtime — viewport state + the prev
 float ViewportAspectRatio = 16.f / 9.f
 ```
 
-Viewport aspect ratio (width / height).
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:19
 
 ---
 
@@ -32,4 +36,4 @@ Viewport aspect ratio (width / height).
 float PreviousFrameFOV = 79.f
 ```
 
-Previous frame's FOV in degrees. Used as projection FOV in the bounds-fit pass; Manual mode uses ManualFOV instead.
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:20

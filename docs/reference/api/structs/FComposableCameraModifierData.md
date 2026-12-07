@@ -1,50 +1,74 @@
+
 # FComposableCameraModifierData { #fcomposablecameramodifierdata }
 
 ```cpp
 #include <ComposableCameraModifierManager.h>
 ```
 
-Modifier manager storage for all registered candidates and the current
-effective modifier set.
+```cpp
+struct FComposableCameraModifierData
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:45
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `T_NodeModifierArray` | [`ModifierData`](#modifierdata-1) | All registered candidates grouped by exact target node class. Each candidate's `CameraTagQuery` is evaluated when the active camera changes. |
-| `T_EffectiveModifier` | [`EffectiveModifiers`](#effectivemodifiers) | Effective modifiers used by the current camera. Node Type entries are resolved per property; `NAME_None` stores the legacy whole-node Custom Modifier winner. |
+| [`ComposableCameraModifier::T_NodeModifierArray`](../helpers/ComposableCameraModifier.md#t_nodemodifierarray) | [`ModifierData`](#modifierdata-1)  |  |
+| [`ComposableCameraModifier::T_EffectiveModifier`](../helpers/ComposableCameraModifier.md#t_effectivemodifier) | [`EffectiveModifiers`](#effectivemodifiers)  |  |
 
 ---
 
 #### ModifierData { #modifierdata-1 }
 
 ```cpp
-T_NodeModifierArray ModifierData
+ComposableCameraModifier::T_NodeModifierArray ModifierData
 ```
+
+Type: [`ComposableCameraModifier::T_NodeModifierArray`](../helpers/ComposableCameraModifier.md#t_nodemodifierarray)
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:49
 
 ---
 
 #### EffectiveModifiers { #effectivemodifiers }
 
 ```cpp
-T_EffectiveModifier EffectiveModifiers
+ComposableCameraModifier::T_EffectiveModifier EffectiveModifiers
 ```
+
+Type: [`ComposableCameraModifier::T_EffectiveModifier`](../helpers/ComposableCameraModifier.md#t_effectivemodifier)
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:54
 
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FComposableCameraModifierUpdateResult` | [`UpdateEffectiveModifiers`](#updateeffectivemodifiers) | Update `EffectiveModifiers` and classify the change as camera reactivation or in-place value mutation. |
-| `T_EffectiveModifier &` | [`GetEffectiveModifiers`](#geteffectivemodifiers) `inline` | Get current effective modifiers. |
+| [`FComposableCameraModifierUpdateResult`](FComposableCameraModifierUpdateResult.md#fcomposablecameramodifierupdateresult) | [`UpdateEffectiveModifiers`](#updateeffectivemodifiers)  |  |
+| [`FComposableCameraModifierUpdateResult`](FComposableCameraModifierUpdateResult.md#fcomposablecameramodifierupdateresult) | [`UpdateEffectiveModifiers`](#updateeffectivemodifiers-1)  |  |
+| [`ComposableCameraModifier::T_EffectiveModifier`](../helpers/ComposableCameraModifier.md#t_effectivemodifier) & | [`GetEffectiveModifiers`](#geteffectivemodifiers) `inline` |  |
 
 ---
 
 #### UpdateEffectiveModifiers { #updateeffectivemodifiers }
 
 ```cpp
-FComposableCameraModifierUpdateResult UpdateEffectiveModifiers(
-    AComposableCameraCameraBase * Camera)
+FComposableCameraModifierUpdateResult UpdateEffectiveModifiers(FComposableCameraEvaluator & Evaluator)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:59
+
+---
+
+#### UpdateEffectiveModifiers { #updateeffectivemodifiers-1 }
+
+```cpp
+FComposableCameraModifierUpdateResult UpdateEffectiveModifiers(UComposableCameraInstance * Camera)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:61
 
 ---
 
@@ -53,5 +77,92 @@ FComposableCameraModifierUpdateResult UpdateEffectiveModifiers(
 `inline`
 
 ```cpp
-inline T_EffectiveModifier & GetEffectiveModifiers()
+inline ComposableCameraModifier::T_EffectiveModifier & GetEffectiveModifiers()
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:65
+
+## FComposableCameraModifierData { #fcomposablecameramodifierdata }
+
+```cpp
+#include <ComposableCameraModifierManager.h>
+```
+
+```cpp
+struct FComposableCameraModifierData
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:45
+
+### Public Attributes
+
+| Return | Name | Description |
+|--------|------|-------------|
+| [`ComposableCameraModifier::T_NodeModifierArray`](../helpers/ComposableCameraModifier.md#t_nodemodifierarray) | [`ModifierData`](#modifierdata-1)  |  |
+| [`ComposableCameraModifier::T_EffectiveModifier`](../helpers/ComposableCameraModifier.md#t_effectivemodifier) | [`EffectiveModifiers`](#effectivemodifiers)  |  |
+
+---
+
+#### ModifierData { #modifierdata-1 }
+
+```cpp
+ComposableCameraModifier::T_NodeModifierArray ModifierData
+```
+
+Type: [`ComposableCameraModifier::T_NodeModifierArray`](../helpers/ComposableCameraModifier.md#t_nodemodifierarray)
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:49
+
+---
+
+#### EffectiveModifiers { #effectivemodifiers }
+
+```cpp
+ComposableCameraModifier::T_EffectiveModifier EffectiveModifiers
+```
+
+Type: [`ComposableCameraModifier::T_EffectiveModifier`](../helpers/ComposableCameraModifier.md#t_effectivemodifier)
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:54
+
+### Public Methods
+
+| Return | Name | Description |
+|--------|------|-------------|
+| [`FComposableCameraModifierUpdateResult`](FComposableCameraModifierUpdateResult.md#fcomposablecameramodifierupdateresult) | [`UpdateEffectiveModifiers`](#updateeffectivemodifiers)  |  |
+| [`FComposableCameraModifierUpdateResult`](FComposableCameraModifierUpdateResult.md#fcomposablecameramodifierupdateresult) | [`UpdateEffectiveModifiers`](#updateeffectivemodifiers-1)  |  |
+| [`ComposableCameraModifier::T_EffectiveModifier`](../helpers/ComposableCameraModifier.md#t_effectivemodifier) & | [`GetEffectiveModifiers`](#geteffectivemodifiers) `inline` |  |
+
+---
+
+#### UpdateEffectiveModifiers { #updateeffectivemodifiers }
+
+```cpp
+FComposableCameraModifierUpdateResult UpdateEffectiveModifiers(FComposableCameraEvaluator & Evaluator)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:59
+
+---
+
+#### UpdateEffectiveModifiers { #updateeffectivemodifiers-1 }
+
+```cpp
+FComposableCameraModifierUpdateResult UpdateEffectiveModifiers(UComposableCameraInstance * Camera)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:61
+
+---
+
+#### GetEffectiveModifiers { #geteffectivemodifiers }
+
+`inline`
+
+```cpp
+inline ComposableCameraModifier::T_EffectiveModifier & GetEffectiveModifiers()
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:65
+
+Generated by [Moxygen](https://auscaster.com/moxygen)

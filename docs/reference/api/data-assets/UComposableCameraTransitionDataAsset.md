@@ -5,6 +5,12 @@
 #include <ComposableCameraTransitionDataAsset.h>
 ```
 
+```cpp
+class UComposableCameraTransitionDataAsset
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionDataAsset.h:16
+
 > **Inherits:** `UDataAsset`
 
 Data asset for defining an instanced transition.
@@ -13,12 +19,16 @@ Data asset for defining an instanced transition.
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `UComposableCameraTransitionBase *` | [`Transition`](#transition)  |  |
+| TObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) > | [`Transition`](#transition)  |  |
 
 ---
 
 #### Transition { #transition }
 
 ```cpp
-UComposableCameraTransitionBase * Transition
+TObjectPtr< UComposableCameraTransitionBase > Transition
 ```
+
+Type: TObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) >
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionDataAsset.h:27

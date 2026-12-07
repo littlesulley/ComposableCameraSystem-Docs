@@ -5,7 +5,13 @@
 #include <ComposableCameraShot.h>
 ```
 
-One entry in `[FComposableCameraAnchorSpec::WeightedTargets](FComposableCameraAnchorSpec.md#weightedtargets)`: a target index + non-negative weight. Used when AnchorMode == WeightedWorldCentroid.
+```cpp
+struct FComposableCameraAnchorTargetWeight
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShot.h:167
+
+One entry in [`FComposableCameraAnchorSpec::WeightedTargets`](FComposableCameraAnchorSpec.md#weightedtargets): a target index + non-negative weight. Used when AnchorMode == WeightedWorldCentroid.
 
 ### Public Attributes
 
@@ -22,6 +28,8 @@ One entry in `[FComposableCameraAnchorSpec::WeightedTargets](FComposableCameraAn
 int32 TargetIndex = 0
 ```
 
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShot.h:173
+
 Index into the owning Shot's Targets array.
 
 ---
@@ -31,5 +39,7 @@ Index into the owning Shot's Targets array.
 ```cpp
 float Weight = 1.f
 ```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShot.h:180
 
 Weight in [0, 1]. Entries with Weight == 0 are silently dropped. Only ratios matter in the centroid math, [0, 1] keeps Details intent readable (consistent with the other Weight fields on FShotTarget).

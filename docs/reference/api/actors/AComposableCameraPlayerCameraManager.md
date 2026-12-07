@@ -5,6 +5,12 @@
 #include <ComposableCameraPlayerCameraManager.h>
 ```
 
+```cpp
+class AComposableCameraPlayerCameraManager
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:31
+
 > **Inherits:** `APlayerCameraManager`
 
 ### Public Attributes
@@ -13,11 +19,11 @@
 |--------|------|-------------|
 | `bool` | [`bSyncToControlRotation`](#bsynctocontrolrotation)  |  |
 | `FName` | [`CurrentContext`](#currentcontext)  |  |
-| `AComposableCameraCameraBase *` | [`RunningCamera`](#runningcamera-2)  |  |
-| `FComposableCameraPose` | [`CurrentCameraPose`](#currentcamerapose)  |  |
-| `TSet< UComposableCameraActionBase * >` | [`CameraActions`](#cameraactions)  |  |
-| `TArray< UComposableCameraActionBase * >` | [`CameraActionsRemovalScratch`](#cameraactionsremovalscratch)  | Per-frame scratch buffer for `UpdateActions`: collects pointers of expired/null actions during the iteration so the actual `Remove`s happen in a second pass (safe — TSet mutation during iteration is not). Member-scoped so the TArray's heap allocation amortizes across frames; `Reset()` keeps capacity. Earlier code constructed a fresh `TSet<UObject*>` every tick — TSet allocates a node per insert and may rehash, so even an empty set paid one heap alloc per frame and a populated set paid more. Move to a `TArray` of raw pointers since (a) we never look up by key, (b) actions can't appear twice in the source set so dedup-via-set buys nothing. |
-| `TArray< TObjectPtr< UComposableCameraActionBase > >` | [`CameraActionsPendingAddScratch`](#cameraactionspendingaddscratch)  | Re-entrancy companion to `CameraActionsRemovalScratch`. When `bIsUpdatingActions` is set, `AddCameraAction` queues newly- constructed actions here instead of mutating `CameraActions` immediately; the post-loop sweep (after the removals sweep) drains this list, adding to `CameraActions` AND binding to RunningCamera in one shot. Net effect: an Action's `OnCanExecute` callback is allowed to call `PCM->AddCameraAction(...)` without invalidating the range- for iterator over `CameraActions`. The newly-added Action takes effect on the NEXT frame's UpdateActions tick (it does not retroactively join the iteration that spawned it). |
+| TObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) > | [`RunningCamera`](#runningcamera-2)  |  |
+| [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`CurrentCameraPose`](#currentcamerapose)  |  |
+| TSet< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) * > | [`CameraActions`](#cameraactions)  |  |
+| TArray< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) * > | [`CameraActionsRemovalScratch`](#cameraactionsremovalscratch)  | Per-frame scratch buffer for `UpdateActions`: collects pointers of expired/null actions during the iteration so the actual `Remove`s happen in a second pass. TSet mutation during iteration is not). Member-scoped so the TArray's heap allocation amortizes across frames; `Reset()` keeps capacity. Earlier code constructed a fresh `TSet<UObject*>` every tick. TSet allocates a node per insert and may rehash, so even an empty set paid one heap alloc per frame and a populated set paid more. Move to a `TArray` of raw pointers since (a) we never look up by key, (b) actions can't appear twice in the source set so dedup-via-set buys nothing. |
+| TArray< TObjectPtr< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) > > | [`CameraActionsPendingAddScratch`](#cameraactionspendingaddscratch)  | Re-entrancy companion to [`CameraActionsRemovalScratch`](#cameraactionsremovalscratch). When `bIsUpdatingActions` is set, [`AddCameraAction`](#addcameraaction) queues newly- constructed actions here instead of mutating [`CameraActions`](#cameraactions) immediately; the post-loop sweep (after the removals sweep) drains this list, adding to [`CameraActions`](#cameraactions) AND binding to RunningCamera in one shot. This also protects future re-entrant additions during `UpdateActions` from invalidating its [`CameraActions`](#cameraactions) iterator. The newly-added Action takes effect on the NEXT frame's UpdateActions tick (it does not retroactively join the iteration that spawned it). |
 | `FOnCameraFinishConstructed` | [`CurrentOnPreBeginplayEvent`](#currentonprebeginplayevent)  |  |
 
 ---
@@ -25,8 +31,10 @@
 #### bSyncToControlRotation { #bsynctocontrolrotation }
 
 ```cpp
-bool bSyncToControlRotation { false }
+bool bSyncToControlRotation { true }
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:316
 
 ---
 
@@ -36,13 +44,19 @@ bool bSyncToControlRotation { false }
 FName CurrentContext
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:320
+
 ---
 
 #### RunningCamera { #runningcamera-2 }
 
 ```cpp
-AComposableCameraCameraBase * RunningCamera
+TObjectPtr< UComposableCameraInstance > RunningCamera
 ```
+
+Type: TObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:324
 
 ---
 
@@ -52,6 +66,10 @@ AComposableCameraCameraBase * RunningCamera
 FComposableCameraPose CurrentCameraPose
 ```
 
+Type: [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose)
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:328
+
 ---
 
 #### CameraActions { #cameraactions }
@@ -59,6 +77,10 @@ FComposableCameraPose CurrentCameraPose
 ```cpp
 TSet< UComposableCameraActionBase * > CameraActions
 ```
+
+Type: TSet< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) * >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:332
 
 ---
 
@@ -68,9 +90,13 @@ TSet< UComposableCameraActionBase * > CameraActions
 TArray< UComposableCameraActionBase * > CameraActionsRemovalScratch
 ```
 
-Per-frame scratch buffer for `UpdateActions`: collects pointers of expired/null actions during the iteration so the actual `Remove`s happen in a second pass (safe — TSet mutation during iteration is not). Member-scoped so the TArray's heap allocation amortizes across frames; `Reset()` keeps capacity. Earlier code constructed a fresh `TSet<UObject*>` every tick — TSet allocates a node per insert and may rehash, so even an empty set paid one heap alloc per frame and a populated set paid more. Move to a `TArray` of raw pointers since (a) we never look up by key, (b) actions can't appear twice in the source set so dedup-via-set buys nothing.
+Type: TArray< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) * >
 
-**Lifetime contract**: this scratch is intentionally NOT UPROPERTY and NOT TWeakObjectPtr. It must therefore be EMPTY whenever control is outside `UpdateActions` — `Reset()` runs both at the start AND at the end of the function so a GC sweep between frames cannot encounter stale raw `UObject*` entries here. Do not add any code path that leaves entries live across the function boundary; if a future use case requires that, switch the storage to `TArray<TWeakObjectPtr<[UComposableCameraActionBase](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase)>>`.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:353
+
+Per-frame scratch buffer for `UpdateActions`: collects pointers of expired/null actions during the iteration so the actual `Remove`s happen in a second pass. TSet mutation during iteration is not). Member-scoped so the TArray's heap allocation amortizes across frames; `Reset()` keeps capacity. Earlier code constructed a fresh `TSet<UObject*>` every tick. TSet allocates a node per insert and may rehash, so even an empty set paid one heap alloc per frame and a populated set paid more. Move to a `TArray` of raw pointers since (a) we never look up by key, (b) actions can't appear twice in the source set so dedup-via-set buys nothing.
+
+**Lifetime contract**: this scratch is intentionally NOT UPROPERTY and NOT TWeakObjectPtr. It must therefore be EMPTY whenever control is outside `UpdateActions` -`Reset()` runs both at the start AND at the end of the function so a GC sweep between frames cannot encounter stale raw `UObject*` entries here. Do not add any code path that leaves entries live across the function boundary; if a future use case requires that, switch the storage to `TArray<TWeakObjectPtr<UComposableCameraActionBase>>`.
 
 ---
 
@@ -80,9 +106,13 @@ Per-frame scratch buffer for `UpdateActions`: collects pointers of expired/null 
 TArray< TObjectPtr< UComposableCameraActionBase > > CameraActionsPendingAddScratch
 ```
 
-Re-entrancy companion to `CameraActionsRemovalScratch`. When `bIsUpdatingActions` is set, `AddCameraAction` queues newly- constructed actions here instead of mutating `CameraActions` immediately; the post-loop sweep (after the removals sweep) drains this list, adding to `CameraActions` AND binding to RunningCamera in one shot. Net effect: an Action's `OnCanExecute` callback is allowed to call `PCM->AddCameraAction(...)` without invalidating the range- for iterator over `CameraActions`. The newly-added Action takes effect on the NEXT frame's UpdateActions tick (it does not retroactively join the iteration that spawned it).
+Type: TArray< TObjectPtr< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) > >
 
-This list IS `UPROPERTY(Transient)` because — unlike `CameraActionsRemovalScratch` whose entries are still members of the GC-visible `CameraActions` TSet for the duration of the function — pending-add entries are freshly `NewObject`ed and have NOT been registered into any reflected container yet. A GC pass triggered re-entrantly from inside an Action's `OnCanExecute` (sync `LoadObject`, BP exception during eval, slow Blueprint that yields, etc.) would reclaim the half-constructed Action and the post-loop drain would then read a dangling pointer. The TObjectPtr inside a UPROPERTY array makes the Action root- reachable for the whole gap, closing that window without introducing any per-frame allocation cost (the array's storage amortises across activations the same way the raw form did).
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:379
+
+Re-entrancy companion to [`CameraActionsRemovalScratch`](#cameraactionsremovalscratch). When `bIsUpdatingActions` is set, [`AddCameraAction`](#addcameraaction) queues newly- constructed actions here instead of mutating [`CameraActions`](#cameraactions) immediately; the post-loop sweep (after the removals sweep) drains this list, adding to [`CameraActions`](#cameraactions) AND binding to RunningCamera in one shot. This also protects future re-entrant additions during `UpdateActions` from invalidating its [`CameraActions`](#cameraactions) iterator. The newly-added Action takes effect on the NEXT frame's UpdateActions tick (it does not retroactively join the iteration that spawned it).
+
+This list IS `UPROPERTY(Transient)` because. Unlike [`CameraActionsRemovalScratch`](#cameraactionsremovalscratch) whose entries are still members of the GC-visible [`CameraActions`](#cameraactions) TSet for the duration of the function. Pending-add entries are freshly `NewObject`ed and have NOT been registered into any reflected container yet. A GC pass triggered during a future re-entrant action update would reclaim the half-constructed Action and the post-loop drain would then read a dangling pointer. The TObjectPtr inside a UPROPERTY array makes the Action root- reachable for the whole gap, closing that window without introducing any per-frame allocation cost (the array's storage amortises across activations the same way the raw form did).
 
 ---
 
@@ -92,44 +122,49 @@ This list IS `UPROPERTY(Transient)` because — unlike `CameraActionsRemovalScra
 FOnCameraFinishConstructed CurrentOnPreBeginplayEvent
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:382
+
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
 |  | [`AComposableCameraPlayerCameraManager`](#acomposablecameraplayercameramanager-1)  |  |
-| `void` | [`BeginPlay`](#beginplay-2) `virtual` |  |
-| `void` | [`InitializeFor`](#initializefor) `virtual` |  |
-| `void` | [`SetViewTarget`](#setviewtarget) `virtual` |  |
-| `void` | [`ProcessViewRotation`](#processviewrotation) `virtual` |  |
-| `void` | [`DisplayDebug`](#displaydebug) `virtual` |  |
-| `AComposableCameraCameraBase *` | [`CreateNewCamera`](#createnewcamera-1)  |  |
-| `AComposableCameraCameraBase *` | [`ActivateNewCamera`](#activatenewcamera-2)  | Activate a new camera, optionally specifying which context it belongs to. If ContextName is valid and that context isn't on the stack yet, it is auto-pushed. If ContextName is NAME_None, the camera activates on the current active context. When switching to a different context, the new context's evaluation tree gets a reference leaf pointing to the previous context's Director for inter-context blending. |
-| `AComposableCameraCameraBase *` | [`ActivateNewCamera`](#activatenewcamera-3)  | Activate a new camera using a raw transition instance (not wrapped in a DataAsset). Used internally by ActivateNewCameraFromTypeAsset when the type asset provides its own DefaultTransition as an instanced UComposableCameraTransitionBase*. |
-| `AComposableCameraCameraBase *` | [`ActivateNewCameraFromTypeAsset`](#activatenewcamerafromtypeasset)  | Activate a new camera from a Camera Type Asset (data-driven workflow). Creates a default [AComposableCameraCameraBase](AComposableCameraCameraBase.md#acomposablecameracamerabase), duplicates node templates from the type asset, wires the RuntimeDataBlock, and applies caller-provided parameter values. |
-| `AComposableCameraCameraBase *` | [`ReactivateCurrentCamera`](#reactivatecurrentcamera-1)  |  |
-| `void` | [`ResumeCamera`](#resumecamera-1)  |  |
-| `const TSet< UComposableCameraActionBase * > &` | [`GetCameraActions`](#getcameraactions)  |  |
+| `void` | [`BeginPlay`](#beginplay-1) `virtual` `override` |  |
+| `void` | [`EndPlay`](#endplay-1) `virtual` `override` |  |
+| `void` | [`InitializeFor`](#initializefor) `virtual` `override` |  |
+| `void` | [`RegisterEvaluatorForEvaluation`](#registerevaluatorforevaluation)  |  |
+| `void` | [`SetViewTarget`](#setviewtarget) `virtual` `override` |  |
+| `void` | [`ProcessViewRotation`](#processviewrotation) `virtual` `override` |  |
+| `void` | [`DisplayDebug`](#displaydebug) `virtual` `override` |  |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ActivateNewCamera`](#activatenewcamera-1)  |  |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ActivateNewCamera`](#activatenewcamera-2)  |  |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ActivateNewCameraFromTypeAsset`](#activatenewcamerafromtypeasset-1)  |  |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ActivateNewCameraFromTypeAssetInTemporaryContext`](#activatenewcamerafromtypeassetintemporarycontext)  |  |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ReactivateCurrentCamera`](#reactivatecurrentcamera-1)  |  |
+| const TSet< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) * > & | [`GetCameraActions`](#getcameraactions)  |  |
 | `void` | [`AddModifier`](#addmodifier-2)  |  |
 | `void` | [`RemoveModifier`](#removemodifier-2)  |  |
-| `void` | [`ReplaceModifiers`](#replacemodifiers)  | Applies a source-owned modifier-set replacement with one camera refresh. |
-| `void` | [`ApplyModifiers`](#applymodifiers-1)  |  |
+| `void` | [`ReplaceModifiers`](#replacemodifiers)  | Applies a source-owned modifier-set replacement. |
+| `void` | [`RefreshEffectiveModifierSelection`](#refresheffectivemodifierselection)  | Recompute ModifierManager selection without rebuilding or mutating the running camera. |
+| `void` | [`ApplyModifiers`](#applymodifiers)  |  |
+| `FString` | [`GetRunningCameraModifierDecision`](#getrunningcameramodifierdecision) `const` | Last modifier-selection decision for this exact running camera; debug only. |
 | `void` | [`OnModifierChanged`](#onmodifierchanged)  |  |
-| `UComposableCameraActionBase *` | [`AddCameraAction`](#addcameraaction)  |  |
-| `UComposableCameraActionBase *` | [`FindCameraAction`](#findcameraaction)  |  |
-| `void` | [`RemoveCameraAction`](#removecameraaction)  | Public API: fully remove an action — unbind from RunningCamera AND drop it from the `CameraActions` TSet so neither `FindCameraAction` returns it nor `BindCameraActionsForNewCamera` re-binds it onto the next camera. Previously this only unbound from RunningCamera, leaving the action strongly referenced by the PCM's TSet — external callers that expected "remove" semantics ended up with the action zombie-bound to every subsequent camera switch. |
+| [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) * | [`AddCameraAction`](#addcameraaction)  |  |
+| [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) * | [`AddCameraActionFromAsset`](#addcameraactionfromasset)  |  |
+| [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) * | [`FindCameraAction`](#findcameraaction)  |  |
+| `void` | [`RemoveCameraAction`](#removecameraaction)  | Public API: fully remove an action. Unbind from RunningCamera AND drop it from the [`CameraActions`](#cameraactions) TSet so neither [`FindCameraAction`](#findcameraaction) returns it nor [`BindCameraActionsForNewCamera`](#bindcameraactionsfornewcamera) re-binds it onto the next camera. Previously this only unbound from RunningCamera, leaving the action strongly referenced by the PCM's TSet. External callers that expected "remove" semantics ended up with the action zombie-bound to every subsequent camera switch. |
 | `void` | [`ExpireCameraAction`](#expirecameraaction)  |  |
 | `void` | [`BindCameraActionsForNewCamera`](#bindcameraactionsfornewcamera)  |  |
 | `void` | [`PopCameraContext`](#popcameracontext-1)  | Pop a specific camera context by name. If this is the active context, the previous context resumes with an optional transition. Cannot pop the base context if it is the last one remaining. |
-| `void` | [`TerminateCurrentCamera`](#terminatecurrentcamera-1)  | Terminate the current camera context — pops the active (top) context off the stack. The previous context resumes with an optional transition. Cannot pop the base context. This is the explicit way to end a context. Transient cameras trigger this automatically. |
+| `void` | [`TerminateCurrentCamera`](#terminatecurrentcamera-1)  | Terminate the current camera context. Pops the active (top) context off the stack. The previous context resumes with an optional transition. Cannot pop the base context. This is the explicit way to end a context. Transient cameras trigger this automatically. |
 | `int32` | [`GetContextStackDepth`](#getcontextstackdepth) `const` | Get the number of contexts on the stack. |
 | `FName` | [`GetActiveContextName`](#getactivecontextname-2) `const` | Get the name of the currently active (top) context. |
-| `AComposableCameraCameraBase *` | [`GetRunningCamera`](#getrunningcamera-3) `const` `inline` |  |
-| `FComposableCameraPose` | [`GetCurrentCameraPose`](#getcurrentcamerapose) `const` `inline` |  |
-| `const UComposableCameraContextStack *` | [`GetContextStack`](#getcontextstack) `const` `inline` | Read-only access to the Tier-1 context stack. Intended for debug tooling ([FComposableCameraDebugPanel](../structs/FComposableCameraDebugPanel.md#fcomposablecameradebugpanel), editor inspectors, tests). Gameplay code should go through the PCM's ActivateCamera / Pop* methods — do not mutate the stack through this pointer. |
-| `const UComposableCameraModifierManager *` | [`GetModifierManager`](#getmodifiermanager) `const` `inline` | Read-only access to the modifier manager. Intended for debug tooling ([FComposableCameraDebugPanel](../structs/FComposableCameraDebugPanel.md#fcomposablecameradebugpanel)'s Modifier region). Gameplay code should go through `AddModifier` / `RemoveModifier` on the PCM, which also triggers reactivation on change. |
-| `void` | [`GetPoseHistory`](#getposehistory) `const` | Copy the per-frame pose history ring into `OutHistory`, oldest entry first. The PCM captures one entry per `DoUpdateCamera` tick after the current-frame pose is finalized; capacity caps at `PoseHistoryCapacity` frames (~2 s at 60 fps). |
-| `UComposableCameraTransitionBase *` | [`ResolveTransition`](#resolvetransition) `const` | Resolve which transition to use when switching from one type-asset camera to another. Implements the five-tier resolution chain: |
-| `FOnCameraFinishConstructed` | [`PrepareResumeCallback`](#prepareresumecallback)  | Prepare the pending type-asset state for a camera that is being resumed (e.g. after a context pop). If the camera was originally built from a type asset, this restores PendingTypeAsset / PendingParameterBlock and returns a callback bound to OnTypeAssetCameraConstructed. If not a type-asset camera, returns an empty (unbound) delegate. |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`GetRunningCamera`](#getrunningcamera-3) `const` `inline` |  |
+| [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`GetCurrentCameraPose`](#getcurrentcamerapose) `const` `inline` |  |
+| const [`UComposableCameraContextStack`](../core/UComposableCameraContextStack.md#ucomposablecameracontextstack) * | [`GetContextStack`](#getcontextstack) `const` `inline` | Read-only access to the Tier-1 context stack. Intended for debug tooling ([FComposableCameraDebugPanel](../structs/FComposableCameraDebugPanel.md#fcomposablecameradebugpanel), editor inspectors, tests). Gameplay code should go through the PCM's ActivateCamera / Pop* methods. Do not mutate the stack through this pointer. |
+| const [`UComposableCameraModifierManager`](../modifiers/UComposableCameraModifierManager.md#ucomposablecameramodifiermanager) * | [`GetModifierManager`](#getmodifiermanager) `const` `inline` | Read-only access to the modifier manager. Intended for debug tooling ([FComposableCameraDebugPanel](../structs/FComposableCameraDebugPanel.md#fcomposablecameradebugpanel)'s Modifier region). Gameplay code should go through [`AddModifier`](#addmodifier-2) / [`RemoveModifier`](#removemodifier-2) on the PCM, which also triggers reactivation on change. |
+| `void` | [`GetPoseHistory`](#getposehistory) `const` | Copy the per-frame pose history ring into `OutHistory`, oldest entry first. The PCM captures one entry per [`DoUpdateCamera`](#doupdatecamera) tick after the current-frame pose is finalized; capacity caps at [`PoseHistoryCapacity`](#posehistorycapacity) frames (~2 s at 60 fps). |
+| [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) * | [`ResolveTransition`](#resolvetransition) `const` | Resolve which transition to use when switching from one type-asset camera to another. Implements the five-tier resolution chain: |
 
 ---
 
@@ -139,125 +174,139 @@ FOnCameraFinishConstructed CurrentOnPreBeginplayEvent
 AComposableCameraPlayerCameraManager(const FObjectInitializer & ObjectInitializer)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:37
+
 ---
 
-#### BeginPlay { #beginplay-2 }
+#### BeginPlay { #beginplay-1 }
 
-`virtual`
+`virtual` `override`
 
 ```cpp
-virtual void BeginPlay()
+virtual void BeginPlay() override
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:39
+
+---
+
+#### EndPlay { #endplay-1 }
+
+`virtual` `override`
+
+```cpp
+virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:40
 
 ---
 
 #### InitializeFor { #initializefor }
 
-`virtual`
+`virtual` `override`
 
 ```cpp
-virtual void InitializeFor(APlayerController * PlayerController)
+virtual void InitializeFor(APlayerController * PlayerController) override
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:41
+
+---
+
+#### RegisterEvaluatorForEvaluation { #registerevaluatorforevaluation }
+
+```cpp
+void RegisterEvaluatorForEvaluation(const TWeakPtr< FComposableCameraEvaluator > & Evaluator)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:43
 
 ---
 
 #### SetViewTarget { #setviewtarget }
 
-`virtual`
+`virtual` `override`
 
 ```cpp
-virtual void SetViewTarget(AActor * NewViewTarget, FViewTargetTransitionParams TransitionParams)
+virtual void SetViewTarget(AActor * NewViewTarget, FViewTargetTransitionParams TransitionParams = FViewTargetTransitionParams()) override
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:44
 
 ---
 
 #### ProcessViewRotation { #processviewrotation }
 
-`virtual`
+`virtual` `override`
 
 ```cpp
-virtual void ProcessViewRotation(float DeltaTime, FRotator & OutViewRotation, FRotator & OutDeltaRot)
+virtual void ProcessViewRotation(float DeltaTime, FRotator & OutViewRotation, FRotator & OutDeltaRot) override
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:45
 
 ---
 
 #### DisplayDebug { #displaydebug }
 
-`virtual`
+`virtual` `override`
 
 ```cpp
-virtual void DisplayDebug(class UCanvas * Canvas, const class FDebugDisplayInfo & DebugDisplay, float & YL, float & YPos)
+virtual void DisplayDebug(class UCanvas * Canvas, const class FDebugDisplayInfo & DebugDisplay, float & YL, float & YPos) override
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:46
 
 ---
 
-#### CreateNewCamera { #createnewcamera-1 }
+#### ActivateNewCamera { #activatenewcamera-1 }
 
 ```cpp
-AComposableCameraCameraBase * CreateNewCamera(TSubclassOf< AComposableCameraCameraBase > CameraClass, const FComposableCameraActivateParams & ActivationParams)
+UComposableCameraInstance * ActivateNewCamera(TSubclassOf< AComposableCameraCameraBase > CameraClass, UComposableCameraTransitionDataAsset * Transition, const FComposableCameraActivateParams & ActivationParams, FOnCameraFinishConstructed OnPreBeginplayEvent, FName ContextName = NAME_None)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:48
 
 ---
 
 #### ActivateNewCamera { #activatenewcamera-2 }
 
 ```cpp
-AComposableCameraCameraBase * ActivateNewCamera(TSubclassOf< AComposableCameraCameraBase > CameraClass, UComposableCameraTransitionDataAsset * Transition, const FComposableCameraActivateParams & ActivationParams, FOnCameraFinishConstructed OnPreBeginplayEvent, FName ContextName)
+UComposableCameraInstance * ActivateNewCamera(TSubclassOf< AComposableCameraCameraBase > CameraClass, UComposableCameraTransitionBase * TransitionInstance, const FComposableCameraActivateParams & ActivationParams, FOnCameraFinishConstructed OnPreBeginplayEvent, FName ContextName = NAME_None)
 ```
 
-Activate a new camera, optionally specifying which context it belongs to. If ContextName is valid and that context isn't on the stack yet, it is auto-pushed. If ContextName is NAME_None, the camera activates on the current active context. When switching to a different context, the new context's evaluation tree gets a reference leaf pointing to the previous context's Director for inter-context blending.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:55
 
 ---
 
-#### ActivateNewCamera { #activatenewcamera-3 }
+#### ActivateNewCameraFromTypeAsset { #activatenewcamerafromtypeasset-1 }
 
 ```cpp
-AComposableCameraCameraBase * ActivateNewCamera(TSubclassOf< AComposableCameraCameraBase > CameraClass, UComposableCameraTransitionBase * TransitionInstance, const FComposableCameraActivateParams & ActivationParams, FOnCameraFinishConstructed OnPreBeginplayEvent, FName ContextName)
+UComposableCameraInstance * ActivateNewCameraFromTypeAsset(UComposableCameraTypeAsset * CameraTypeAsset, UComposableCameraTransitionDataAsset * TransitionOverride, const FComposableCameraActivateParams & ActivationParams, const FComposableCameraParameterBlock & Parameters, FName ContextName = NAME_None)
 ```
 
-Activate a new camera using a raw transition instance (not wrapped in a DataAsset). Used internally by ActivateNewCameraFromTypeAsset when the type asset provides its own DefaultTransition as an instanced UComposableCameraTransitionBase*.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:62
 
 ---
 
-#### ActivateNewCameraFromTypeAsset { #activatenewcamerafromtypeasset }
+#### ActivateNewCameraFromTypeAssetInTemporaryContext { #activatenewcamerafromtypeassetintemporarycontext }
 
 ```cpp
-AComposableCameraCameraBase * ActivateNewCameraFromTypeAsset(UComposableCameraTypeAsset * CameraTypeAsset, UComposableCameraTransitionDataAsset * TransitionOverride, const FComposableCameraActivateParams & ActivationParams, const FComposableCameraParameterBlock & Parameters, FName ContextName)
+UComposableCameraInstance * ActivateNewCameraFromTypeAssetInTemporaryContext(UComposableCameraTypeAsset * CameraTypeAsset, UComposableCameraTransitionDataAsset * TransitionOverride, const FComposableCameraActivateParams & ActivationParams, const FComposableCameraParameterBlock & Parameters, FName DebugNameHint, FName & OutTemporaryContextName)
 ```
 
-Activate a new camera from a Camera Type Asset (data-driven workflow). Creates a default [AComposableCameraCameraBase](AComposableCameraCameraBase.md#acomposablecameracamerabase), duplicates node templates from the type asset, wires the RuntimeDataBlock, and applies caller-provided parameter values.
-
-**Parameters**
-
-* `CameraTypeAsset` The type asset defining the camera's node composition and parameters. 
-
-* `TransitionOverride` Optional transition override. If nullptr, uses the type asset's DefaultTransition. 
-
-* `ActivationParams` Standard activation parameters (transient, lifetime, pose preservation). 
-
-* `Parameters` The caller-provided parameter block with exposed parameter values. 
-
-* `ContextName` Context to activate in (NAME_None = current active context). 
-
-**Returns**
-
-The activated camera instance, or nullptr on failure.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:69
 
 ---
 
 #### ReactivateCurrentCamera { #reactivatecurrentcamera-1 }
 
 ```cpp
-AComposableCameraCameraBase * ReactivateCurrentCamera(UComposableCameraTransitionBase * Transition)
+UComposableCameraInstance * ReactivateCurrentCamera(UComposableCameraTransitionBase * Transition)
 ```
 
----
-
-#### ResumeCamera { #resumecamera-1 }
-
-```cpp
-void ResumeCamera(AComposableCameraCameraBase * ResumeCamera, UComposableCameraTransitionBase * Transition, EComposableCameraResumeCameraTransformSchema TransformSchema, FTransform SpecifiedTransform, bool bUseSpecifiedRotation)
-```
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:77
 
 ---
 
@@ -267,6 +316,8 @@ void ResumeCamera(AComposableCameraCameraBase * ResumeCamera, UComposableCameraT
 const TSet< UComposableCameraActionBase * > & GetCameraActions()
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:80
+
 ---
 
 #### AddModifier { #addmodifier-2 }
@@ -274,6 +325,8 @@ const TSet< UComposableCameraActionBase * > & GetCameraActions()
 ```cpp
 void AddModifier(UComposableCameraNodeModifierDataAsset * ModifierAsset)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:81
 
 ---
 
@@ -283,25 +336,57 @@ void AddModifier(UComposableCameraNodeModifierDataAsset * ModifierAsset)
 void RemoveModifier(UComposableCameraNodeModifierDataAsset * ModifierAsset)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:82
+
 ---
 
 #### ReplaceModifiers { #replacemodifiers }
 
 ```cpp
-void ReplaceModifiers(
-    TConstArrayView< UComposableCameraNodeModifierDataAsset * > ModifierAssetsToRemove,
-    TConstArrayView< UComposableCameraNodeModifierDataAsset * > ModifierAssetsToAdd)
+void ReplaceModifiers(TConstArrayView< UComposableCameraNodeModifierDataAsset * > ModifierAssetsToRemove, TConstArrayView< UComposableCameraNodeModifierDataAsset * > ModifierAssetsToAdd, bool bReactivateCurrentCamera = true)
 ```
 
-Applies a source-owned modifier-set replacement with one camera refresh. Used by systems such as Mesh Camera Layers that own a current modifier set and need to swap it atomically.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:90
+
+Applies a source-owned modifier-set replacement.
+
+Set bReactivateCurrentCamera false when a new Camera Type activation will immediately follow. The new camera construction path resolves and applies the updated Modifier set, avoiding an unnecessary intermediate activation.
 
 ---
 
-#### ApplyModifiers { #applymodifiers-1 }
+#### RefreshEffectiveModifierSelection { #refresheffectivemodifierselection }
 
 ```cpp
-void ApplyModifiers(AComposableCameraCameraBase * Camera, bool bRefreshModifierData)
+void RefreshEffectiveModifierSelection()
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:95
+
+Recompute ModifierManager selection without rebuilding or mutating the running camera.
+
+---
+
+#### ApplyModifiers { #applymodifiers }
+
+```cpp
+void ApplyModifiers(UComposableCameraInstance * Camera, bool bRefreshModifierData = false, bool bApplyNodeTemplateModifiers = true, bool bApplyLegacyBlueprintModifiers = true)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:96
+
+---
+
+#### GetRunningCameraModifierDecision { #getrunningcameramodifierdecision }
+
+`const`
+
+```cpp
+FString GetRunningCameraModifierDecision() const
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:102
+
+Last modifier-selection decision for this exact running camera; debug only.
 
 ---
 
@@ -311,6 +396,8 @@ void ApplyModifiers(AComposableCameraCameraBase * Camera, bool bRefreshModifierD
 void OnModifierChanged()
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:105
+
 ---
 
 #### AddCameraAction { #addcameraaction }
@@ -318,6 +405,18 @@ void OnModifierChanged()
 ```cpp
 UComposableCameraActionBase * AddCameraAction(TSubclassOf< UComposableCameraActionBase > ActionClass, bool bOnlyForCurrentCamera)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:109
+
+---
+
+#### AddCameraActionFromAsset { #addcameraactionfromasset }
+
+```cpp
+UComposableCameraActionBase * AddCameraActionFromAsset(UComposableCameraActionTypeAsset * ActionAsset, const FComposableCameraParameterBlock & Parameters, bool bOnlyForCurrentCamera)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:110
 
 ---
 
@@ -327,6 +426,8 @@ UComposableCameraActionBase * AddCameraAction(TSubclassOf< UComposableCameraActi
 UComposableCameraActionBase * FindCameraAction(TSubclassOf< UComposableCameraActionBase > ActionClass)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:114
+
 ---
 
 #### RemoveCameraAction { #removecameraaction }
@@ -335,7 +436,9 @@ UComposableCameraActionBase * FindCameraAction(TSubclassOf< UComposableCameraAct
 void RemoveCameraAction(UComposableCameraActionBase * Action)
 ```
 
-Public API: fully remove an action — unbind from RunningCamera AND drop it from the `CameraActions` TSet so neither `FindCameraAction` returns it nor `BindCameraActionsForNewCamera` re-binds it onto the next camera. Previously this only unbound from RunningCamera, leaving the action strongly referenced by the PCM's TSet — external callers that expected "remove" semantics ended up with the action zombie-bound to every subsequent camera switch.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:122
+
+Public API: fully remove an action. Unbind from RunningCamera AND drop it from the [`CameraActions`](#cameraactions) TSet so neither [`FindCameraAction`](#findcameraaction) returns it nor [`BindCameraActionsForNewCamera`](#bindcameraactionsfornewcamera) re-binds it onto the next camera. Previously this only unbound from RunningCamera, leaving the action strongly referenced by the PCM's TSet. External callers that expected "remove" semantics ended up with the action zombie-bound to every subsequent camera switch.
 
 ---
 
@@ -345,47 +448,56 @@ Public API: fully remove an action — unbind from RunningCamera AND drop it fro
 void ExpireCameraAction(TSubclassOf< UComposableCameraActionBase > ActionClass)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:123
+
 ---
 
 #### BindCameraActionsForNewCamera { #bindcameraactionsfornewcamera }
 
 ```cpp
-void BindCameraActionsForNewCamera(AComposableCameraCameraBase * Camera)
+void BindCameraActionsForNewCamera(UComposableCameraInstance * Camera)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:124
 
 ---
 
 #### PopCameraContext { #popcameracontext-1 }
 
 ```cpp
-void PopCameraContext(FName ContextName, UComposableCameraTransitionDataAsset * TransitionOverride, const FComposableCameraActivateParams & ActivationParams)
+void PopCameraContext(FName ContextName, UComposableCameraTransitionDataAsset * TransitionOverride = nullptr, const FComposableCameraActivateParams & ActivationParams = FComposableCameraActivateParams())
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:138
 
 Pop a specific camera context by name. If this is the active context, the previous context resumes with an optional transition. Cannot pop the base context if it is the last one remaining.
 
-**Parameters**
+##### Parameters
 
-* `ContextName` The name identifying which context to pop. 
-
-* `TransitionOverride` Optional transition. If nullptr, falls back to the resume camera's DefaultTransition. 
-
-* `ActivationParams` Optional activation params for the resume camera.
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `ContextName` | `FName` | The name identifying which context to pop. |
+| `TransitionOverride` | [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) * | Optional transition. If nullptr, falls back to the resume camera's DefaultTransition. |
+| `ActivationParams` | const [`FComposableCameraActivateParams`](../structs/FComposableCameraActivateParams.md#fcomposablecameraactivateparams) & | Optional activation params for the resume camera. |
 
 ---
 
 #### TerminateCurrentCamera { #terminatecurrentcamera-1 }
 
 ```cpp
-void TerminateCurrentCamera(UComposableCameraTransitionDataAsset * TransitionOverride, const FComposableCameraActivateParams & ActivationParams)
+void TerminateCurrentCamera(UComposableCameraTransitionDataAsset * TransitionOverride = nullptr, const FComposableCameraActivateParams & ActivationParams = FComposableCameraActivateParams())
 ```
 
-Terminate the current camera context — pops the active (top) context off the stack. The previous context resumes with an optional transition. Cannot pop the base context. This is the explicit way to end a context. Transient cameras trigger this automatically.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:152
 
-**Parameters**
+Terminate the current camera context. Pops the active (top) context off the stack. The previous context resumes with an optional transition. Cannot pop the base context. This is the explicit way to end a context. Transient cameras trigger this automatically.
 
-* `TransitionOverride` Optional transition. If nullptr, falls back to the resume camera's DefaultTransition. 
+##### Parameters
 
-* `ActivationParams` Optional activation params for the resume camera.
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `TransitionOverride` | [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) * | Optional transition. If nullptr, falls back to the resume camera's DefaultTransition. |
+| `ActivationParams` | const [`FComposableCameraActivateParams`](../structs/FComposableCameraActivateParams.md#fcomposablecameraactivateparams) & | Optional activation params for the resume camera. |
 
 ---
 
@@ -396,6 +508,8 @@ Terminate the current camera context — pops the active (top) context off the s
 ```cpp
 int32 GetContextStackDepth() const
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:158
 
 Get the number of contexts on the stack.
 
@@ -409,6 +523,8 @@ Get the number of contexts on the stack.
 FName GetActiveContextName() const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:162
+
 Get the name of the currently active (top) context.
 
 ---
@@ -418,8 +534,10 @@ Get the name of the currently active (top) context.
 `const` `inline`
 
 ```cpp
-inline AComposableCameraCameraBase * GetRunningCamera() const
+inline UComposableCameraInstance * GetRunningCamera() const
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:166
 
 ---
 
@@ -431,6 +549,8 @@ inline AComposableCameraCameraBase * GetRunningCamera() const
 inline FComposableCameraPose GetCurrentCameraPose() const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:172
+
 ---
 
 #### GetContextStack { #getcontextstack }
@@ -441,7 +561,9 @@ inline FComposableCameraPose GetCurrentCameraPose() const
 inline const UComposableCameraContextStack * GetContextStack() const
 ```
 
-Read-only access to the Tier-1 context stack. Intended for debug tooling ([FComposableCameraDebugPanel](../structs/FComposableCameraDebugPanel.md#fcomposablecameradebugpanel), editor inspectors, tests). Gameplay code should go through the PCM's ActivateCamera / Pop* methods — do not mutate the stack through this pointer.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:181
+
+Read-only access to the Tier-1 context stack. Intended for debug tooling ([FComposableCameraDebugPanel](../structs/FComposableCameraDebugPanel.md#fcomposablecameradebugpanel), editor inspectors, tests). Gameplay code should go through the PCM's ActivateCamera / Pop* methods. Do not mutate the stack through this pointer.
 
 ---
 
@@ -453,7 +575,9 @@ Read-only access to the Tier-1 context stack. Intended for debug tooling ([FComp
 inline const UComposableCameraModifierManager * GetModifierManager() const
 ```
 
-Read-only access to the modifier manager. Intended for debug tooling ([FComposableCameraDebugPanel](../structs/FComposableCameraDebugPanel.md#fcomposablecameradebugpanel)'s Modifier region). Gameplay code should go through `AddModifier` / `RemoveModifier` on the PCM, which also triggers reactivation on change.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:187
+
+Read-only access to the modifier manager. Intended for debug tooling ([FComposableCameraDebugPanel](../structs/FComposableCameraDebugPanel.md#fcomposablecameradebugpanel)'s Modifier region). Gameplay code should go through [`AddModifier`](#addmodifier-2) / [`RemoveModifier`](#removemodifier-2) on the PCM, which also triggers reactivation on change.
 
 ---
 
@@ -465,9 +589,11 @@ Read-only access to the modifier manager. Intended for debug tooling ([FComposab
 void GetPoseHistory(TArray< FComposableCameraPoseHistoryEntry > & OutHistory) const
 ```
 
-Copy the per-frame pose history ring into `OutHistory`, oldest entry first. The PCM captures one entry per `DoUpdateCamera` tick after the current-frame pose is finalized; capacity caps at `PoseHistoryCapacity` frames (~2 s at 60 fps).
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:203
 
-Debug-only consumer: the Pose History panel reads this every frame to render sparklines and hover tooltips. Not exposed to Blueprint — gameplay code should not depend on it.
+Copy the per-frame pose history ring into `OutHistory`, oldest entry first. The PCM captures one entry per [`DoUpdateCamera`](#doupdatecamera) tick after the current-frame pose is finalized; capacity caps at [`PoseHistoryCapacity`](#posehistorycapacity) frames (~2 s at 60 fps).
+
+Debug-only consumer: the Pose History panel reads this every frame to render sparklines and hover tooltips. Not exposed to Blueprint - gameplay code should not depend on it.
 
 In shipping builds this is a no-op returning an empty array (the ring itself is `#if !UE_BUILD_SHIPPING`). The signature is kept in all configurations so panel code can call it unconditionally without per-config `#if` guards at every call site.
 
@@ -481,78 +607,55 @@ In shipping builds this is a no-op returning an empty array (the ring itself is 
 UComposableCameraTransitionBase * ResolveTransition(const UComposableCameraTypeAsset * SourceTypeAsset, const UComposableCameraTypeAsset * TargetTypeAsset, UComposableCameraTransitionDataAsset * CallerOverride) const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:290
+
 Resolve which transition to use when switching from one type-asset camera to another. Implements the five-tier resolution chain:
 
 1. CallerOverride (returned directly if non-null)
-
-1. Transition table lookup (exact A→B pair from project settings)
-
-1. Source's ExitTransition (SourceTypeAsset field — "always leave this way")
-
-1. Target's EnterTransition (TargetTypeAsset field — "always enter this way")
-
+1. Transition table lookup (exact A->A pair from project settings)
+1. Source's ExitTransition (SourceTypeAsset field -"always leave this way")
+1. Target's EnterTransition (TargetTypeAsset field -"always enter this way")
 1. nullptr (hard cut)
 
-The table (tier 2) performs exact-match only — no wildcards. Per-camera ExitTransition and EnterTransition (tiers 3/4) serve as the per-camera fallbacks when no explicit pair is defined in the table.
-
-**Parameters**
-
-* `SourceTypeAsset` The type asset of the currently-running camera (may be nullptr). 
-
-* `TargetTypeAsset` The type asset being activated (may be nullptr). 
-
-* `CallerOverride` Explicit caller transition — if non-null, wins unconditionally. 
+The table (tier 2) performs exact-match only. No wildcards. Per-camera ExitTransition and EnterTransition (tiers 3/4) serve as the per-camera fallbacks when no explicit pair is defined in the table.
 
 **Returns**
 
 The resolved transition instance (owned by the type asset or table entry), or nullptr for a hard cut. Caller must DuplicateObject before mutating.
 
----
+##### Parameters
 
-#### PrepareResumeCallback { #prepareresumecallback }
-
-```cpp
-FOnCameraFinishConstructed PrepareResumeCallback(AComposableCameraCameraBase * Camera)
-```
-
-Prepare the pending type-asset state for a camera that is being resumed (e.g. after a context pop). If the camera was originally built from a type asset, this restores PendingTypeAsset / PendingParameterBlock and returns a callback bound to OnTypeAssetCameraConstructed. If not a type-asset camera, returns an empty (unbound) delegate.
-
-Called by ContextStack::PopActiveContextInternal so the resumed camera is fully reconstructed from its original type asset instead of producing an empty shell.
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `SourceTypeAsset` | const [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) * | The type asset of the currently-running camera (may be nullptr). |
+| `TargetTypeAsset` | const [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) * | The type asset being activated (may be nullptr). |
+| `CallerOverride` | [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) * | Explicit caller transition. If non-null, wins unconditionally. |
 
 ### Public Static Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `constexpr int32` | [`PoseHistoryCapacity`](#posehistorycapacity) `static` | Fixed ring-buffer capacity. 120 frames ≈ 2 seconds at 60 fps, which is enough to catch the "what happened half a second ago?" class of debug questions without blowing memory. Per-entry footprint is ~48 bytes so total is ~6 KB per PCM. |
+| `int32` | [`PoseHistoryCapacity`](#posehistorycapacity) `static` `constexpr` | Fixed ring-buffer capacity. 120 frames <=2 seconds at 60 fps, which is enough to catch the "what happened half a second ago?" class of debug questions without blowing memory. Per-entry footprint is ~48 bytes so total is ~6 KB per PCM. |
 
 ---
 
 #### PoseHistoryCapacity { #posehistorycapacity }
 
-`static`
+`static` `constexpr`
 
 ```cpp
-constexpr int32 PoseHistoryCapacity = 120
+int32 PoseHistoryCapacity = 120
 ```
 
-Fixed ring-buffer capacity. 120 frames ≈ 2 seconds at 60 fps, which is enough to catch the "what happened half a second ago?" class of debug questions without blowing memory. Per-entry footprint is ~48 bytes so total is ~6 KB per PCM.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:209
+
+Fixed ring-buffer capacity. 120 frames <=2 seconds at 60 fps, which is enough to catch the "what happened half a second ago?" class of debug questions without blowing memory. Per-entry footprint is ~48 bytes so total is ~6 KB per PCM.
 
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`AddReferencedObjects`](#addreferencedobjects-7) `static` |  |
 | `bool` | [`IsPoseHistoryFrozen`](#isposehistoryfrozen) `static` | Whether the pose-history ring buffer is currently frozen (driven by `CCS.Debug.Panel.PoseHistory.Freeze`). Read-only accessor for the debug panel so it can render a `[FROZEN]` indicator in the title bar without having to duplicate the CVar declaration. Shipping builds return false because the debug CVar is compiled out. |
-
----
-
-#### AddReferencedObjects { #addreferencedobjects-7 }
-
-`static`
-
-```cpp
-static void AddReferencedObjects(UObject * InThis, FReferenceCollector & Collector)
-```
 
 ---
 
@@ -564,67 +667,83 @@ static void AddReferencedObjects(UObject * InThis, FReferenceCollector & Collect
 static bool IsPoseHistoryFrozen()
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:441
+
 Whether the pose-history ring buffer is currently frozen (driven by `CCS.Debug.Panel.PoseHistory.Freeze`). Read-only accessor for the debug panel so it can render a `[FROZEN]` indicator in the title bar without having to duplicate the CVar declaration. Shipping builds return false because the debug CVar is compiled out.
 
 ### Protected Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FMinimalViewInfo` | [`GetCameraViewFromCameraPose`](#getcameraviewfromcamerapose) `const` |  |
-| `void` | [`DoUpdateCamera`](#doupdatecamera) `virtual` |  |
+| `void` | [`PopulateCameraViewFromCameraPose`](#populatecameraviewfromcamerapose) `const` |  |
+| `void` | [`DoUpdateCamera`](#doupdatecamera) `virtual` `override` |  |
 
 ---
 
-#### GetCameraViewFromCameraPose { #getcameraviewfromcamerapose }
+#### PopulateCameraViewFromCameraPose { #populatecameraviewfromcamerapose }
 
 `const`
 
 ```cpp
-FMinimalViewInfo GetCameraViewFromCameraPose(const FComposableCameraPose & OutPose) const
+void PopulateCameraViewFromCameraPose(const FComposableCameraPose & OutPose, FMinimalViewInfo & OutDesiredView) const
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:212
 
 ---
 
 #### DoUpdateCamera { #doupdatecamera }
 
-`virtual`
+`virtual` `override`
 
 ```cpp
-virtual void DoUpdateCamera(float DeltaTime)
+virtual void DoUpdateCamera(float DeltaTime) override
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:213
 
 ### Private Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TObjectPtr< UComposableCameraTypeAsset >` | [`PendingTypeAsset`](#pendingtypeasset)  |  |
-| `FComposableCameraParameterBlock` | [`PendingParameterBlock`](#pendingparameterblock)  | Pending parameter block for the type-asset activation callback. Not a UPROPERTY — plain struct. |
-| `TObjectPtr< UComposableCameraContextStack >` | [`ContextStack`](#contextstack)  |  |
-| `TObjectPtr< UComposableCameraModifierManager >` | [`ModifierManager`](#modifiermanager)  |  |
+| TObjectPtr< [`UComposableCameraTransitionTableDataAsset`](../data-assets/UComposableCameraTransitionTableDataAsset.md#ucomposablecameratransitiontabledataasset) > | [`LoadedTransitionTable`](#loadedtransitiontable)  | Preloaded before PCM initialization callbacks; strong for this PCM's lifetime. |
+| TArray< TWeakPtr< [`FComposableCameraEvaluator`](../structs/FComposableCameraEvaluator.md#fcomposablecameraevaluator) > > | [`RegisteredEvaluators`](#registeredevaluators)  |  |
+| TObjectPtr< [`UComposableCameraContextStack`](../core/UComposableCameraContextStack.md#ucomposablecameracontextstack) > | [`ContextStack`](#contextstack)  |  |
+| TObjectPtr< [`UComposableCameraModifierManager`](../modifiers/UComposableCameraModifierManager.md#ucomposablecameramodifiermanager) > | [`ModifierManager`](#modifiermanager)  |  |
+| `FString` | [`LastModifierDecision`](#lastmodifierdecision)  |  |
+| TWeakObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) > | [`LastModifierDecisionCamera`](#lastmodifierdecisioncamera)  |  |
 | `FMinimalViewInfo` | [`LastDesiredView`](#lastdesiredview)  |  |
-| `bool` | [`bIsImplicitlyActivating`](#bisimplicitlyactivating)  | Guard against re-entrant SetViewTarget calls during implicit activation. When the PCM calls ActivateNewCamera internally, the Director may call Super::SetViewTarget as part of its bookkeeping — the guard prevents that from recursing back into implicit activation. |
-| `bool` | [`bIsUpdatingActions`](#bisupdatingactions)  | True only inside `UpdateActions`'s range-for over `CameraActions`. The public `RemoveCameraAction` checks this — when set, it performs the unbind half + queues the action into `CameraActionsRemovalScratch` instead of mutating the TSet directly. UpdateActions then does a single post-loop sweep that drains the scratch with `Remove`. Without this gate, an `Action->OnCanExecute` callback that calls `PCM->RemoveCameraAction(this)` would mutate the very TSet the caller is iterating, invalidating the range-for's hash buckets and crashing on the next advance. Outside UpdateActions, RemoveCameraAction is the regular "unbind + drop from TSet" public API. |
-| `TArray< FComposableCameraPoseHistoryEntry >` | [`PoseHistoryRing`](#posehistoryring)  |  |
+| `bool` | [`bIsImplicitlyActivating`](#bisimplicitlyactivating)  | Guard against re-entrant SetViewTarget calls during implicit activation. When the PCM calls ActivateNewCamera internally, the Director may call Super::SetViewTarget as part of its bookkeeping. The guard prevents that from recursing back into implicit activation. |
+| `bool` | [`bIsUpdatingActions`](#bisupdatingactions)  | True only inside `UpdateActions`'s range-for over [`CameraActions`](#cameraactions). The public [`RemoveCameraAction`](#removecameraaction) checks this. When set, it performs the unbind half + queues the action into [`CameraActionsRemovalScratch`](#cameraactionsremovalscratch) instead of mutating the TSet directly. UpdateActions then does a single post-loop sweep that drains the scratch with `Remove`. Without this gate, a re-entrant `PCM->RemoveCameraAction` call would mutate the very TSet the caller is iterating, invalidating the range-for's hash buckets and crashing on the next advance. Outside UpdateActions, RemoveCameraAction is the regular "unbind + drop from TSet" public API. |
+| TArray< [`FComposableCameraPoseHistoryEntry`](../structs/FComposableCameraPoseHistoryEntry.md#fcomposablecameraposehistoryentry) > | [`PoseHistoryRing`](#posehistoryring)  |  |
 | `int32` | [`PoseHistoryHead`](#posehistoryhead)  |  |
 | `int32` | [`PoseHistoryCountUsed`](#posehistorycountused)  |  |
 
 ---
 
-#### PendingTypeAsset { #pendingtypeasset }
+#### LoadedTransitionTable { #loadedtransitiontable }
 
 ```cpp
-TObjectPtr< UComposableCameraTypeAsset > PendingTypeAsset
+TObjectPtr< UComposableCameraTransitionTableDataAsset > LoadedTransitionTable
 ```
+
+Type: TObjectPtr< [`UComposableCameraTransitionTableDataAsset`](../data-assets/UComposableCameraTransitionTableDataAsset.md#ucomposablecameratransitiontabledataasset) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:298
+
+Preloaded before PCM initialization callbacks; strong for this PCM's lifetime.
 
 ---
 
-#### PendingParameterBlock { #pendingparameterblock }
+#### RegisteredEvaluators { #registeredevaluators }
 
 ```cpp
-FComposableCameraParameterBlock PendingParameterBlock
+TArray< TWeakPtr< FComposableCameraEvaluator > > RegisteredEvaluators
 ```
 
-Pending parameter block for the type-asset activation callback. Not a UPROPERTY — plain struct.
+Type: TArray< TWeakPtr< [`FComposableCameraEvaluator`](../structs/FComposableCameraEvaluator.md#fcomposablecameraevaluator) > >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:300
 
 ---
 
@@ -634,6 +753,10 @@ Pending parameter block for the type-asset activation callback. Not a UPROPERTY 
 TObjectPtr< UComposableCameraContextStack > ContextStack
 ```
 
+Type: TObjectPtr< [`UComposableCameraContextStack`](../core/UComposableCameraContextStack.md#ucomposablecameracontextstack) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:386
+
 ---
 
 #### ModifierManager { #modifiermanager }
@@ -641,6 +764,32 @@ TObjectPtr< UComposableCameraContextStack > ContextStack
 ```cpp
 TObjectPtr< UComposableCameraModifierManager > ModifierManager
 ```
+
+Type: TObjectPtr< [`UComposableCameraModifierManager`](../modifiers/UComposableCameraModifierManager.md#ucomposablecameramodifiermanager) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:389
+
+---
+
+#### LastModifierDecision { #lastmodifierdecision }
+
+```cpp
+FString LastModifierDecision
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:391
+
+---
+
+#### LastModifierDecisionCamera { #lastmodifierdecisioncamera }
+
+```cpp
+TWeakObjectPtr< UComposableCameraInstance > LastModifierDecisionCamera
+```
+
+Type: TWeakObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:392
 
 ---
 
@@ -650,6 +799,8 @@ TObjectPtr< UComposableCameraModifierManager > ModifierManager
 FMinimalViewInfo LastDesiredView
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:395
+
 ---
 
 #### bIsImplicitlyActivating { #bisimplicitlyactivating }
@@ -658,7 +809,9 @@ FMinimalViewInfo LastDesiredView
 bool bIsImplicitlyActivating { false }
 ```
 
-Guard against re-entrant SetViewTarget calls during implicit activation. When the PCM calls ActivateNewCamera internally, the Director may call Super::SetViewTarget as part of its bookkeeping — the guard prevents that from recursing back into implicit activation.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:402
+
+Guard against re-entrant SetViewTarget calls during implicit activation. When the PCM calls ActivateNewCamera internally, the Director may call Super::SetViewTarget as part of its bookkeeping. The guard prevents that from recursing back into implicit activation.
 
 ---
 
@@ -668,7 +821,9 @@ Guard against re-entrant SetViewTarget calls during implicit activation. When th
 bool bIsUpdatingActions { false }
 ```
 
-True only inside `UpdateActions`'s range-for over `CameraActions`. The public `RemoveCameraAction` checks this — when set, it performs the unbind half + queues the action into `CameraActionsRemovalScratch` instead of mutating the TSet directly. UpdateActions then does a single post-loop sweep that drains the scratch with `Remove`. Without this gate, an `Action->OnCanExecute` callback that calls `PCM->RemoveCameraAction(this)` would mutate the very TSet the caller is iterating, invalidating the range-for's hash buckets and crashing on the next advance. Outside UpdateActions, RemoveCameraAction is the regular "unbind + drop from TSet" public API.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:414
+
+True only inside `UpdateActions`'s range-for over [`CameraActions`](#cameraactions). The public [`RemoveCameraAction`](#removecameraaction) checks this. When set, it performs the unbind half + queues the action into [`CameraActionsRemovalScratch`](#cameraactionsremovalscratch) instead of mutating the TSet directly. UpdateActions then does a single post-loop sweep that drains the scratch with `Remove`. Without this gate, a re-entrant `PCM->RemoveCameraAction` call would mutate the very TSet the caller is iterating, invalidating the range-for's hash buckets and crashing on the next advance. Outside UpdateActions, RemoveCameraAction is the regular "unbind + drop from TSet" public API.
 
 ---
 
@@ -678,6 +833,10 @@ True only inside `UpdateActions`'s range-for over `CameraActions`. The public `R
 TArray< FComposableCameraPoseHistoryEntry > PoseHistoryRing
 ```
 
+Type: TArray< [`FComposableCameraPoseHistoryEntry`](../structs/FComposableCameraPoseHistoryEntry.md#fcomposablecameraposehistoryentry) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:426
+
 ---
 
 #### PoseHistoryHead { #posehistoryhead }
@@ -685,6 +844,8 @@ TArray< FComposableCameraPoseHistoryEntry > PoseHistoryRing
 ```cpp
 int32 PoseHistoryHead = 0
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:427
 
 ---
 
@@ -694,18 +855,21 @@ int32 PoseHistoryHead = 0
 int32 PoseHistoryCountUsed = 0
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:428
+
 ### Private Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `UComposableCameraDirector *` | [`GetActiveDirectorSafe`](#getactivedirectorsafe) `const` | Safe accessor for the current active director. Returns nullptr if `ContextStack` itself is null (subobject creation failed, post-teardown reentry, etc.) so callers can branch on the result without paying for a manual `ContextStack ? ... : nullptr` expression at every site. Public-edge call sites that need a guaranteed non-null director should use `ResolveActiveDirectorOrFallback` instead. |
-| `UComposableCameraDirector *` | [`ResolveActiveDirectorOrFallback`](#resolveactivedirectororfallback)  | Resolve a non-null director by: |
-| `void` | [`UnbindCameraActionFromCamera`](#unbindcameraactionfromcamera)  | Unbind an action's delegates / node hooks from the running camera, but do NOT touch the `CameraActions` TSet — used by `UpdateActions`'s iterate-then-remove pattern (mutating the TSet during iteration is unsafe; the scratch + post-loop `Remove` handles the membership side). External callers wanting "remove and forget" should call the public `RemoveCameraAction`, which composes this helper with the TSet drop. |
-| `void` | [`BindCameraActionToRunningCamera`](#bindcameraactiontorunningcamera)  | Mirror of `UnbindCameraActionFromCamera` — the bind side of the per-Action delegate / node-hook setup. Pulled out of the public `AddCameraAction` body so the post-loop sweep in `UpdateActions` can finish the deferred-add path without duplicating the dispatch switch. No-op if Action or RunningCamera is null. |
+| [`UComposableCameraDirector`](../core/UComposableCameraDirector.md#ucomposablecameradirector) * | [`GetActiveDirectorSafe`](#getactivedirectorsafe) `const` | Safe accessor for the current active director. Returns nullptr if `ContextStack` itself is null (subobject creation failed, post-teardown reentry, etc.) so callers can branch on the result without paying for a manual `ContextStack ? ... : nullptr` expression at every site. Public-edge call sites that need a guaranteed non-null director should use `ResolveActiveDirectorOrFallback` instead. |
+| [`UComposableCameraDirector`](../core/UComposableCameraDirector.md#ucomposablecameradirector) * | [`ResolveActiveDirectorOrFallback`](#resolveactivedirectororfallback)  | Resolve a non-null director by: |
+| `void` | [`UnbindCameraActionFromCamera`](#unbindcameraactionfromcamera)  | Unbind an action's delegates / node hooks from the running camera, but do NOT touch the [`CameraActions`](#cameraactions) TSet. Used by `UpdateActions`'s iterate-then-remove pattern (mutating the TSet during iteration is unsafe; the scratch + post-loop `Remove` handles the membership side). External callers wanting "remove and forget" should call the public [`RemoveCameraAction`](#removecameraaction), which composes this helper with the TSet drop. |
+| `void` | [`BindCameraActionToRunningCamera`](#bindcameraactiontorunningcamera)  | Mirror of `UnbindCameraActionFromCamera`. The bind side of the per-Action delegate / node-hook setup. Pulled out of the public [`AddCameraAction`](#addcameraaction) body so the post-loop sweep in `UpdateActions` can finish the deferred-add path without duplicating the dispatch switch. No-op if Action or RunningCamera is null. |
+| [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) * | [`RegisterCameraActionInstance`](#registercameraactioninstance)  |  |
 | `void` | [`UpdateActions`](#updateactions)  |  |
 | `void` | [`BuildModifierDebugString`](#buildmodifierdebugstring)  |  |
-| `void` | [`OnTypeAssetCameraConstructed`](#ontypeassetcameraconstructed)  | Called by the dynamic delegate during type-asset-based camera activation. |
-| `void` | [`CaptureCurrentFrameToPoseHistory`](#capturecurrentframetoposehistory)  | Capture one frame into the ring. Called from `DoUpdateCamera` after `CurrentCameraPose` is finalized. |
+| `void` | [`ReconcileCameraEvaluation`](#reconcilecameraevaluation)  |  |
+| `void` | [`CaptureCurrentFrameToPoseHistory`](#capturecurrentframetoposehistory)  | Capture one frame into the ring. Called from [`DoUpdateCamera`](#doupdatecamera) after [`CurrentCameraPose`](#currentcamerapose) is finalized. |
 
 ---
 
@@ -717,6 +881,8 @@ int32 PoseHistoryCountUsed = 0
 UComposableCameraDirector * GetActiveDirectorSafe() const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:222
+
 Safe accessor for the current active director. Returns nullptr if `ContextStack` itself is null (subobject creation failed, post-teardown reentry, etc.) so callers can branch on the result without paying for a manual `ContextStack ? ... : nullptr` expression at every site. Public-edge call sites that need a guaranteed non-null director should use `ResolveActiveDirectorOrFallback` instead.
 
 ---
@@ -727,11 +893,12 @@ Safe accessor for the current active director. Returns nullptr if `ContextStack`
 UComposableCameraDirector * ResolveActiveDirectorOrFallback(const TCHAR * Caller)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:232
+
 Resolve a non-null director by:
 
 1. Trying the current active director (via `GetActiveDirectorSafe`)
-
-1. Falling back to ensuring the project-settings base context Returns nullptr only if both paths fail (no stack, no configured context names). The single shared implementation prevents the "n public APIs, n−1 of them remembered to fall back" drift pattern that recurs whenever a new public entry-point is added. `Caller` is used purely to attribute the failure log — pass a literal string.
+1. Falling back to ensuring the project-settings base context Returns nullptr only if both paths fail (no stack, no configured context names). The single shared implementation prevents the "n public APIs, nin of them remembered to fall back" drift pattern that recurs whenever a new public entry-point is added. `Caller` is used purely to attribute the failure log. Pass a literal string.
 
 ---
 
@@ -741,7 +908,9 @@ Resolve a non-null director by:
 void UnbindCameraActionFromCamera(UComposableCameraActionBase * Action)
 ```
 
-Unbind an action's delegates / node hooks from the running camera, but do NOT touch the `CameraActions` TSet — used by `UpdateActions`'s iterate-then-remove pattern (mutating the TSet during iteration is unsafe; the scratch + post-loop `Remove` handles the membership side). External callers wanting "remove and forget" should call the public `RemoveCameraAction`, which composes this helper with the TSet drop.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:240
+
+Unbind an action's delegates / node hooks from the running camera, but do NOT touch the [`CameraActions`](#cameraactions) TSet. Used by `UpdateActions`'s iterate-then-remove pattern (mutating the TSet during iteration is unsafe; the scratch + post-loop `Remove` handles the membership side). External callers wanting "remove and forget" should call the public [`RemoveCameraAction`](#removecameraaction), which composes this helper with the TSet drop.
 
 ---
 
@@ -751,7 +920,19 @@ Unbind an action's delegates / node hooks from the running camera, but do NOT to
 void BindCameraActionToRunningCamera(UComposableCameraActionBase * Action)
 ```
 
-Mirror of `UnbindCameraActionFromCamera` — the bind side of the per-Action delegate / node-hook setup. Pulled out of the public `AddCameraAction` body so the post-loop sweep in `UpdateActions` can finish the deferred-add path without duplicating the dispatch switch. No-op if Action or RunningCamera is null.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:247
+
+Mirror of `UnbindCameraActionFromCamera`. The bind side of the per-Action delegate / node-hook setup. Pulled out of the public [`AddCameraAction`](#addcameraaction) body so the post-loop sweep in `UpdateActions` can finish the deferred-add path without duplicating the dispatch switch. No-op if Action or RunningCamera is null.
+
+---
+
+#### RegisterCameraActionInstance { #registercameraactioninstance }
+
+```cpp
+UComposableCameraActionBase * RegisterCameraActionInstance(UComposableCameraActionBase * Action, bool bOnlyForCurrentCamera)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:248
 
 ---
 
@@ -761,6 +942,8 @@ Mirror of `UnbindCameraActionFromCamera` — the bind side of the per-Action del
 void UpdateActions(float DeltaTime)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:252
+
 ---
 
 #### BuildModifierDebugString { #buildmodifierdebugstring }
@@ -769,15 +952,17 @@ void UpdateActions(float DeltaTime)
 void BuildModifierDebugString(FDisplayDebugManager & DisplayDebugManager)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:255
+
 ---
 
-#### OnTypeAssetCameraConstructed { #ontypeassetcameraconstructed }
+#### ReconcileCameraEvaluation { #reconcilecameraevaluation }
 
 ```cpp
-void OnTypeAssetCameraConstructed(AComposableCameraCameraBase * Camera)
+void ReconcileCameraEvaluation()
 ```
 
-Called by the dynamic delegate during type-asset-based camera activation.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:301
 
 ---
 
@@ -787,4 +972,6 @@ Called by the dynamic delegate during type-asset-based camera activation.
 void CaptureCurrentFrameToPoseHistory()
 ```
 
-Capture one frame into the ring. Called from `DoUpdateCamera` after `CurrentCameraPose` is finalized.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:432
+
+Capture one frame into the ring. Called from [`DoUpdateCamera`](#doupdatecamera) after [`CurrentCameraPose`](#currentcamerapose) is finalized.

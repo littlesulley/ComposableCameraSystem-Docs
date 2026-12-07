@@ -1,15 +1,74 @@
+
 # UComposableCameraActionTypeAsset { #ucomposablecameraactiontypeasset }
 
-Stores the default settings and lifecycle of a camera Action. On activation, the Player Camera Manager registers a fresh copy of the template with the caller's overrides applied.
+```cpp
+#include <ComposableCameraActionTypeAsset.h>
+```
 
-| Type | Name | Description |
-| --- | --- | --- |
-| `TObjectPtr<UComposableCameraActionBase>` | `ActionTemplate` | Instanced template. |
+```cpp
+class UComposableCameraActionTypeAsset
+```
 
-## Blueprint authoring
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraActionTypeAsset.h:16
 
-**Add Camera Action** gives compatible editable, Blueprint-visible subclass properties optional pins. Connect a pin to override that value on the copy. The asset supplies unconnected values and base lifecycle fields.
+> **Inherits:** `UPrimaryDataAsset`
 
-## Validation
+An authored Action template. Each activation duplicates the template so Blueprint execution state and caller-supplied values remain per Action.
 
-Unreal's asset validation reports missing or invalid templates.
+### Public Attributes
+
+| Return | Name | Description |
+|--------|------|-------------|
+| TObjectPtr< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) > | [`ActionTemplate`](#actiontemplate)  |  |
+
+---
+
+#### ActionTemplate { #actiontemplate }
+
+```cpp
+TObjectPtr< UComposableCameraActionBase > ActionTemplate
+```
+
+Type: TObjectPtr< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) >
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraActionTypeAsset.h:26
+
+### Public Methods
+
+| Return | Name | Description |
+|--------|------|-------------|
+| [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) * | [`CreateAction`](#createaction) `const` | Duplicate the template and apply caller values before PCM registration. |
+
+---
+
+#### CreateAction { #createaction }
+
+`const`
+
+```cpp
+UComposableCameraActionBase * CreateAction(UObject * Outer, const FComposableCameraParameterBlock & Parameters) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraActionTypeAsset.h:29
+
+Duplicate the template and apply caller values before PCM registration.
+
+### Public Static Methods
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `bool` | [`IsExposableProperty`](#isexposableproperty) `static` | Compatible editable Blueprint-visible fields declared below ActionBase become dynamic K2 inputs. Base lifecycle fields stay asset-owned. |
+
+---
+
+#### IsExposableProperty { #isexposableproperty }
+
+`static`
+
+```cpp
+static bool IsExposableProperty(const FProperty * Property)
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraActionTypeAsset.h:34
+
+Compatible editable Blueprint-visible fields declared below ActionBase become dynamic K2 inputs. Base lifecycle fields stay asset-owned.

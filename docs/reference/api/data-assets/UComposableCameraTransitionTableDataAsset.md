@@ -5,6 +5,12 @@
 #include <ComposableCameraTransitionTableDataAsset.h>
 ```
 
+```cpp
+class UComposableCameraTransitionTableDataAsset
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:76
+
 > **Inherits:** `UDataAsset`
 
 Data asset holding a transition routing table.
@@ -14,13 +20,9 @@ Provides a centralized, project-level definition of which transition to use when
 Resolution order when switching from camera A to camera B:
 
 1. Caller-supplied override (TransitionOverride parameter)
-
-1. Table lookup by (A, B) pair — this asset
-
-1. A's ExitTransition — source camera declares how to leave
-
-1. B's EnterTransition — target camera declares how to enter
-
+1. Table lookup by (A, B) pair . This asset
+1. A's ExitTransition . Source camera declares how to leave
+1. B's EnterTransition . Target camera declares how to enter
 1. Hard cut (no transition)
 
 Steps 3 and 4 are per-camera-type-asset fields; step 2 is what this table provides. Together they cover both project-wide gameplay routing and per-camera self-contained transitions (puzzle, UI, cinematic cameras).
@@ -35,7 +37,7 @@ Steps 3 and 4 are per-camera-type-asset fields; step 2 is what this table provid
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TArray< FComposableCameraTransitionTableEntry >` | [`Entries`](#entries-1)  | The transition routing entries. Exact-match by (Source, Target) pair; first matching entry in declaration order wins. |
+| TArray< [`FComposableCameraTransitionTableEntry`](../structs/FComposableCameraTransitionTableEntry.md#fcomposablecameratransitiontableentry) > | [`Entries`](#entries-1)  | The transition routing entries. Exact-match by (Source, Target) pair; first matching entry in declaration order wins. |
 
 ---
 
@@ -45,24 +47,30 @@ Steps 3 and 4 are per-camera-type-asset fields; step 2 is what this table provid
 TArray< FComposableCameraTransitionTableEntry > Entries
 ```
 
+Type: TArray< [`FComposableCameraTransitionTableEntry`](../structs/FComposableCameraTransitionTableEntry.md#fcomposablecameratransitiontableentry) >
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:85
+
 The transition routing entries. Exact-match by (Source, Target) pair; first matching entry in declaration order wins.
 
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`PostLoad`](#postload-2) `virtual` |  |
-| `UComposableCameraTransitionBase *` | [`FindTransition`](#findtransition) `const` | Look up the transition for an exact (Source, Target) pair. |
+| `void` | [`PostLoad`](#postload-6) `virtual` `override` |  |
+| [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) * | [`FindTransition`](#findtransition) `const` | Look up the transition for an exact (Source, Target) pair. |
 
 ---
 
-#### PostLoad { #postload-2 }
+#### PostLoad { #postload-6 }
 
-`virtual`
+`virtual` `override`
 
 ```cpp
-virtual void PostLoad()
+virtual void PostLoad() override
 ```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:92
 
 ---
 
@@ -74,14 +82,17 @@ virtual void PostLoad()
 UComposableCameraTransitionBase * FindTransition(const UComposableCameraTypeAsset * Source, const UComposableCameraTypeAsset * Target) const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:102
+
 Look up the transition for an exact (Source, Target) pair.
-
-**Parameters**
-
-* `Source` The currently-active camera's type asset. Returns nullptr if null. 
-
-* `Target` The camera type asset being activated. Returns nullptr if null. 
 
 **Returns**
 
 The matched transition, or nullptr if no entry matches.
+
+##### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `Source` | const [`UComposableCameraTypeAsset`](UComposableCameraTypeAsset.md#ucomposablecameratypeasset) * | The currently-active camera's type asset. Returns nullptr if null. |
+| `Target` | const [`UComposableCameraTypeAsset`](UComposableCameraTypeAsset.md#ucomposablecameratypeasset) * | The camera type asset being activated. Returns nullptr if null. |

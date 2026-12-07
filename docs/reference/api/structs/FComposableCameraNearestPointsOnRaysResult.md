@@ -5,43 +5,35 @@
 #include <ComposableCameraCylindricalTransition.h>
 ```
 
+```cpp
+struct FComposableCameraNearestPointsOnRaysResult
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:9
+
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
 | `FVector` | [`FirstPoint`](#firstpoint)  |  |
 | `FVector` | [`SecondPoint`](#secondpoint)  |  |
-| `float` | [`Distance`](#distance-2)  |  |
-| `bool` | [`bIsParallel`](#bisparallel)  |  |
 
 ---
 
 #### FirstPoint { #firstpoint }
 
 ```cpp
-FVector FirstPoint
+FVector FirstPoint { FVector::ZeroVector }
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:11
 
 ---
 
 #### SecondPoint { #secondpoint }
 
 ```cpp
-FVector SecondPoint
+FVector SecondPoint { FVector::ZeroVector }
 ```
 
----
-
-#### Distance { #distance-2 }
-
-```cpp
-float Distance
-```
-
----
-
-#### bIsParallel { #bisparallel }
-
-```cpp
-bool bIsParallel
-```
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:12

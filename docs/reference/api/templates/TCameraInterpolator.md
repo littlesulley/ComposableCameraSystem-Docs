@@ -1,11 +1,25 @@
 
 # TCameraInterpolator { #tcamerainterpolator }
 
+```cpp
+template<typename WrapperType>
+class TCameraInterpolator
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:103
+
 ## TCameraInterpolator< TValueTypeWrapper< ValueType > > { #tcamerainterpolatortvaluetypewrappervaluetype }
 
 ```cpp
 #include <ComposableCameraInterpolatorBase.h>
 ```
+
+```cpp
+template<typename ValueType>
+class TCameraInterpolator< TValueTypeWrapper< ValueType > >
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:106
 
 > **Subclassed by:** [`TIIRInterpolator< ValueType >`](TIIRInterpolator.md#tiirinterpolator), [`TSimpleSpringInterpolator< ValueType >`](TSimpleSpringInterpolator.md#tsimplespringinterpolator), [`TSpringDamperInterpolator< ValueType >`](TSpringDamperInterpolator.md#tspringdamperinterpolator)
 
@@ -14,11 +28,9 @@
 | Return | Name | Description |
 |--------|------|-------------|
 |  | [`TCameraInterpolator`](#tcamerainterpolator-1) `inline` |  |
-| `ValueType` | [`GetCurrentValue`](#getcurrentvalue) `const` `inline` |  |
-| `ValueType` | [`GetTargetValue`](#gettargetvalue) `const` `inline` |  |
-| `bool` | [`IsFinished`](#isfinished-2) `const` `inline` |  |
-| `void` | [`Reset`](#reset) `inline` |  |
-| `ValueType` | [`Run`](#run-3)  |  |
+|  | [`~TCameraInterpolator`](#tcamerainterpolator-2) `virtual` | Defaulted destructor. |
+| `void` | [`Reset`](#reset-5) `inline` |  |
+| `ValueType` | [`Run`](#run-3) `virtual` |  |
 
 ---
 
@@ -27,42 +39,28 @@
 `inline`
 
 ```cpp
-inline TCameraInterpolator(const UComposableCameraInterpolatorBase * Interpolator)
+inline TCameraInterpolator()
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:112
 
 ---
 
-#### GetCurrentValue { #getcurrentvalue }
+#### ~TCameraInterpolator { #tcamerainterpolator-2 }
 
-`const` `inline`
+`virtual`
 
 ```cpp
-inline ValueType GetCurrentValue() const
+virtual ~TCameraInterpolator() = default
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:117
+
+Defaulted destructor.
 
 ---
 
-#### GetTargetValue { #gettargetvalue }
-
-`const` `inline`
-
-```cpp
-inline ValueType GetTargetValue() const
-```
-
----
-
-#### IsFinished { #isfinished-2 }
-
-`const` `inline`
-
-```cpp
-inline bool IsFinished() const
-```
-
----
-
-#### Reset { #reset }
+#### Reset { #reset-5 }
 
 `inline`
 
@@ -70,68 +68,74 @@ inline bool IsFinished() const
 inline void Reset(ConstValueType NewCurrentValue, ConstValueType NewTargetValue)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:119
+
 ---
 
 #### Run { #run-3 }
 
+`virtual`
+
 ```cpp
-ValueType Run(const float DeltaTime)
+virtual ValueType Run(const float DeltaTime)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:128
+
+##### Reimplemented by
+
+- [`TIIRInterpolator::Run`](TIIRInterpolator.md#run)
+- [`TSimpleSpringInterpolator::Run`](TSimpleSpringInterpolator.md#run-1)
+- [`TSpringDamperInterpolator::Run`](TSpringDamperInterpolator.md#run-2)
 
 ### Protected Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `const UComposableCameraInterpolatorBase *` | [`Interpolator`](#interpolator-5)  |  |
-| `WrappedValueType` | [`CurrentValue`](#currentvalue)  |  |
-| `WrappedValueType` | [`TargetValue`](#targetvalue)  |  |
-| `bool` | [`bFinished`](#bfinished-1)  |  |
+| [`WrappedValueType`](#wrappedvaluetype-3) | [`CurrentValue`](#currentvalue-1)  |  |
+| [`WrappedValueType`](#wrappedvaluetype-3) | [`TargetValue`](#targetvalue-1)  |  |
 
 ---
 
-#### Interpolator { #interpolator-5 }
-
-```cpp
-const UComposableCameraInterpolatorBase * Interpolator
-```
-
----
-
-#### CurrentValue { #currentvalue }
+#### CurrentValue { #currentvalue-1 }
 
 ```cpp
 WrappedValueType CurrentValue
 ```
 
+Type: [`WrappedValueType`](#wrappedvaluetype-3)
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:134
+
 ---
 
-#### TargetValue { #targetvalue }
+#### TargetValue { #targetvalue-1 }
 
 ```cpp
 WrappedValueType TargetValue
 ```
 
----
+Type: [`WrappedValueType`](#wrappedvaluetype-3)
 
-#### bFinished { #bfinished-1 }
-
-```cpp
-bool bFinished
-```
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:135
 
 ### Protected Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`OnReset`](#onreset-3)  |  |
+| `void` | [`OnReset`](#onreset-3) `virtual` |  |
 
 ---
 
 #### OnReset { #onreset-3 }
 
+`virtual`
+
 ```cpp
-void OnReset(ConstValueType OldCurrentValue, ConstValueType OldTargetValue, ConstValueType NewCurrentValue, ConstValueType NewTargetValue)
+virtual void OnReset(ConstValueType OldCurrentValue, ConstValueType OldTargetValue, ConstValueType NewCurrentValue, ConstValueType NewTargetValue)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:131
 
 ### Public Types
 
@@ -145,13 +149,19 @@ void OnReset(ConstValueType OldCurrentValue, ConstValueType OldTargetValue, Cons
 #### ConstValueType { #constvaluetype-3 }
 
 ```cpp
-const ValueType ConstValueType()
+using ConstValueType = const ValueType
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:109
 
 ---
 
 #### WrappedValueType { #wrappedvaluetype-3 }
 
 ```cpp
-TValueTypeWrapper< ValueType > WrappedValueType()
+using WrappedValueType = TValueTypeWrapper< ValueType >
 ```
+
+Type: [`TValueTypeWrapper`](TValueTypeWrapper.md#tvaluetypewrapper)< ValueType >
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:110

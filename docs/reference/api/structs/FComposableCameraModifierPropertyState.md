@@ -1,35 +1,40 @@
+
 # FComposableCameraModifierPropertyState { #fcomposablecameramodifierpropertystate }
 
 ```cpp
 #include <ComposableCameraModifierRuntimeState.h>
 ```
 
-One cached in-place Modifier property operation.
+```cpp
+struct FComposableCameraModifierPropertyState
+```
 
-Reflection and input-pin discovery happen when this state is built. Per-frame
-application then reuses the cached property, field offset, optional pin
-declaration, transition progress, and source/target node snapshots.
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:98
+
+One cached property operation. Reflection and pin discovery happen only when this is built.
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FName` | [`PropertyName`](#propertyname) | Reflected node property targeted by the binding. |
-| `FProperty *` | [`Property`](#property) | Cached reflected property pointer used for value reads and writes. |
-| `int32` | [`FieldOffset`](#fieldoffset) | Byte offset used to register and release node override ownership. |
-| `bool` | [`bHasInputPin`](#bhasinputpin) | True when the property is backed by a matching top-level input pin. |
-| `FComposableCameraNodePinDeclaration` | [`InputPin`](#inputpin) | Matching input-pin declaration for pin-backed properties. |
-| `bool` | [`bContinuous`](#bcontinuous) | True when the property type supports continuous interpolation. |
-| `bool` | [`bSourceUsesLiveLower`](#bsourceuseslivelower) | True when the transition source should read the current lower pin layer. |
-| `bool` | [`bDiscreteTargetApplied`](#bdiscretetargetapplied) | Tracks whether a discrete target value has crossed its switch threshold. |
-| `bool` | [`bPendingRemoval`](#bpendingremoval) | True when exit release work still has to restore/unregister the binding. |
-| `EComposableCameraModifierPropertyPhase` | [`Phase`](#phase) | Current Entering / Replacing / Active / Exiting lifecycle phase. |
-| `float` | [`ElapsedTime`](#elapsedtime) | Seconds accumulated for the active value transition. |
-| `TObjectPtr< UComposableCameraCameraNodeBase >` | [`SourceSnapshot`](#sourcesnapshot) | Node snapshot used as the transition source value. |
-| `TObjectPtr< UComposableCameraCameraNodeBase >` | [`TargetTemplate`](#targettemplate) | Modifier node template used as the transition target value. |
-| `TObjectPtr< UComposableCameraModifierTransitionBase >` | [`Transition`](#transition) | Timing template currently driving this binding. |
-| `TObjectPtr< UComposableCameraModifierBase >` | [`DesiredModifier`](#desiredmodifier) | Current winning Modifier wrapper for this property. |
-| `TObjectPtr< UComposableCameraNodeModifierDataAsset >` | [`DesiredAsset`](#desiredasset) | Current winning Modifier asset for this property. |
+| `FName` | [`PropertyName`](#propertyname)  |  |
+| `FProperty *` | [`Property`](#property-1)  |  |
+| `int32` | [`FieldOffset`](#fieldoffset-1)  |  |
+| [`EComposableCameraModifierValueKind`](../enumerations/Enumerations.md#ecomposablecameramodifiervaluekind) | [`ValueKind`](#valuekind)  |  |
+| `bool` | [`bHasInputPin`](#bhasinputpin)  |  |
+| [`FComposableCameraNodePinDeclaration`](FComposableCameraNodePinDeclaration.md#fcomposablecameranodepindeclaration) | [`InputPin`](#inputpin)  |  |
+| `bool` | [`bContinuous`](#bcontinuous)  |  |
+| `bool` | [`bSourceUsesLiveLower`](#bsourceuseslivelower)  |  |
+| `bool` | [`bTargetApplied`](#btargetapplied)  |  |
+| `bool` | [`bPendingRemoval`](#bpendingremoval)  |  |
+| [`EComposableCameraModifierPropertyPhase`](../enumerations/Enumerations.md#ecomposablecameramodifierpropertyphase) | [`Phase`](#phase-2)  |  |
+| `float` | [`ElapsedTime`](#elapsedtime-7)  |  |
+| [`FComposableCameraModifierPropertyValue`](FComposableCameraModifierPropertyValue.md#fcomposablecameramodifierpropertyvalue) | [`BaselineValue`](#baselinevalue)  | Original un-modified value captured when this property binding was first created. |
+| [`FComposableCameraModifierPropertyValue`](FComposableCameraModifierPropertyValue.md#fcomposablecameramodifierpropertyvalue) | [`SourceValue`](#sourcevalue)  | Live value captured on Replace / Exit transition start (invalid when bSourceUsesLiveLower). |
+| TObjectPtr< [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) > | [`TargetTemplate`](#targettemplate)  |  |
+| TObjectPtr< [`UComposableCameraModifierTransitionBase`](../transitions/UComposableCameraModifierTransitionBase.md#ucomposablecameramodifiertransitionbase) > | [`Transition`](#transition-2)  |  |
+| TObjectPtr< [`UComposableCameraModifierBase`](../modifiers/UComposableCameraModifierBase.md#ucomposablecameramodifierbase) > | [`DesiredModifier`](#desiredmodifier)  |  |
+| TObjectPtr< [`UComposableCameraNodeModifierDataAsset`](../data-assets/UComposableCameraNodeModifierDataAsset.md#ucomposablecameranodemodifierdataasset) > | [`DesiredAsset`](#desiredasset)  |  |
 
 ---
 
@@ -39,21 +44,39 @@ declaration, transition progress, and source/target node snapshots.
 FName PropertyName
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:102
+
 ---
 
-#### Property { #property }
+#### Property { #property-1 }
 
 ```cpp
 FProperty * Property = nullptr
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:103
+
 ---
 
-#### FieldOffset { #fieldoffset }
+#### FieldOffset { #fieldoffset-1 }
 
 ```cpp
 int32 FieldOffset = INDEX_NONE
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:104
+
+---
+
+#### ValueKind { #valuekind }
+
+```cpp
+EComposableCameraModifierValueKind ValueKind = EComposableCameraModifierValueKind::PodBytes
+```
+
+Type: [`EComposableCameraModifierValueKind`](../enumerations/Enumerations.md#ecomposablecameramodifiervaluekind)
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:105
 
 ---
 
@@ -63,6 +86,8 @@ int32 FieldOffset = INDEX_NONE
 bool bHasInputPin = false
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:107
+
 ---
 
 #### InputPin { #inputpin }
@@ -70,6 +95,10 @@ bool bHasInputPin = false
 ```cpp
 FComposableCameraNodePinDeclaration InputPin
 ```
+
+Type: [`FComposableCameraNodePinDeclaration`](FComposableCameraNodePinDeclaration.md#fcomposablecameranodepindeclaration)
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:109
 
 ---
 
@@ -79,6 +108,8 @@ FComposableCameraNodePinDeclaration InputPin
 bool bContinuous = false
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:110
+
 ---
 
 #### bSourceUsesLiveLower { #bsourceuseslivelower }
@@ -87,13 +118,17 @@ bool bContinuous = false
 bool bSourceUsesLiveLower = false
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:111
+
 ---
 
-#### bDiscreteTargetApplied { #bdiscretetargetapplied }
+#### bTargetApplied { #btargetapplied }
 
 ```cpp
-bool bDiscreteTargetApplied = false
+bool bTargetApplied = false
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:112
 
 ---
 
@@ -103,29 +138,58 @@ bool bDiscreteTargetApplied = false
 bool bPendingRemoval = false
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:113
+
 ---
 
-#### Phase { #phase }
+#### Phase { #phase-2 }
 
 ```cpp
-EComposableCameraModifierPropertyPhase Phase = EComposableCameraModifierPropertyPhase::Entering
+EComposableCameraModifierPropertyPhase Phase =
+EComposableCameraModifierPropertyPhase::Entering
 ```
+
+Type: [`EComposableCameraModifierPropertyPhase`](../enumerations/Enumerations.md#ecomposablecameramodifierpropertyphase)
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:115
 
 ---
 
-#### ElapsedTime { #elapsedtime }
+#### ElapsedTime { #elapsedtime-7 }
 
 ```cpp
 float ElapsedTime = 0.f
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:117
+
 ---
 
-#### SourceSnapshot { #sourcesnapshot }
+#### BaselineValue { #baselinevalue }
 
 ```cpp
-TObjectPtr< UComposableCameraCameraNodeBase > SourceSnapshot
+FComposableCameraModifierPropertyValue BaselineValue
 ```
+
+Type: [`FComposableCameraModifierPropertyValue`](FComposableCameraModifierPropertyValue.md#fcomposablecameramodifierpropertyvalue)
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:121
+
+Original un-modified value captured when this property binding was first created.
+
+---
+
+#### SourceValue { #sourcevalue }
+
+```cpp
+FComposableCameraModifierPropertyValue SourceValue
+```
+
+Type: [`FComposableCameraModifierPropertyValue`](FComposableCameraModifierPropertyValue.md#fcomposablecameramodifierpropertyvalue)
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:125
+
+Live value captured on Replace / Exit transition start (invalid when bSourceUsesLiveLower).
 
 ---
 
@@ -135,13 +199,21 @@ TObjectPtr< UComposableCameraCameraNodeBase > SourceSnapshot
 TObjectPtr< UComposableCameraCameraNodeBase > TargetTemplate
 ```
 
+Type: TObjectPtr< [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) >
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:128
+
 ---
 
-#### Transition { #transition }
+#### Transition { #transition-2 }
 
 ```cpp
 TObjectPtr< UComposableCameraModifierTransitionBase > Transition
 ```
+
+Type: TObjectPtr< [`UComposableCameraModifierTransitionBase`](../transitions/UComposableCameraModifierTransitionBase.md#ucomposablecameramodifiertransitionbase) >
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:131
 
 ---
 
@@ -151,6 +223,10 @@ TObjectPtr< UComposableCameraModifierTransitionBase > Transition
 TObjectPtr< UComposableCameraModifierBase > DesiredModifier
 ```
 
+Type: TObjectPtr< [`UComposableCameraModifierBase`](../modifiers/UComposableCameraModifierBase.md#ucomposablecameramodifierbase) >
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:134
+
 ---
 
 #### DesiredAsset { #desiredasset }
@@ -158,3 +234,7 @@ TObjectPtr< UComposableCameraModifierBase > DesiredModifier
 ```cpp
 TObjectPtr< UComposableCameraNodeModifierDataAsset > DesiredAsset
 ```
+
+Type: TObjectPtr< [`UComposableCameraNodeModifierDataAsset`](../data-assets/UComposableCameraNodeModifierDataAsset.md#ucomposablecameranodemodifierdataasset) >
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:137

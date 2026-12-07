@@ -5,6 +5,12 @@
 #include <ComposableCameraInterpolatorBase.h>
 ```
 
+```cpp
+class UComposableCameraInterpolatorBase
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:142
+
 > **Inherits:** `UObject`
 > **Subclassed by:** [`UComposableCameraIIRInterpolator`](UComposableCameraIIRInterpolator.md#ucomposablecameraiirinterpolator), [`UComposableCameraSimpleSpringInterpolator`](UComposableCameraSimpleSpringInterpolator.md#ucomposablecamerasimplespringinterpolator), [`UComposableCameraSpringDamperInterpolator`](UComposableCameraSpringDamperInterpolator.md#ucomposablecameraspringdamperinterpolator)
 
@@ -14,11 +20,9 @@ Base interpolator.
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > >` | [`BuildDoubleInterpolator`](#builddoubleinterpolator) `virtual` `const` `inline` |  |
-| `TUniquePtr< TCameraInterpolator< TValueTypeWrapper< FVector2d > > >` | [`BuildVector2dInterpolator`](#buildvector2dinterpolator) `virtual` `const` `inline` |  |
-| `TUniquePtr< TCameraInterpolator< TValueTypeWrapper< FVector3d > > >` | [`BuildVector3dInterpolator`](#buildvector3dinterpolator) `virtual` `const` `inline` |  |
-| `TUniquePtr< TCameraInterpolator< TValueTypeWrapper< FQuat > > >` | [`BuildQuatInterpolator`](#buildquatinterpolator) `virtual` `const` `inline` |  |
-| `TUniquePtr< TCameraInterpolator< TValueTypeWrapper< FRotator > > >` | [`BuildRotatorInterpolator`](#buildrotatorinterpolator) `virtual` `const` `inline` |  |
+| TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > > | [`BuildDoubleInterpolator`](#builddoubleinterpolator) `virtual` `const` `inline` |  |
+| TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< FVector3d > > > | [`BuildVector3dInterpolator`](#buildvector3dinterpolator) `virtual` `const` `inline` |  |
+| TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< FRotator > > > | [`BuildRotatorInterpolator`](#buildrotatorinterpolator) `virtual` `const` `inline` |  |
 
 ---
 
@@ -30,15 +34,7 @@ Base interpolator.
 virtual inline TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > > BuildDoubleInterpolator() const
 ```
 
----
-
-#### BuildVector2dInterpolator { #buildvector2dinterpolator }
-
-`virtual` `const` `inline`
-
-```cpp
-virtual inline TUniquePtr< TCameraInterpolator< TValueTypeWrapper< FVector2d > > > BuildVector2dInterpolator() const
-```
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:148
 
 ---
 
@@ -50,15 +46,7 @@ virtual inline TUniquePtr< TCameraInterpolator< TValueTypeWrapper< FVector2d > >
 virtual inline TUniquePtr< TCameraInterpolator< TValueTypeWrapper< FVector3d > > > BuildVector3dInterpolator() const
 ```
 
----
-
-#### BuildQuatInterpolator { #buildquatinterpolator }
-
-`virtual` `const` `inline`
-
-```cpp
-virtual inline TUniquePtr< TCameraInterpolator< TValueTypeWrapper< FQuat > > > BuildQuatInterpolator() const
-```
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:149
 
 ---
 
@@ -69,3 +57,5 @@ virtual inline TUniquePtr< TCameraInterpolator< TValueTypeWrapper< FQuat > > > B
 ```cpp
 virtual inline TUniquePtr< TCameraInterpolator< TValueTypeWrapper< FRotator > > > BuildRotatorInterpolator() const
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:150

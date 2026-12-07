@@ -5,6 +5,12 @@
 #include <ComposableCameraTransitionBase.h>
 ```
 
+```cpp
+class UComposableCameraTransitionBase
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:46
+
 > **Inherits:** `UObject`
 > **Subclassed by:** [`UComposableCameraCompositionPreservingTransition`](UComposableCameraCompositionPreservingTransition.md#ucomposablecameracompositionpreservingtransition), [`UComposableCameraCubicTransition`](UComposableCameraCubicTransition.md#ucomposablecameracubictransition), [`UComposableCameraCylindricalTransition`](UComposableCameraCylindricalTransition.md#ucomposablecameracylindricaltransition), [`UComposableCameraDynamicDeocclusionTransition`](UComposableCameraDynamicDeocclusionTransition.md#ucomposablecameradynamicdeocclusiontransition), [`UComposableCameraEaseTransition`](UComposableCameraEaseTransition.md#ucomposablecameraeasetransition), [`UComposableCameraInertializedTransition`](UComposableCameraInertializedTransition.md#ucomposablecamerainertializedtransition), [`UComposableCameraLinearTransition`](UComposableCameraLinearTransition.md#ucomposablecameralineartransition), [`UComposableCameraPathGuidedTransition`](UComposableCameraPathGuidedTransition.md#ucomposablecamerapathguidedtransition), [`UComposableCameraSmoothTransition`](UComposableCameraSmoothTransition.md#ucomposablecamerasmoothtransition), [`UComposableCameraSplineTransition`](UComposableCameraSplineTransition.md#ucomposablecamerasplinetransition), [`UComposableCameraViewTargetTransition`](UComposableCameraViewTargetTransition.md#ucomposablecameraviewtargettransition)
 
@@ -12,19 +18,14 @@ Base class for transition evaluation.
 
 Transitions are pose-only operators: they receive source and target poses each tick, maintain their own internal blend state, and output a blended pose. They never reference cameras or Directors directly.
 
-The base caches its typed outer `AComposableCameraPlayerCameraManager` during
-`TransitionEnabled`. Subclasses that need owner-aware context, such as actor
-input resolution or temporary camera initialization, can read it through
-`GetOwningPlayerCameraManager()`. The pointer can be null on non-PCM paths.
-
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
 | `FOnTransitionFinishes` | [`OnTransitionFinishesDelegate`](#ontransitionfinishesdelegate)  |  |
-| `FTransitionDebugSnapshot` | [`LastDebugSource`](#lastdebugsource)  |  |
-| `FTransitionDebugSnapshot` | [`LastDebugTarget`](#lastdebugtarget)  |  |
-| `FTransitionDebugSnapshot` | [`LastDebugBlended`](#lastdebugblended)  |  |
+| [`FTransitionDebugSnapshot`](../structs/FTransitionDebugSnapshot.md#ftransitiondebugsnapshot) | [`LastDebugSource`](#lastdebugsource)  |  |
+| [`FTransitionDebugSnapshot`](../structs/FTransitionDebugSnapshot.md#ftransitiondebugsnapshot) | [`LastDebugTarget`](#lastdebugtarget)  |  |
+| [`FTransitionDebugSnapshot`](../structs/FTransitionDebugSnapshot.md#ftransitiondebugsnapshot) | [`LastDebugBlended`](#lastdebugblended)  |  |
 
 ---
 
@@ -34,6 +35,8 @@ input resolution or temporary camera initialization, can read it through
 FOnTransitionFinishes OnTransitionFinishesDelegate
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:165
+
 ---
 
 #### LastDebugSource { #lastdebugsource }
@@ -41,6 +44,10 @@ FOnTransitionFinishes OnTransitionFinishesDelegate
 ```cpp
 FTransitionDebugSnapshot LastDebugSource
 ```
+
+Type: [`FTransitionDebugSnapshot`](../structs/FTransitionDebugSnapshot.md#ftransitiondebugsnapshot)
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:197
 
 ---
 
@@ -50,6 +57,10 @@ FTransitionDebugSnapshot LastDebugSource
 FTransitionDebugSnapshot LastDebugTarget
 ```
 
+Type: [`FTransitionDebugSnapshot`](../structs/FTransitionDebugSnapshot.md#ftransitiondebugsnapshot)
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:198
+
 ---
 
 #### LastDebugBlended { #lastdebugblended }
@@ -58,21 +69,39 @@ FTransitionDebugSnapshot LastDebugTarget
 FTransitionDebugSnapshot LastDebugBlended
 ```
 
+Type: [`FTransitionDebugSnapshot`](../structs/FTransitionDebugSnapshot.md#ftransitiondebugsnapshot)
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:199
+
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FComposableCameraPose` | [`Evaluate`](#evaluate-6)  | Evaluate the transition for this frame, blending between source and target poses. |
+| `void` | [`PostInitProperties`](#postinitproperties-1) `virtual` `override` |  |
+| [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`Evaluate`](#evaluate-6)  | Evaluate the transition for this frame, blending between source and target poses. |
 | `void` | [`TransitionEnabled`](#transitionenabled)  | Initialize the transition with source pose data. Called once before the first Evaluate. |
 | `void` | [`TransitionFinished`](#transitionfinished)  | Mark the transition as finished. |
 | `void` | [`SetTransitionTime`](#settransitiontime)  |  |
 | `void` | [`ResetTransitionState`](#resettransitionstate)  |  |
-| `bool` | [`IsFinished`](#isfinished-1) `const` `inline` |  |
+| `bool` | [`IsFinished`](#isfinished-2) `const` `inline` |  |
 | `float` | [`GetRemainingTime`](#getremainingtime) `const` `inline` |  |
 | `float` | [`GetTransitionTime`](#gettransitiontime) `const` `inline` |  |
 | `float` | [`GetPercentage`](#getpercentage) `const` `inline` |  |
-| `float` | [`GetBlendWeightAt`](#getblendweightat-1) `virtual` `const` `inline` | Evaluate the transition's timing curve at a given normalized progress in [0, 1]. Returns the blend weight this transition would apply at that progress — i.e. the shape of its Percentage-over-duration curve. |
+| `float` | [`GetBlendWeightAt`](#getblendweightat-1) `virtual` `const` `inline` | Evaluate the transition's timing curve at a given normalized progress in [0, 1]. Returns the blend weight this transition would apply at that progress. I.e. the shape of its Percentage-over-duration curve. |
+| `void` | [`OnTransitionRetired`](#ontransitionretired) `virtual` `inline` | Deterministic teardown hook invoked when the evaluation tree releases the last inner-node reference to this transition outside garbage collection. |
 | `void` | [`DrawTransitionDebug`](#drawtransitiondebug-1) `virtual` `const` `inline` | Per-transition world-space debug hook. |
+
+---
+
+#### PostInitProperties { #postinitproperties-1 }
+
+`virtual` `override`
+
+```cpp
+virtual void PostInitProperties() override
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:52
 
 ---
 
@@ -81,6 +110,8 @@ FTransitionDebugSnapshot LastDebugBlended
 ```cpp
 FComposableCameraPose Evaluate(float DeltaTime, const FComposableCameraPose & CurrentSourcePose, const FComposableCameraPose & CurrentTargetPose)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:55
 
 Evaluate the transition for this frame, blending between source and target poses.
 
@@ -92,6 +123,8 @@ Evaluate the transition for this frame, blending between source and target poses
 void TransitionEnabled(const FComposableCameraTransitionInitParams & InInitParams)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:58
+
 Initialize the transition with source pose data. Called once before the first Evaluate.
 
 ---
@@ -101,6 +134,8 @@ Initialize the transition with source pose data. Called once before the first Ev
 ```cpp
 void TransitionFinished()
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:61
 
 Mark the transition as finished.
 
@@ -112,6 +147,8 @@ Mark the transition as finished.
 void SetTransitionTime(float NewTransitionTime)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:63
+
 ---
 
 #### ResetTransitionState { #resettransitionstate }
@@ -120,15 +157,19 @@ void SetTransitionTime(float NewTransitionTime)
 void ResetTransitionState()
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:64
+
 ---
 
-#### IsFinished { #isfinished-1 }
+#### IsFinished { #isfinished-2 }
 
 `const` `inline`
 
 ```cpp
 inline bool IsFinished() const
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:67
 
 ---
 
@@ -140,6 +181,8 @@ inline bool IsFinished() const
 inline float GetRemainingTime() const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:70
+
 ---
 
 #### GetTransitionTime { #gettransitiontime }
@@ -149,6 +192,8 @@ inline float GetRemainingTime() const
 ```cpp
 inline float GetTransitionTime() const
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:73
 
 ---
 
@@ -160,6 +205,8 @@ inline float GetTransitionTime() const
 inline float GetPercentage() const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:76
+
 ---
 
 #### GetBlendWeightAt { #getblendweightat-1 }
@@ -170,13 +217,44 @@ inline float GetPercentage() const
 virtual inline float GetBlendWeightAt(float NormalizedTime) const
 ```
 
-Evaluate the transition's timing curve at a given normalized progress in [0, 1]. Returns the blend weight this transition would apply at that progress — i.e. the shape of its Percentage-over-duration curve.
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:103
 
-Used exclusively by the debug panel to render a sparkline preview of the blend curve on top of the transition's progress bar. The call site is a one-per-frame-per-active-transition sample loop, so the implementation must stay cheap (no allocations, no state reads that mutate). NOT used on the runtime evaluation hot path — real blend weight is still derived from `Percentage` in `OnEvaluate` so that per-transition state (polynomials, curves, etc.) keeps driving it.
+Evaluate the transition's timing curve at a given normalized progress in [0, 1]. Returns the blend weight this transition would apply at that progress. I.e. the shape of its Percentage-over-duration curve.
 
-Default implementation returns the input unchanged, giving a linear diagonal — the right fallback for transitions whose concept of "blend weight" isn't a simple scalar of normalized time (Inertialized position path, for example, is a polynomial trajectory, not a scalar lerp; showing a diagonal there still reads as "progress = time" which is accurate for its rotational / overall progression).
+Used exclusively by the debug panel to render a sparkline preview of the blend curve on top of the transition's progress bar. The call site is a one-per-frame-per-active-transition sample loop, so the implementation must stay cheap (no allocations, no state reads that mutate). NOT used on the runtime evaluation hot path. Real blend weight is still derived from [`Percentage`](#percentage) in [`OnEvaluate`](#onevaluate) so that per-transition state (polynomials, curves, etc.) keeps driving it.
 
-Concrete overrides should be pure math — no reads of `RemainingTime`, `TransitionTime`, or any internal state. Use only the `NormalizedTime` argument plus the transition's authored UPROPERTYs (Exp, bSmootherStep, EvaluationCurveType, etc.).
+Default implementation returns the input unchanged, giving a linear diagonal. The right fallback for transitions whose concept of "blend weight" isn't a simple scalar of normalized time (Inertialized position path, for example, is a polynomial trajectory, not a scalar lerp; showing a diagonal there still reads as "progress = time" which is accurate for its rotational / overall progression).
+
+Concrete overrides should be pure math. No reads of [`RemainingTime`](#remainingtime), [`TransitionTime`](#transitiontime), or any internal state. Use only the `NormalizedTime` argument plus the transition's authored UPROPERTYs (Exp, bSmootherStep, EvaluationCurveType, etc.).
+
+##### Reimplemented by
+
+- [`UComposableCameraCompositionPreservingTransition::GetBlendWeightAt`](UComposableCameraCompositionPreservingTransition.md#getblendweightat-8)
+- [`UComposableCameraCubicTransition::GetBlendWeightAt`](UComposableCameraCubicTransition.md#getblendweightat-2)
+- [`UComposableCameraCylindricalTransition::GetBlendWeightAt`](UComposableCameraCylindricalTransition.md#getblendweightat-6)
+- [`UComposableCameraDynamicDeocclusionTransition::GetBlendWeightAt`](UComposableCameraDynamicDeocclusionTransition.md#getblendweightat-7)
+- [`UComposableCameraEaseTransition::GetBlendWeightAt`](UComposableCameraEaseTransition.md#getblendweightat)
+- [`UComposableCameraPathGuidedTransition::GetBlendWeightAt`](UComposableCameraPathGuidedTransition.md#getblendweightat-5)
+- [`UComposableCameraSmoothTransition::GetBlendWeightAt`](UComposableCameraSmoothTransition.md#getblendweightat-3)
+- [`UComposableCameraSplineTransition::GetBlendWeightAt`](UComposableCameraSplineTransition.md#getblendweightat-4)
+
+---
+
+#### OnTransitionRetired { #ontransitionretired }
+
+`virtual` `inline`
+
+```cpp
+virtual inline void OnTransitionRetired()
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:163
+
+Deterministic teardown hook invoked when the evaluation tree releases the last inner-node reference to this transition outside garbage collection.
+
+##### Reimplemented by
+
+- [`UComposableCameraPathGuidedTransition::OnTransitionRetired`](UComposableCameraPathGuidedTransition.md#ontransitionretired-1)
 
 ---
 
@@ -188,19 +266,35 @@ Concrete overrides should be pure math — no reads of `RemainingTime`, `Transit
 virtual inline void DrawTransitionDebug(FComposableCameraDebugDrawSink & Draw, bool bViewerIsOutsideCamera) const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:224
+
 Per-transition world-space debug hook.
 
-Invoked from `[UComposableCameraEvaluationTree::DrawTransitionsDebug](../core/UComposableCameraEvaluationTree.md#drawtransitionsdebug)` while `CCS.Debug.Viewport` is on, once per frame for every transition that currently sits in an Inner node of the active director's tree (and, recursively, of any referenced director's tree — inter-context blends see both sides).
+Invoked from [`UComposableCameraEvaluationTree::DrawTransitionsDebug`](../core/UComposableCameraEvaluationTree.md#drawtransitionsdebug) while `CCS.Debug.Viewport` is on, once per frame for every transition that currently sits in an Inner node of the active director's tree (and, recursively, of any referenced director's tree. Inter-context blends see both sides).
 
-Default implementation is empty. Concrete transitions override, check their own `CCS.Debug.Viewport.Transitions.<Name>` CVar, and usually call `DrawStandardTransitionDebug` plus any type-specific extras (spline curve sample, feeler rays, etc.).
-
-**Parameters**
-
-* `World` World to draw into. Routes through the world's LineBatcher, so the draw is visible in every viewport that renders this world (game + F8-ejected editor). 
-
-* `bViewerIsOutsideCamera` True when the player is NOT viewing through the camera (F8 eject / SIE). Overrides use this to skip gizmos that would occlude the near plane — mostly the source/target frustum pyramids.
+Default implementation is empty. Concrete transitions override, check their own `CCS.Debug.Viewport.Transitions.<Name>` CVar, and usually call [`DrawStandardTransitionDebug`](#drawstandardtransitiondebug) plus any type-specific extras (spline curve sample, feeler rays, etc.).
 
 Compiled out in shipping builds.
+
+##### Reimplemented by
+
+- [`UComposableCameraCompositionPreservingTransition::DrawTransitionDebug`](UComposableCameraCompositionPreservingTransition.md#drawtransitiondebug-10)
+- [`UComposableCameraCubicTransition::DrawTransitionDebug`](UComposableCameraCubicTransition.md#drawtransitiondebug-2)
+- [`UComposableCameraCylindricalTransition::DrawTransitionDebug`](UComposableCameraCylindricalTransition.md#drawtransitiondebug-7)
+- [`UComposableCameraDynamicDeocclusionTransition::DrawTransitionDebug`](UComposableCameraDynamicDeocclusionTransition.md#drawtransitiondebug-9)
+- [`UComposableCameraEaseTransition::DrawTransitionDebug`](UComposableCameraEaseTransition.md#drawtransitiondebug)
+- [`UComposableCameraInertializedTransition::DrawTransitionDebug`](UComposableCameraInertializedTransition.md#drawtransitiondebug-8)
+- [`UComposableCameraLinearTransition::DrawTransitionDebug`](UComposableCameraLinearTransition.md#drawtransitiondebug-3)
+- [`UComposableCameraPathGuidedTransition::DrawTransitionDebug`](UComposableCameraPathGuidedTransition.md#drawtransitiondebug-6)
+- [`UComposableCameraSmoothTransition::DrawTransitionDebug`](UComposableCameraSmoothTransition.md#drawtransitiondebug-4)
+- [`UComposableCameraSplineTransition::DrawTransitionDebug`](UComposableCameraSplineTransition.md#drawtransitiondebug-5)
+
+##### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `Draw` | [`FComposableCameraDebugDrawSink`](../structs/FComposableCameraDebugDrawSink.md#fcomposablecameradebugdrawsink) & | Draw sink for live viewport or trace capture. |
+| `bViewerIsOutsideCamera` | `bool` | True when the player is NOT viewing through the camera (F8 eject / SIE). Overrides use this to skip gizmos that would occlude the near plane. Mostly the source/target frustum pyramids. |
 
 ### Protected Attributes
 
@@ -210,17 +304,17 @@ Compiled out in shipping builds.
 | `float` | [`RemainingTime`](#remainingtime)  |  |
 | `bool` | [`bFinished`](#bfinished)  |  |
 | `bool` | [`bFirstFrame`](#bfirstframe)  |  |
-| `FComposableCameraTransitionInitParams` | [`InitParams`](#initparams)  |  |
+| [`FComposableCameraTransitionInitParams`](../structs/FComposableCameraTransitionInitParams.md#fcomposablecameratransitioninitparams) | [`InitParams`](#initparams)  |  |
 | `float` | [`Percentage`](#percentage)  |  |
-| `FRotator` | [`InitialSourceRotation`](#initialsourcerotation) | Rotation captured from the source pose on the first evaluation frame. |
-| `FRotator` | [`InitialTargetRotation`](#initialtargetrotation) | Rotation captured from the target pose on the first evaluation frame. |
-| `FRotator` | [`InitialRotationDelta`](#initialrotationdelta) | Normalized first-frame source-to-target rotation delta. |
-| `FRotator` | [`PreviousSourceRotation`](#previoussourcerotation) | Source rotation seen on the previous evaluation frame. |
-| `FRotator` | [`PreviousTargetRotation`](#previoustargetrotation) | Target rotation seen on the previous evaluation frame. |
-| `FRotator` | [`AccumulatedSourceRotationOffset`](#accumulatedsourcerotationoffset) | Live source endpoint rotation offset accumulated after transition start. |
-| `FRotator` | [`AccumulatedTargetRotationOffset`](#accumulatedtargetrotationoffset) | Live target endpoint rotation offset accumulated after transition start. |
-| `bool` | [`bHasLockedRotationPathState`](#bhaslockedrotationpathstate) | True once the locked rotation path state has been initialized. |
-| `TWeakObjectPtr< AComposableCameraPlayerCameraManager >` | [`CachedPlayerCameraManager`](#cachedplayercameramanager) | Owning player camera manager cached when the transition is enabled. |
+| `FRotator` | [`InitialSourceRotation`](#initialsourcerotation)  |  |
+| `FRotator` | [`InitialTargetRotation`](#initialtargetrotation)  |  |
+| `FRotator` | [`InitialRotationDelta`](#initialrotationdelta)  |  |
+| `FRotator` | [`PreviousSourceRotation`](#previoussourcerotation)  |  |
+| `FRotator` | [`PreviousTargetRotation`](#previoustargetrotation)  |  |
+| `FRotator` | [`AccumulatedSourceRotationOffset`](#accumulatedsourcerotationoffset)  |  |
+| `FRotator` | [`AccumulatedTargetRotationOffset`](#accumulatedtargetrotationoffset)  |  |
+| `bool` | [`bHasLockedRotationPathState`](#bhaslockedrotationpathstate)  |  |
+| TWeakObjectPtr< [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) > | [`CachedPlayerCameraManager`](#cachedplayercameramanager)  |  |
 | `FString` | [`TransitionClassTraceName`](#transitionclasstracename)  | Cached `GetClass()->GetName()` populated lazily at first Evaluate and reused by per-evaluate `TRACE_CPUPROFILER_EVENT_SCOPE_STR` so the dynamic Insights label doesn't allocate an FString per evaluation. The class is per-instance immutable after construction, so the lazy populate runs once over the transition's lifetime. Non-UPROPERTY because it's transient diagnostic state, not data. |
 
 ---
@@ -231,6 +325,8 @@ Compiled out in shipping builds.
 float TransitionTime
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:258
+
 ---
 
 #### RemainingTime { #remainingtime }
@@ -238,6 +334,8 @@ float TransitionTime
 ```cpp
 float RemainingTime
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:262
 
 ---
 
@@ -247,6 +345,8 @@ float RemainingTime
 bool bFinished { false }
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:266
+
 ---
 
 #### bFirstFrame { #bfirstframe }
@@ -254,6 +354,8 @@ bool bFinished { false }
 ```cpp
 bool bFirstFrame { true }
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:270
 
 ---
 
@@ -263,6 +365,10 @@ bool bFirstFrame { true }
 FComposableCameraTransitionInitParams InitParams
 ```
 
+Type: [`FComposableCameraTransitionInitParams`](../structs/FComposableCameraTransitionInitParams.md#fcomposablecameratransitioninitparams)
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:274
+
 ---
 
 #### Percentage { #percentage }
@@ -270,6 +376,8 @@ FComposableCameraTransitionInitParams InitParams
 ```cpp
 float Percentage { 0.f }
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:278
 
 ---
 
@@ -279,7 +387,7 @@ float Percentage { 0.f }
 FRotator InitialSourceRotation { FRotator::ZeroRotator }
 ```
 
-Rotation captured from the source pose on the first evaluation frame.
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:282
 
 ---
 
@@ -289,7 +397,7 @@ Rotation captured from the source pose on the first evaluation frame.
 FRotator InitialTargetRotation { FRotator::ZeroRotator }
 ```
 
-Rotation captured from the target pose on the first evaluation frame.
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:283
 
 ---
 
@@ -299,7 +407,7 @@ Rotation captured from the target pose on the first evaluation frame.
 FRotator InitialRotationDelta { FRotator::ZeroRotator }
 ```
 
-Normalized first-frame source-to-target rotation delta.
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:284
 
 ---
 
@@ -309,7 +417,7 @@ Normalized first-frame source-to-target rotation delta.
 FRotator PreviousSourceRotation { FRotator::ZeroRotator }
 ```
 
-Source rotation seen on the previous evaluation frame.
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:285
 
 ---
 
@@ -319,7 +427,7 @@ Source rotation seen on the previous evaluation frame.
 FRotator PreviousTargetRotation { FRotator::ZeroRotator }
 ```
 
-Target rotation seen on the previous evaluation frame.
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:286
 
 ---
 
@@ -329,7 +437,7 @@ Target rotation seen on the previous evaluation frame.
 FRotator AccumulatedSourceRotationOffset { FRotator::ZeroRotator }
 ```
 
-Live source endpoint rotation offset accumulated after transition start.
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:287
 
 ---
 
@@ -339,7 +447,7 @@ Live source endpoint rotation offset accumulated after transition start.
 FRotator AccumulatedTargetRotationOffset { FRotator::ZeroRotator }
 ```
 
-Live target endpoint rotation offset accumulated after transition start.
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:288
 
 ---
 
@@ -349,7 +457,7 @@ Live target endpoint rotation offset accumulated after transition start.
 bool bHasLockedRotationPathState { false }
 ```
 
-True once the locked rotation path state has been initialized.
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:289
 
 ---
 
@@ -359,7 +467,9 @@ True once the locked rotation path state has been initialized.
 TWeakObjectPtr< AComposableCameraPlayerCameraManager > CachedPlayerCameraManager
 ```
 
-Owning player camera manager cached when the transition is enabled.
+Type: TWeakObjectPtr< [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) >
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:290
 
 ---
 
@@ -369,23 +479,25 @@ Owning player camera manager cached when the transition is enabled.
 FString TransitionClassTraceName
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:298
+
 Cached `GetClass()->GetName()` populated lazily at first Evaluate and reused by per-evaluate `TRACE_CPUPROFILER_EVENT_SCOPE_STR` so the dynamic Insights label doesn't allocate an FString per evaluation. The class is per-instance immutable after construction, so the lazy populate runs once over the transition's lifetime. Non-UPROPERTY because it's transient diagnostic state, not data.
 
 ### Protected Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FComposableCameraPose` | [`BlendPosesByLockedRotationPath`](#blendposesbylockedrotationpath) `const` | Blend two poses while keeping the rotation path chosen when this transition started. |
+| [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`BlendPosesByLockedRotationPath`](#blendposesbylockedrotationpath) `const` | Blend two poses while keeping the rotation path chosen when this transition started. |
 | `FRotator` | [`BlendRotationByLockedPath`](#blendrotationbylockedpath) `const` | Evaluate only the locked rotation path plus live endpoint offsets. |
 | `FRotator` | [`ApplyLiveRotationOffsetsToBaseRotation`](#applyliverotationoffsetstobaserotation) `const` | Apply live endpoint rotation offsets to a transition-specific base rotation. |
-| `const FRotator &` | [`GetInitialTargetRotation`](#getinitialtargetrotation) `const` `inline` | Return the first-frame target rotation captured for the locked path. |
-| `AComposableCameraPlayerCameraManager *` | [`GetOwningPlayerCameraManager`](#getowningplayercameramanager) `const` `inline` | Return the cached owning player camera manager, or null on no-PCM evaluation paths. |
+| `const FRotator &` | [`GetInitialTargetRotation`](#getinitialtargetrotation) `const` `inline` |  |
+| [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) * | [`GetOwningPlayerCameraManager`](#getowningplayercameramanager-3) `const` `inline` |  |
 | `void` | [`OnBeginPlay`](#onbeginplay)  | Begin Play event. Called on the first frame of the transition, before the first OnEvaluate. <br/> |
 | `void` | [`OnBeginPlay_Implementation`](#onbeginplay_implementation) `virtual` `inline` |  |
-| `FComposableCameraPose` | [`OnEvaluate`](#onevaluate)  | Event to customize the evaluation function for each tick. When calling this function, RemainingTime has already been decremented, and assured to not go below 0. <br/> |
-| `FComposableCameraPose` | [`OnEvaluate_Implementation`](#onevaluate_implementation-1) `virtual` `inline` |  |
+| [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`OnEvaluate`](#onevaluate)  | Event to customize the evaluation function for each tick. When calling this function, RemainingTime has already been decremented, and assured to not go below 0. <br/> |
+| [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`OnEvaluate_Implementation`](#onevaluate_implementation-1) `virtual` `inline` |  |
 | `void` | [`OnFinished`](#onfinished-1)  | Event when the transition finishes. The base class simply sets bFinished to true. |
-| `void` | [`DrawStandardTransitionDebug`](#drawstandardtransitiondebug) `const` | Shared helper that paints the canonical source / target / progress endpoint markers. Each concrete transition's override still needs to draw its OWN path polyline (straight line, arc, polynomial, spline, rail, etc.) on top of these markers — the helper is deliberately silent about path shape because that's per-transition-type. |
+| `void` | [`DrawStandardTransitionDebug`](#drawstandardtransitiondebug) `const` | Shared helper that paints the canonical source / target / progress endpoint markers. Each concrete transition's override still needs to draw its OWN path polyline (straight line, arc, polynomial, spline, rail, etc.) on top of these markers. The helper is deliberately silent about path shape because that's per-transition-type. |
 
 ---
 
@@ -397,7 +509,11 @@ Cached `GetClass()->GetName()` populated lazily at first Evaluate and reused by 
 FComposableCameraPose BlendPosesByLockedRotationPath(const FComposableCameraPose & CurrentSourcePose, const FComposableCameraPose & CurrentTargetPose, float TargetWeight) const
 ```
 
-Blend two poses while keeping the rotation path chosen when this transition started. Source and target poses are still evaluated live every frame. Any rotation movement that happens after the transition starts is accumulated as an endpoint offset and faded out/in by the same blend weight.
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:118
+
+Blend two poses while keeping the rotation path chosen when this transition started.
+
+Source and target poses are still evaluated live every frame. Any rotation movement that happens after the transition starts is accumulated as an endpoint offset and faded out/in by the same blend weight. This prevents mid-transition live input on only one side from making the blend re-pick a different shortest path.
 
 ---
 
@@ -408,6 +524,8 @@ Blend two poses while keeping the rotation path chosen when this transition star
 ```cpp
 FRotator BlendRotationByLockedPath(float TargetWeight) const
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:124
 
 Evaluate only the locked rotation path plus live endpoint offsets.
 
@@ -421,6 +539,8 @@ Evaluate only the locked rotation path plus live endpoint offsets.
 FRotator ApplyLiveRotationOffsetsToBaseRotation(const FRotator & BaseRotation, float TargetWeight) const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:127
+
 Apply live endpoint rotation offsets to a transition-specific base rotation.
 
 ---
@@ -433,11 +553,11 @@ Apply live endpoint rotation offsets to a transition-specific base rotation.
 inline const FRotator & GetInitialTargetRotation() const
 ```
 
-Return the first-frame target rotation captured for the locked path.
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:131
 
 ---
 
-#### GetOwningPlayerCameraManager { #getowningplayercameramanager }
+#### GetOwningPlayerCameraManager { #getowningplayercameramanager-3 }
 
 `const` `inline`
 
@@ -445,8 +565,7 @@ Return the first-frame target rotation captured for the locked path.
 inline AComposableCameraPlayerCameraManager * GetOwningPlayerCameraManager() const
 ```
 
-Return the cached owning player camera manager, or null on no-PCM evaluation
-paths such as Level Sequence.
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:132
 
 ---
 
@@ -456,16 +575,18 @@ paths such as Level Sequence.
 void OnBeginPlay(float DeltaTime, const FComposableCameraPose & CurrentSourcePose, const FComposableCameraPose & CurrentTargetPose)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:141
+
 Begin Play event. Called on the first frame of the transition, before the first OnEvaluate. <br/>
 Use this to construct or initialize internal parameters specialized for this type of transition. <br/>
 
-**Parameters**
+##### Parameters
 
-* `DeltaTime` World delta time. <br/>
-
-* `CurrentSourcePose` Current source camera pose. <br/>
-
-* `CurrentTargetPose` Current target camera pose. <br/>
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `DeltaTime` | `float` | World delta time. <br/> |
+| `CurrentSourcePose` | const [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) & | Current source camera pose. <br/> |
+| `CurrentTargetPose` | const [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) & | Current target camera pose. <br/> |
 
 ---
 
@@ -477,6 +598,15 @@ Use this to construct or initialize internal parameters specialized for this typ
 virtual inline void OnBeginPlay_Implementation(float DeltaTime, const FComposableCameraPose & CurrentSourcePose, const FComposableCameraPose & CurrentTargetPose)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:142
+
+##### Reimplemented by
+
+- [`UComposableCameraCompositionPreservingTransition::OnBeginPlay_Implementation`](UComposableCameraCompositionPreservingTransition.md#onbeginplay_implementation-4)
+- [`UComposableCameraDynamicDeocclusionTransition::OnBeginPlay_Implementation`](UComposableCameraDynamicDeocclusionTransition.md#onbeginplay_implementation-3)
+- [`UComposableCameraInertializedTransition::OnBeginPlay_Implementation`](UComposableCameraInertializedTransition.md#onbeginplay_implementation-2)
+- [`UComposableCameraPathGuidedTransition::OnBeginPlay_Implementation`](UComposableCameraPathGuidedTransition.md#onbeginplay_implementation-1)
+
 ---
 
 #### OnEvaluate { #onevaluate }
@@ -485,19 +615,21 @@ virtual inline void OnBeginPlay_Implementation(float DeltaTime, const FComposabl
 FComposableCameraPose OnEvaluate(float DeltaTime, const FComposableCameraPose & CurrentSourcePose, const FComposableCameraPose & CurrentTargetPose)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:151
+
 Event to customize the evaluation function for each tick. When calling this function, RemainingTime has already been decremented, and assured to not go below 0. <br/>
-
-**Parameters**
-
-* `DeltaTime` World delta time. <br/>
-
-* `CurrentSourcePose` Current source camera pose. <br/>
-
-* `CurrentTargetPose` Current target camera pose. <br/>
 
 **Returns**
 
 Returns the new blended camera pose.
+
+##### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `DeltaTime` | `float` | World delta time. <br/> |
+| `CurrentSourcePose` | const [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) & | Current source camera pose. <br/> |
+| `CurrentTargetPose` | const [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) & | Current target camera pose. <br/> |
 
 ---
 
@@ -509,6 +641,22 @@ Returns the new blended camera pose.
 virtual inline FComposableCameraPose OnEvaluate_Implementation(float DeltaTime, const FComposableCameraPose & CurrentSourcePose, const FComposableCameraPose & CurrentTargetPose)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:152
+
+##### Reimplemented by
+
+- [`UComposableCameraCompositionPreservingTransition::OnEvaluate_Implementation`](UComposableCameraCompositionPreservingTransition.md#onevaluate_implementation-11)
+- [`UComposableCameraCubicTransition::OnEvaluate_Implementation`](UComposableCameraCubicTransition.md#onevaluate_implementation-2)
+- [`UComposableCameraCylindricalTransition::OnEvaluate_Implementation`](UComposableCameraCylindricalTransition.md#onevaluate_implementation-8)
+- [`UComposableCameraDynamicDeocclusionTransition::OnEvaluate_Implementation`](UComposableCameraDynamicDeocclusionTransition.md#onevaluate_implementation-10)
+- [`UComposableCameraEaseTransition::OnEvaluate_Implementation`](UComposableCameraEaseTransition.md#onevaluate_implementation)
+- [`UComposableCameraInertializedTransition::OnEvaluate_Implementation`](UComposableCameraInertializedTransition.md#onevaluate_implementation-9)
+- [`UComposableCameraLinearTransition::OnEvaluate_Implementation`](UComposableCameraLinearTransition.md#onevaluate_implementation-3)
+- [`UComposableCameraPathGuidedTransition::OnEvaluate_Implementation`](UComposableCameraPathGuidedTransition.md#onevaluate_implementation-6)
+- [`UComposableCameraSmoothTransition::OnEvaluate_Implementation`](UComposableCameraSmoothTransition.md#onevaluate_implementation-4)
+- [`UComposableCameraSplineTransition::OnEvaluate_Implementation`](UComposableCameraSplineTransition.md#onevaluate_implementation-5)
+- [`UComposableCameraViewTargetTransition::OnEvaluate_Implementation`](UComposableCameraViewTargetTransition.md#onevaluate_implementation-7)
+
 ---
 
 #### OnFinished { #onfinished-1 }
@@ -516,6 +664,8 @@ virtual inline FComposableCameraPose OnEvaluate_Implementation(float DeltaTime, 
 ```cpp
 void OnFinished()
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:158
 
 Event when the transition finishes. The base class simply sets bFinished to true.
 
@@ -529,22 +679,97 @@ Event when the transition finishes. The base class simply sets bFinished to true
 void DrawStandardTransitionDebug(FComposableCameraDebugDrawSink & Draw, bool bViewerIsOutsideCamera, const FColor & AccentColor) const
 ```
 
-Shared helper that paints the canonical source / target / progress endpoint markers. Each concrete transition's override still needs to draw its OWN path polyline (straight line, arc, polynomial, spline, rail, etc.) on top of these markers — the helper is deliberately silent about path shape because that's per-transition-type.
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:252
+
+Shared helper that paints the canonical source / target / progress endpoint markers. Each concrete transition's override still needs to draw its OWN path polyline (straight line, arc, polynomial, spline, rail, etc.) on top of these markers. The helper is deliberately silent about path shape because that's per-transition-type.
 
 Always drawn (possessed play + F8 eject):
 
 * Green sphere at LastDebugSource.Position (r = 15)
-
 * Blue sphere at LastDebugTarget.Position (r = 15)
-
-* AccentColor sphere at LastDebugBlended.Position (r = 20) — the actual camera position this frame. For non-linear transitions (Spline, Cylindrical, Inertialized, PathGuided) this will visibly sit off the straight source-to-target axis.
+* AccentColor sphere at LastDebugBlended.Position (r = 20) - the actual camera position this frame. For non-linear transitions (Spline, Cylindrical, Inertialized, PathGuided) this will visibly sit off the straight source-to-target axis.
 
 F8 / SIE only (drawn when bViewerIsOutsideCamera is true):
 
 * Half-scale green frustum at the source pose.
-
 * Half-scale blue frustum at the target pose.
 
 Frustums are intentionally skipped in possessed play: the blended frustum is already drawn by the camera-level frustum path, and source/target frustums would pile up against the near plane.
 
-AccentColor should be distinct from every node-gizmo color in the codebase (see `Docs/TechDoc.md §3.20.4` for the reserved-color table).
+AccentColor should be distinct from every node-gizmo color in the codebase (see `Docs/TechDoc.md Section 3.20.4` for the reserved-color table).
+
+### Private Attributes
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `bool` | [`bHasBlueprintBeginPlayOverride`](#bhasblueprintbeginplayoverride)  |  |
+| `bool` | [`bHasBlueprintEvaluateOverride`](#bhasblueprintevaluateoverride)  |  |
+| `bool` | [`bHasBlueprintFinishedOverride`](#bhasblueprintfinishedoverride)  |  |
+
+---
+
+#### bHasBlueprintBeginPlayOverride { #bhasblueprintbeginplayoverride }
+
+```cpp
+bool bHasBlueprintBeginPlayOverride = false
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:301
+
+---
+
+#### bHasBlueprintEvaluateOverride { #bhasblueprintevaluateoverride }
+
+```cpp
+bool bHasBlueprintEvaluateOverride = false
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:302
+
+---
+
+#### bHasBlueprintFinishedOverride { #bhasblueprintfinishedoverride }
+
+```cpp
+bool bHasBlueprintFinishedOverride = false
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:303
+
+### Private Methods
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `void` | [`CacheBlueprintDispatchFlags`](#cacheblueprintdispatchflags-1)  |  |
+| `void` | [`InitializeLockedRotationPathState`](#initializelockedrotationpathstate)  |  |
+| `void` | [`UpdateLockedRotationPathState`](#updatelockedrotationpathstate)  |  |
+
+---
+
+#### CacheBlueprintDispatchFlags { #cacheblueprintdispatchflags-1 }
+
+```cpp
+void CacheBlueprintDispatchFlags()
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:304
+
+---
+
+#### InitializeLockedRotationPathState { #initializelockedrotationpathstate }
+
+```cpp
+void InitializeLockedRotationPathState(const FComposableCameraPose & CurrentSourcePose, const FComposableCameraPose & CurrentTargetPose)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:306
+
+---
+
+#### UpdateLockedRotationPathState { #updatelockedrotationpathstate }
+
+```cpp
+void UpdateLockedRotationPathState(const FComposableCameraPose & CurrentSourcePose, const FComposableCameraPose & CurrentTargetPose)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:310

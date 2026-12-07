@@ -5,6 +5,12 @@
 #include <ComposableCameraCameraBase.h>
 ```
 
+```cpp
+struct FComposableCameraActivateParams
+```
+
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:246
+
 Parameters when activating a new camera.
 
 ### Public Attributes
@@ -26,6 +32,8 @@ Parameters when activating a new camera.
 bool bPreserveCameraPose { true }
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:268
+
 ---
 
 #### InitialTransform { #initialtransform }
@@ -33,6 +41,8 @@ bool bPreserveCameraPose { true }
 ```cpp
 FTransform InitialTransform
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:272
 
 ---
 
@@ -42,6 +52,8 @@ FTransform InitialTransform
 bool bUseInitialTransformRotation { false }
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:276
+
 ---
 
 #### bFreezeSourceCamera { #bfreezesourcecamera }
@@ -49,6 +61,8 @@ bool bUseInitialTransformRotation { false }
 ```cpp
 bool bFreezeSourceCamera { false }
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:282
 
 ---
 
@@ -58,6 +72,8 @@ bool bFreezeSourceCamera { false }
 bool bIsTransient = false
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:286
+
 ---
 
 #### LifeTime { #lifetime-1 }
@@ -65,6 +81,8 @@ bool bIsTransient = false
 ```cpp
 float LifeTime = 0.f
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:290
 
 ### Public Methods
 
@@ -82,6 +100,8 @@ float LifeTime = 0.f
 FComposableCameraActivateParams() = default
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:250
+
 Defaulted constructor.
 
 ---
@@ -94,6 +114,8 @@ Defaulted constructor.
 inline FComposableCameraActivateParams(const FTransform & InInitialTransform)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:251
+
 ---
 
 #### FComposableCameraActivateParams { #fcomposablecameraactivateparams-3 }
@@ -103,3 +125,5 @@ inline FComposableCameraActivateParams(const FTransform & InInitialTransform)
 ```cpp
 inline FComposableCameraActivateParams(bool bInPreserveCameraPose, const FTransform & InInitialTransform, bool bInUseInitialTransformRotation, bool bInIsTransient, float InLifeTime)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:252

@@ -1,35 +1,36 @@
+
 # FComposableCameraMeshSurfaceRuntimeData { #fcomposablecamerameshsurfaceruntimedata }
 
 ```cpp
 #include <ComposableCameraMeshSurfaceTypes.h>
 ```
 
-Cooked mesh surface query output. It is replaceable runtime data, not a StaticMesh or collision asset.
+```cpp
+struct FComposableCameraMeshSurfaceRuntimeData
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:40
+
+Cooked, replaceable query output. It is not a StaticMesh or collision asset.
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TArray< FVector3f >` | [`Vertices`](#vertices) | Local-space runtime vertices. |
-| `TArray< int32 >` | [`Indices`](#indices) | Triangle indices. |
-| `TArray< int32 >` | [`TriangleLayerIndices`](#trianglelayerindices) | One layer-array index per triangle. |
-| `FBox` | [`LocalBounds`](#localbounds) | Local bounds of the runtime surface data. |
-
-### Public Methods
-
-| Return | Name | Description |
-|--------|------|-------------|
-| `void` | [`Reset`](#reset) | Clears runtime data. |
-| `bool` | [`IsConsistent`](#isconsistent) `const` | Validates triangle/index array shape. |
-| `bool` | [`QueryLocalRay`](#querylocalray) `const` | Finds the first surface along a local-space ray, resolving same-distance layers by priority. |
+| `TArray< FVector3f >` | [`Vertices`](#vertices-1)  |  |
+| `TArray< int32 >` | [`Indices`](#indices)  |  |
+| `TArray< int32 >` | [`TriangleLayerIndices`](#trianglelayerindices)  | One layer-array index per triangle. |
+| `FBox` | [`LocalBounds`](#localbounds)  |  |
 
 ---
 
-#### Vertices { #vertices }
+#### Vertices { #vertices-1 }
 
 ```cpp
 TArray< FVector3f > Vertices
 ```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:45
 
 ---
 
@@ -39,6 +40,8 @@ TArray< FVector3f > Vertices
 TArray< int32 > Indices
 ```
 
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:48
+
 ---
 
 #### TriangleLayerIndices { #trianglelayerindices }
@@ -46,6 +49,10 @@ TArray< int32 > Indices
 ```cpp
 TArray< int32 > TriangleLayerIndices
 ```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:52
+
+One layer-array index per triangle.
 
 ---
 
@@ -55,13 +62,27 @@ TArray< int32 > TriangleLayerIndices
 FBox LocalBounds = FBox(ForceInit)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:55
+
+### Public Methods
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `void` | [`Reset`](#reset-3)  |  |
+| `bool` | [`IsConsistent`](#isconsistent) `const` |  |
+| `void` | [`RebuildSpatialIndex`](#rebuildspatialindex)  | Build disposable acceleration after geometry changes, never during query. |
+| `bool` | [`HasSpatialIndex`](#hasspatialindex) `const` |  |
+| `bool` | [`QueryLocalRayLayers`](#querylocalraylayers) `const` | Finds every enabled Layer on the first surface along a local-space ray. Results follow Layer array order (top row first). Optional OutTriangleTests counts exact predicates for pruning diagnostics. Optional OutLayerRayDistances reports each Layer's own nearest hit, aligned with OutLayerIndices. |
+
 ---
 
-#### Reset { #reset }
+#### Reset { #reset-3 }
 
 ```cpp
 void Reset()
 ```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:57
 
 ---
 
@@ -73,20 +94,118 @@ void Reset()
 bool IsConsistent() const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:58
+
 ---
 
-#### QueryLocalRay { #querylocalray }
+#### RebuildSpatialIndex { #rebuildspatialindex }
+
+```cpp
+void RebuildSpatialIndex()
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:61
+
+Build disposable acceleration after geometry changes, never during query.
+
+---
+
+#### HasSpatialIndex { #hasspatialindex }
 
 `const`
 
 ```cpp
-bool QueryLocalRay(
-    const FVector & LocalOrigin,
-    const FVector & LocalDirection,
-    double MaxDistance,
-    double SameSurfaceTolerance,
-    TConstArrayView< FComposableCameraMeshLayerDefinition > Layers,
-    int32 & OutLayerIndex,
-    FVector & OutLocalSurfacePosition,
-    double & OutRayDistance) const
+bool HasSpatialIndex() const
 ```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:62
+
+---
+
+#### QueryLocalRayLayers { #querylocalraylayers }
+
+`const`
+
+```cpp
+bool QueryLocalRayLayers(const FVector & LocalOrigin, const FVector & LocalDirection, double MaxDistance, double SameSurfaceTolerance, TConstArrayView< FComposableCameraMeshLayerDefinition > Layers, TArray< int32, TInlineAllocator< 16 > > & OutLayerIndices, FVector & OutLocalSurfacePosition, double & OutRayDistance, int32 * OutTriangleTests = nullptr, TArray< double, TInlineAllocator< 16 > > * OutLayerRayDistances = nullptr) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:70
+
+Finds every enabled Layer on the first surface along a local-space ray. Results follow Layer array order (top row first). Optional OutTriangleTests counts exact predicates for pruning diagnostics. Optional OutLayerRayDistances reports each Layer's own nearest hit, aligned with OutLayerIndices.
+
+### Private Attributes
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `TArray< FSpatialNode >` | [`SpatialNodes`](#spatialnodes)  |  |
+| `TArray< int32 >` | [`SpatialTriangleIndices`](#spatialtriangleindices)  |  |
+| `int32` | [`IndexedVertexCount`](#indexedvertexcount)  |  |
+| `int32` | [`IndexedIndexCount`](#indexedindexcount)  |  |
+| `int32` | [`IndexedLayerIndexCount`](#indexedlayerindexcount)  |  |
+
+---
+
+#### SpatialNodes { #spatialnodes }
+
+```cpp
+TArray< FSpatialNode > SpatialNodes
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:96
+
+---
+
+#### SpatialTriangleIndices { #spatialtriangleindices }
+
+```cpp
+TArray< int32 > SpatialTriangleIndices
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:97
+
+---
+
+#### IndexedVertexCount { #indexedvertexcount }
+
+```cpp
+int32 IndexedVertexCount = 0
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:98
+
+---
+
+#### IndexedIndexCount { #indexedindexcount }
+
+```cpp
+int32 IndexedIndexCount = 0
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:99
+
+---
+
+#### IndexedLayerIndexCount { #indexedlayerindexcount }
+
+```cpp
+int32 IndexedLayerIndexCount = 0
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:100
+
+### Private Methods
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `int32` | [`BuildSpatialNode`](#buildspatialnode)  |  |
+
+---
+
+#### BuildSpatialNode { #buildspatialnode }
+
+```cpp
+int32 BuildSpatialNode(int32 FirstTriangle, int32 NumTriangles, TConstArrayView< FBox > TriangleBounds)
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:92

@@ -5,13 +5,19 @@
 #include <ComposableCameraDebugPanelData.h>
 ```
 
+```cpp
+struct FComposableCameraContextStackSnapshot
+```
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:224
+
 Top-level context stack + tree snapshot consumed by the debug panel. Produced by [UComposableCameraContextStack::BuildDebugSnapshot](../core/UComposableCameraContextStack.md#builddebugsnapshot-1).
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TArray< FComposableCameraContextSnapshot >` | [`Contexts`](#contexts)  | All contexts — live entries first (LIFO, index 0 = base), then pending-destroy entries. The UI walks this as a single flat list. |
+| TArray< [`FComposableCameraContextSnapshot`](FComposableCameraContextSnapshot.md#fcomposablecameracontextsnapshot) > | [`Contexts`](#contexts)  | All contexts. Live entries first (LIFO, index 0 = base), then pending-destroy entries. The UI walks this as a single flat list. |
 | `int32` | [`LiveStackDepth`](#livestackdepth)  | Total number of live (non-pending-destroy) entries. |
 | `int32` | [`PendingDestroyCount`](#pendingdestroycount)  | Number of pending-destroy entries. |
 
@@ -23,7 +29,11 @@ Top-level context stack + tree snapshot consumed by the debug panel. Produced by
 TArray< FComposableCameraContextSnapshot > Contexts
 ```
 
-All contexts — live entries first (LIFO, index 0 = base), then pending-destroy entries. The UI walks this as a single flat list.
+Type: TArray< [`FComposableCameraContextSnapshot`](FComposableCameraContextSnapshot.md#fcomposablecameracontextsnapshot) >
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:228
+
+All contexts. Live entries first (LIFO, index 0 = base), then pending-destroy entries. The UI walks this as a single flat list.
 
 ---
 
@@ -32,6 +42,8 @@ All contexts — live entries first (LIFO, index 0 = base), then pending-destroy
 ```cpp
 int32 LiveStackDepth = 0
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:231
 
 Total number of live (non-pending-destroy) entries.
 
@@ -42,5 +54,7 @@ Total number of live (non-pending-destroy) entries.
 ```cpp
 int32 PendingDestroyCount = 0
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:234
 
 Number of pending-destroy entries.

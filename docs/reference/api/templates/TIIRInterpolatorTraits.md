@@ -5,17 +5,30 @@
 #include <ComposableCameraIIRInterpolator.h>
 ```
 
-## TIIRInterpolatorTraits< FQuat > { #tiirinterpolatortraitsfquat }
+```cpp
+template<typename ValueType>
+struct TIIRInterpolatorTraits
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:10
+
+## TIIRInterpolatorTraits< double > { #tiirinterpolatortraitsdouble }
 
 ```cpp
 #include <ComposableCameraIIRInterpolator.h>
 ```
 
+```cpp
+struct TIIRInterpolatorTraits< double >
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:13
+
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FQuat` | [`InterpTo`](#interpto) `static` `inline` |  |
+| `double` | [`InterpTo`](#interpto) `static` `inline` |  |
 
 ---
 
@@ -24,20 +37,28 @@
 `static` `inline`
 
 ```cpp
-static inline FQuat InterpTo(const FQuat & CurrentValue, const FQuat & TargetValue, float DeltaTime, double Speed)
+static inline double InterpTo(double CurrentValue, double TargetValue, float DeltaTime, double Speed)
 ```
 
-## TIIRInterpolatorTraits< double > { #tiirinterpolatortraitsdouble }
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:15
+
+## TIIRInterpolatorTraits< FRotator > { #tiirinterpolatortraitsfrotator }
 
 ```cpp
 #include <ComposableCameraIIRInterpolator.h>
 ```
 
+```cpp
+struct TIIRInterpolatorTraits< FRotator >
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:31
+
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `double` | [`InterpTo`](#interpto-1) `static` `inline` |  |
+| `FRotator` | [`InterpTo`](#interpto-1) `static` `inline` |  |
 
 ---
 
@@ -46,20 +67,28 @@ static inline FQuat InterpTo(const FQuat & CurrentValue, const FQuat & TargetVal
 `static` `inline`
 
 ```cpp
-static inline double InterpTo(double CurrentValue, double TargetValue, float DeltaTime, double Speed)
+static inline FRotator InterpTo(const FRotator & CurrentValue, const FRotator & TargetValue, float DeltaTime, double Speed)
 ```
 
-## TIIRInterpolatorTraits< FRotator > { #tiirinterpolatortraitsfrotator }
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:33
+
+## TIIRInterpolatorTraits< FVector3d > { #tiirinterpolatortraitsfvector3d }
 
 ```cpp
 #include <ComposableCameraIIRInterpolator.h>
 ```
 
+```cpp
+struct TIIRInterpolatorTraits< FVector3d >
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:22
+
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FRotator` | [`InterpTo`](#interpto-2) `static` `inline` |  |
+| `FVector3d` | [`InterpTo`](#interpto-2) `static` `inline` |  |
 
 ---
 
@@ -68,49 +97,7 @@ static inline double InterpTo(double CurrentValue, double TargetValue, float Del
 `static` `inline`
 
 ```cpp
-static inline FRotator InterpTo(const FRotator & CurrentValue, const FRotator & TargetValue, float DeltaTime, double Speed)
-```
-
-## TIIRInterpolatorTraits< FVector2d > { #tiirinterpolatortraitsfvector2d }
-
-```cpp
-#include <ComposableCameraIIRInterpolator.h>
-```
-
-### Public Static Methods
-
-| Return | Name | Description |
-|--------|------|-------------|
-| `FVector2d` | [`InterpTo`](#interpto-3) `static` `inline` |  |
-
----
-
-#### InterpTo { #interpto-3 }
-
-`static` `inline`
-
-```cpp
-static inline FVector2d InterpTo(const FVector2d & CurrentValue, const FVector2d & TargetValue, float DeltaTime, double Speed)
-```
-
-## TIIRInterpolatorTraits< FVector3d > { #tiirinterpolatortraitsfvector3d }
-
-```cpp
-#include <ComposableCameraIIRInterpolator.h>
-```
-
-### Public Static Methods
-
-| Return | Name | Description |
-|--------|------|-------------|
-| `FVector3d` | [`InterpTo`](#interpto-4) `static` `inline` |  |
-
----
-
-#### InterpTo { #interpto-4 }
-
-`static` `inline`
-
-```cpp
 static inline FVector3d InterpTo(const FVector3d & CurrentValue, const FVector3d & TargetValue, float DeltaTime, double Speed)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:24

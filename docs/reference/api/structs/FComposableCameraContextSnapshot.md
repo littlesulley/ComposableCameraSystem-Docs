@@ -5,6 +5,12 @@
 #include <ComposableCameraDebugPanelData.h>
 ```
 
+```cpp
+struct FComposableCameraContextSnapshot
+```
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:194
+
 One context entry in the stack snapshot. Produced by [UComposableCameraDirector::BuildDebugSnapshot](../core/UComposableCameraDirector.md#builddebugsnapshot) (via the stack).
 
 ### Public Attributes
@@ -15,10 +21,10 @@ One context entry in the stack snapshot. Produced by [UComposableCameraDirector:
 | `bool` | [`bIsActive`](#bisactive-1)  | True if this is the active (top-of-stack) context. |
 | `bool` | [`bIsBase`](#bisbase)  | True if this is the base (index 0) context. |
 | `bool` | [`bIsPendingDestroy`](#bispendingdestroy)  | True if this entry is in PendingDestroyEntries (popped but still evaluating as a reference leaf during a transition). |
-| `TArray< FComposableCameraTreeNodeSnapshot >` | [`TreeNodes`](#treenodes)  | DFS pre-order flattened tree nodes for this context's Director. |
-| `TArray< FComposableCameraPatchSnapshot >` | [`Patches`](#patches-1)  | Active patches on this context's Director, in Apply iteration order. |
+| TArray< [`FComposableCameraTreeNodeSnapshot`](FComposableCameraTreeNodeSnapshot.md#fcomposablecameratreenodesnapshot) > | [`TreeNodes`](#treenodes)  | DFS pre-order flattened tree nodes for this context's Director. |
+| TArray< [`FComposableCameraPatchSnapshot`](FComposableCameraPatchSnapshot.md#fcomposablecamerapatchsnapshot) > | [`Patches`](#patches-1)  | Active patches on this context's Director, in Apply iteration order. |
 | `FString` | [`RunningCameraDisplay`](#runningcameradisplay)  | Display name of the director's RunningCamera ("(none)" if null). |
-| `FComposableCameraPose` | [`LastPose`](#lastpose-1)  | Last evaluated pose from this director (for Director::LastEvaluatedPose). |
+| [`FComposableCameraPose`](FComposableCameraPose.md#fcomposablecamerapose) | [`LastPose`](#lastpose)  | Last evaluated pose from this director (for Director::LastEvaluatedPose). |
 
 ---
 
@@ -27,6 +33,8 @@ One context entry in the stack snapshot. Produced by [UComposableCameraDirector:
 ```cpp
 FName ContextName = NAME_None
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:197
 
 Name of this context (from project settings).
 
@@ -38,6 +46,8 @@ Name of this context (from project settings).
 bool bIsActive = false
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:200
+
 True if this is the active (top-of-stack) context.
 
 ---
@@ -47,6 +57,8 @@ True if this is the active (top-of-stack) context.
 ```cpp
 bool bIsBase = false
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:203
 
 True if this is the base (index 0) context.
 
@@ -58,6 +70,8 @@ True if this is the base (index 0) context.
 bool bIsPendingDestroy = false
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:207
+
 True if this entry is in PendingDestroyEntries (popped but still evaluating as a reference leaf during a transition).
 
 ---
@@ -67,6 +81,10 @@ True if this entry is in PendingDestroyEntries (popped but still evaluating as a
 ```cpp
 TArray< FComposableCameraTreeNodeSnapshot > TreeNodes
 ```
+
+Type: TArray< [`FComposableCameraTreeNodeSnapshot`](FComposableCameraTreeNodeSnapshot.md#fcomposablecameratreenodesnapshot) >
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:210
 
 DFS pre-order flattened tree nodes for this context's Director.
 
@@ -78,6 +96,10 @@ DFS pre-order flattened tree nodes for this context's Director.
 TArray< FComposableCameraPatchSnapshot > Patches
 ```
 
+Type: TArray< [`FComposableCameraPatchSnapshot`](FComposableCameraPatchSnapshot.md#fcomposablecamerapatchsnapshot) >
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:213
+
 Active patches on this context's Director, in Apply iteration order.
 
 ---
@@ -88,14 +110,20 @@ Active patches on this context's Director, in Apply iteration order.
 FString RunningCameraDisplay
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:216
+
 Display name of the director's RunningCamera ("(none)" if null).
 
 ---
 
-#### LastPose { #lastpose-1 }
+#### LastPose { #lastpose }
 
 ```cpp
 FComposableCameraPose LastPose
 ```
+
+Type: [`FComposableCameraPose`](FComposableCameraPose.md#fcomposablecamerapose)
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:219
 
 Last evaluated pose from this director (for Director::LastEvaluatedPose).

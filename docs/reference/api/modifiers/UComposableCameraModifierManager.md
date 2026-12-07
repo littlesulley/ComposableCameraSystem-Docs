@@ -1,25 +1,28 @@
+
 # UComposableCameraModifierManager { #ucomposablecameramodifiermanager }
 
 ```cpp
 #include <ComposableCameraModifierManager.h>
 ```
 
+```cpp
+class UComposableCameraModifierManager
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:29
+
 > **Inherits:** `UObject`
 
-An object managing all camera modifiers for a player camera manager.
-
-The manager selects effective modifier assets for the current camera and reports
-whether a change should reactivate the camera or reconcile in-place value
-bindings.
+An actor managing all camera modifiers.
 
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`AddModifier`](#addmodifier) | Register a modifier data asset. |
-| `void` | [`RemoveModifier`](#removemodifier) | Remove a previously registered modifier data asset. |
-| `FComposableCameraModifierData &` | [`GetModifierData`](#getmodifierdata) `inline` | Access registered candidates and current effective modifiers. |
-| `const FComposableCameraModifierData &` | [`GetModifierData`](#getmodifierdata-1) `const` `inline` | Const overload for read-only access by debug tooling and inspectors. |
+| `void` | [`AddModifier`](#addmodifier)  |  |
+| `void` | [`RemoveModifier`](#removemodifier)  |  |
+| [`FComposableCameraModifierData`](../structs/FComposableCameraModifierData.md#fcomposablecameramodifierdata) & | [`GetModifierData`](#getmodifierdata) `inline` |  |
+| const [`FComposableCameraModifierData`](../structs/FComposableCameraModifierData.md#fcomposablecameramodifierdata) & | [`GetModifierData`](#getmodifierdata-1) `const` `inline` | Const overload for read-only access (debug tooling / inspectors). Returns the same struct by const reference - callers can iterate the ModifierData / EffectiveModifiers maps but cannot mutate them. |
 
 ---
 
@@ -29,6 +32,8 @@ bindings.
 void AddModifier(UComposableCameraNodeModifierDataAsset * ModifierAsset)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:41
+
 ---
 
 #### RemoveModifier { #removemodifier }
@@ -36,6 +41,8 @@ void AddModifier(UComposableCameraNodeModifierDataAsset * ModifierAsset)
 ```cpp
 void RemoveModifier(UComposableCameraNodeModifierDataAsset * ModifierAsset)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:42
 
 ---
 
@@ -47,6 +54,8 @@ void RemoveModifier(UComposableCameraNodeModifierDataAsset * ModifierAsset)
 inline FComposableCameraModifierData & GetModifierData()
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:71
+
 ---
 
 #### GetModifierData { #getmodifierdata-1 }
@@ -57,15 +66,19 @@ inline FComposableCameraModifierData & GetModifierData()
 inline const FComposableCameraModifierData & GetModifierData() const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:76
+
+Const overload for read-only access (debug tooling / inspectors). Returns the same struct by const reference - callers can iterate the ModifierData / EffectiveModifiers maps but cannot mutate them.
+
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`AddReferencedObjects`](#addreferencedobjects-5) `static` | Adds references for modifier assets stored inside non-reflected nested maps. |
+| `void` | [`AddReferencedObjects`](#addreferencedobjects-9) `static` |  |
 
 ---
 
-#### AddReferencedObjects { #addreferencedobjects-5 }
+#### AddReferencedObjects { #addreferencedobjects-9 }
 
 `static`
 
@@ -73,11 +86,14 @@ inline const FComposableCameraModifierData & GetModifierData() const
 static void AddReferencedObjects(UObject * InThis, FReferenceCollector & Collector)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:39
+
 ### Private Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FComposableCameraModifierData` | [`ModifierData`](#modifierdata) | Registered and effective modifier storage. |
+| [`FComposableCameraModifierData`](../structs/FComposableCameraModifierData.md#fcomposablecameramodifierdata) | [`ModifierData`](#modifierdata)  |  |
+| `uint64` | [`NextRegistrationOrder`](#nextregistrationorder)  |  |
 
 ---
 
@@ -86,3 +102,17 @@ static void AddReferencedObjects(UObject * InThis, FReferenceCollector & Collect
 ```cpp
 FComposableCameraModifierData ModifierData
 ```
+
+Type: [`FComposableCameraModifierData`](../structs/FComposableCameraModifierData.md#fcomposablecameramodifierdata)
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:79
+
+---
+
+#### NextRegistrationOrder { #nextregistrationorder }
+
+```cpp
+uint64 NextRegistrationOrder = 1
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:80

@@ -5,14 +5,20 @@
 #include <ComposableCameraScreenSpacePivotNode.h>
 ```
 
+```cpp
+struct FComposableCameraScreenSpaceTranslationParams
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraScreenSpacePivotNode.h:35
+
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
 | `double` | [`CameraDistance`](#cameradistance)  |  |
-| `TObjectPtr< UComposableCameraInterpolatorBase >` | [`XInterpolator`](#xinterpolator)  |  |
-| `TObjectPtr< UComposableCameraInterpolatorBase >` | [`YInterpolator`](#yinterpolator)  |  |
-| `TObjectPtr< UComposableCameraInterpolatorBase >` | [`ZInterpolator`](#zinterpolator)  |  |
+| TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) > | [`XInterpolator`](#xinterpolator)  |  |
+| TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) > | [`YInterpolator`](#yinterpolator)  |  |
+| TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) > | [`ZInterpolator`](#zinterpolator)  |  |
 
 ---
 
@@ -22,6 +28,8 @@
 double CameraDistance { 300. }
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraScreenSpacePivotNode.h:41
+
 ---
 
 #### XInterpolator { #xinterpolator }
@@ -29,6 +37,10 @@ double CameraDistance { 300. }
 ```cpp
 TObjectPtr< UComposableCameraInterpolatorBase > XInterpolator { nullptr }
 ```
+
+Type: TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) >
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraScreenSpacePivotNode.h:45
 
 ---
 
@@ -38,6 +50,10 @@ TObjectPtr< UComposableCameraInterpolatorBase > XInterpolator { nullptr }
 TObjectPtr< UComposableCameraInterpolatorBase > YInterpolator { nullptr }
 ```
 
+Type: TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) >
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraScreenSpacePivotNode.h:49
+
 ---
 
 #### ZInterpolator { #zinterpolator }
@@ -45,3 +61,7 @@ TObjectPtr< UComposableCameraInterpolatorBase > YInterpolator { nullptr }
 ```cpp
 TObjectPtr< UComposableCameraInterpolatorBase > ZInterpolator { nullptr }
 ```
+
+Type: TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) >
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraScreenSpacePivotNode.h:53

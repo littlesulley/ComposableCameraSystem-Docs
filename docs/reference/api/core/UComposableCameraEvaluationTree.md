@@ -5,6 +5,12 @@
 #include <ComposableCameraEvaluationTree.h>
 ```
 
+```cpp
+class UComposableCameraEvaluationTree
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:207
+
 > **Inherits:** `UObject`
 
 Evaluation tree for composable cameras. Manages the blending tree of active cameras and transitions.
@@ -12,13 +18,11 @@ Evaluation tree for composable cameras. Manages the blending tree of active came
 The tree is structured as follows:
 
 * Leaf nodes wrap a single active camera.
-
 * Inner nodes wrap a transition that blends between a source (left child) and target (right child) subtree.
 
 When a new camera is activated:
 
 * With a transition: the current tree becomes the left (source) subtree, the new camera becomes a new right (target) leaf, and an inner node wrapping the transition becomes the new root.
-
 * Without a transition (camera cut): the tree is replaced with a single leaf node for the new camera.
 
 When a transition finishes, the tree is collapsed: the inner node is replaced by its right (target) subtree.
@@ -30,16 +34,18 @@ You should be very careful about *transient* cameras, because they may break the
 | Return | Name | Description |
 |--------|------|-------------|
 |  | [`UComposableCameraEvaluationTree`](#ucomposablecameraevaluationtree-1)  |  |
-| `FComposableCameraPose` | [`Evaluate`](#evaluate-5)  | Evaluate the full tree for this frame and return the final blended camera pose. |
+| [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`Evaluate`](#evaluate-5) `nodiscard` | Evaluate the full tree for this frame and return the final blended camera pose. |
 | `void` | [`OnActivateNewCamera`](#onactivatenewcamera)  | Called when a new camera is activated, optionally with a transition from the current state. |
 | `void` | [`OnActivateNewCameraWithReferenceSource`](#onactivatenewcamerawithreferencesource)  | Activate a new camera with a snapshot of another context's tree as the transition source. Used for inter-context PUSH transitions. |
-| `void` | [`OnResumeCurrentTreeWithReferenceSource`](#onresumecurrenttreewithreferencesource)  | Wrap the current tree's `RootNode` (the resuming camera, intact with all its accumulated per-node state) as the TARGET of a new pop transition, with a reference leaf capturing `SourceDirector`'s tree root as a snapshot on the SOURCE side. Used by context-stack pops so the resumed camera is the ORIGINAL instance that was running before the push — not a fresh instance spawned at pop time with zeroed damping / interpolator / spline-progress / etc. state. |
+| `void` | [`OnResumeCurrentTreeWithReferenceSource`](#onresumecurrenttreewithreferencesource)  | Wrap the current tree's `RootNode` (the resuming camera, intact with all its accumulated per-node state) as the TARGET of a new pop transition, with a reference leaf capturing `SourceDirector`'s tree root as a snapshot on the SOURCE side. Used by context-stack pops so the resumed camera is the ORIGINAL instance that was running before the push. Not a fresh instance spawned at pop time with zeroed damping / interpolator / spline-progress / etc. state. |
 | `bool` | [`HasActiveCamera`](#hasactivecamera) `const` | Returns true if the tree has at least one active camera. |
-| `AComposableCameraCameraBase *` | [`GetRunningCamera`](#getrunningcamera-2) `const` `inline` | Get the current running camera (set when a camera is activated, updated on tree rebuild). |
-| `const TSharedPtr< FComposableCameraEvaluationTreeNode > &` | [`GetRootNode`](#getrootnode) `const` `inline` | Read-only access to the current root node. Used by director-to-director inter-context APIs to capture a `TSharedPtr` snapshot of this tree's current shape when creating a reference leaf in another tree — the returned pointer is shared (not copied), so the snapshot keeps the captured subtree alive even if THIS tree later swaps its root. Returns null if no camera has been activated yet. |
-| `void` | [`DestroyAll`](#destroyall-1)  | Destroy all cameras in the tree and reset to empty. |
-| `void` | [`BuildDebugSnapshot`](#builddebugsnapshot-3) `const` | Build a flat DFS pre-order snapshot of the tree for every debug consumer (2D panel, `showdebug camera`, dump commands — all render from the snapshot through `[ComposableCameraDebug::AppendTreeNodeLine](../free-functions/Functions.md#appendtreenodeline)`). Appends to OutNodes (caller is responsible for Reset if starting fresh). Computes bIsDominantLeaf as part of the walk (root → Right* → leaf). |
-| `void` | [`DrawTransitionsDebug`](#drawtransitionsdebug) `const` | Walk every Inner (transition) node reachable from the tree's root and invoke `[UComposableCameraTransitionBase::DrawTransitionDebug](../transitions/UComposableCameraTransitionBase.md#drawtransitiondebug-1)` on each. Each transition self-gates on its own `CCS.Debug.Viewport.Transitions.<Name>` CVar — if none are enabled, this call is effectively free. |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`GetRunningCamera`](#getrunningcamera-2) `const` `inline` | Get the current running camera (set when a camera is activated, updated on tree rebuild). |
+| const TSharedPtr< [`FComposableCameraEvaluationTreeNode`](../structs/FComposableCameraEvaluationTreeNode.md#fcomposablecameraevaluationtreenode) > & | [`GetRootNode`](#getrootnode) `const` `inline` | Read-only access to the current root node. Used by director-to-director inter-context APIs to capture a `TSharedPtr` snapshot of this tree's current shape when creating a reference leaf in another tree. The returned pointer is shared (not copied), so the snapshot keeps the captured subtree alive even if THIS tree later swaps its root. Returns null if no camera has been activated yet. |
+| `void` | [`DestroyAll`](#destroyall-1)  | Release this tree. Cameras retire when their final leaf owner is released. |
+| `void` | [`PruneFinishedTransitions`](#prunefinishedtransitions)  | Release completed source paths, including captured snapshots, without evaluating cameras or advancing time. |
+| `void` | [`BuildDebugSnapshot`](#builddebugsnapshot-3) `const` | Build a flat DFS pre-order snapshot of the tree for every debug consumer (2D panel, `showdebug camera`, dump commands. All render from the snapshot through [`ComposableCameraDebug::AppendTreeNodeLine`](../helpers/ComposableCameraDebug.md#appendtreenodeline)). Appends to OutNodes (caller is responsible for Reset if starting fresh). Computes bIsDominantLeaf as part of the walk (root->Right* ->leaf). |
+| `void` | [`DrawTransitionsDebug`](#drawtransitionsdebug) `const` | Walk every Inner (transition) node reachable from the tree's root and invoke [`UComposableCameraTransitionBase::DrawTransitionDebug`](../transitions/UComposableCameraTransitionBase.md#drawtransitiondebug-1) on each. Each transition self-gates on its own `CCS.Debug.Viewport.Transitions.<Name>` CVar. If none are enabled, this call is effectively free. |
+| `void` | [`DrawTransitionsDebug`](#drawtransitionsdebug-1) `const` |  |
 
 ---
 
@@ -49,13 +55,19 @@ You should be very careful about *transient* cameras, because they may break the
 UComposableCameraEvaluationTree(const FObjectInitializer & ObjectInitializer)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:213
+
 ---
 
 #### Evaluate { #evaluate-5 }
 
+`nodiscard`
+
 ```cpp
-FComposableCameraPose Evaluate(float DeltaTime)
+[[nodiscard]] FComposableCameraPose Evaluate(float DeltaTime)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:216
 
 Evaluate the full tree for this frame and return the final blended camera pose.
 
@@ -64,8 +76,10 @@ Evaluate the full tree for this frame and return the final blended camera pose.
 #### OnActivateNewCamera { #onactivatenewcamera }
 
 ```cpp
-void OnActivateNewCamera(AComposableCameraCameraBase * NewCamera, UComposableCameraTransitionBase * Transition, bool bFreezeSourceCamera)
+void OnActivateNewCamera(UComposableCameraInstance * NewCamera, UComposableCameraTransitionBase * Transition, bool bFreezeSourceCamera = false)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:235
 
 Called when a new camera is activated, optionally with a transition from the current state.
 
@@ -73,46 +87,49 @@ When the root is an inter-context transition (left child is a reference leaf), t
 
 Before: After (nested): [InterCtx Transition] [InterCtx Transition] / \ / \ [RefLeaf] [CamB1] [RefLeaf] [IntraCtx Transition] / \ [CamB1] [CamB2]
 
-When the inter-context transition finishes (the reference leaf side collapses), only the right subtree survives — which is the intra-context blend, exactly as expected.
+When the inter-context transition finishes (the reference leaf side collapses), only the right subtree survives. Which is the intra-context blend, exactly as expected.
 
 ---
 
 #### OnActivateNewCameraWithReferenceSource { #onactivatenewcamerawithreferencesource }
 
 ```cpp
-void OnActivateNewCameraWithReferenceSource(AComposableCameraCameraBase * NewCamera, UComposableCameraTransitionBase * Transition, UComposableCameraDirector * SourceDirector, bool bFreezeSourceCamera)
+void OnActivateNewCameraWithReferenceSource(UComposableCameraInstance * NewCamera, UComposableCameraTransitionBase * Transition, UComposableCameraDirector * SourceDirector, bool bFreezeSourceCamera = false)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:258
 
 Activate a new camera with a snapshot of another context's tree as the transition source. Used for inter-context PUSH transitions.
 
-The reference leaf built here captures `SourceDirector->GetEvaluationTree()->[GetRootNode()](#getrootnode)` by `TSharedPtr` at call time. Subsequent mutations to the source director's root (e.g. the source later being popped and wrapped by its own pop Inner) do NOT follow into this RefLeaf — it keeps evaluating the captured subtree verbatim. That is what prevents cycles during pop-while-push-still- active (see DesignDoc §"Inter-Context Transitions").
+The reference leaf built here captures `SourceDirector->GetEvaluationTree()->GetRootNode()` by `TSharedPtr` at call time. Subsequent mutations to the source director's root (e.g. the source later being popped and wrapped by its own pop Inner) do NOT follow into this RefLeaf. It keeps evaluating the captured subtree verbatim. That is what prevents cycles during pop-while-push-still- active (see DesignDoc Section "Inter-Context Transitions").
 
-**Parameters**
+##### Parameters
 
-* `NewCamera` The new camera to activate in this context. 
-
-* `Transition` The transition to blend from the captured subtree's output to NewCamera. 
-
-* `SourceDirector` The source director whose tree is being snapshotted RIGHT NOW. 
-
-* `bFreezeSourceCamera` When true, the snapshot holds its last pose instead of re-evaluating each frame. Purely a semantic option for authors who want freeze-on-push behaviour; NOT required for correctness.
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `NewCamera` | [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | The new camera to activate in this context. |
+| `Transition` | [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) * | The transition to blend from the captured subtree's output to NewCamera. |
+| `SourceDirector` | [`UComposableCameraDirector`](UComposableCameraDirector.md#ucomposablecameradirector) * | The source director whose tree is being snapshotted RIGHT NOW. |
+| `bFreezeSourceCamera` | `bool` | When true, the snapshot holds its last pose instead of re-evaluating each frame. Purely a semantic option for authors who want freeze-on-push behaviour; NOT required for correctness. |
 
 ---
 
 #### OnResumeCurrentTreeWithReferenceSource { #onresumecurrenttreewithreferencesource }
 
 ```cpp
-void OnResumeCurrentTreeWithReferenceSource(UComposableCameraTransitionBase * Transition, UComposableCameraDirector * SourceDirector, bool bFreezeSourceCamera)
+void OnResumeCurrentTreeWithReferenceSource(UComposableCameraTransitionBase * Transition, UComposableCameraDirector * SourceDirector, bool bFreezeSourceCamera = false)
 ```
 
-Wrap the current tree's `RootNode` (the resuming camera, intact with all its accumulated per-node state) as the TARGET of a new pop transition, with a reference leaf capturing `SourceDirector`'s tree root as a snapshot on the SOURCE side. Used by context-stack pops so the resumed camera is the ORIGINAL instance that was running before the push — not a fresh instance spawned at pop time with zeroed damping / interpolator / spline-progress / etc. state.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:289
 
-The snapshot-based RefLeaf (see comments on the RefLeaf wrapper and `OnActivateNewCameraWithReferenceSource`) is the reason this is safe even when the source director's tree still holds a push-side RefLeaf pointing back to us: snapshots don't follow root mutations, so the resulting reachable graph is a DAG, not a cycle.
+Wrap the current tree's `RootNode` (the resuming camera, intact with all its accumulated per-node state) as the TARGET of a new pop transition, with a reference leaf capturing `SourceDirector`'s tree root as a snapshot on the SOURCE side. Used by context-stack pops so the resumed camera is the ORIGINAL instance that was running before the push. Not a fresh instance spawned at pop time with zeroed damping / interpolator / spline-progress / etc. state.
+
+The snapshot-based RefLeaf (see comments on the RefLeaf wrapper and [`OnActivateNewCameraWithReferenceSource`](#onactivatenewcamerawithreferencesource)) is the reason this is safe even when the source director's tree still holds a push-side RefLeaf pointing back to us: snapshots don't follow root mutations, so the resulting reachable graph is a DAG, not a cycle.
 
 Preserves the invariant "every camera is an instance; same-type
-cameras don't share lifecycle": the pre-push camera keeps ticking through the push period (via the pushed context's reference leaf snapshot) and at pop it is re-wrapped — never destroyed, never replaced by a sibling instance.
+cameras don't share lifecycle": the pre-push camera keeps ticking through the push period (via the pushed context's reference leaf snapshot) and at pop it is re-wrapped. Never destroyed, never replaced by a sibling instance.
 
-Precondition: `RootNode` is non-null (there IS a camera to resume). Callers that don't have a pre-existing camera should use `OnActivateNewCameraWithReferenceSource` instead.
+Precondition: `RootNode` is non-null (there IS a camera to resume). Callers that don't have a pre-existing camera should use [`OnActivateNewCameraWithReferenceSource`](#onactivatenewcamerawithreferencesource) instead.
 
 ---
 
@@ -124,6 +141,8 @@ Precondition: `RootNode` is non-null (there IS a camera to resume). Callers that
 bool HasActiveCamera() const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:295
+
 Returns true if the tree has at least one active camera.
 
 ---
@@ -133,8 +152,10 @@ Returns true if the tree has at least one active camera.
 `const` `inline`
 
 ```cpp
-inline AComposableCameraCameraBase * GetRunningCamera() const
+inline UComposableCameraInstance * GetRunningCamera() const
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:298
 
 Get the current running camera (set when a camera is activated, updated on tree rebuild).
 
@@ -148,7 +169,9 @@ Get the current running camera (set when a camera is activated, updated on tree 
 inline const TSharedPtr< FComposableCameraEvaluationTreeNode > & GetRootNode() const
 ```
 
-Read-only access to the current root node. Used by director-to-director inter-context APIs to capture a `TSharedPtr` snapshot of this tree's current shape when creating a reference leaf in another tree — the returned pointer is shared (not copied), so the snapshot keeps the captured subtree alive even if THIS tree later swaps its root. Returns null if no camera has been activated yet.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:306
+
+Read-only access to the current root node. Used by director-to-director inter-context APIs to capture a `TSharedPtr` snapshot of this tree's current shape when creating a reference leaf in another tree. The returned pointer is shared (not copied), so the snapshot keeps the captured subtree alive even if THIS tree later swaps its root. Returns null if no camera has been activated yet.
 
 ---
 
@@ -158,7 +181,21 @@ Read-only access to the current root node. Used by director-to-director inter-co
 void DestroyAll()
 ```
 
-Destroy all cameras in the tree and reset to empty.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:309
+
+Release this tree. Cameras retire when their final leaf owner is released.
+
+---
+
+#### PruneFinishedTransitions { #prunefinishedtransitions }
+
+```cpp
+void PruneFinishedTransitions()
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:312
+
+Release completed source paths, including captured snapshots, without evaluating cameras or advancing time.
 
 ---
 
@@ -170,7 +207,9 @@ Destroy all cameras in the tree and reset to empty.
 void BuildDebugSnapshot(TArray< FComposableCameraTreeNodeSnapshot > & OutNodes) const
 ```
 
-Build a flat DFS pre-order snapshot of the tree for every debug consumer (2D panel, `showdebug camera`, dump commands — all render from the snapshot through `[ComposableCameraDebug::AppendTreeNodeLine](../free-functions/Functions.md#appendtreenodeline)`). Appends to OutNodes (caller is responsible for Reset if starting fresh). Computes bIsDominantLeaf as part of the walk (root → Right* → leaf).
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:319
+
+Build a flat DFS pre-order snapshot of the tree for every debug consumer (2D panel, `showdebug camera`, dump commands. All render from the snapshot through [`ComposableCameraDebug::AppendTreeNodeLine`](../helpers/ComposableCameraDebug.md#appendtreenodeline)). Appends to OutNodes (caller is responsible for Reset if starting fresh). Computes bIsDominantLeaf as part of the walk (root->Right* ->leaf).
 
 ---
 
@@ -182,27 +221,42 @@ Build a flat DFS pre-order snapshot of the tree for every debug consumer (2D pan
 void DrawTransitionsDebug(class UWorld * World, bool bViewerIsOutsideCamera) const
 ```
 
-Walk every Inner (transition) node reachable from the tree's root and invoke `[UComposableCameraTransitionBase::DrawTransitionDebug](../transitions/UComposableCameraTransitionBase.md#drawtransitiondebug-1)` on each. Each transition self-gates on its own `CCS.Debug.Viewport.Transitions.<Name>` CVar — if none are enabled, this call is effectively free.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:347
+
+Walk every Inner (transition) node reachable from the tree's root and invoke [`UComposableCameraTransitionBase::DrawTransitionDebug`](../transitions/UComposableCameraTransitionBase.md#drawtransitiondebug-1) on each. Each transition self-gates on its own `CCS.Debug.Viewport.Transitions.<Name>` CVar. If none are enabled, this call is effectively free.
 
 When the walk hits a reference leaf, it recurses into the captured `SnapshotRoot` so any intra-context transition still in flight inside the snapshot is also drawn. Since snapshot RefLeaves form a DAG (multiple RefLeaves can share a SnapshotRoot; one Inner inside a snapshot can be reached via two paths), visited-node deduplication inside the recursive helper ensures each transition draws once per frame.
 
-**Parameters**
-
-* `World` World to draw into (routed through the LineBatcher → visible in every viewport). 
-
-* `bViewerIsOutsideCamera` Same convention as node debug: true while the player is NOT looking through the blended camera. Passed through to each transition's override so it can gate frustum pieces.
-
 Compiled out in shipping builds.
+
+##### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `World` | `class UWorld *` | World to draw into (routed through the LineBatcher -> visible in every viewport). |
+| `bViewerIsOutsideCamera` | `bool` | Same convention as node debug: true while the player is NOT looking through the blended camera. Passed through to each transition's override so it can gate frustum pieces. |
+
+---
+
+#### DrawTransitionsDebug { #drawtransitionsdebug-1 }
+
+`const`
+
+```cpp
+void DrawTransitionsDebug(FComposableCameraDebugDrawSink & Draw, bool bViewerIsOutsideCamera) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:348
 
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`AddReferencedObjects`](#addreferencedobjects-3) `static` |  |
+| `void` | [`AddReferencedObjects`](#addreferencedobjects-6) `static` |  |
 
 ---
 
-#### AddReferencedObjects { #addreferencedobjects-3 }
+#### AddReferencedObjects { #addreferencedobjects-6 }
 
 `static`
 
@@ -210,13 +264,14 @@ Compiled out in shipping builds.
 static void AddReferencedObjects(UObject * InThis, FReferenceCollector & Collector)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:352
+
 ### Private Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TSharedPtr< FComposableCameraEvaluationTreeNode >` | [`RootNode`](#rootnode)  | Root of the evaluation tree. Null if no camera has been activated yet. |
-| `TObjectPtr< AComposableCameraCameraBase >` | [`RunningCamera`](#runningcamera-1)  | Currently running (target) camera. |
-| `TArray< TSharedPtr< FComposableCameraEvaluationTreeNode > >` | [`PendingDestroyOldRoots`](#pendingdestroyoldroots)  | Subtrees detached from `RootNode` by a previous activation but whose camera actors must stay alive until the activation's transition finishes. |
+| TSharedPtr< [`FComposableCameraEvaluationTreeNode`](../structs/FComposableCameraEvaluationTreeNode.md#fcomposablecameraevaluationtreenode) > | [`RootNode`](#rootnode)  | Root of the evaluation tree. Null if no camera has been activated yet. |
+| TObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) > | [`RunningCamera`](#runningcamera-1)  | Currently running (target) camera. |
 
 ---
 
@@ -226,6 +281,10 @@ static void AddReferencedObjects(UObject * InThis, FReferenceCollector & Collect
 TSharedPtr< FComposableCameraEvaluationTreeNode > RootNode
 ```
 
+Type: TSharedPtr< [`FComposableCameraEvaluationTreeNode`](../structs/FComposableCameraEvaluationTreeNode.md#fcomposablecameraevaluationtreenode) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:356
+
 Root of the evaluation tree. Null if no camera has been activated yet.
 
 ---
@@ -233,77 +292,48 @@ Root of the evaluation tree. Null if no camera has been activated yet.
 #### RunningCamera { #runningcamera-1 }
 
 ```cpp
-TObjectPtr< AComposableCameraCameraBase > RunningCamera
+TObjectPtr< UComposableCameraInstance > RunningCamera
 ```
+
+Type: TObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:360
 
 Currently running (target) camera.
-
----
-
-#### PendingDestroyOldRoots { #pendingdestroyoldroots }
-
-```cpp
-TArray< TSharedPtr< FComposableCameraEvaluationTreeNode > > PendingDestroyOldRoots
-```
-
-Subtrees detached from `RootNode` by a previous activation but whose camera actors must stay alive until the activation's transition finishes.
-
-Why defer: `OnActivateNewCameraWithReferenceSource` replaces the root with `Inner(T, RefLeaf→source director snapshot, NewLeaf)`. If the source director had been PUSHED onto us earlier, its snapshot was captured FROM our old root — so the source director's RefLeaf holds a TSharedPtr to our pre-replacement RootNode. Destroying that subtree's cameras immediately would leave the source director's Tick path walking into `Leaf.RunningCamera` actors that were marked PendingKill mid-blend. Symptom (before fix): `[leaf] (destroyed)` rows in both context trees in the Debug Panel + `"RunningCamera is null or
-destroyed when evaluating leaf node."` spam from `[FComposableCameraEvaluationTreeLeafNodeWrapper::Evaluate](../structs/FComposableCameraEvaluationTreeLeafNodeWrapper.md#evaluate-12)` while T is still in flight.
-
-When it is safe to destroy: once T finishes, `CollapseFinishedTransitions` drops the RefLeaf branch from our new root. At that moment the old subtree is no longer reachable from *our* tree, so its actors can be destroyed without affecting anything this director walks.
-
-Cleanup triggers (in priority order):
-
-1. `InTransition->OnTransitionFinishesDelegate` — normal completion.
-
-1. `[DestroyAll()](#destroyall-1)` — shutdown / context pop. Edge case: if the transition is replaced (another activation fires before T completes), the pending subtree lingers here until (2) eventually fires. That's a memory cost, not a correctness bug.
-
-GC: the entries here are registered with the reference collector via `AddReferencedObjects` so the cameras/transitions inside stay alive until we explicitly destroy them below.
 
 ### Private Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TSharedPtr< FComposableCameraEvaluationTreeNode >` | [`CollapseFinishedTransitions`](#collapsefinishedtransitions)  | Collapse finished transitions in the tree. |
-| `void` | [`DestroySubtreeCameras`](#destroysubtreecameras)  | Recursively destroy all camera actors referenced by a subtree. |
+| TSharedPtr< [`FComposableCameraEvaluationTreeNode`](../structs/FComposableCameraEvaluationTreeNode.md#fcomposablecameraevaluationtreenode) > | [`CollapseFinishedTransitions`](#collapsefinishedtransitions)  | Collapse finished transitions in the tree. |
 
 ---
 
 #### CollapseFinishedTransitions { #collapsefinishedtransitions }
 
 ```cpp
-TSharedPtr< FComposableCameraEvaluationTreeNode > CollapseFinishedTransitions(const TSharedPtr< FComposableCameraEvaluationTreeNode > & Node)
+TSharedPtr< FComposableCameraEvaluationTreeNode > CollapseFinishedTransitions(TSharedPtr< FComposableCameraEvaluationTreeNode > Node, uint64 PruneOperation)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:375
 
 Collapse finished transitions in the tree.
 
-When an inner node's transition is finished (or its source is destroyed), the node is replaced by its right (target) subtree and the left (source) subtree's cameras are destroyed.
+When an inner node's transition is finished (or its source is destroyed), the node is replaced by its right (target) subtree and the left (source) subtree ownership is released. Captured reference subtrees are traversed without evaluating them or following their source Director's current root.
 
-Transient cameras are not managed here — they live in separate contexts and their lifecycle is handled by the context stack's auto-pop mechanism.
+Transient cameras are not managed here. They live in separate contexts and their lifecycle is handled by the context stack's auto-pop mechanism.
 
 **Returns**
 
 The node that should replace the input node in the tree.
 
----
-
-#### DestroySubtreeCameras { #destroysubtreecameras }
-
-```cpp
-void DestroySubtreeCameras(const TSharedPtr< FComposableCameraEvaluationTreeNode > & Node)
-```
-
-Recursively destroy all camera actors referenced by a subtree.
-
 ### Private Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`FreezeSubtree`](#freezesubtree) `static` | Recursively set bFrozen on all leaf and reference-leaf nodes in a subtree. Used when bFreezeSourceCamera is set on activation — the entire outgoing blend tree holds its last pose during the transition. |
-| `void` | [`BuildNodeDebugSnapshot`](#buildnodedebugsnapshot) `static` | Recursively flatten a subtree into the snapshot node array. DominantNodePtr marks the one node along the root → Right* → leaf chain that should be tagged bIsDominantLeaf = true. bIsLastSibling is false for Left children of Inner nodes, true for Right children and for the tree root. AncestorLastFlagsBitmask carries the ancestor chain's last-child flags so the renderer can draw proper `├ / └` connectors and `│` continuations. |
-| `void` | [`AddTreeReferencedObjects`](#addtreereferencedobjects) `static` | Recursively register UObject references in the tree for garbage collection. |
-| `void` | [`DrawTransitionsNodeDebug`](#drawtransitionsnodedebug) `static` | Recursive companion to `DrawTransitionsDebug`. Inner → invoke the transition's override + recurse into both children. ReferenceLeaf → recurse into the captured SnapshotRoot so intra-blend transitions inside the snapshot still draw. Leaf → terminate. |
+| `void` | [`FreezeSubtree`](#freezesubtree) `static` | Recursively set bFrozen on all leaf and reference-leaf nodes in a subtree. Used when bFreezeSourceCamera is set on activation. The entire outgoing blend tree holds its last pose during the transition. |
+| `void` | [`AddTreeReferencedObjects`](#addtreereferencedobjects) `static` | Recursively flatten a subtree into the snapshot node array. DominantNodePtr marks the one node along the root->Right* ->leaf chain that should be tagged bIsDominantLeaf = true. bIsLastSibling is false for Left children of Inner nodes, true for Right children and for the tree root. AncestorLastFlagsBitmask carries the ancestor chain's last-child flags so the renderer can draw proper ``\|/L`/ connectors and ` continuations. |
+| `void` | [`DrawTransitionsNodeDebug`](#drawtransitionsnodedebug) `static` | Recursive companion to [`DrawTransitionsDebug`](#drawtransitionsdebug). Inner nodes invoke the transition's override and recurse into both children. ReferenceLeaf nodes recurse into the captured SnapshotRoot so intra-blend transitions inside the snapshot still draw. Leaf nodes terminate. |
 
 ---
 
@@ -315,21 +345,9 @@ Recursively destroy all camera actors referenced by a subtree.
 static void FreezeSubtree(const TSharedPtr< FComposableCameraEvaluationTreeNode > & Node, bool bFrozen)
 ```
 
-Recursively set bFrozen on all leaf and reference-leaf nodes in a subtree. Used when bFreezeSourceCamera is set on activation — the entire outgoing blend tree holds its last pose during the transition.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:383
 
----
-
-#### BuildNodeDebugSnapshot { #buildnodedebugsnapshot }
-
-`static`
-
-```cpp
-static void BuildNodeDebugSnapshot(const TSharedPtr< FComposableCameraEvaluationTreeNode > & Node, int32 Depth, bool bIsLastSibling, uint32 AncestorLastFlagsBitmask, const FComposableCameraEvaluationTreeNode * DominantNodePtr, TArray< FComposableCameraTreeNodeSnapshot > & OutNodes, bool bInReferencedSubtree)
-```
-
-Recursively flatten a subtree into the snapshot node array. DominantNodePtr marks the one node along the root → Right* → leaf chain that should be tagged bIsDominantLeaf = true. bIsLastSibling is false for Left children of Inner nodes, true for Right children and for the tree root. AncestorLastFlagsBitmask carries the ancestor chain's last-child flags so the renderer can draw proper `├ / └` connectors and `│` continuations.
-
-When the walk hits a ReferenceLeaf with a valid SnapshotRoot, it emits the RefLeaf node first and then recursively flattens the referenced subtree inline (depth bumped by 1). All nodes flattened from the referenced subtree get `bInReferencedSubtree = true`, and the subtree's root additionally gets `bIsReferencedRoot = true` so the renderer can suppress the `[from]/[to]` role prefix at the RefLeaf seam (the invariant "Depth > 0 ⇒ transition parent" does not hold across that boundary). `bInReferencedSubtree` is propagated through recursive calls via the extra argument; callers from a regular tree pass the default false. Dominant-leaf tagging is skipped inside referenced subtrees — the frozen source snapshot does not participate in the active tree's collapse chain.
+Recursively set bFrozen on all leaf and reference-leaf nodes in a subtree. Used when bFreezeSourceCamera is set on activation. The entire outgoing blend tree holds its last pose during the transition.
 
 ---
 
@@ -338,10 +356,16 @@ When the walk hits a ReferenceLeaf with a valid SnapshotRoot, it emits the RefLe
 `static`
 
 ```cpp
-static void AddTreeReferencedObjects(const TSharedPtr< FComposableCameraEvaluationTreeNode > & Node, FReferenceCollector & Collector)
+static void AddTreeReferencedObjects(const TSharedPtr< FComposableCameraEvaluationTreeNode > & Node, FReferenceCollector & Collector, TSet< const FComposableCameraEvaluationTreeNode * > & VisitedNodes)
 ```
 
-Recursively register UObject references in the tree for garbage collection.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:414
+
+Recursively flatten a subtree into the snapshot node array. DominantNodePtr marks the one node along the root->Right* ->leaf chain that should be tagged bIsDominantLeaf = true. bIsLastSibling is false for Left children of Inner nodes, true for Right children and for the tree root. AncestorLastFlagsBitmask carries the ancestor chain's last-child flags so the renderer can draw proper ``|/L`/ connectors and ` continuations.
+
+When the walk hits a ReferenceLeaf with a valid SnapshotRoot, it emits the RefLeaf node first and then recursively flattens the referenced subtree inline (depth bumped by 1). All nodes flattened from the referenced subtree get `bInReferencedSubtree = true`, and the subtree's root additionally gets `bIsReferencedRoot = true` so the renderer can suppress the `[from]/[to]` role prefix at the RefLeaf seam (the invariant "Depth > 0 means transition parent" does not hold across that boundary). `bInReferencedSubtree` is propagated through recursive calls via the extra argument; callers from a regular tree pass the default false. Dominant-leaf tagging is skipped inside referenced subtrees - the frozen source snapshot does not participate in the active tree's target chain. */ static void BuildNodeDebugSnapshot( const TSharedPtr<FComposableCameraEvaluationTreeNode>& Node, int32 Depth, bool bIsLastSibling, uint32 AncestorLastFlagsBitmask, const FComposableCameraEvaluationTreeNode* DominantNodePtr, TArray<FComposableCameraTreeNodeSnapshot>& OutNodes, bool bInReferencedSubtree = false);
+
+/** Recursively register UObject references in the tree for garbage collection.
 
 ---
 
@@ -350,9 +374,11 @@ Recursively register UObject references in the tree for garbage collection.
 `static`
 
 ```cpp
-static void DrawTransitionsNodeDebug(const TSharedPtr< FComposableCameraEvaluationTreeNode > & Node, class UWorld * World, bool bViewerIsOutsideCamera, TSet< const FComposableCameraEvaluationTreeNode * > & VisitedNodes)
+static void DrawTransitionsNodeDebug(const TSharedPtr< FComposableCameraEvaluationTreeNode > & Node, FComposableCameraDebugDrawSink & Draw, bool bViewerIsOutsideCamera, TSet< const FComposableCameraEvaluationTreeNode * > & VisitedNodes)
 ```
 
-Recursive companion to `DrawTransitionsDebug`. Inner → invoke the transition's override + recurse into both children. ReferenceLeaf → recurse into the captured SnapshotRoot so intra-blend transitions inside the snapshot still draw. Leaf → terminate.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:429
+
+Recursive companion to [`DrawTransitionsDebug`](#drawtransitionsdebug). Inner nodes invoke the transition's override and recurse into both children. ReferenceLeaf nodes recurse into the captured SnapshotRoot so intra-blend transitions inside the snapshot still draw. Leaf nodes terminate.
 
 `VisitedNodes` is a DAG-deduplication set: two RefLeaves can share the same SnapshotRoot (or an Inner inside a snapshot can be reached via two paths). Skipping already-visited nodes prevents a transition from drawing its gizmos twice per frame.

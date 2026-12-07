@@ -5,6 +5,13 @@
 #include <ComposableCameraInertializedTransition.h>
 ```
 
+```cpp
+template<typename DataType, typename ConcreteInertializerType>
+struct ComposableCameraInitializer
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:38
+
 ### Public Methods
 
 | Return | Name | Description |
@@ -24,6 +31,8 @@
 inline ComposableCameraInitializer()
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:59
+
 ---
 
 #### ComposableCameraInitializer { #composablecamerainitializer-2 }
@@ -33,6 +42,8 @@ inline ComposableCameraInitializer()
 ```cpp
 inline ComposableCameraInitializer(const FComposableCameraPose & LastSourceCameraPose, const FComposableCameraPose & ThisSourceCameraPose, const FComposableCameraPose & ThisTargetCameraPose, float BlendTime, float DeltaTime)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:62
 
 ---
 
@@ -44,6 +55,8 @@ inline ComposableCameraInitializer(const FComposableCameraPose & LastSourceCamer
 inline DataType Evaluate(float TimeStamp, DataType TargetData)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:71
+
 ---
 
 #### Evaluate { #evaluate-3 }
@@ -53,6 +66,8 @@ inline DataType Evaluate(float TimeStamp, DataType TargetData)
 ```cpp
 inline DataType Evaluate(float TimeStamp, DataType TargetData, float BlendPct, UCurveFloat * Curve, float CurveWeight, float CurveShape)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:76
 
 ### Private Attributes
 
@@ -67,6 +82,8 @@ inline DataType Evaluate(float TimeStamp, DataType TargetData, float BlendPct, U
 ```cpp
 ConcreteInertializerType ConcreteInertializer
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:83
 
 ### Private Static Methods
 
@@ -83,3 +100,5 @@ ConcreteInertializerType ConcreteInertializer
 ```cpp
 static inline std::pair< float, float > GetBlendCurveValue(float BlendPct, UCurveFloat * Curve, float CurveWeight, float CurveShape)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:85

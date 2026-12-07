@@ -5,13 +5,35 @@
 #include <ComposableCameraEvaluationTree.h>
 ```
 
+```cpp
+struct FComposableCameraEvaluationTreeNode
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:150
+
 A node in the evaluation tree. Can be a leaf (camera), a reference leaf (another context's Director), or an inner (transition) node.
+
+### Friends
+
+| Name | Description |
+|------|-------------|
+| [`UComposableCameraEvaluationTree`](#ucomposablecameraevaluationtree-2)  |  |
+
+---
+
+#### UComposableCameraEvaluationTree { #ucomposablecameraevaluationtree-2 }
+
+```cpp
+friend class UComposableCameraEvaluationTree
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:183
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TVariant< FComposableCameraEvaluationTreeLeafNodeWrapper, FComposableCameraEvaluationTreeReferenceLeafNodeWrapper, FComposableCameraEvaluationTreeInnerNodeWrapper >` | [`Wrapper`](#wrapper)  |  |
+| TVariant< [`FComposableCameraEvaluationTreeLeafNodeWrapper`](FComposableCameraEvaluationTreeLeafNodeWrapper.md#fcomposablecameraevaluationtreeleafnodewrapper), [`FComposableCameraEvaluationTreeReferenceLeafNodeWrapper`](FComposableCameraEvaluationTreeReferenceLeafNodeWrapper.md#fcomposablecameraevaluationtreereferenceleafnodewrapper), [`FComposableCameraEvaluationTreeInnerNodeWrapper`](FComposableCameraEvaluationTreeInnerNodeWrapper.md#fcomposablecameraevaluationtreeinnernodewrapper) > | [`Wrapper`](#wrapper)  |  |
 
 ---
 
@@ -21,20 +43,24 @@ A node in the evaluation tree. Can be a leaf (camera), a reference leaf (another
 TVariant< FComposableCameraEvaluationTreeLeafNodeWrapper, FComposableCameraEvaluationTreeReferenceLeafNodeWrapper, FComposableCameraEvaluationTreeInnerNodeWrapper > Wrapper
 ```
 
+Type: TVariant< [`FComposableCameraEvaluationTreeLeafNodeWrapper`](FComposableCameraEvaluationTreeLeafNodeWrapper.md#fcomposablecameraevaluationtreeleafnodewrapper), [`FComposableCameraEvaluationTreeReferenceLeafNodeWrapper`](FComposableCameraEvaluationTreeReferenceLeafNodeWrapper.md#fcomposablecameraevaluationtreereferenceleafnodewrapper), [`FComposableCameraEvaluationTreeInnerNodeWrapper`](FComposableCameraEvaluationTreeInnerNodeWrapper.md#fcomposablecameraevaluationtreeinnernodewrapper) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:156
+
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FComposableCameraPose` | [`Evaluate`](#evaluate-7)  |  |
+| [`FComposableCameraPose`](FComposableCameraPose.md#fcomposablecamerapose) | [`Evaluate`](#evaluate-7)  |  |
 | `bool` | [`IsLeaf`](#isleaf) `const` | Returns true if this is a leaf node (wraps a camera). |
 | `bool` | [`IsReferenceLeaf`](#isreferenceleaf) `const` | Returns true if this is a reference leaf node (wraps another context's Director). |
 | `bool` | [`IsInner`](#isinner) `const` | Returns true if this is an inner node (wraps a transition). |
-| `FComposableCameraEvaluationTreeLeafNodeWrapper &` | [`AsLeaf`](#asleaf)  | Access the leaf wrapper. Only valid when [IsLeaf()](#isleaf) is true. |
-| `const FComposableCameraEvaluationTreeLeafNodeWrapper &` | [`AsLeaf`](#asleaf-1) `const` |  |
-| `FComposableCameraEvaluationTreeReferenceLeafNodeWrapper &` | [`AsReferenceLeaf`](#asreferenceleaf)  | Access the reference leaf wrapper. Only valid when [IsReferenceLeaf()](#isreferenceleaf) is true. |
-| `const FComposableCameraEvaluationTreeReferenceLeafNodeWrapper &` | [`AsReferenceLeaf`](#asreferenceleaf-1) `const` |  |
-| `FComposableCameraEvaluationTreeInnerNodeWrapper &` | [`AsInner`](#asinner)  | Access the inner wrapper. Only valid when [IsInner()](#isinner) is true. |
-| `const FComposableCameraEvaluationTreeInnerNodeWrapper &` | [`AsInner`](#asinner-1) `const` |  |
+| [`FComposableCameraEvaluationTreeLeafNodeWrapper`](FComposableCameraEvaluationTreeLeafNodeWrapper.md#fcomposablecameraevaluationtreeleafnodewrapper) & | [`AsLeaf`](#asleaf)  | Access the leaf wrapper. Only valid when [IsLeaf()](#isleaf) is true. |
+| const [`FComposableCameraEvaluationTreeLeafNodeWrapper`](FComposableCameraEvaluationTreeLeafNodeWrapper.md#fcomposablecameraevaluationtreeleafnodewrapper) & | [`AsLeaf`](#asleaf-1) `const` |  |
+| [`FComposableCameraEvaluationTreeReferenceLeafNodeWrapper`](FComposableCameraEvaluationTreeReferenceLeafNodeWrapper.md#fcomposablecameraevaluationtreereferenceleafnodewrapper) & | [`AsReferenceLeaf`](#asreferenceleaf)  | Access the reference leaf wrapper. Only valid when [IsReferenceLeaf()](#isreferenceleaf) is true. |
+| const [`FComposableCameraEvaluationTreeReferenceLeafNodeWrapper`](FComposableCameraEvaluationTreeReferenceLeafNodeWrapper.md#fcomposablecameraevaluationtreereferenceleafnodewrapper) & | [`AsReferenceLeaf`](#asreferenceleaf-1) `const` |  |
+| [`FComposableCameraEvaluationTreeInnerNodeWrapper`](FComposableCameraEvaluationTreeInnerNodeWrapper.md#fcomposablecameraevaluationtreeinnernodewrapper) & | [`AsInner`](#asinner)  | Access the inner wrapper. Only valid when [IsInner()](#isinner) is true. |
+| const [`FComposableCameraEvaluationTreeInnerNodeWrapper`](FComposableCameraEvaluationTreeInnerNodeWrapper.md#fcomposablecameraevaluationtreeinnernodewrapper) & | [`AsInner`](#asinner-1) `const` |  |
 
 ---
 
@@ -43,6 +69,8 @@ TVariant< FComposableCameraEvaluationTreeLeafNodeWrapper, FComposableCameraEvalu
 ```cpp
 FComposableCameraPose Evaluate(float DeltaTime)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:159
 
 ---
 
@@ -53,6 +81,8 @@ FComposableCameraPose Evaluate(float DeltaTime)
 ```cpp
 bool IsLeaf() const
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:162
 
 Returns true if this is a leaf node (wraps a camera).
 
@@ -66,6 +96,8 @@ Returns true if this is a leaf node (wraps a camera).
 bool IsReferenceLeaf() const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:165
+
 Returns true if this is a reference leaf node (wraps another context's Director).
 
 ---
@@ -78,6 +110,8 @@ Returns true if this is a reference leaf node (wraps another context's Director)
 bool IsInner() const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:168
+
 Returns true if this is an inner node (wraps a transition).
 
 ---
@@ -87,6 +121,8 @@ Returns true if this is an inner node (wraps a transition).
 ```cpp
 FComposableCameraEvaluationTreeLeafNodeWrapper & AsLeaf()
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:171
 
 Access the leaf wrapper. Only valid when [IsLeaf()](#isleaf) is true.
 
@@ -100,6 +136,8 @@ Access the leaf wrapper. Only valid when [IsLeaf()](#isleaf) is true.
 const FComposableCameraEvaluationTreeLeafNodeWrapper & AsLeaf() const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:172
+
 ---
 
 #### AsReferenceLeaf { #asreferenceleaf }
@@ -107,6 +145,8 @@ const FComposableCameraEvaluationTreeLeafNodeWrapper & AsLeaf() const
 ```cpp
 FComposableCameraEvaluationTreeReferenceLeafNodeWrapper & AsReferenceLeaf()
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:175
 
 Access the reference leaf wrapper. Only valid when [IsReferenceLeaf()](#isreferenceleaf) is true.
 
@@ -120,6 +160,8 @@ Access the reference leaf wrapper. Only valid when [IsReferenceLeaf()](#isrefere
 const FComposableCameraEvaluationTreeReferenceLeafNodeWrapper & AsReferenceLeaf() const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:176
+
 ---
 
 #### AsInner { #asinner }
@@ -127,6 +169,8 @@ const FComposableCameraEvaluationTreeReferenceLeafNodeWrapper & AsReferenceLeaf(
 ```cpp
 FComposableCameraEvaluationTreeInnerNodeWrapper & AsInner()
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:179
 
 Access the inner wrapper. Only valid when [IsInner()](#isinner) is true.
 
@@ -139,3 +183,36 @@ Access the inner wrapper. Only valid when [IsInner()](#isinner) is true.
 ```cpp
 const FComposableCameraEvaluationTreeInnerNodeWrapper & AsInner() const
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:180
+
+### Private Attributes
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `uint64` | [`LastPrunedOperation`](#lastprunedoperation)  | Per-operation DAG cleanup cache. Weak even for self-results: never owns a tree path. |
+| TWeakPtr< [`FComposableCameraEvaluationTreeNode`](#fcomposablecameraevaluationtreenode) > | [`PrunedReplacement`](#prunedreplacement)  |  |
+
+---
+
+#### LastPrunedOperation { #lastprunedoperation }
+
+```cpp
+uint64 LastPrunedOperation { 0 }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:186
+
+Per-operation DAG cleanup cache. Weak even for self-results: never owns a tree path.
+
+---
+
+#### PrunedReplacement { #prunedreplacement }
+
+```cpp
+TWeakPtr< FComposableCameraEvaluationTreeNode > PrunedReplacement
+```
+
+Type: TWeakPtr< [`FComposableCameraEvaluationTreeNode`](#fcomposablecameraevaluationtreenode) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:187

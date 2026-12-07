@@ -5,21 +5,30 @@
 #include <ComposableCameraSimpleSpringInterpolator.h>
 ```
 
-Type traits used by `TSimpleSpringInterpolator` to damp scalar, vector,
-rotator, and quaternion values. Every specialization returns an absolute next
-value, not a delta to add later.
+```cpp
+template<typename ValueType>
+struct TSimpleSpringInterpolatorTraits
+```
 
-## TSimpleSpringInterpolatorTraits< FQuat > { #tsimplespringinterpolatortraitsfquat }
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSimpleSpringInterpolator.h:11
+
+## TSimpleSpringInterpolatorTraits< double > { #tsimplespringinterpolatortraitsdouble }
 
 ```cpp
 #include <ComposableCameraSimpleSpringInterpolator.h>
 ```
 
+```cpp
+struct TSimpleSpringInterpolatorTraits< double >
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSimpleSpringInterpolator.h:14
+
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FQuat` | [`Damp`](#damp) `static` `inline` |  |
+| `double` | [`Damp`](#damp) `static` `inline` |  |
 
 ---
 
@@ -28,20 +37,28 @@ value, not a delta to add later.
 `static` `inline`
 
 ```cpp
-static inline FQuat Damp(const FQuat & CurrentValue, const FQuat & TargetValue, float DeltaTime, float DampTime)
+static inline double Damp(double CurrentValue, double TargetValue, float DeltaTime, float DampTime)
 ```
 
-## TSimpleSpringInterpolatorTraits< double > { #tsimplespringinterpolatortraitsdouble }
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSimpleSpringInterpolator.h:16
+
+## TSimpleSpringInterpolatorTraits< FRotator > { #tsimplespringinterpolatortraitsfrotator }
 
 ```cpp
 #include <ComposableCameraSimpleSpringInterpolator.h>
 ```
 
+```cpp
+struct TSimpleSpringInterpolatorTraits< FRotator >
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSimpleSpringInterpolator.h:46
+
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `double` | [`Damp`](#damp-1) `static` `inline` |  |
+| `FRotator` | [`Damp`](#damp-1) `static` `inline` |  |
 
 ---
 
@@ -50,22 +67,28 @@ static inline FQuat Damp(const FQuat & CurrentValue, const FQuat & TargetValue, 
 `static` `inline`
 
 ```cpp
-static inline double Damp(double CurrentValue, double TargetValue, float DeltaTime, float DampTime)
+static inline FRotator Damp(const FRotator & CurrentValue, const FRotator & TargetValue, float DeltaTime, float DampTime)
 ```
 
-Returns `CurrentValue + SimpleExpDamp(DeltaTime, DampTime, TargetValue - CurrentValue)`.
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSimpleSpringInterpolator.h:48
 
-## TSimpleSpringInterpolatorTraits< FRotator > { #tsimplespringinterpolatortraitsfrotator }
+## TSimpleSpringInterpolatorTraits< FVector2d > { #tsimplespringinterpolatortraitsfvector2d }
 
 ```cpp
 #include <ComposableCameraSimpleSpringInterpolator.h>
 ```
 
+```cpp
+struct TSimpleSpringInterpolatorTraits< FVector2d >
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSimpleSpringInterpolator.h:23
+
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FRotator` | [`Damp`](#damp-2) `static` `inline` |  |
+| `FVector2d` | [`Damp`](#damp-2) `static` `inline` |  |
 
 ---
 
@@ -74,20 +97,28 @@ Returns `CurrentValue + SimpleExpDamp(DeltaTime, DampTime, TargetValue - Current
 `static` `inline`
 
 ```cpp
-static inline FRotator Damp(const FRotator & CurrentValue, const FRotator & TargetValue, float DeltaTime, float DampTime)
+static inline FVector2d Damp(const FVector2d & CurrentValue, const FVector2d & TargetValue, float DeltaTime, float DampTime)
 ```
 
-## TSimpleSpringInterpolatorTraits< FVector2d > { #tsimplespringinterpolatortraitsfvector2d }
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSimpleSpringInterpolator.h:25
+
+## TSimpleSpringInterpolatorTraits< FVector3d > { #tsimplespringinterpolatortraitsfvector3d }
 
 ```cpp
 #include <ComposableCameraSimpleSpringInterpolator.h>
 ```
 
+```cpp
+struct TSimpleSpringInterpolatorTraits< FVector3d >
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSimpleSpringInterpolator.h:34
+
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FVector2d` | [`Damp`](#damp-3) `static` `inline` |  |
+| `FVector3d` | [`Damp`](#damp-3) `static` `inline` |  |
 
 ---
 
@@ -96,31 +127,7 @@ static inline FRotator Damp(const FRotator & CurrentValue, const FRotator & Targ
 `static` `inline`
 
 ```cpp
-static inline FVector2d Damp(const FVector2d & CurrentValue, const FVector2d & TargetValue, float DeltaTime, float DampTime)
-```
-
-Returns per-component absolute values produced by the scalar trait.
-
-## TSimpleSpringInterpolatorTraits< FVector3d > { #tsimplespringinterpolatortraitsfvector3d }
-
-```cpp
-#include <ComposableCameraSimpleSpringInterpolator.h>
-```
-
-### Public Static Methods
-
-| Return | Name | Description |
-|--------|------|-------------|
-| `FVector3d` | [`Damp`](#damp-4) `static` `inline` |  |
-
----
-
-#### Damp { #damp-4 }
-
-`static` `inline`
-
-```cpp
 static inline FVector3d Damp(const FVector3d & CurrentValue, const FVector3d & TargetValue, float DeltaTime, float DampTime)
 ```
 
-Returns per-component absolute values produced by the scalar trait.
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSimpleSpringInterpolator.h:36

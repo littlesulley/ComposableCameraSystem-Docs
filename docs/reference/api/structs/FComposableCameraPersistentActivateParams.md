@@ -5,6 +5,12 @@
 #include <ComposableCameraMixingCameraNode.h>
 ```
 
+```cpp
+struct FComposableCameraPersistentActivateParams
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:59
+
 Parameters when activating a new persistent camera.
 
 ### Public Attributes
@@ -12,8 +18,7 @@ Parameters when activating a new persistent camera.
 | Return | Name | Description |
 |--------|------|-------------|
 | `bool` | [`bPreserveCameraPose`](#bpreservecamerapose-1)  |  |
-| `FTransform` | [`InitialTransform`](#initialtransform-1)  |  |
-| `bool` | [`bUseInitialTransformRotation`](#buseinitialtransformrotation-1)  |  |
+| `FTransform` | [`InitialTransform`](#initialtransform-2)  |  |
 
 ---
 
@@ -23,45 +28,14 @@ Parameters when activating a new persistent camera.
 bool bPreserveCameraPose { true }
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:66
+
 ---
 
-#### InitialTransform { #initialtransform-1 }
+#### InitialTransform { #initialtransform-2 }
 
 ```cpp
 FTransform InitialTransform
 ```
 
----
-
-#### bUseInitialTransformRotation { #buseinitialtransformrotation-1 }
-
-```cpp
-bool bUseInitialTransformRotation { false }
-```
-
-### Public Methods
-
-| Return | Name | Description |
-|--------|------|-------------|
-|  | [`FComposableCameraPersistentActivateParams`](#fcomposablecamerapersistentactivateparams-1)  | Defaulted constructor. |
-|  | [`FComposableCameraPersistentActivateParams`](#fcomposablecamerapersistentactivateparams-2) `inline` |  |
-
----
-
-#### FComposableCameraPersistentActivateParams { #fcomposablecamerapersistentactivateparams-1 }
-
-```cpp
-FComposableCameraPersistentActivateParams() = default
-```
-
-Defaulted constructor.
-
----
-
-#### FComposableCameraPersistentActivateParams { #fcomposablecamerapersistentactivateparams-2 }
-
-`inline`
-
-```cpp
-inline FComposableCameraPersistentActivateParams(const FTransform & InInitialTransform)
-```
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:70

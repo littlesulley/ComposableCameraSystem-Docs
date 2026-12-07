@@ -1,23 +1,31 @@
+
 # AComposableCameraMeshSurfaceStorageActor { #acomposablecamerameshsurfacestorageactor }
 
 ```cpp
 #include <ComposableCameraMeshSurfaceStorageActor.h>
 ```
 
+```cpp
+class AComposableCameraMeshSurfaceStorageActor
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:15
+
 > **Inherits:** `AActor`
 
-Invisible, tool-owned Level data container. Users do not place or edit this actor directly. Its transform anchors all surface data to the owning Level or Level Instance.
+Invisible, tool-owned Level data container. Users never place or edit it. Its transform anchors all surface data to the owning Level / Level Instance.
 
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| | [`AComposableCameraMeshSurfaceStorageActor`](#acomposablecamerameshsurfacestorageactor-1) | Constructor. |
-| `void` | [`BeginPlay`](#beginplay) `virtual` | Registers the actor with the mesh world subsystem. |
-| `void` | [`EndPlay`](#endplay) `virtual` | Unregisters the actor from the mesh world subsystem. |
-| `const TArray< FComposableCameraMeshLayerDefinition > &` | [`GetLayers`](#getlayers) `const` `inline` | Returns serialized layer definitions. |
-| `const FComposableCameraMeshSurfaceRuntimeData &` | [`GetRuntimeData`](#getruntimedata) `const` `inline` | Returns cooked query data. |
-| `bool` | [`QueryLayer`](#querylayer) `const` | Queries the winning mesh layer below a world position. |
+|  | [`AComposableCameraMeshSurfaceStorageActor`](#acomposablecamerameshsurfacestorageactor-1)  |  |
+| `void` | [`PostLoad`](#postload-5) `virtual` `override` |  |
+| `void` | [`BeginPlay`](#beginplay-2) `virtual` `override` |  |
+| `void` | [`EndPlay`](#endplay-3) `virtual` `override` |  |
+| const TArray< [`FComposableCameraMeshLayerDefinition`](../structs/FComposableCameraMeshLayerDefinition.md#fcomposablecamerameshlayerdefinition) > & | [`GetLayers`](#getlayers) `const` `inline` |  |
+| const [`FComposableCameraMeshSurfaceRuntimeData`](../structs/FComposableCameraMeshSurfaceRuntimeData.md#fcomposablecamerameshsurfaceruntimedata) & | [`GetRuntimeData`](#getruntimedata) `const` `inline` |  |
+| `bool` | [`QueryLayers`](#querylayers) `const` | Returns all enabled Layers covering the nearest floor surface. |
 
 ---
 
@@ -27,25 +35,43 @@ Invisible, tool-owned Level data container. Users do not place or edit this acto
 AComposableCameraMeshSurfaceStorageActor()
 ```
 
----
-
-#### BeginPlay { #beginplay }
-
-`virtual`
-
-```cpp
-virtual void BeginPlay()
-```
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:20
 
 ---
 
-#### EndPlay { #endplay }
+#### PostLoad { #postload-5 }
 
-`virtual`
+`virtual` `override`
 
 ```cpp
-virtual void EndPlay(const EEndPlayReason::Type EndPlayReason)
+virtual void PostLoad() override
 ```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:22
+
+---
+
+#### BeginPlay { #beginplay-2 }
+
+`virtual` `override`
+
+```cpp
+virtual void BeginPlay() override
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:23
+
+---
+
+#### EndPlay { #endplay-3 }
+
+`virtual` `override`
+
+```cpp
+virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:24
 
 ---
 
@@ -57,6 +83,8 @@ virtual void EndPlay(const EEndPlayReason::Type EndPlayReason)
 inline const TArray< FComposableCameraMeshLayerDefinition > & GetLayers() const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:26
+
 ---
 
 #### GetRuntimeData { #getruntimedata }
@@ -67,63 +95,65 @@ inline const TArray< FComposableCameraMeshLayerDefinition > & GetLayers() const
 inline const FComposableCameraMeshSurfaceRuntimeData & GetRuntimeData() const
 ```
 
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:27
+
 ---
 
-#### QueryLayer { #querylayer }
+#### QueryLayers { #querylayers }
 
 `const`
 
 ```cpp
-bool QueryLayer(
-    const FVector & WorldPosition,
-    double MaxWorldDistance,
-    double SameSurfaceTolerance,
-    FComposableCameraMeshLayerQueryResult & OutResult) const
+bool QueryLayers(const FVector & WorldPosition, double MaxWorldDistance, double SameSurfaceTolerance, FComposableCameraMeshLayerQueryResults & OutResults) const
 ```
 
-### Editor-Only Methods
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:30
+
+Returns all enabled Layers covering the nearest floor surface.
+
+### Private Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `bool` | [`IsListedInSceneOutliner`](#islistedinsceneoutliner) `virtual` `const` `inline` | Returns false so the tool-owned actor stays hidden. |
-| `const FComposableCameraMeshSurfaceAuthoringData &` | [`GetAuthoringData`](#getauthoringdata) `const` `inline` | Returns full-fidelity authoring data. |
-| `void` | [`SetAuthoringData`](#setauthoringdata) | Copies tool source and rebuilds runtime query data. |
-| `void` | [`RebuildRuntimeData`](#rebuildruntimedata) | Rebuilds cooked runtime data from authoring data. |
+| TArray< [`FComposableCameraMeshLayerDefinition`](../structs/FComposableCameraMeshLayerDefinition.md#fcomposablecamerameshlayerdefinition) > | [`LayerDefinitions`](#layerdefinitions)  |  |
+| [`FComposableCameraMeshSurfaceRuntimeData`](../structs/FComposableCameraMeshSurfaceRuntimeData.md#fcomposablecamerameshsurfaceruntimedata) | [`RuntimeData`](#runtimedata)  |  |
 
 ---
 
-#### IsListedInSceneOutliner { #islistedinsceneoutliner }
-
-`virtual` `const` `inline`
+#### LayerDefinitions { #layerdefinitions }
 
 ```cpp
-virtual inline bool IsListedInSceneOutliner() const
+TArray< FComposableCameraMeshLayerDefinition > LayerDefinitions
 ```
+
+Type: TArray< [`FComposableCameraMeshLayerDefinition`](../structs/FComposableCameraMeshLayerDefinition.md#fcomposablecamerameshlayerdefinition) >
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:61
 
 ---
 
-#### GetAuthoringData { #getauthoringdata }
-
-`const` `inline`
+#### RuntimeData { #runtimedata }
 
 ```cpp
-inline const FComposableCameraMeshSurfaceAuthoringData & GetAuthoringData() const
+FComposableCameraMeshSurfaceRuntimeData RuntimeData
 ```
+
+Type: [`FComposableCameraMeshSurfaceRuntimeData`](../structs/FComposableCameraMeshSurfaceRuntimeData.md#fcomposablecamerameshsurfaceruntimedata)
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:64
+
+### Private Methods
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `void` | [`RebuildQueryResources`](#rebuildqueryresources)  |  |
 
 ---
 
-#### SetAuthoringData { #setauthoringdata }
+#### RebuildQueryResources { #rebuildqueryresources }
 
 ```cpp
-void SetAuthoringData(
-    const TArray< FComposableCameraMeshLayerDefinition > & InLayers,
-    const FComposableCameraMeshSurfaceAuthoringData & InAuthoringData)
+void RebuildQueryResources(bool bRebuildSpatialIndex = true)
 ```
 
----
-
-#### RebuildRuntimeData { #rebuildruntimedata }
-
-```cpp
-void RebuildRuntimeData()
-```
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:58

@@ -5,6 +5,12 @@
 #include <ComposableCameraBlueprintLibrary.h>
 ```
 
+```cpp
+class UComposableCameraBlueprintLibrary
+```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:36
+
 > **Inherits:** `UBlueprintFunctionLibrary`
 
 Blueprint library.
@@ -25,27 +31,31 @@ Blueprint library.
 inline DECLARE_FUNCTION(execSetParameterBlockValue)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:340
+
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `AComposableCameraCameraBase *` | [`ActivateComposableCameraFromTypeAsset`](#activatecomposablecamerafromtypeasset) `static` | Activate a composable camera from a Camera Type Asset (data-driven workflow). <br/> |
-| `AComposableCameraCameraBase *` | [`ActivateComposableCameraFromDataTable`](#activatecomposablecamerafromdatatable) `static` | Activate a composable camera from a DataTable row. |
-| `UAsyncPlayCutsceneSequence *` | [`PlayCutsceneSequence`](#playcutscenesequence) `static` | Create and register a PlayCutsceneSequence action. Does NOT call Activate(). |
-| `void` | [`TerminateCurrentCamera`](#terminatecurrentcamera) `static` | Terminate the current camera — pops the active (top) context off the stack. The previous context resumes with an optional transition. Cannot pop the base context. |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ActivateComposableCameraFromTypeAsset`](#activatecomposablecamerafromtypeasset) `static` | Activate a composable camera from a Camera Type Asset (data-driven workflow). <br/> |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ActivateComposableCameraFromDataTable`](#activatecomposablecamerafromdatatable) `static` | Activate a composable camera from a DataTable row. |
+| [`UAsyncPlayCutsceneSequence`](../uobjects-other/UAsyncPlayCutsceneSequence.md#uasyncplaycutscenesequence) * | [`PlayCutsceneSequence`](#playcutscenesequence) `static` | Create and register a PlayCutsceneSequence action. Does NOT call Activate(). |
+| `void` | [`TerminateCurrentCamera`](#terminatecurrentcamera) `static` | Terminate the current camera - pops the active (top) context off the stack. The previous context resumes with an optional transition. Cannot pop the base context. |
 | `void` | [`PopCameraContext`](#popcameracontext) `static` | Pop a specific camera context by name. If this is the active context, the previous context resumes with an optional transition. Cannot pop the base context if it is the last one remaining. |
 | `int32` | [`GetCameraContextStackDepth`](#getcameracontextstackdepth) `static` | Get the current depth of the camera context stack. |
 | `FName` | [`GetActiveContextName`](#getactivecontextname-1) `static` | Get the name of the currently active (top) context. |
-| `void` | [`AddModifier`](#addmodifier-1) `static` | Add a modifier data asset. |
+| `void` | [`AddModifier`](#addmodifier-1) `static` | Add a modifier data asset. The Add Camera Modifier K2 node is the palette entry; this internal function remains available to existing Blueprint nodes and C++. |
 | `void` | [`RemoveModifier`](#removemodifier-1) `static` | Remove a modifier data asset. |
-| `UComposableCameraActionBase *` | [`AddAction`](#addaction) `static` | Add a camera action. Multiple actions of the same class are not allowed. |
+| [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) * | [`AddAction`](#addaction) `static` | Add a camera action. Each call creates a separate instance. |
+| [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) * | [`AddActionFromAsset`](#addactionfromasset) `static` | Add a duplicated Action template with caller values applied before registration. The custom K2 node supplies typed pins; this raw entry accepts C++ blocks. |
+| `void` | [`RemoveActionInstance`](#removeactioninstance) `static` | Remove one instance by the handle returned from AddAction/AddActionFromAsset. |
 | `void` | [`ExpireAction`](#expireaction-1) `static` | Expire a camera action. |
-| `AComposableCameraPlayerCameraManager *` | [`GetComposableCameraPlayerCameraManager`](#getcomposablecameraplayercameramanager) `static` | Get player camera manager and cast it to ComposableCameraPlayerCameraManager. Can be null if it's not the type. |
-| `UComposableCameraPatchHandle *` | [`AddCameraPatch`](#addcamerapatch) `static` | Add a Camera Patch on the active context's Director, or on a named context if ContextName is non-None. |
+| [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) * | [`GetComposableCameraPlayerCameraManager`](#getcomposablecameraplayercameramanager) `static` | Get player camera manager and cast it to ComposableCameraPlayerCameraManager. Can be null if it's not the type. |
+| [`UComposableCameraPatchHandle`](../uobjects-other/UComposableCameraPatchHandle.md#ucomposablecamerapatchhandle) * | [`AddCameraPatch`](#addcamerapatch) `static` | Add a Camera Patch on the active context's Director, or on a named context if ContextName is non-None. |
 | `void` | [`ExpireCameraPatch`](#expirecamerapatch) `static` | Manually retire a Patch by its handle. Flips the Patch to Exiting via the normal envelope ramp; the actual removal happens at the end of the next Apply pass. |
-| `void` | [`ExpireAllPatchesOnContext`](#expireallpatchesoncontext) `static` | Soft-expire every active Patch on the named context's Director. Each Patch flips to Exiting via its normal envelope ramp — mid-Entering patches fade out from their current alpha rather than popping to 1 first. Already-Exiting / Expired patches are left alone (idempotent). |
+| `void` | [`ExpireAllPatchesOnContext`](#expireallpatchesoncontext) `static` | Soft-expire every active Patch on the named context's Director. Each Patch flips to Exiting via its normal envelope ramp - mid-Entering patches fade out from their current alpha rather than popping to 1 first. Already-Exiting / Expired patches are left alone (idempotent). |
 | `bool` | [`IsPatchActive`](#ispatchactive) `static` | True iff the handle's instance is still alive AND in Entering / Active phase. |
-| `EComposableCameraPatchPhase` | [`GetPatchPhase`](#getpatchphase) `static` | Current lifecycle phase. Returns Expired when the handle is stale. |
+| [`EComposableCameraPatchPhase`](../enumerations/Enumerations.md#ecomposablecamerapatchphase) | [`GetPatchPhase`](#getpatchphase) `static` | Current lifecycle phase. Returns Expired when the handle is stale. |
 | `float` | [`GetPatchAlpha`](#getpatchalpha) `static` | Current envelope alpha [0..1]. Returns 0 when the handle is stale. |
 | `float` | [`GetPatchElapsedTime`](#getpatchelapsedtime) `static` | Cumulative time spent in Active phase (seconds). The Duration channel fires when this reaches the Patch's resolved Duration. Returns 0 for a stale handle or a Patch that hasn't reached Active yet. |
 | `void` | [`SetParameterBlockValue`](#setparameterblockvalue) `static` | Custom thunk function for setting a single value in a ParameterBlock. Used internally by UK2Node_ActivateComposableCamera to fill the parameter block at compile time. |
@@ -78,32 +88,30 @@ inline DECLARE_FUNCTION(execSetParameterBlockValue)
 `static`
 
 ```cpp
-static AComposableCameraCameraBase * ActivateComposableCameraFromTypeAsset(const UObject * WorldContextObject, int32 PlayerIndex, UComposableCameraTypeAsset * CameraTypeAsset, FName ContextName, UComposableCameraTransitionDataAsset * TransitionOverride, FComposableCameraParameterBlock Parameters, FComposableCameraActivateParams ActivationParams)
+static UComposableCameraInstance * ActivateComposableCameraFromTypeAsset(const UObject * WorldContextObject, int32 PlayerIndex, UComposableCameraTypeAsset * CameraTypeAsset, FName ContextName, UComposableCameraTransitionDataAsset * TransitionOverride, FComposableCameraParameterBlock Parameters, FComposableCameraActivateParams ActivationParams)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:60
 
 Activate a composable camera from a Camera Type Asset (data-driven workflow). <br/>
 The type asset defines the node composition, exposed parameters, internal variables, and default transition. <br/>
- This function is hidden from the Blueprint palette because designers should author activation calls through UK2Node_ActivateComposableCamera instead — that K2 node generates a typed pin per exposed parameter and expands into this call at compile time. Exposing the raw [FComposableCameraParameterBlock](../structs/FComposableCameraParameterBlock.md#fcomposablecameraparameterblock) form in the BP menu would create a second, untyped, strictly worse workflow alongside the K2 node.
-
-**Parameters**
-
-* `WorldContextObject` World context object. <br/>
-
-* `PlayerIndex` Player index (0 for single player). <br/>
-
-* `CameraTypeAsset` The camera type data asset to instantiate. <br/>
-
-* `ContextName` Optional context name. If valid, the camera activates in the specified context (auto-pushing if needed). If NAME_None, activates in the current active context. <br/>
-
-* `TransitionOverride` Optional transition. If nullptr, the type asset's EnterTransition is used. <br/>
-
-* `Parameters` Parameter block with exposed parameter values for this camera type. <br/>
-
-* `ActivationParams` Parameters to define transient, lifetime, and pose preservation behavior. <br/>
+ This function is hidden from the Blueprint palette because designers should author activation calls through UK2Node_ActivateComposableCamera instead - that K2 node generates a typed pin per exposed parameter and expands into this call at compile time. Exposing the raw [FComposableCameraParameterBlock](../structs/FComposableCameraParameterBlock.md#fcomposablecameraparameterblock) form in the BP menu would create a second, untyped, strictly worse workflow alongside the K2 node.
 
 **Returns**
 
 The activated camera instance.
+
+##### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `WorldContextObject` | `const UObject *` | World context object. <br/> |
+| `PlayerIndex` | `int32` | Player index (0 for single player). <br/> |
+| `CameraTypeAsset` | [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) * | The camera type data asset to instantiate. <br/> |
+| `ContextName` | `FName` | Optional context name. If valid, the camera activates in the specified context (auto-pushing if needed). If NAME_None, activates in the current active context. <br/> |
+| `TransitionOverride` | [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) * | Optional transition. If nullptr, the type asset's EnterTransition is used. <br/> |
+| `Parameters` | [`FComposableCameraParameterBlock`](../structs/FComposableCameraParameterBlock.md#fcomposablecameraparameterblock) | Parameter block with exposed parameter values for this camera type. <br/> |
+| `ActivationParams` | [`FComposableCameraActivateParams`](../structs/FComposableCameraActivateParams.md#fcomposablecameraactivateparams) | Parameters to define transient, lifetime, and pose preservation behavior. <br/> |
 
 ---
 
@@ -112,32 +120,32 @@ The activated camera instance.
 `static`
 
 ```cpp
-static AComposableCameraCameraBase * ActivateComposableCameraFromDataTable(const UObject * WorldContextObject, int32 PlayerIndex, UDataTable * DataTable, FName RowName, FComposableCameraParameterBlock OverrideParameters)
+static UComposableCameraInstance * ActivateComposableCameraFromDataTable(const UObject * WorldContextObject, int32 PlayerIndex, UDataTable * DataTable, FName RowName, FComposableCameraParameterBlock OverrideParameters)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:101
 
 Activate a composable camera from a DataTable row.
 
 The row is expected to be of type [FComposableCameraParameterTableRow](../structs/FComposableCameraParameterTableRow.md#fcomposablecameraparametertablerow). The row's CameraType is sync-loaded and its Parameters.Values map is parsed via [FComposableCameraParameterBlock::ApplyStringValue](../structs/FComposableCameraParameterBlock.md#applystringvalue) using the type's exposed parameters. Parse failures are logged to LogComposableCameraSystem and fall back to the node pin's authored default so activation never refuses to proceed on a single bad cell; parameters with no valid source at all end up at the runtime data block's zero-initialized default.
 
-If OverrideParameters is non-empty, its entries take precedence over the row-parsed values — an override entry for a given name replaces the row value entirely. This is how the K2 node's "Add Override Pin" feature works: the row provides the base configuration, and the override block carries per-call-site adjustments authored on the K2 node's dynamic pins.
+If OverrideParameters is non-empty, its entries take precedence over the row-parsed values - an override entry for a given name replaces the row value entirely. This is how the K2 node's "Add Override Pin" feature works: the row provides the base configuration, and the override block carries per-call-site adjustments authored on the K2 node's dynamic pins.
 
-This function is hidden from the Blueprint palette because designers should author DataTable-driven activation calls through UK2Node_ActivateComposableCameraFromDataTable instead — that K2 node provides a row-struct-filtered DataTable asset picker and a live row-name dropdown, and expands into this call at compile time.
-
-**Parameters**
-
-* `WorldContextObject` World context object. 
-
-* `PlayerIndex` Player index (0 for single player). 
-
-* `DataTable` DataTable asset containing the row. 
-
-* `RowName` Name of the row to activate. The row's ActivationParams struct is used directly. 
-
-* `OverrideParameters` Optional per-call-site overrides that take precedence over the row's string-map values. 
+This function is hidden from the Blueprint palette because designers should author DataTable-driven activation calls through UK2Node_ActivateComposableCameraFromDataTable instead - that K2 node provides a row-struct-filtered DataTable asset picker and a live row-name dropdown, and expands into this call at compile time.
 
 **Returns**
 
 The activated camera instance, or nullptr on failure.
+
+##### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `WorldContextObject` | `const UObject *` | World context object. |
+| `PlayerIndex` | `int32` | Player index (0 for single player). |
+| `DataTable` | `UDataTable *` | DataTable asset containing the row. |
+| `RowName` | `FName` | Name of the row to activate. The row's ActivationParams struct is used directly. |
+| `OverrideParameters` | [`FComposableCameraParameterBlock`](../structs/FComposableCameraParameterBlock.md#fcomposablecameraparameterblock) | Optional per-call-site overrides that take precedence over the row's string-map values. |
 
 ---
 
@@ -146,8 +154,10 @@ The activated camera instance, or nullptr on failure.
 `static`
 
 ```cpp
-static UAsyncPlayCutsceneSequence * PlayCutsceneSequence(UObject * WorldContextObject, ULevelSequence * InLevelSequence, FName ContextName, UComposableCameraTransitionDataAsset * EnterTransition, FMovieSceneSequencePlaybackSettings PlaybackSettings)
+static UAsyncPlayCutsceneSequence * PlayCutsceneSequence(UObject * WorldContextObject, ULevelSequence * InLevelSequence, FName ContextName, UComposableCameraTransitionDataAsset * EnterTransition = nullptr, FMovieSceneSequencePlaybackSettings PlaybackSettings = FMovieSceneSequencePlaybackSettings())
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:121
 
 Create and register a PlayCutsceneSequence action. Does NOT call Activate().
 
@@ -162,20 +172,21 @@ The factory lives here (not on [UAsyncPlayCutsceneSequence](../uobjects-other/UA
 `static`
 
 ```cpp
-static void TerminateCurrentCamera(const UObject * WorldContextObject, AComposableCameraPlayerCameraManager * PlayerCameraManager, UComposableCameraTransitionDataAsset * TransitionOverride, FComposableCameraActivateParams ActivationParams)
+static void TerminateCurrentCamera(const UObject * WorldContextObject, AComposableCameraPlayerCameraManager * PlayerCameraManager, UComposableCameraTransitionDataAsset * TransitionOverride = nullptr, FComposableCameraActivateParams ActivationParams = FComposableCameraActivateParams())
 ```
 
-Terminate the current camera — pops the active (top) context off the stack. The previous context resumes with an optional transition. Cannot pop the base context. 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:136
 
-**Parameters**
+Terminate the current camera - pops the active (top) context off the stack. The previous context resumes with an optional transition. Cannot pop the base context.
 
-* `WorldContextObject` World context object. <br/>
+##### Parameters
 
-* `PlayerCameraManager` The player camera manager, must be a ComposableCameraPlayerCameraManager. <br/>
-
-* `TransitionOverride` Optional transition. If nullptr, falls back to the resume camera's EnterTransition. <br/>
-
-* `ActivationParams` Optional activation params for the resume camera.
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `WorldContextObject` | `const UObject *` | World context object. <br/> |
+| `PlayerCameraManager` | [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) * | The player camera manager, must be a ComposableCameraPlayerCameraManager. <br/> |
+| `TransitionOverride` | [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) * | Optional transition. If nullptr, falls back to the resume camera's EnterTransition. <br/> |
+| `ActivationParams` | [`FComposableCameraActivateParams`](../structs/FComposableCameraActivateParams.md#fcomposablecameraactivateparams) | Optional activation params for the resume camera. |
 
 ---
 
@@ -184,22 +195,22 @@ Terminate the current camera — pops the active (top) context off the stack. Th
 `static`
 
 ```cpp
-static void PopCameraContext(const UObject * WorldContextObject, AComposableCameraPlayerCameraManager * PlayerCameraManager, FName ContextName, UComposableCameraTransitionDataAsset * TransitionOverride, FComposableCameraActivateParams ActivationParams)
+static void PopCameraContext(const UObject * WorldContextObject, AComposableCameraPlayerCameraManager * PlayerCameraManager, FName ContextName, UComposableCameraTransitionDataAsset * TransitionOverride = nullptr, FComposableCameraActivateParams ActivationParams = FComposableCameraActivateParams())
 ```
 
-Pop a specific camera context by name. If this is the active context, the previous context resumes with an optional transition. Cannot pop the base context if it is the last one remaining. 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:152
 
-**Parameters**
+Pop a specific camera context by name. If this is the active context, the previous context resumes with an optional transition. Cannot pop the base context if it is the last one remaining.
 
-* `WorldContextObject` World context object. <br/>
+##### Parameters
 
-* `PlayerCameraManager` The player camera manager, must be a ComposableCameraPlayerCameraManager. <br/>
-
-* `ContextName` The name identifying which context to pop. <br/>
-
-* `TransitionOverride` Optional transition. If nullptr, falls back to the resume camera's EnterTransition. <br/>
-
-* `ActivationParams` Optional activation params for the resume camera.
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `WorldContextObject` | `const UObject *` | World context object. <br/> |
+| `PlayerCameraManager` | [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) * | The player camera manager, must be a ComposableCameraPlayerCameraManager. <br/> |
+| `ContextName` | `FName` | The name identifying which context to pop. <br/> |
+| `TransitionOverride` | [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) * | Optional transition. If nullptr, falls back to the resume camera's EnterTransition. <br/> |
+| `ActivationParams` | [`FComposableCameraActivateParams`](../structs/FComposableCameraActivateParams.md#fcomposablecameraactivateparams) | Optional activation params for the resume camera. |
 
 ---
 
@@ -211,17 +222,20 @@ Pop a specific camera context by name. If this is the active context, the previo
 static int32 GetCameraContextStackDepth(const UObject * WorldContextObject, AComposableCameraPlayerCameraManager * PlayerCameraManager)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:165
+
 Get the current depth of the camera context stack. 
-
-**Parameters**
-
-* `WorldContextObject` World context object. <br/>
-
-* `PlayerCameraManager` The player camera manager, must be a ComposableCameraPlayerCameraManager. <br/>
 
 **Returns**
 
 The number of contexts on the stack (1 = base context only).
+
+##### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `WorldContextObject` | `const UObject *` | World context object. <br/> |
+| `PlayerCameraManager` | [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) * | The player camera manager, must be a ComposableCameraPlayerCameraManager. <br/> |
 
 ---
 
@@ -233,17 +247,20 @@ The number of contexts on the stack (1 = base context only).
 static FName GetActiveContextName(const UObject * WorldContextObject, AComposableCameraPlayerCameraManager * PlayerCameraManager)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:175
+
 Get the name of the currently active (top) context. 
-
-**Parameters**
-
-* `WorldContextObject` World context object. <br/>
-
-* `PlayerCameraManager` The player camera manager, must be a ComposableCameraPlayerCameraManager. <br/>
 
 **Returns**
 
 The active context's name.
+
+##### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `WorldContextObject` | `const UObject *` | World context object. <br/> |
+| `PlayerCameraManager` | [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) * | The player camera manager, must be a ComposableCameraPlayerCameraManager. <br/> |
 
 ---
 
@@ -255,15 +272,17 @@ The active context's name.
 static void AddModifier(const UObject * WorldContextObject, AComposableCameraPlayerCameraManager * PlayerCameraManager, UComposableCameraNodeModifierDataAsset * ModifierAsset)
 ```
 
-Add a modifier data asset. 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:186
 
-**Parameters**
+Add a modifier data asset. The Add Camera Modifier K2 node is the palette entry; this internal function remains available to existing Blueprint nodes and C++.
 
-* `WorldContextObject` World context object. <br/>
+##### Parameters
 
-* `PlayerCameraManager` The player camera manager, must be a ComposableCameraPlayerCameraManager. <br/>
-
-* `ModifierAsset` Data asset for modifiers to add.
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `WorldContextObject` | `const UObject *` | World context object. <br/> |
+| `PlayerCameraManager` | [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) * | The player camera manager, must be a ComposableCameraPlayerCameraManager. <br/> |
+| `ModifierAsset` | [`UComposableCameraNodeModifierDataAsset`](../data-assets/UComposableCameraNodeModifierDataAsset.md#ucomposablecameranodemodifierdataasset) * | Data asset for modifiers to add. |
 
 ---
 
@@ -275,15 +294,17 @@ Add a modifier data asset.
 static void RemoveModifier(const UObject * WorldContextObject, AComposableCameraPlayerCameraManager * PlayerCameraManager, UComposableCameraNodeModifierDataAsset * ModifierAsset)
 ```
 
-Remove a modifier data asset. 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:194
 
-**Parameters**
+Remove a modifier data asset.
 
-* `WorldContextObject` World context object. <br/>
+##### Parameters
 
-* `PlayerCameraManager` The player camera manager, must be a ComposableCameraPlayerCameraManager. <br/>
-
-* `ModifierAsset` Data asset for modifiers to remove.
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `WorldContextObject` | `const UObject *` | World context object. <br/> |
+| `PlayerCameraManager` | [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) * | The player camera manager, must be a ComposableCameraPlayerCameraManager. <br/> |
+| `ModifierAsset` | [`UComposableCameraNodeModifierDataAsset`](../data-assets/UComposableCameraNodeModifierDataAsset.md#ucomposablecameranodemodifierdataasset) * | Data asset for modifiers to remove. |
 
 ---
 
@@ -292,20 +313,49 @@ Remove a modifier data asset.
 `static`
 
 ```cpp
-static UComposableCameraActionBase * AddAction(const UObject * WorldContextObject, AComposableCameraPlayerCameraManager * PlayerCameraManager, TSubclassOf< UComposableCameraActionBase > ActionClass, bool bOnlyForCurrentCamera)
+static UComposableCameraActionBase * AddAction(const UObject * WorldContextObject, AComposableCameraPlayerCameraManager * PlayerCameraManager, TSubclassOf< UComposableCameraActionBase > ActionClass, bool bOnlyForCurrentCamera = false)
 ```
 
-Add a camera action. Multiple actions of the same class are not allowed. 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:203
 
-**Parameters**
+Add a camera action. Each call creates a separate instance.
 
-* `WorldContextObject` World context object. <br/>
+##### Parameters
 
-* `PlayerCameraManager` The player camera manager, must be a ComposableCameraPlayerCameraManager. <br/>
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `WorldContextObject` | `const UObject *` | World context object. <br/> |
+| `PlayerCameraManager` | [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) * | The player camera manager, must be a ComposableCameraPlayerCameraManager. <br/> |
+| `ActionClass` | TSubclassOf< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) > | The class of action you want to add. <br/> |
+| `bOnlyForCurrentCamera` | `bool` | If true, bind only to the current camera; it may keep ticking as a blend source. |
 
-* `ActionClass` The class of action you want to add. <br/>
+---
 
-* `bOnlyForCurrentCamera` If this action is only valid for current running camera. If true, the action will expire when the current camera is blended out.
+#### AddActionFromAsset { #addactionfromasset }
+
+`static`
+
+```cpp
+static UComposableCameraActionBase * AddActionFromAsset(const UObject * WorldContextObject, AComposableCameraPlayerCameraManager * PlayerCameraManager, UComposableCameraActionTypeAsset * ActionAsset, bool bOnlyForCurrentCamera, const FComposableCameraParameterBlock & Parameters)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:209
+
+Add a duplicated Action template with caller values applied before registration. The custom K2 node supplies typed pins; this raw entry accepts C++ blocks.
+
+---
+
+#### RemoveActionInstance { #removeactioninstance }
+
+`static`
+
+```cpp
+static void RemoveActionInstance(UComposableCameraActionBase * Action)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:218
+
+Remove one instance by the handle returned from AddAction/AddActionFromAsset.
 
 ---
 
@@ -317,15 +367,17 @@ Add a camera action. Multiple actions of the same class are not allowed.
 static void ExpireAction(const UObject * WorldContextObject, AComposableCameraPlayerCameraManager * PlayerCameraManager, TSubclassOf< UComposableCameraActionBase > ActionClass)
 ```
 
-Expire a camera action. 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:226
 
-**Parameters**
+Expire a camera action.
 
-* `WorldContextObject` World context object. <br/>
+##### Parameters
 
-* `PlayerCameraManager` The player camera manager, must be a ComposableCameraPlayerCameraManager. <br/>
-
-* `ActionClass` The class of action you want to expire.
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `WorldContextObject` | `const UObject *` | World context object. <br/> |
+| `PlayerCameraManager` | [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) * | The player camera manager, must be a ComposableCameraPlayerCameraManager. <br/> |
+| `ActionClass` | TSubclassOf< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) > | The class of action you want to expire. |
 
 ---
 
@@ -337,11 +389,15 @@ Expire a camera action.
 static AComposableCameraPlayerCameraManager * GetComposableCameraPlayerCameraManager(const UObject * WorldContextObject, int Index)
 ```
 
-Get player camera manager and cast it to ComposableCameraPlayerCameraManager. Can be null if it's not the type. 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:232
 
-**Parameters**
+Get player camera manager and cast it to ComposableCameraPlayerCameraManager. Can be null if it's not the type.
 
-* `Index` Player index.
+##### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `Index` | `int` | Player index. |
 
 ---
 
@@ -353,25 +409,25 @@ Get player camera manager and cast it to ComposableCameraPlayerCameraManager. Ca
 static UComposableCameraPatchHandle * AddCameraPatch(const UObject * WorldContextObject, int32 PlayerIndex, UComposableCameraPatchTypeAsset * PatchAsset, FName ContextName, FComposableCameraPatchActivateParams Params, FComposableCameraParameterBlock Parameters)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:272
+
 Add a Camera Patch on the active context's Director, or on a named context if ContextName is non-None.
 
-Hidden from the Blueprint palette — designers should author this through UK2Node_AddCameraPatch, which generates a typed pin per exposed parameter / exposed variable on the chosen Patch asset and expands into this call at compile time.
-
-**Parameters**
-
-* `PlayerIndex` Player index (0 for single player). Resolved to a UComposableCameraPlayerCameraManager via GetComposableCameraPlayerCameraManager — matches ActivateComposableCameraFromTypeAsset's PlayerIndex surface so the two K2 nodes feel like siblings. 
-
-* `PatchAsset` The Patch type asset (a subclass of CameraTypeAsset). 
-
-* `ContextName` NAME_None → target the current active context (the common case). Otherwise the context with that name must already be on the stack — the patch attaches to THAT context's Director, even if it is currently buried below the active context. Patches on a buried context tick (their Director's Evaluate still runs) but are not user-visible until the context returns to the top — useful for staging gameplay overlays while a cutscene is playing. 
-
-* `Params` Envelope / lifetime / composition activation parameters; see [FComposableCameraPatchActivateParams](../structs/FComposableCameraPatchActivateParams.md#fcomposablecamerapatchactivateparams) docs for sentinels. 
-
-* `Parameters` Exposed-parameter / exposed-variable values for the Patch evaluator. Same keyspace as the block accepted by ActivateComposableCameraFromTypeAsset. 
+Hidden from the Blueprint palette - designers should author this through UK2Node_AddCameraPatch, which generates a typed pin per exposed parameter / exposed variable on the chosen Patch asset and expands into this call at compile time.
 
 **Returns**
 
-A handle to the added Patch (nullptr on rejection — see log warning for the reason).
+A handle to the added Patch (nullptr on rejection - see log warning for the reason).
+
+##### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `PlayerIndex` | `int32` | Player index (0 for single player). Resolved to a UComposableCameraPlayerCameraManager via GetComposableCameraPlayerCameraManager - matches ActivateComposableCameraFromTypeAsset's PlayerIndex surface so the two K2 nodes feel like siblings. |
+| `PatchAsset` | [`UComposableCameraPatchTypeAsset`](../data-assets/UComposableCameraPatchTypeAsset.md#ucomposablecamerapatchtypeasset) * | The Patch type asset (a subclass of CameraTypeAsset). |
+| `ContextName` | `FName` | NAME_None -> target the current active context (the common case). Otherwise the context with that name must already be on the stack - the patch attaches to THAT context's Director, even if it is currently buried below the active context. Patches on a buried context tick (their Director's Evaluate still runs) but are not user-visible until the context returns to the top - useful for staging gameplay overlays while a cutscene is playing. |
+| `Params` | [`FComposableCameraPatchActivateParams`](../structs/FComposableCameraPatchActivateParams.md#fcomposablecamerapatchactivateparams) | Envelope / lifetime / composition activation parameters; see [FComposableCameraPatchActivateParams](../structs/FComposableCameraPatchActivateParams.md#fcomposablecamerapatchactivateparams) docs for sentinels. |
+| `Parameters` | [`FComposableCameraParameterBlock`](../structs/FComposableCameraParameterBlock.md#fcomposablecameraparameterblock) | Exposed-parameter / exposed-variable values for the Patch evaluator. Same keyspace as the block accepted by ActivateComposableCameraFromTypeAsset. |
 
 ---
 
@@ -380,16 +436,19 @@ A handle to the added Patch (nullptr on rejection — see log warning for the re
 `static`
 
 ```cpp
-static void ExpireCameraPatch(UComposableCameraPatchHandle * Handle, float ExitDurationOverride)
+static void ExpireCameraPatch(UComposableCameraPatchHandle * Handle, float ExitDurationOverride = -1.f)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:289
 
 Manually retire a Patch by its handle. Flips the Patch to Exiting via the normal envelope ramp; the actual removal happens at the end of the next Apply pass.
 
-**Parameters**
+##### Parameters
 
-* `Handle` Handle returned from AddCameraPatch. 
-
-* `ExitDurationOverride` < 0 → use the Patch's authored ExitDuration. >= 0 replaces the per-Patch ExitDuration (pass 0 for an instant cut-off).
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `Handle` | [`UComposableCameraPatchHandle`](../uobjects-other/UComposableCameraPatchHandle.md#ucomposablecamerapatchhandle) * | Handle returned from AddCameraPatch. |
+| `ExitDurationOverride` | `float` | < 0 -> use the Patch's authored ExitDuration. >= 0 replaces the per-Patch ExitDuration (pass 0 for an instant cut-off). |
 
 ---
 
@@ -398,16 +457,19 @@ Manually retire a Patch by its handle. Flips the Patch to Exiting via the normal
 `static`
 
 ```cpp
-static void ExpireAllPatchesOnContext(const UObject * WorldContextObject, int32 PlayerIndex, FName ContextName, float ExitDurationOverride)
+static void ExpireAllPatchesOnContext(const UObject * WorldContextObject, int32 PlayerIndex, FName ContextName, float ExitDurationOverride = -1.f)
 ```
 
-Soft-expire every active Patch on the named context's Director. Each Patch flips to Exiting via its normal envelope ramp — mid-Entering patches fade out from their current alpha rather than popping to 1 first. Already-Exiting / Expired patches are left alone (idempotent).
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:301
 
-**Parameters**
+Soft-expire every active Patch on the named context's Director. Each Patch flips to Exiting via its normal envelope ramp - mid-Entering patches fade out from their current alpha rather than popping to 1 first. Already-Exiting / Expired patches are left alone (idempotent).
 
-* `ContextName` The context whose Director's PatchManager to sweep. NAME_None → active context. 
+##### Parameters
 
-* `ExitDurationOverride` < 0 → each patch keeps its own ExitDuration. >= 0 replaces every patch's ExitDuration uniformly.
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `ContextName` | `FName` | The context whose Director's PatchManager to sweep. NAME_None -> active context. |
+| `ExitDurationOverride` | `float` | < 0 -> each patch keeps its own ExitDuration. >= 0 replaces every patch's ExitDuration uniformly. |
 
 ---
 
@@ -418,6 +480,8 @@ Soft-expire every active Patch on the named context's Director. Each Patch flips
 ```cpp
 static bool IsPatchActive(const UComposableCameraPatchHandle * Handle)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:316
 
 True iff the handle's instance is still alive AND in Entering / Active phase.
 
@@ -431,6 +495,8 @@ True iff the handle's instance is still alive AND in Entering / Active phase.
 static EComposableCameraPatchPhase GetPatchPhase(const UComposableCameraPatchHandle * Handle)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:320
+
 Current lifecycle phase. Returns Expired when the handle is stale.
 
 ---
@@ -442,6 +508,8 @@ Current lifecycle phase. Returns Expired when the handle is stale.
 ```cpp
 static float GetPatchAlpha(const UComposableCameraPatchHandle * Handle)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:324
 
 Current envelope alpha [0..1]. Returns 0 when the handle is stale.
 
@@ -455,6 +523,8 @@ Current envelope alpha [0..1]. Returns 0 when the handle is stale.
 static float GetPatchElapsedTime(const UComposableCameraPatchHandle * Handle)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:330
+
 Cumulative time spent in Active phase (seconds). The Duration channel fires when this reaches the Patch's resolved Duration. Returns 0 for a stale handle or a Patch that hasn't reached Active yet.
 
 ---
@@ -467,15 +537,17 @@ Cumulative time spent in Active phase (seconds). The Duration channel fires when
 static void SetParameterBlockValue(FComposableCameraParameterBlock & ParameterBlock, FName ParameterName, const int32 & Value)
 ```
 
-Custom thunk function for setting a single value in a ParameterBlock. Used internally by UK2Node_ActivateComposableCamera to fill the parameter block at compile time. 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:339
 
-**Parameters**
+Custom thunk function for setting a single value in a ParameterBlock. Used internally by UK2Node_ActivateComposableCamera to fill the parameter block at compile time.
 
-* `ParameterBlock` The parameter block to modify. 
+##### Parameters
 
-* `ParameterName` The parameter name key. 
-
-* `Value` The value to set (type-erased via CustomStructureParam).
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `ParameterBlock` | [`FComposableCameraParameterBlock`](../structs/FComposableCameraParameterBlock.md#fcomposablecameraparameterblock) & | The parameter block to modify. |
+| `ParameterName` | `FName` | The parameter name key. |
+| `Value` | `const int32 &` | The value to set (type-erased via CustomStructureParam). |
 
 ---
 
@@ -487,6 +559,8 @@ Custom thunk function for setting a single value in a ParameterBlock. Used inter
 static FVector MakeLiteralVector(FVector Value)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:626
+
 ---
 
 #### MakeLiteralVector4 { #makeliteralvector4 }
@@ -496,6 +570,8 @@ static FVector MakeLiteralVector(FVector Value)
 ```cpp
 static FVector4 MakeLiteralVector4(FVector4 Value)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:629
 
 ---
 
@@ -507,6 +583,8 @@ static FVector4 MakeLiteralVector4(FVector4 Value)
 static FVector2D MakeLiteralVector2D(FVector2D Value)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:632
+
 ---
 
 #### MakeLiteralRotator { #makeliteralrotator }
@@ -516,6 +594,8 @@ static FVector2D MakeLiteralVector2D(FVector2D Value)
 ```cpp
 static FRotator MakeLiteralRotator(FRotator Value)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:635
 
 ---
 
@@ -527,6 +607,8 @@ static FRotator MakeLiteralRotator(FRotator Value)
 static FTransform MakeLiteralTransform(FTransform Value)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:638
+
 ---
 
 #### MakeLiteralObject { #makeliteralobject }
@@ -536,6 +618,8 @@ static FTransform MakeLiteralTransform(FTransform Value)
 ```cpp
 static UObject * MakeLiteralObject(UObject * Value)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:641
 
 ---
 
@@ -547,6 +631,8 @@ static UObject * MakeLiteralObject(UObject * Value)
 static FName MakeLiteralName(FName Value)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:644
+
 ---
 
 #### MakeLiteralByte { #makeliteralbyte }
@@ -556,6 +642,8 @@ static FName MakeLiteralName(FName Value)
 ```cpp
 static uint8 MakeLiteralByte(uint8 Value)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:647
 
 ---
 
@@ -567,6 +655,8 @@ static uint8 MakeLiteralByte(uint8 Value)
 static void SetParameterBlockBool(FComposableCameraParameterBlock & ParameterBlock, FName ParameterName, bool Value)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:667
+
 ---
 
 #### SetParameterBlockInt32 { #setparameterblockint32 }
@@ -576,6 +666,8 @@ static void SetParameterBlockBool(FComposableCameraParameterBlock & ParameterBlo
 ```cpp
 static void SetParameterBlockInt32(FComposableCameraParameterBlock & ParameterBlock, FName ParameterName, int32 Value)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:670
 
 ---
 
@@ -587,6 +679,8 @@ static void SetParameterBlockInt32(FComposableCameraParameterBlock & ParameterBl
 static void SetParameterBlockFloat(FComposableCameraParameterBlock & ParameterBlock, FName ParameterName, float Value)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:673
+
 ---
 
 #### SetParameterBlockDouble { #setparameterblockdouble }
@@ -596,6 +690,8 @@ static void SetParameterBlockFloat(FComposableCameraParameterBlock & ParameterBl
 ```cpp
 static void SetParameterBlockDouble(FComposableCameraParameterBlock & ParameterBlock, FName ParameterName, double Value)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:676
 
 ---
 
@@ -607,6 +703,8 @@ static void SetParameterBlockDouble(FComposableCameraParameterBlock & ParameterB
 static void SetParameterBlockName(FComposableCameraParameterBlock & ParameterBlock, FName ParameterName, FName Value)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:679
+
 ---
 
 #### SetParameterBlockVector2D { #setparameterblockvector2d }
@@ -616,6 +714,8 @@ static void SetParameterBlockName(FComposableCameraParameterBlock & ParameterBlo
 ```cpp
 static void SetParameterBlockVector2D(FComposableCameraParameterBlock & ParameterBlock, FName ParameterName, FVector2D Value)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:682
 
 ---
 
@@ -627,6 +727,8 @@ static void SetParameterBlockVector2D(FComposableCameraParameterBlock & Paramete
 static void SetParameterBlockVector(FComposableCameraParameterBlock & ParameterBlock, FName ParameterName, FVector Value)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:685
+
 ---
 
 #### SetParameterBlockVector4 { #setparameterblockvector4 }
@@ -636,6 +738,8 @@ static void SetParameterBlockVector(FComposableCameraParameterBlock & ParameterB
 ```cpp
 static void SetParameterBlockVector4(FComposableCameraParameterBlock & ParameterBlock, FName ParameterName, FVector4 Value)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:688
 
 ---
 
@@ -647,6 +751,8 @@ static void SetParameterBlockVector4(FComposableCameraParameterBlock & Parameter
 static void SetParameterBlockRotator(FComposableCameraParameterBlock & ParameterBlock, FName ParameterName, FRotator Value)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:691
+
 ---
 
 #### SetParameterBlockTransform { #setparameterblocktransform }
@@ -656,6 +762,8 @@ static void SetParameterBlockRotator(FComposableCameraParameterBlock & Parameter
 ```cpp
 static void SetParameterBlockTransform(FComposableCameraParameterBlock & ParameterBlock, FName ParameterName, FTransform Value)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:694
 
 ---
 
@@ -667,6 +775,8 @@ static void SetParameterBlockTransform(FComposableCameraParameterBlock & Paramet
 static void SetParameterBlockFloatInterval(FComposableCameraParameterBlock & ParameterBlock, FName ParameterName, FFloatInterval Value)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:697
+
 ---
 
 #### SetParameterBlockActor { #setparameterblockactor }
@@ -677,6 +787,8 @@ static void SetParameterBlockFloatInterval(FComposableCameraParameterBlock & Par
 static void SetParameterBlockActor(FComposableCameraParameterBlock & ParameterBlock, FName ParameterName, AActor * Value)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:700
+
 ---
 
 #### SetParameterBlockObject { #setparameterblockobject }
@@ -686,3 +798,5 @@ static void SetParameterBlockActor(FComposableCameraParameterBlock & ParameterBl
 ```cpp
 static void SetParameterBlockObject(FComposableCameraParameterBlock & ParameterBlock, FName ParameterName, UObject * Value)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:703

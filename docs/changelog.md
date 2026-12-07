@@ -2,6 +2,27 @@
 
 Reverse-chronological log of documentation updates.
 
+## 2026-12-08 — plugin `c243514..10e885b`
+
+**Plugin commits** ([compare](https://github.com/littlesulley/ComposableCameraSystem/compare/c243514c5d463cb15e2e7d2ef6d02f775479e404...10e885bad494488645ff010c052f9c20a87a2ebe))
+
+- `10e885b` Fix non-unity IWYU includes and distil plugin docs (-94%)
+- `37d6b64` Split mega-files (TypeAsset, DebugPanel, MeshLayerEdMode, ShotEditor, NodeBase, PCM, Toolkit) and remove 35 test friend backdoors
+- `d65ddb0` Retire legacy ShotTrack, migrate parameters to PropertyBag, persist EditorGraph with Comments/Reroutes/GUIDs
+- `fe7548b` Refactor CCS architecture (Phases 0-4): COW pose, compiled layout, non-Actor evaluator, K2/Editor cleanup
+
+**C++ API pages regenerated:** 268 pages (73 added, 196 modified, 21 removed)
+
+**New public Core headers:**
+- `ComposableCameraCompiledLayout.h`
+- `ComposableCameraEvaluator.h`
+- `ComposableCameraInstance.h`
+
+**Prose drafts added:** none (no new public Node/Transition/Modifier headers).
+
+**Living docs sync check:** `DesignDoc.md`, `EditorDesignDoc.md`, `TechDoc.md`, `ExecutionFlowExamples.md` all **IN SYNC** (updated 2026-12-08).
+
+---
 ## 2026-12-07 — plugin `09d5fc7..c243514`
 
 - Expanded the Mesh Camera Layers guide for correct staircase projection: adjacent treads keep separate heights, thin verified coverage is retained, and unresolved surfaces remain partial rather than being bridged.

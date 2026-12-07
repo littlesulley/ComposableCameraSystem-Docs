@@ -5,7 +5,54 @@
 #include <ComposableCameraIIRInterpolator.h>
 ```
 
+```cpp
+template<typename ValueType>
+class TIIRInterpolator
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:59
+
 > **Inherits:** [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype)
+
+### List of all members
+
+| Name | Kind | Owner |
+|------|------|-------|
+| [`TIIRInterpolator`](#tiirinterpolator-1) | `function` | Declared here |
+| [`TIIRInterpolator`](#tiirinterpolator-2) | `function` | Declared here |
+| [`Run`](#run) | `function` | Declared here |
+| [`OnReset`](#onreset) | `function` | Declared here |
+| [`RunSubstep`](#runsubstep) | `function` | Declared here |
+| [`ConstValueType`](#constvaluetype) | `typedef` | Declared here |
+| [`WrappedValueType`](#wrappedvaluetype) | `typedef` | Declared here |
+| [`IIRInterpolator`](#iirinterpolator) | `variable` | Declared here |
+| [`Speed`](#speed) | `variable` | Declared here |
+| [`bUseFixedStep`](#busefixedstep) | `variable` | Declared here |
+| [`LastTargetValue`](#lasttargetvalue) | `variable` | Declared here |
+| [`MaxSubstepTime`](#maxsubsteptime) | `variable` | Declared here |
+| [`TCameraInterpolator`](TCameraInterpolator.md#tcamerainterpolator-1) | `function` | Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype) |
+| [`~TCameraInterpolator`](TCameraInterpolator.md#tcamerainterpolator-2) | `function` | Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype) |
+| [`Reset`](TCameraInterpolator.md#reset-5) | `function` | Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype) |
+| [`Run`](TCameraInterpolator.md#run-3) | `function` | Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype) |
+| [`CurrentValue`](TCameraInterpolator.md#currentvalue-1) | `variable` | Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype) |
+| [`TargetValue`](TCameraInterpolator.md#targetvalue-1) | `variable` | Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype) |
+| [`OnReset`](TCameraInterpolator.md#onreset-3) | `function` | Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype) |
+| [`ConstValueType`](TCameraInterpolator.md#constvaluetype-3) | `typedef` | Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype) |
+| [`WrappedValueType`](TCameraInterpolator.md#wrappedvaluetype-3) | `typedef` | Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype) |
+
+### Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype)
+
+| Kind | Name | Description |
+|------|------|-------------|
+| `function` | [`TCameraInterpolator`](TCameraInterpolator.md#tcamerainterpolator-1) `inline` |  |
+| `function` | [`~TCameraInterpolator`](TCameraInterpolator.md#tcamerainterpolator-2) `virtual` | Defaulted destructor. |
+| `function` | [`Reset`](TCameraInterpolator.md#reset-5) `inline` |  |
+| `function` | [`Run`](TCameraInterpolator.md#run-3) `virtual` |  |
+| `variable` | [`CurrentValue`](TCameraInterpolator.md#currentvalue-1)  |  |
+| `variable` | [`TargetValue`](TCameraInterpolator.md#targetvalue-1)  |  |
+| `function` | [`OnReset`](TCameraInterpolator.md#onreset-3) `virtual` |  |
+| `typedef` | [`ConstValueType`](TCameraInterpolator.md#constvaluetype-3)  |  |
+| `typedef` | [`WrappedValueType`](TCameraInterpolator.md#wrappedvaluetype-3)  |  |
 
 ### Public Methods
 
@@ -13,7 +60,7 @@
 |--------|------|-------------|
 |  | [`TIIRInterpolator`](#tiirinterpolator-1) `inline` |  |
 |  | [`TIIRInterpolator`](#tiirinterpolator-2) `inline` |  |
-| `ValueType` | [`Run`](#run) `virtual` `inline` |  |
+| `ValueType` | [`Run`](#run) `virtual` `inline` `override` |  |
 
 ---
 
@@ -25,6 +72,8 @@
 inline TIIRInterpolator(const UComposableCameraIIRInterpolator * Interpolator)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:62
+
 ---
 
 #### TIIRInterpolator { #tiirinterpolator-2 }
@@ -35,32 +84,42 @@ inline TIIRInterpolator(const UComposableCameraIIRInterpolator * Interpolator)
 inline TIIRInterpolator(const float InSpeed, const bool InUseFixedStep)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:69
+
 ---
 
 #### Run { #run }
 
-`virtual` `inline`
+`virtual` `inline` `override`
 
 ```cpp
-virtual inline ValueType Run(const float DeltaTime)
+virtual inline ValueType Run(const float DeltaTime) override
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:79
+
+##### Reimplements
+
+- [`TCameraInterpolator< TValueTypeWrapper< ValueType > >::Run`](TCameraInterpolator.md#run-3)
 
 ### Protected Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`OnReset`](#onreset) `virtual` `inline` |  |
+| `void` | [`OnReset`](#onreset) `virtual` `inline` `override` |  |
 | `ValueType` | [`RunSubstep`](#runsubstep) `inline` |  |
 
 ---
 
 #### OnReset { #onreset }
 
-`virtual` `inline`
+`virtual` `inline` `override`
 
 ```cpp
-virtual inline void OnReset(ConstValueType OldCurrentValue, ConstValueType OldTargetValue, ConstValueType NewCurrentValue, ConstValueType NewTargetValue)
+virtual inline void OnReset(ConstValueType OldCurrentValue, ConstValueType OldTargetValue, ConstValueType NewCurrentValue, ConstValueType NewTargetValue) override
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:117
 
 ---
 
@@ -71,6 +130,8 @@ virtual inline void OnReset(ConstValueType OldCurrentValue, ConstValueType OldTa
 ```cpp
 inline ValueType RunSubstep(ValueType SubstepTargetValue, float DeltaTime)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:122
 
 ### Public Types
 
@@ -84,26 +145,33 @@ inline ValueType RunSubstep(ValueType SubstepTargetValue, float DeltaTime)
 #### ConstValueType { #constvaluetype }
 
 ```cpp
-typename TCameraInterpolator< TValueTypeWrapper< ValueType > >::ConstValueType ConstValueType()
+using ConstValueType = typename TCameraInterpolator< TValueTypeWrapper< ValueType > >::ConstValueType
 ```
+
+Type: typename [`TCameraInterpolator`](TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](TValueTypeWrapper.md#tvaluetypewrapper)< ValueType > >::ConstValueType
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:76
 
 ---
 
 #### WrappedValueType { #wrappedvaluetype }
 
 ```cpp
-typename TCameraInterpolator< TValueTypeWrapper< ValueType > >::WrappedValueType WrappedValueType()
+using WrappedValueType = typename TCameraInterpolator< TValueTypeWrapper< ValueType > >::WrappedValueType
 ```
+
+Type: typename [`TCameraInterpolator`](TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](TValueTypeWrapper.md#tvaluetypewrapper)< ValueType > >::WrappedValueType
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:77
 
 ### Private Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `const UComposableCameraIIRInterpolator *` | [`IIRInterpolator`](#iirinterpolator)  |  |
+| const [`UComposableCameraIIRInterpolator`](../interpolators/UComposableCameraIIRInterpolator.md#ucomposablecameraiirinterpolator) * | [`IIRInterpolator`](#iirinterpolator)  |  |
 | `float` | [`Speed`](#speed)  |  |
 | `bool` | [`bUseFixedStep`](#busefixedstep)  |  |
-| `WrappedValueType` | [`LastTargetValue`](#lasttargetvalue)  |  |
-| `float` | [`LastUpdateLeftoverTime`](#lastupdateleftovertime)  |  |
+| [`WrappedValueType`](#wrappedvaluetype) | [`LastTargetValue`](#lasttargetvalue)  |  |
 
 ---
 
@@ -113,6 +181,10 @@ typename TCameraInterpolator< TValueTypeWrapper< ValueType > >::WrappedValueType
 const UComposableCameraIIRInterpolator * IIRInterpolator
 ```
 
+Type: const [`UComposableCameraIIRInterpolator`](../interpolators/UComposableCameraIIRInterpolator.md#ucomposablecameraiirinterpolator) *
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:130
+
 ---
 
 #### Speed { #speed }
@@ -120,6 +192,8 @@ const UComposableCameraIIRInterpolator * IIRInterpolator
 ```cpp
 float Speed = 1.f
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:131
 
 ---
 
@@ -129,6 +203,8 @@ float Speed = 1.f
 bool bUseFixedStep = false
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:132
+
 ---
 
 #### LastTargetValue { #lasttargetvalue }
@@ -137,37 +213,24 @@ bool bUseFixedStep = false
 WrappedValueType LastTargetValue {}
 ```
 
----
+Type: [`WrappedValueType`](#wrappedvaluetype)
 
-#### LastUpdateLeftoverTime { #lastupdateleftovertime }
-
-```cpp
-float LastUpdateLeftoverTime = 0.f
-```
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:134
 
 ### Private Static Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `constexpr float` | [`MaxSubstepTime`](#maxsubsteptime) `static` |  |
-| `constexpr bool` | [`bDoLeftoverRewind`](#bdoleftoverrewind) `static` |  |
+| `float` | [`MaxSubstepTime`](#maxsubsteptime) `static` `constexpr` |  |
 
 ---
 
 #### MaxSubstepTime { #maxsubsteptime }
 
-`static`
+`static` `constexpr`
 
 ```cpp
-constexpr float MaxSubstepTime = 1.f / 120.f
+float MaxSubstepTime = 1.f / 120.f
 ```
 
----
-
-#### bDoLeftoverRewind { #bdoleftoverrewind }
-
-`static`
-
-```cpp
-constexpr bool bDoLeftoverRewind = true
-```
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:128

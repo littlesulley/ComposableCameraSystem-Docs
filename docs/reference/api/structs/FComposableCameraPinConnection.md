@@ -5,6 +5,12 @@
 #include <ComposableCameraNodePinTypes.h>
 ```
 
+```cpp
+struct FComposableCameraPinConnection
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraNodePinTypes.h:224
+
 Describes a data-pin connection between two nodes in a camera type asset.
 
 ### Public Attributes
@@ -24,6 +30,8 @@ Describes a data-pin connection between two nodes in a camera type asset.
 int32 SourceNodeIndex = INDEX_NONE
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraNodePinTypes.h:230
+
 Index of the source node in the camera type's NodeTemplates array.
 
 ---
@@ -33,6 +41,8 @@ Index of the source node in the camera type's NodeTemplates array.
 ```cpp
 FName SourcePinName
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraNodePinTypes.h:234
 
 Name of the output pin on the source node.
 
@@ -44,6 +54,8 @@ Name of the output pin on the source node.
 int32 TargetNodeIndex = INDEX_NONE
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraNodePinTypes.h:238
+
 Index of the target node in the camera type's NodeTemplates array.
 
 ---
@@ -53,5 +65,7 @@ Index of the target node in the camera type's NodeTemplates array.
 ```cpp
 FName TargetPinName
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraNodePinTypes.h:242
 
 Name of the input pin on the target node.

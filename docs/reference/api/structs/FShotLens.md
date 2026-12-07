@@ -5,26 +5,36 @@
 #include <ComposableCameraShot.h>
 ```
 
-Lens layer — decides FOV + Aperture. See spec §4.5.
+```cpp
+struct FShotLens
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShot.h:570
+
+Lens layer. Decides FOV + Aperture.
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `EShotFOVMode` | [`FOVMode`](#fovmode)  |  |
+| [`EShotFOVMode`](../enumerations/Enumerations.md#eshotfovmode) | [`FOVMode`](#fovmode)  |  |
 | `float` | [`ManualFOV`](#manualfov)  |  |
 | `float` | [`DesiredViewportFillRatio`](#desiredviewportfillratio)  | Used iff FOVMode == SolvedFromBoundsFit. The perceptual-union-box's longest axis should occupy this fraction of the viewport. 0.5 = half the viewport's longest axis. |
 | `FFloatInterval` | [`FOVClamp`](#fovclamp)  | Hard clamp on the solved FOV. |
-| `float` | [`Aperture`](#aperture)  | Lens aperture (f-stops). No auto mode — purely artistic. |
-| `float` | [`FOVSpeed`](#fovspeed)  | IIR damping speed for the solved FOV (`FMath::FInterpTo` Speed semantics). `0` = no damping → camera snaps to the authored / solved FOV every frame (V1 default). Positive = damped — when the designer drags `ManualFOV` or `SolvedFromBoundsFit`'s solved FOV jumps (target-set composition change), the lens glides toward the new value over time. Independent of Placement.DistanceSpeed (which damps depth). Requires `PriorPose != nullptr` like the other V2.2 stateful damping; first-frame seed snaps to authored. |
+| `float` | [`Aperture`](#aperture)  | Lens aperture (f-stops). No auto mode. Purely artistic. |
+| `float` | [`FOVSpeed`](#fovspeed)  | IIR damping speed for the solved FOV (`FMath::FInterpTo` Speed semantics). `0` = no damping -> camera snaps to the authored / solved FOV every frame (default). Positive = damped. When the designer drags [`ManualFOV`](#manualfov) or `SolvedFromBoundsFit`'s solved FOV jumps (target-set composition change), the lens glides toward the new value over time. Independent of Placement.DistanceSpeed (which damps depth). Requires `PriorPose != nullptr` like the other stateful damping; first-frame seed snaps to authored. |
 
 ---
 
 #### FOVMode { #fovmode }
 
 ```cpp
-EShotFOVMode FOVMode = 
+EShotFOVMode FOVMode = EShotFOVMode::Manual
 ```
+
+Type: [`EShotFOVMode`](../enumerations/Enumerations.md#eshotfovmode)
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShot.h:575
 
 ---
 
@@ -34,6 +44,8 @@ EShotFOVMode FOVMode =
 float ManualFOV = 79.f
 ```
 
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShot.h:579
+
 ---
 
 #### DesiredViewportFillRatio { #desiredviewportfillratio }
@@ -41,6 +53,8 @@ float ManualFOV = 79.f
 ```cpp
 float DesiredViewportFillRatio = 0.5f
 ```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShot.h:586
 
 Used iff FOVMode == SolvedFromBoundsFit. The perceptual-union-box's longest axis should occupy this fraction of the viewport. 0.5 = half the viewport's longest axis.
 
@@ -52,6 +66,8 @@ Used iff FOVMode == SolvedFromBoundsFit. The perceptual-union-box's longest axis
 FFloatInterval FOVClamp { 12.f, 100.f }
 ```
 
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShot.h:591
+
 Hard clamp on the solved FOV.
 
 ---
@@ -62,7 +78,9 @@ Hard clamp on the solved FOV.
 float Aperture = 2.8f
 ```
 
-Lens aperture (f-stops). No auto mode — purely artistic.
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShot.h:596
+
+Lens aperture (f-stops). No auto mode. Purely artistic.
 
 ---
 
@@ -72,4 +90,6 @@ Lens aperture (f-stops). No auto mode — purely artistic.
 float FOVSpeed = 0.f
 ```
 
-IIR damping speed for the solved FOV (`FMath::FInterpTo` Speed semantics). `0` = no damping → camera snaps to the authored / solved FOV every frame (V1 default). Positive = damped — when the designer drags `ManualFOV` or `SolvedFromBoundsFit`'s solved FOV jumps (target-set composition change), the lens glides toward the new value over time. Independent of Placement.DistanceSpeed (which damps depth). Requires `PriorPose != nullptr` like the other V2.2 stateful damping; first-frame seed snaps to authored.
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShot.h:610
+
+IIR damping speed for the solved FOV (`FMath::FInterpTo` Speed semantics). `0` = no damping -> camera snaps to the authored / solved FOV every frame (default). Positive = damped. When the designer drags [`ManualFOV`](#manualfov) or `SolvedFromBoundsFit`'s solved FOV jumps (target-set composition change), the lens glides toward the new value over time. Independent of Placement.DistanceSpeed (which damps depth). Requires `PriorPose != nullptr` like the other stateful damping; first-frame seed snaps to authored.

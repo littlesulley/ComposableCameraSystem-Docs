@@ -1,51 +1,52 @@
+
 # FComposableCameraModifierPinOverrideBinding { #fcomposablecameramodifierpinoverridebinding }
 
 ```cpp
 #include <ComposableCameraCameraNodeBase.h>
 ```
 
-Cached pin/property identity for an active in-place Modifier override.
+```cpp
+struct FComposableCameraModifierPinOverrideBinding
+```
 
-`UComposableCameraCameraNodeBase` stores these bindings while a
-`ModifyExistingInstance` Modifier owns a pin-backed property. Explicit
-`GetInputPinValue<T>()` calls consult this cache before reading the lower
-RuntimeDataBlock layer, so node code sees the current Modifier value until the
-override is released.
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:68
+
+Cached pin/property identity for an active Modifier override.
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FName` | [`PinName`](#pinname) | Input pin read through the in-place override. |
-| `const FProperty *` | [`Property`](#property) | Reflected node property currently owned by the in-place Modifier. |
-| `int32` | [`FieldOffset`](#fieldoffset) | Byte offset used to unregister the override when the property exits. |
+| `FName` | [`PinName`](#pinname-7)  |  |
+| `const FProperty *` | [`Property`](#property-2)  |  |
+| `int32` | [`FieldOffset`](#fieldoffset-2)  |  |
 
 ---
 
-#### PinName { #pinname }
+#### PinName { #pinname-7 }
 
 ```cpp
 FName PinName
 ```
 
-Input pin read through the in-place override.
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:70
 
 ---
 
-#### Property { #property }
+#### Property { #property-2 }
 
 ```cpp
 const FProperty * Property = nullptr
 ```
 
-Reflected node property currently owned by the in-place Modifier.
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:71
 
 ---
 
-#### FieldOffset { #fieldoffset }
+#### FieldOffset { #fieldoffset-2 }
 
 ```cpp
 int32 FieldOffset = INDEX_NONE
 ```
 
-Byte offset used to unregister the override when the property exits.
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:72

@@ -5,6 +5,12 @@
 #include <AsyncFloatCurveEvaluator.h>
 ```
 
+```cpp
+class UAsyncFloatCurveEvaluator
+```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:18
+
 > **Inherits:** `UBlueprintAsyncActionBase`, `FTickableGameObject`
 
 An async action evaluating a given float curve lasting for a given duration.
@@ -24,6 +30,8 @@ An async action evaluating a given float curve lasting for a given duration.
 FOnTickFloatCurve OnTick
 ```
 
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:33
+
 ---
 
 #### OnComplete { #oncomplete }
@@ -32,49 +40,57 @@ FOnTickFloatCurve OnTick
 FOnCompleteFloatCurve OnComplete
 ```
 
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:36
+
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`Tick`](#tick) `virtual` |  |
-| `TStatId` | [`GetStatId`](#getstatid) `virtual` `const` |  |
-| `bool` | [`IsTickable`](#istickable) `virtual` `const` |  |
+| `void` | [`Tick`](#tick) `virtual` `override` |  |
+| `TStatId` | [`GetStatId`](#getstatid) `virtual` `const` `override` |  |
+| `bool` | [`IsTickable`](#istickable) `virtual` `const` `override` |  |
 
 ---
 
 #### Tick { #tick }
 
-`virtual`
+`virtual` `override`
 
 ```cpp
-virtual void Tick(float DeltaTime)
+virtual void Tick(float DeltaTime) override
 ```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:25
 
 ---
 
 #### GetStatId { #getstatid }
 
-`virtual` `const`
+`virtual` `const` `override`
 
 ```cpp
-virtual TStatId GetStatId() const
+virtual TStatId GetStatId() const override
 ```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:26
 
 ---
 
 #### IsTickable { #istickable }
 
-`virtual` `const`
+`virtual` `const` `override`
 
 ```cpp
-virtual bool IsTickable() const
+virtual bool IsTickable() const override
 ```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:27
 
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `UAsyncFloatCurveEvaluator *` | [`AsyncFloatCurveEvaluator`](#asyncfloatcurveevaluator) `static` |  |
+| [`UAsyncFloatCurveEvaluator`](#uasyncfloatcurveevaluator) * | [`AsyncFloatCurveEvaluator`](#asyncfloatcurveevaluator) `static` |  |
 
 ---
 
@@ -85,6 +101,8 @@ virtual bool IsTickable() const
 ```cpp
 static UAsyncFloatCurveEvaluator * AsyncFloatCurveEvaluator(UObject * WorldContextObject, UCurveFloat * Curve, float Duration)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:30
 
 ### Protected Attributes
 
@@ -103,6 +121,8 @@ static UAsyncFloatCurveEvaluator * AsyncFloatCurveEvaluator(UObject * WorldConte
 TObjectPtr< UCurveFloat > Curve { nullptr }
 ```
 
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:40
+
 ---
 
 #### Duration { #duration }
@@ -110,6 +130,8 @@ TObjectPtr< UCurveFloat > Curve { nullptr }
 ```cpp
 float Duration { 0.f }
 ```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:42
 
 ---
 
@@ -119,6 +141,8 @@ float Duration { 0.f }
 float ElapsedTime { 0.f }
 ```
 
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:43
+
 ---
 
 #### bShouldTick { #bshouldtick }
@@ -126,3 +150,5 @@ float ElapsedTime { 0.f }
 ```cpp
 bool bShouldTick { false }
 ```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:49

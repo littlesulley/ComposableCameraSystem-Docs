@@ -5,6 +5,12 @@
 #include <ComposableCameraTypeAsset.h>
 ```
 
+```cpp
+struct FComposableCameraBuildMessage
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:35
+
 A single message from the build/validation pipeline.
 
 ### Public Attributes
@@ -25,6 +31,8 @@ A single message from the build/validation pipeline.
 uint8 Severity = 0
 ```
 
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:40
+
 ---
 
 #### Message { #message-1 }
@@ -33,6 +41,8 @@ uint8 Severity = 0
 FText Message
 ```
 
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:43
+
 ---
 
 #### NodeIndex { #nodeindex-1 }
@@ -40,6 +50,8 @@ FText Message
 ```cpp
 int32 NodeIndex = INDEX_NONE
 ```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:47
 
 Which node the message relates to (-1 for asset-level).
 
@@ -51,6 +63,8 @@ Which node the message relates to (-1 for asset-level).
 bool bIsComputeChain = false
 ```
 
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:51
+
 True when NodeIndex refers to ComputeNodeTemplates; false for NodeTemplates.
 
 ---
@@ -60,5 +74,7 @@ True when NodeIndex refers to ComputeNodeTemplates; false for NodeTemplates.
 ```cpp
 FName PinName
 ```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:55
 
 Which pin the message relates to (None for node-level).

@@ -1,23 +1,24 @@
+
 # FComposableCameraModifierNodeState { #fcomposablecameramodifiernodestate }
 
 ```cpp
 #include <ComposableCameraModifierRuntimeState.h>
 ```
 
-Per-runtime-node state owned by `UComposableCameraModifierRuntimeState`.
+```cpp
+struct FComposableCameraModifierNodeState
+```
 
-Multiple runtime nodes of the same exact class remain independent. Each node
-state keeps the live node, its baseline snapshot, and the active property
-bindings that `ModifyExistingInstance` value transitions apply before the node
-ticks.
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:142
+
+Per-runtime-node state. Multiple nodes of the same exact class remain independent.
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `TObjectPtr< UComposableCameraCameraNodeBase >` | [`Node`](#node) | Runtime node whose properties are currently owned by in-place Modifiers. |
-| `TObjectPtr< UComposableCameraCameraNodeBase >` | [`BaselineSnapshot`](#baselinesnapshot) | Snapshot used as the fallback/baseline for property restoration. |
-| `TArray< FComposableCameraModifierPropertyState >` | [`Properties`](#properties) | Cached per-property operations for this runtime node. |
+| TObjectPtr< [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) > | [`Node`](#node)  |  |
+| TArray< [`FComposableCameraModifierPropertyState`](FComposableCameraModifierPropertyState.md#fcomposablecameramodifierpropertystate) > | [`Properties`](#properties)  |  |
 
 ---
 
@@ -27,17 +28,9 @@ ticks.
 TObjectPtr< UComposableCameraCameraNodeBase > Node
 ```
 
-Runtime node whose properties are currently owned by in-place Modifiers.
+Type: TObjectPtr< [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) >
 
----
-
-#### BaselineSnapshot { #baselinesnapshot }
-
-```cpp
-TObjectPtr< UComposableCameraCameraNodeBase > BaselineSnapshot
-```
-
-Snapshot used as the fallback/baseline for property restoration.
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:147
 
 ---
 
@@ -47,4 +40,6 @@ Snapshot used as the fallback/baseline for property restoration.
 TArray< FComposableCameraModifierPropertyState > Properties
 ```
 
-Cached per-property operations for this runtime node.
+Type: TArray< [`FComposableCameraModifierPropertyState`](FComposableCameraModifierPropertyState.md#fcomposablecameramodifierpropertystate) >
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:150

@@ -5,6 +5,12 @@
 #include <ComposableCameraCylindricalTransition.h>
 ```
 
+```cpp
+struct FComposableCameraRayDefinition
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:15
+
 ### Public Attributes
 
 | Return | Name | Description |
@@ -12,8 +18,6 @@
 | `FVector` | [`Origin`](#origin)  |  |
 | `FVector` | [`Direction`](#direction)  |  |
 | `float` | [`MinimumDistance`](#minimumdistance)  |  |
-| `float` | [`Distance`](#distance-1)  |  |
-| `bool` | [`bInfiniteDistance`](#binfinitedistance)  |  |
 
 ---
 
@@ -23,6 +27,8 @@
 FVector Origin
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:123
+
 ---
 
 #### Direction { #direction }
@@ -30,6 +36,8 @@ FVector Origin
 ```cpp
 FVector Direction
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:126
 
 ---
 
@@ -39,29 +47,14 @@ FVector Direction
 float MinimumDistance
 ```
 
----
-
-#### Distance { #distance-1 }
-
-```cpp
-float Distance
-```
-
----
-
-#### bInfiniteDistance { #binfinitedistance }
-
-```cpp
-bool bInfiniteDistance
-```
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:129
 
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
 |  | [`FComposableCameraRayDefinition`](#fcomposablecameraraydefinition-1) `inline` |  |
-|  | [`FComposableCameraRayDefinition`](#fcomposablecameraraydefinition-2) `inline` |  |
-| `FComposableCameraNearestPointsOnRaysResult` | [`FindNearestPointsByOtherRay`](#findnearestpointsbyotherray) `inline` |  |
+| [`FComposableCameraNearestPointsOnRaysResult`](FComposableCameraNearestPointsOnRaysResult.md#fcomposablecameranearestpointsonraysresult) | [`FindNearestPointsByOtherRay`](#findnearestpointsbyotherray) `inline` |  |
 
 ---
 
@@ -70,18 +63,10 @@ bool bInfiniteDistance
 `inline`
 
 ```cpp
-inline FComposableCameraRayDefinition(FVector InOrigin, FVector InDirection)
-```
-
----
-
-#### FComposableCameraRayDefinition { #fcomposablecameraraydefinition-2 }
-
-`inline`
-
-```cpp
 inline FComposableCameraRayDefinition(FVector InOrigin, FVector InDirection, float InMinimumDistance)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:17
 
 ---
 
@@ -92,3 +77,5 @@ inline FComposableCameraRayDefinition(FVector InOrigin, FVector InDirection, flo
 ```cpp
 inline FComposableCameraNearestPointsOnRaysResult FindNearestPointsByOtherRay(const FComposableCameraRayDefinition & OtherRay)
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:21

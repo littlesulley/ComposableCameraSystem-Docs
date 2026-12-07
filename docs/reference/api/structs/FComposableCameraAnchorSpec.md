@@ -5,25 +5,29 @@
 #include <ComposableCameraShot.h>
 ```
 
-Resolves a single world-space anchor point from various sources. Reused by `[FShotPlacement::PlacementAnchor](FShotPlacement.md#placementanchor)`, `[FShotAim::AimAnchor](FShotAim.md#aimanchor)`, and `[FShotFocus::FocusAnchor](FShotFocus.md#focusanchor)` — three different roles, one shape.
+```cpp
+struct FComposableCameraAnchorSpec
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShot.h:196
+
+Resolves a single world-space anchor point from various sources. Reused by [`FShotPlacement::PlacementAnchor`](FShotPlacement.md#placementanchor), [`FShotAim::AimAnchor`](FShotAim.md#aimanchor), and [`FShotFocus::FocusAnchor`](FShotFocus.md#focusanchor). Three different roles, one shape.
 
 Three modes:
 
 * SingleTarget: anchor = one target's pivot
-
 * WeightedWorldCentroid: anchor = weighted centroid of N targets
-
 * FixedWorldPosition: anchor = an explicit world point
 
-Properties are BlueprintReadOnly per spec §1.4.
+Properties are BlueprintReadOnly because Shot data is designer-authored.
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `EShotAnchorMode` | [`Mode`](#mode-3)  |  |
+| [`EShotAnchorMode`](../enumerations/Enumerations.md#eshotanchormode) | [`Mode`](#mode-3)  |  |
 | `int32` | [`TargetIndex`](#targetindex)  | Index into the owning Shot's Targets array. Used iff Mode == SingleTarget. Validated >= 0 && < Targets.Num() at solve time. |
-| `TArray< FComposableCameraAnchorTargetWeight >` | [`WeightedTargets`](#weightedtargets)  | Per-target weights for WeightedWorldCentroid mode. |
+| TArray< [`FComposableCameraAnchorTargetWeight`](FComposableCameraAnchorTargetWeight.md#fcomposablecameraanchortargetweight) > | [`WeightedTargets`](#weightedtargets)  | Per-target weights for WeightedWorldCentroid mode. |
 | `FVector` | [`WorldPosition`](#worldposition)  | Explicit world-space point, used iff Mode == FixedWorldPosition. |
 
 ---
@@ -31,8 +35,12 @@ Properties are BlueprintReadOnly per spec §1.4.
 #### Mode { #mode-3 }
 
 ```cpp
-EShotAnchorMode Mode = 
+EShotAnchorMode Mode = EShotAnchorMode::SingleTarget
 ```
+
+Type: [`EShotAnchorMode`](../enumerations/Enumerations.md#eshotanchormode)
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShot.h:201
 
 ---
 
@@ -41,6 +49,8 @@ EShotAnchorMode Mode =
 ```cpp
 int32 TargetIndex = 0
 ```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShot.h:207
 
 Index into the owning Shot's Targets array. Used iff Mode == SingleTarget. Validated >= 0 && < Targets.Num() at solve time.
 
@@ -52,6 +62,10 @@ Index into the owning Shot's Targets array. Used iff Mode == SingleTarget. Valid
 TArray< FComposableCameraAnchorTargetWeight > WeightedTargets
 ```
 
+Type: TArray< [`FComposableCameraAnchorTargetWeight`](FComposableCameraAnchorTargetWeight.md#fcomposablecameraanchortargetweight) >
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShot.h:212
+
 Per-target weights for WeightedWorldCentroid mode.
 
 ---
@@ -62,13 +76,15 @@ Per-target weights for WeightedWorldCentroid mode.
 FVector WorldPosition = FVector::ZeroVector
 ```
 
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShot.h:217
+
 Explicit world-space point, used iff Mode == FixedWorldPosition.
 
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `bool` | [`ResolveWorldPosition`](#resolveworldposition) `const` | Resolves to a single world point given the Shot's full target list. Returns false (OutPos unchanged) when: SingleTarget — TargetIndex out of range OR Actor null WeightedCentroid — no entry has Weight > 0 AND a valid Actor FixedWorldPosition — never (always returns true) |
+| `bool` | [`ResolveWorldPosition`](#resolveworldposition) `const` | Resolves to a single world point given the Shot's full target list. Returns false (OutPos unchanged) when: SingleTarget - TargetIndex out of range OR Actor null WeightedCentroid . No entry has Weight > 0 AND a valid Actor FixedWorldPosition. Never (always returns true) |
 
 ---
 
@@ -80,4 +96,6 @@ Explicit world-space point, used iff Mode == FixedWorldPosition.
 bool ResolveWorldPosition(TConstArrayView< FComposableCameraShotTarget > Targets, FVector & OutPos) const
 ```
 
-Resolves to a single world point given the Shot's full target list. Returns false (OutPos unchanged) when: SingleTarget — TargetIndex out of range OR Actor null WeightedCentroid — no entry has Weight > 0 AND a valid Actor FixedWorldPosition — never (always returns true)
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShot.h:226
+
+Resolves to a single world point given the Shot's full target list. Returns false (OutPos unchanged) when: SingleTarget - TargetIndex out of range OR Actor null WeightedCentroid . No entry has Weight > 0 AND a valid Actor FixedWorldPosition. Never (always returns true)

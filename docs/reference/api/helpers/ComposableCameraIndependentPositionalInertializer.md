@@ -5,6 +5,12 @@
 #include <ComposableCameraInertializedTransition.h>
 ```
 
+```cpp
+struct ComposableCameraIndependentPositionalInertializer
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:104
+
 ### Public Methods
 
 | Return | Name | Description |
@@ -12,9 +18,11 @@
 |  | [`ComposableCameraIndependentPositionalInertializer`](#composablecameraindependentpositionalinertializer-1)  | Defaulted constructor. |
 |  | [`ComposableCameraIndependentPositionalInertializer`](#composablecameraindependentpositionalinertializer-2)  | Defaulted constructor. |
 |  | [`ComposableCameraIndependentPositionalInertializer`](#composablecameraindependentpositionalinertializer-3)  | Defaulted constructor. |
+| [`ComposableCameraIndependentPositionalInertializer`](#composablecameraindependentpositionalinertializer) & | [`operator=`](#operator-21)  | Defaulted assignment operator. |
+| [`ComposableCameraIndependentPositionalInertializer`](#composablecameraindependentpositionalinertializer) & | [`operator=`](#operator-22)  | Defaulted assignment operator. |
 |  | [`ComposableCameraIndependentPositionalInertializer`](#composablecameraindependentpositionalinertializer-4) `inline` |  |
+| `FVector` | [`Evaluate`](#evaluate-13) `inline` |  |
 | `FVector` | [`Evaluate`](#evaluate-14) `inline` |  |
-| `FVector` | [`Evaluate`](#evaluate-15) `inline` |  |
 
 ---
 
@@ -23,6 +31,8 @@
 ```cpp
 ComposableCameraIndependentPositionalInertializer() = default
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:107
 
 Defaulted constructor.
 
@@ -34,6 +44,8 @@ Defaulted constructor.
 ComposableCameraIndependentPositionalInertializer(const ComposableCameraIndependentPositionalInertializer &) = default
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:108
+
 Defaulted constructor.
 
 ---
@@ -44,7 +56,33 @@ Defaulted constructor.
 ComposableCameraIndependentPositionalInertializer(ComposableCameraIndependentPositionalInertializer &&) = default
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:109
+
 Defaulted constructor.
+
+---
+
+#### operator= { #operator-21 }
+
+```cpp
+ComposableCameraIndependentPositionalInertializer & operator=(const ComposableCameraIndependentPositionalInertializer &) = default
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:110
+
+Defaulted assignment operator.
+
+---
+
+#### operator= { #operator-22 }
+
+```cpp
+ComposableCameraIndependentPositionalInertializer & operator=(ComposableCameraIndependentPositionalInertializer &&) = default
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:111
+
+Defaulted assignment operator.
 
 ---
 
@@ -56,9 +94,11 @@ Defaulted constructor.
 inline ComposableCameraIndependentPositionalInertializer(const FComposableCameraPose & LastSourceCameraPose, const FComposableCameraPose & ThisSourceCameraPose, const FComposableCameraPose & ThisTargetCameraPose, float BlendTime, float DeltaTime)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:113
+
 ---
 
-#### Evaluate { #evaluate-14 }
+#### Evaluate { #evaluate-13 }
 
 `inline`
 
@@ -66,9 +106,11 @@ inline ComposableCameraIndependentPositionalInertializer(const FComposableCamera
 inline FVector Evaluate(float BlendDuration, FVector TargetLocation)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:138
+
 ---
 
-#### Evaluate { #evaluate-15 }
+#### Evaluate { #evaluate-14 }
 
 `inline`
 
@@ -76,25 +118,33 @@ inline FVector Evaluate(float BlendDuration, FVector TargetLocation)
 inline FVector Evaluate(float BlendDuration, FVector TargetLocation, float BlendCurveValue, float BlendWeight)
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:144
+
 ### Private Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FVector` | [`_InitialDirection`](#_initialdirection-2)  |  |
-| `ComposableCameraPolynomial< 5, FVector >` | [`Poly`](#poly-2)  |  |
+| `FVector` | [`_InitialDirection`](#_initialdirection-1)  |  |
+| [`ComposableCameraPolynomial`](ComposableCameraPolynomial.md#composablecamerapolynomial)< 5, FVector > | [`Poly`](#poly-1)  |  |
 
 ---
 
-#### _InitialDirection { #_initialdirection-2 }
+#### _InitialDirection { #_initialdirection-1 }
 
 ```cpp
 FVector _InitialDirection
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:152
+
 ---
 
-#### Poly { #poly-2 }
+#### Poly { #poly-1 }
 
 ```cpp
 ComposableCameraPolynomial< 5, FVector > Poly
 ```
+
+Type: [`ComposableCameraPolynomial`](ComposableCameraPolynomial.md#composablecamerapolynomial)< 5, FVector >
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:153

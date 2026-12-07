@@ -1,8 +1,15 @@
+
 # FComposableCameraModifierUpdateResult { #fcomposablecameramodifierupdateresult }
 
 ```cpp
 #include <ComposableCameraModifierManager.h>
 ```
+
+```cpp
+struct FComposableCameraModifierUpdateResult
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:16
 
 Result of one effective-Modifier selection pass for the current camera.
 
@@ -10,18 +17,20 @@ Result of one effective-Modifier selection pass for the current camera.
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `bool` | [`bChanged`](#bchanged) | True when the selected effective modifier set changed. |
-| `bool` | [`bRequiresCameraReactivation`](#brequirescamerareactivation) | True when the change must rebuild the current camera. |
-| `UComposableCameraTransitionBase *` | [`CameraTransition`](#cameratransition) | Camera-pose transition selected for `ReactivateCamera` changes. |
-| `UComposableCameraModifierTransitionBase *` | [`ModifierTransition`](#modifiertransition) | Compatibility summary for callers that still force one value transition over an entire update. PCM production evaluation derives property-local Enter / Replace / Exit transitions from the effective assets. |
+| `bool` | [`bChanged`](#bchanged-1)  |  |
+| `bool` | [`bRequiresCameraReactivation`](#brequirescamerareactivation)  |  |
+| `FString` | [`ReactivationReason`](#reactivationreason)  | First legacy edge that requested reactivation; diagnostic only. |
+| [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) * | [`CameraTransition`](#cameratransition)  |  |
 
 ---
 
-#### bChanged { #bchanged }
+#### bChanged { #bchanged-1 }
 
 ```cpp
 bool bChanged = false
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:18
 
 ---
 
@@ -31,6 +40,20 @@ bool bChanged = false
 bool bRequiresCameraReactivation = false
 ```
 
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:19
+
+---
+
+#### ReactivationReason { #reactivationreason }
+
+```cpp
+FString ReactivationReason
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:21
+
+First legacy edge that requested reactivation; diagnostic only.
+
 ---
 
 #### CameraTransition { #cameratransition }
@@ -39,14 +62,6 @@ bool bRequiresCameraReactivation = false
 UComposableCameraTransitionBase * CameraTransition = nullptr
 ```
 
----
+Type: [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) *
 
-#### ModifierTransition { #modifiertransition }
-
-```cpp
-UComposableCameraModifierTransitionBase * ModifierTransition = nullptr
-```
-
-Compatibility summary for callers that still force one value transition over an
-entire update. PCM production evaluation derives property-local Enter / Replace
-/ Exit transitions from the effective assets.
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:22

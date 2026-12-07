@@ -5,24 +5,32 @@
 #include <ComposableCameraSystemModule.h>
 ```
 
+```cpp
+class FComposableCameraSystemModule
+```
+
+Defined in Source/ComposableCameraSystem/Public/ComposableCameraSystemModule.h:8
+
 > **Inherits:** `IModuleInterface`
 
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`StartupModule`](#startupmodule) `virtual` | IModuleInterface implementation |
-| `void` | [`ShutdownModule`](#shutdownmodule) `virtual` |  |
+| `void` | [`StartupModule`](#startupmodule) `virtual` `override` | IModuleInterface implementation |
+| `void` | [`ShutdownModule`](#shutdownmodule) `virtual` `override` |  |
 
 ---
 
 #### StartupModule { #startupmodule }
 
-`virtual`
+`virtual` `override`
 
 ```cpp
-virtual void StartupModule()
+virtual void StartupModule() override
 ```
+
+Defined in Source/ComposableCameraSystem/Public/ComposableCameraSystemModule.h:13
 
 IModuleInterface implementation
 
@@ -30,8 +38,10 @@ IModuleInterface implementation
 
 #### ShutdownModule { #shutdownmodule }
 
-`virtual`
+`virtual` `override`
 
 ```cpp
-virtual void ShutdownModule()
+virtual void ShutdownModule() override
 ```
+
+Defined in Source/ComposableCameraSystem/Public/ComposableCameraSystemModule.h:14

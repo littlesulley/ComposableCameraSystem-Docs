@@ -5,14 +5,33 @@
 #include <ComposableCameraSimpleSpringInterpolator.h>
 ```
 
+```cpp
+class UComposableCameraSimpleSpringInterpolator
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSimpleSpringInterpolator.h:60
+
 > **Inherits:** [`UComposableCameraInterpolatorBase`](UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase)
 
 Simple exact spring interpolator.
 
-`Run()` returns the new absolute interpolated value. Scalar damping computes the
-progress from current toward target and adds it back to the current value; vector
-specializations return the per-component absolute values directly. This matters
-for nodes that reset interpolators from their last smoothed output every frame.
+### List of all members
+
+| Name | Kind | Owner |
+|------|------|-------|
+| [`DampTime`](#damptime-1) | `variable` | Declared here |
+| [`COMPOSABLECAMERASYSTEM_DECLARE_CAMERA_INTERPOLATOR`](#composablecamerasystem_declare_camera_interpolator-1) | `function` | Declared here |
+| [`BuildDoubleInterpolator`](UComposableCameraInterpolatorBase.md#builddoubleinterpolator) | `function` | Inherited from [`UComposableCameraInterpolatorBase`](UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) |
+| [`BuildVector3dInterpolator`](UComposableCameraInterpolatorBase.md#buildvector3dinterpolator) | `function` | Inherited from [`UComposableCameraInterpolatorBase`](UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) |
+| [`BuildRotatorInterpolator`](UComposableCameraInterpolatorBase.md#buildrotatorinterpolator) | `function` | Inherited from [`UComposableCameraInterpolatorBase`](UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) |
+
+### Inherited from [`UComposableCameraInterpolatorBase`](UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase)
+
+| Kind | Name | Description |
+|------|------|-------------|
+| `function` | [`BuildDoubleInterpolator`](UComposableCameraInterpolatorBase.md#builddoubleinterpolator) `virtual` `const` `inline` |  |
+| `function` | [`BuildVector3dInterpolator`](UComposableCameraInterpolatorBase.md#buildvector3dinterpolator) `virtual` `const` `inline` |  |
+| `function` | [`BuildRotatorInterpolator`](UComposableCameraInterpolatorBase.md#buildrotatorinterpolator) `virtual` `const` `inline` |  |
 
 ### Public Attributes
 
@@ -28,8 +47,7 @@ for nodes that reset interpolators from their last smoothed output every frame.
 float DampTime { 1.f }
 ```
 
-Time constant for the exponential damping response. Larger values make the
-spring softer and slower to reach the target.
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSimpleSpringInterpolator.h:68
 
 ### Private Methods
 
@@ -44,3 +62,5 @@ spring softer and slower to reach the target.
 ```cpp
 COMPOSABLECAMERASYSTEM_DECLARE_CAMERA_INTERPOLATOR()
 ```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSimpleSpringInterpolator.h:64
