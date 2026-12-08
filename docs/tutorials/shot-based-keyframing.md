@@ -301,5 +301,5 @@ Play the sequence to check the framing and the blend.
   runtime node reference.
 - [C++ API: FComposableCameraShot](../reference/api/structs/FComposableCameraShot.md) -
   Shot data model.
-- [C++ API: UMovieSceneComposableCameraShotSection](../reference/api/uobjects-other/UMovieSceneComposableCameraShotSection.md) -
+- [C++ API: UMovieSceneComposableCameraInstanceSection](../reference/api/uobjects-other/UMovieSceneComposableCameraInstanceSection.md) -
   Sequencer section behavior.
