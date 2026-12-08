@@ -9,7 +9,7 @@
 class UComposableCameraMeshProfile
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:101
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:105
 
 > **Inherits:** `UDataAsset`
 
@@ -31,7 +31,7 @@ Exactly one selected effect family executes. Inactive configurations remain seri
 friend class FComposableCameraMeshProfileMigrationTest
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:139
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:143
 
 ### Public Attributes
 
@@ -53,7 +53,7 @@ EComposableCameraMeshProfileType Type = EComposableCameraMeshProfileType::Camera
 
 Type: [`EComposableCameraMeshProfileType`](../enumerations/Enumerations.md#ecomposablecamerameshprofiletype)
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:114
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:118
 
 ---
 
@@ -65,7 +65,7 @@ FComposableCameraParameterTableRow Camera
 
 Type: [`FComposableCameraParameterTableRow`](../structs/FComposableCameraParameterTableRow.md#fcomposablecameraparametertablerow)
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:118
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:122
 
 Optional Camera Type activation performed once when this Profile becomes active.
 
@@ -79,7 +79,7 @@ TArray< TObjectPtr< UComposableCameraNodeModifierDataAsset > > ModifierAssets
 
 Type: TArray< TObjectPtr< [`UComposableCameraNodeModifierDataAsset`](../data-assets/UComposableCameraNodeModifierDataAsset.md#ucomposablecameranodemodifierdataasset) > >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:122
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:126
 
 Modifier templates installed for the lifetime of this active Profile.
 
@@ -93,7 +93,7 @@ FComposableCameraMeshActionConfig Action
 
 Type: [`FComposableCameraMeshActionConfig`](../structs/FComposableCameraMeshActionConfig.md#fcomposablecamerameshactionconfig)
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:125
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:129
 
 ---
 
@@ -105,7 +105,7 @@ FComposableCameraMeshPatchConfig Patch
 
 Type: [`FComposableCameraMeshPatchConfig`](../structs/FComposableCameraMeshPatchConfig.md#fcomposablecamerameshpatchconfig)
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:128
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:132
 
 ### Public Methods
 
@@ -126,7 +126,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshP
 virtual void Serialize(FArchive & Ar) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:110
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:114
 
 ---
 
@@ -138,7 +138,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshP
 virtual void PostLoad() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:111
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:115
 
 ---
 
@@ -150,7 +150,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshP
 inline bool NeedsTypeSelection() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:130
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:134
 
 ---
 
@@ -160,7 +160,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshP
 void ConfirmTypeSelection()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:132
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:136
 
 Explicitly acknowledge the selected family when converting a legacy mixed Profile.
 
@@ -179,7 +179,7 @@ Explicitly acknowledge the selected family when converting a legacy mixed Profil
 bool bNeedsTypeSelection = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:143
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:147
 
 ---
 
@@ -189,7 +189,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshP
 int32 LoadedSchemaVersion = 1
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:145
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:149
 
 ### Private Methods
 
@@ -205,4 +205,4 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshP
 void MigrateLegacyProfile()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:140
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:144

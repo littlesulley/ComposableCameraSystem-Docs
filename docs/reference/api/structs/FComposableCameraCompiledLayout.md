@@ -9,7 +9,7 @@
 struct FComposableCameraCompiledLayout
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:310
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:320
 
 Immutable compiled runtime artifact owned by [UComposableCameraTypeAsset](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) and shared via TSharedPtr<const FComposableCameraCompiledLayout> with active camera instances.
 
@@ -40,6 +40,7 @@ Eliminates:
 | TArray< [`FComposableCameraCompiledMathPayload`](FComposableCameraCompiledMathPayload.md#fcomposablecameracompiledmathpayload) > | [`MathPayloads`](#mathpayloads)  |  |
 | TArray< [`FComposableCameraCompiledExecStep`](FComposableCameraCompiledExecStep.md#fcomposablecameracompiledexecstep) > | [`CameraExecSteps`](#cameraexecsteps)  |  |
 | TArray< [`FComposableCameraCompiledExecStep`](FComposableCameraCompiledExecStep.md#fcomposablecameracompiledexecstep) > | [`ComputeExecSteps`](#computeexecsteps)  |  |
+| TArray< [`FComposableCameraCompiledResetOp`](FComposableCameraCompiledResetOp.md#fcomposablecameracompiledresetop) > | [`PerFrameVariableResetOps`](#perframevariableresetops)  |  |
 | `bool` | [`bHasCompiledComputeChain`](#bhascompiledcomputechain)  |  |
 
 ---
@@ -50,7 +51,7 @@ Eliminates:
 uint64 AuthoringFingerprint = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:312
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:322
 
 ---
 
@@ -62,7 +63,7 @@ FComposableCameraRuntimeDataBlock BaseLayoutDataBlock
 
 Type: [`FComposableCameraRuntimeDataBlock`](FComposableCameraRuntimeDataBlock.md#fcomposablecameraruntimedatablock)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:315
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:325
 
 Layout + DefaultValueOverride-seeded block (exact return template for BuildRuntimeDataLayout()).
 
@@ -74,7 +75,7 @@ Layout + DefaultValueOverride-seeded block (exact return template for BuildRunti
 TArray< uint8 > SeedStorageWithVariables
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:318
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:328
 
 Pre-baked storage image with DefaultValueOverrides + InternalVariables + ExposedVariables already parsed.
 
@@ -86,7 +87,7 @@ Pre-baked storage image with DefaultValueOverrides + InternalVariables + Exposed
 TArray< FInstancedStruct > SeedStructSlotsWithVariables
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:319
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:329
 
 ---
 
@@ -96,7 +97,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 TMap< int32, TObjectPtr< UObject > > SeedObjectRefsWithVariables
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:320
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:330
 
 ---
 
@@ -106,7 +107,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 TBitArray ActiveCameraNodeMask
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:323
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:333
 
 Pre-computed reachability masks so ConstructCameraFromTypeAsset allocates no TSet on activation.
 
@@ -118,7 +119,7 @@ Pre-computed reachability masks so ConstructCameraFromTypeAsset allocates no TSe
 TBitArray ActiveComputeNodeMask
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:324
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:334
 
 ---
 
@@ -128,7 +129,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 bool bFilterOrphanCameraNodes = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:325
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:335
 
 ---
 
@@ -138,7 +139,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 bool bFilterOrphanComputeNodes = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:326
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:336
 
 ---
 
@@ -150,7 +151,7 @@ TArray< FComposableCameraCompiledPinCopyOp > PinCopyOps
 
 Type: TArray< [`FComposableCameraCompiledPinCopyOp`](FComposableCameraCompiledPinCopyOp.md#fcomposablecameracompiledpincopyop) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:329
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:339
 
 Flat contiguous tables shared read-only by all instances of this camera type.
 
@@ -164,7 +165,7 @@ TArray< FComposableCameraCompiledOutputPinSlot > OutputPinSlots
 
 Type: TArray< [`FComposableCameraCompiledOutputPinSlot`](FComposableCameraCompiledOutputPinSlot.md#fcomposablecameracompiledoutputpinslot) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:330
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:340
 
 ---
 
@@ -176,7 +177,7 @@ TArray< FComposableCameraCompiledNodeSpan > NodeSpans
 
 Type: TArray< [`FComposableCameraCompiledNodeSpan`](FComposableCameraCompiledNodeSpan.md#fcomposablecameracompilednodespan) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:331
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:341
 
 ---
 
@@ -188,7 +189,7 @@ TArray< FComposableCameraCompiledMathPayload > MathPayloads
 
 Type: TArray< [`FComposableCameraCompiledMathPayload`](FComposableCameraCompiledMathPayload.md#fcomposablecameracompiledmathpayload) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:332
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:342
 
 ---
 
@@ -200,7 +201,7 @@ TArray< FComposableCameraCompiledExecStep > CameraExecSteps
 
 Type: TArray< [`FComposableCameraCompiledExecStep`](FComposableCameraCompiledExecStep.md#fcomposablecameracompiledexecstep) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:333
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:343
 
 ---
 
@@ -212,7 +213,19 @@ TArray< FComposableCameraCompiledExecStep > ComputeExecSteps
 
 Type: TArray< [`FComposableCameraCompiledExecStep`](FComposableCameraCompiledExecStep.md#fcomposablecameracompiledexecstep) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:334
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:344
+
+---
+
+#### PerFrameVariableResetOps { #perframevariableresetops }
+
+```cpp
+TArray< FComposableCameraCompiledResetOp > PerFrameVariableResetOps
+```
+
+Type: TArray< [`FComposableCameraCompiledResetOp`](FComposableCameraCompiledResetOp.md#fcomposablecameracompiledresetop) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:345
 
 ---
 
@@ -222,7 +235,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 bool bHasCompiledComputeChain = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:335
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:346
 
 ### Public Methods
 
@@ -242,7 +255,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 inline TConstArrayView< FComposableCameraCompiledPinCopyOp > GetPinCopyOpsForNode(int32 RuntimeNodeIndex) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:337
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:348
 
 ---
 
@@ -254,7 +267,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 inline TConstArrayView< FComposableCameraCompiledOutputPinSlot > GetOutputPinsForNode(int32 RuntimeNodeIndex) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:347
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:358
 
 ---
 
@@ -266,4 +279,4 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 inline void AddReferencedObjects(FReferenceCollector & Collector)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:357
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:368

@@ -7,6 +7,7 @@
 |--------|------|-------------|
 | `float` | [`ApplyEase`](#applyease)  | Apply the 5-curve enum ease shape to a normalized time t in [0, 1]. Returns f(t) in [0, 1]. |
 | `float` | [`ComputeStatelessAlpha`](#computestatelessalpha)  | Stateless envelope alpha at a given frame, computed purely from time + section bounds + ease parameters. No Phase / ElapsedInPhase / ExitStartAlpha fields, no per-call mutation. |
+| `float` | [`ComputeStatelessAlpha`](#computestatelessalpha-1)  |  |
 
 ---
 
@@ -16,7 +17,7 @@
 float ApplyEase(EComposableCameraPatchEase Ease, float t)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchEnvelope.h:22
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchEnvelope.h:23
 
 Apply the 5-curve enum ease shape to a normalized time t in [0, 1]. Returns f(t) in [0, 1].
 
@@ -27,10 +28,10 @@ Pulled out of UComposableCameraPatchManager.cpp's anonymous namespace so the run
 #### ComputeStatelessAlpha { #computestatelessalpha }
 
 ```cpp
-float ComputeStatelessAlpha(FFrameNumber CurrentFrame, FFrameNumber SectionStart, FFrameNumber SectionEnd, float EnterDurationSeconds, float ExitDurationSeconds, EComposableCameraPatchEase Ease, FFrameRate TickRate)
+float ComputeStatelessAlpha(FFrameTime CurrentTime, FFrameNumber SectionStart, FFrameNumber SectionEnd, float EnterDurationSeconds, float ExitDurationSeconds, EComposableCameraPatchEase Ease, FFrameRate TickRate)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchEnvelope.h:60
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchEnvelope.h:61
 
 Stateless envelope alpha at a given frame, computed purely from time + section bounds + ease parameters. No Phase / ElapsedInPhase / ExitStartAlpha fields, no per-call mutation.
 
@@ -44,10 +45,19 @@ EnterDuration / ExitDuration <=0 short-circuit (no ramp on that side).
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `CurrentFrame` | `FFrameNumber` | Playhead in tick units (the section / movie scene's tick resolution). |
 | `SectionStart` | `FFrameNumber` | Section's inclusive lower bound. |
 | `SectionEnd` | `FFrameNumber` | Section's exclusive upper bound. |
 | `EnterDurationSeconds` | `float` | Resolved enter duration (asset default OR overridden by Params; section easing is folded in upstream by the caller). |
 | `ExitDurationSeconds` | `float` | Same shape as EnterDurationSeconds. |
 | `Ease` | [`EComposableCameraPatchEase`](../enumerations/Enumerations.md#ecomposablecamerapatchease) | Patch asset's authored ease type. |
 | `TickRate` | `FFrameRate` | Owning movie scene's tick resolution; used to convert enter/exit seconds ->tick counts for the in-tick-space comparison. |
+
+---
+
+#### ComputeStatelessAlpha { #computestatelessalpha-1 }
+
+```cpp
+float ComputeStatelessAlpha(FFrameNumber CurrentFrame, FFrameNumber SectionStart, FFrameNumber SectionEnd, float EnterDurationSeconds, float ExitDurationSeconds, EComposableCameraPatchEase Ease, FFrameRate TickRate)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchEnvelope.h:70

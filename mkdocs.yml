@@ -152,9 +152,12 @@ nav:
             - 'UComposableCameraAutoRotateNode': reference/api/nodes/UComposableCameraAutoRotateNode.md
             - 'UComposableCameraBeginPlaySetRotationNode': reference/api/nodes/UComposableCameraBeginPlaySetRotationNode.md
             - 'UComposableCameraBlueprintCameraNode': reference/api/nodes/UComposableCameraBlueprintCameraNode.md
+            - 'UComposableCameraBooleanLogicNode': reference/api/nodes/UComposableCameraBooleanLogicNode.md
+            - 'UComposableCameraBreakVectorNode': reference/api/nodes/UComposableCameraBreakVectorNode.md
             - 'UComposableCameraCameraOffsetNode': reference/api/nodes/UComposableCameraCameraOffsetNode.md
             - 'UComposableCameraClampNode': reference/api/nodes/UComposableCameraClampNode.md
             - 'UComposableCameraCollisionPushNode': reference/api/nodes/UComposableCameraCollisionPushNode.md
+            - 'UComposableCameraCompareNode': reference/api/nodes/UComposableCameraCompareNode.md
             - 'UComposableCameraCompositionFramingNode': reference/api/nodes/UComposableCameraCompositionFramingNode.md
             - 'UComposableCameraComputeDistanceToActorNode': reference/api/nodes/UComposableCameraComputeDistanceToActorNode.md
             - 'UComposableCameraComputePositionBetweenActorsNode': reference/api/nodes/UComposableCameraComputePositionBetweenActorsNode.md
@@ -169,10 +172,12 @@ nav:
             - 'UComposableCameraFocusPullNode': reference/api/nodes/UComposableCameraFocusPullNode.md
             - 'UComposableCameraHitchcockZoomNode': reference/api/nodes/UComposableCameraHitchcockZoomNode.md
             - 'UComposableCameraImpulseResolutionNode': reference/api/nodes/UComposableCameraImpulseResolutionNode.md
+            - 'UComposableCameraIsValidActorNode': reference/api/nodes/UComposableCameraIsValidActorNode.md
             - 'UComposableCameraLensNode': reference/api/nodes/UComposableCameraLensNode.md
             - 'UComposableCameraLerpNode': reference/api/nodes/UComposableCameraLerpNode.md
             - 'UComposableCameraLockOnAimPointNode': reference/api/nodes/UComposableCameraLockOnAimPointNode.md
             - 'UComposableCameraLookAtNode': reference/api/nodes/UComposableCameraLookAtNode.md
+            - 'UComposableCameraMakeVectorNode': reference/api/nodes/UComposableCameraMakeVectorNode.md
             - 'UComposableCameraMixingCameraNode': reference/api/nodes/UComposableCameraMixingCameraNode.md
             - 'UComposableCameraOcclusionFadeNode': reference/api/nodes/UComposableCameraOcclusionFadeNode.md
             - 'UComposableCameraOrthographicNode': reference/api/nodes/UComposableCameraOrthographicNode.md
@@ -184,6 +189,7 @@ nav:
             - 'UComposableCameraReceivePivotActorNode': reference/api/nodes/UComposableCameraReceivePivotActorNode.md
             - 'UComposableCameraRelativeFixedPoseNode': reference/api/nodes/UComposableCameraRelativeFixedPoseNode.md
             - 'UComposableCameraRemapNode': reference/api/nodes/UComposableCameraRemapNode.md
+            - 'UComposableCameraScalarDamperNode': reference/api/nodes/UComposableCameraScalarDamperNode.md
             - 'UComposableCameraScalarMathNode': reference/api/nodes/UComposableCameraScalarMathNode.md
             - 'UComposableCameraScreenSpaceConstraintsNode': reference/api/nodes/UComposableCameraScreenSpaceConstraintsNode.md
             - 'UComposableCameraScreenSpacePivotNode': reference/api/nodes/UComposableCameraScreenSpacePivotNode.md
@@ -191,6 +197,8 @@ nav:
             - 'UComposableCameraSetRotationNode': reference/api/nodes/UComposableCameraSetRotationNode.md
             - 'UComposableCameraSpiralNode': reference/api/nodes/UComposableCameraSpiralNode.md
             - 'UComposableCameraTwoPointMoveNode': reference/api/nodes/UComposableCameraTwoPointMoveNode.md
+            - 'UComposableCameraVectorDamperNode': reference/api/nodes/UComposableCameraVectorDamperNode.md
+            - 'UComposableCameraVectorMathNode': reference/api/nodes/UComposableCameraVectorMathNode.md
             - 'UComposableCameraViewTargetProxyNode': reference/api/nodes/UComposableCameraViewTargetProxyNode.md
             - 'UComposableCameraVolumeConstraintNode': reference/api/nodes/UComposableCameraVolumeConstraintNode.md
           - 'Transitions':
@@ -251,6 +259,7 @@ nav:
             - 'TValueTypeWrapper': reference/api/templates/TValueTypeWrapper.md
           - 'Structs':
             - 'FActiveLayerState': reference/api/structs/FActiveLayerState.md
+            - 'FCachedSubobjectPinBinding': reference/api/structs/FCachedSubobjectPinBinding.md
             - 'FComposableCameraActivateParams': reference/api/structs/FComposableCameraActivateParams.md
             - 'FComposableCameraActiveTraceFrame': reference/api/structs/FComposableCameraActiveTraceFrame.md
             - 'FComposableCameraAnchorSpec': reference/api/structs/FComposableCameraAnchorSpec.md
@@ -266,6 +275,7 @@ nav:
             - 'FComposableCameraCompiledNodeSpan': reference/api/structs/FComposableCameraCompiledNodeSpan.md
             - 'FComposableCameraCompiledOutputPinSlot': reference/api/structs/FComposableCameraCompiledOutputPinSlot.md
             - 'FComposableCameraCompiledPinCopyOp': reference/api/structs/FComposableCameraCompiledPinCopyOp.md
+            - 'FComposableCameraCompiledResetOp': reference/api/structs/FComposableCameraCompiledResetOp.md
             - 'FComposableCameraCompiledVariableRead': reference/api/structs/FComposableCameraCompiledVariableRead.md
             - 'FComposableCameraContextEntry': reference/api/structs/FComposableCameraContextEntry.md
             - 'FComposableCameraContextSnapshot': reference/api/structs/FComposableCameraContextSnapshot.md
@@ -361,6 +371,8 @@ nav:
             - 'FModifierEntry': reference/api/structs/FModifierEntry.md
             - 'FMutationRequest': reference/api/structs/FMutationRequest.md
             - 'FOpenShotEditor': reference/api/structs/FOpenShotEditor.md
+            - 'FPerCameraInterpState': reference/api/structs/FPerCameraInterpState.md
+            - 'FPerCameraMoveState': reference/api/structs/FPerCameraMoveState.md
             - 'FPlayerLayerState': reference/api/structs/FPlayerLayerState.md
             - 'FProfilePreloadState': reference/api/structs/FProfilePreloadState.md
             - 'FResolvedVolume': reference/api/structs/FResolvedVolume.md
@@ -386,8 +398,10 @@ nav:
             - 'UComposableCameraInstance': reference/api/uobjects-other/UComposableCameraInstance.md
             - 'UComposableCameraInstanceData': reference/api/uobjects-other/UComposableCameraInstanceData.md
             - 'UComposableCameraLevelSequenceComponent': reference/api/uobjects-other/UComposableCameraLevelSequenceComponent.md
+            - 'UComposableCameraMeshLayerComponent': reference/api/uobjects-other/UComposableCameraMeshLayerComponent.md
             - 'UComposableCameraMeshProfile': reference/api/uobjects-other/UComposableCameraMeshProfile.md
             - 'UComposableCameraMeshWorldSubsystem': reference/api/uobjects-other/UComposableCameraMeshWorldSubsystem.md
+            - 'UComposableCameraPatchConditionBase': reference/api/uobjects-other/UComposableCameraPatchConditionBase.md
             - 'UComposableCameraPatchHandle': reference/api/uobjects-other/UComposableCameraPatchHandle.md
             - 'UComposableCameraPatchInstance': reference/api/uobjects-other/UComposableCameraPatchInstance.md
             - 'UComposableCameraPatchManager': reference/api/uobjects-other/UComposableCameraPatchManager.md

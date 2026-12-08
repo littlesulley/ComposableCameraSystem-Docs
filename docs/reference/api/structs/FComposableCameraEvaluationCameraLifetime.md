@@ -9,7 +9,7 @@
 struct FComposableCameraEvaluationCameraLifetime
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:20
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:21
 
 One shared retirement token per camera instance, held by all of its evaluation leaves.
 
@@ -30,7 +30,7 @@ One shared retirement token per camera instance, held by all of its evaluation l
 inline explicit FComposableCameraEvaluationCameraLifetime(UComposableCameraInstance * InCamera)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:22
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:23
 
 ---
 
@@ -40,17 +40,17 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationT
 ~FComposableCameraEvaluationCameraLifetime()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:24
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:25
 
 ### Private Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| TWeakObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) > | [`Camera`](#camera-2)  |  |
+| TWeakObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) > | [`Camera`](#camera-5)  |  |
 
 ---
 
-#### Camera { #camera-2 }
+#### Camera { #camera-5 }
 
 ```cpp
 TWeakObjectPtr< UComposableCameraInstance > Camera
@@ -58,4 +58,4 @@ TWeakObjectPtr< UComposableCameraInstance > Camera
 
 Type: TWeakObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:27
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:28

@@ -13,7 +13,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 |--------|------|-------------|
 | `TWeakObjectPtr< APlayerController >` | [`PlayerController`](#playercontroller)  |  |
 | TWeakObjectPtr< [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) > | [`CameraManager`](#cameramanager-1)  |  |
-| `TArray< FActiveLayerState, TInlineAllocator< 16 > >` | [`ActiveLayers`](#activelayers)  | Entry order. Last Camera-bearing entry owns the top temporary Context. |
+| `TArray< FActiveLayerState, TInlineAllocator< 16 > >` | [`ActiveLayers`](#activelayers)  | Ordered lowest-priority (0) to highest-priority (Last()). Highest Camera-bearing entry owns the top temporary Context. |
 
 ---
 
@@ -47,7 +47,7 @@ TArray< FActiveLayerState, TInlineAllocator< 16 > > ActiveLayers
 
 Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:106
 
-Entry order. Last Camera-bearing entry owns the top temporary Context.
+Ordered lowest-priority (0) to highest-priority (Last()). Highest Camera-bearing entry owns the top temporary Context.
 
 ## FPlayerLayerState { #fplayerlayerstate }
 
@@ -63,7 +63,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 |--------|------|-------------|
 | `TWeakObjectPtr< APlayerController >` | [`PlayerController`](#playercontroller)  |  |
 | TWeakObjectPtr< [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) > | [`CameraManager`](#cameramanager-1)  |  |
-| `TArray< FActiveLayerState, TInlineAllocator< 16 > >` | [`ActiveLayers`](#activelayers)  | Entry order. Last Camera-bearing entry owns the top temporary Context. |
+| `TArray< FActiveLayerState, TInlineAllocator< 16 > >` | [`ActiveLayers`](#activelayers)  | Ordered lowest-priority (0) to highest-priority (Last()). Highest Camera-bearing entry owns the top temporary Context. |
 
 ---
 
@@ -97,4 +97,4 @@ TArray< FActiveLayerState, TInlineAllocator< 16 > > ActiveLayers
 
 Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:106
 
-Entry order. Last Camera-bearing entry owns the top temporary Context.
+Ordered lowest-priority (0) to highest-priority (Last()). Highest Camera-bearing entry owns the top temporary Context.

@@ -30,6 +30,7 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSim
 | [`~TCameraInterpolator`](TCameraInterpolator.md#tcamerainterpolator-2) | `function` | Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype) |
 | [`Reset`](TCameraInterpolator.md#reset-5) | `function` | Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype) |
 | [`Run`](TCameraInterpolator.md#run-3) | `function` | Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype) |
+| [`ResetState`](TCameraInterpolator.md#resetstate-3) | `function` | Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype) |
 | [`CurrentValue`](TCameraInterpolator.md#currentvalue-1) | `variable` | Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype) |
 | [`TargetValue`](TCameraInterpolator.md#targetvalue-1) | `variable` | Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype) |
 | [`OnReset`](TCameraInterpolator.md#onreset-3) | `function` | Inherited from [`TCameraInterpolator< TValueTypeWrapper< ValueType > >`](TCameraInterpolator.md#tcamerainterpolatortvaluetypewrappervaluetype) |
@@ -44,6 +45,7 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSim
 | `function` | [`~TCameraInterpolator`](TCameraInterpolator.md#tcamerainterpolator-2) `virtual` | Defaulted destructor. |
 | `function` | [`Reset`](TCameraInterpolator.md#reset-5) `inline` |  |
 | `function` | [`Run`](TCameraInterpolator.md#run-3) `virtual` |  |
+| `function` | [`ResetState`](TCameraInterpolator.md#resetstate-3) `virtual` `inline` | Clear any persistent internal velocity / target-history state on discontinuous teleports. |
 | `variable` | [`CurrentValue`](TCameraInterpolator.md#currentvalue-1)  |  |
 | `variable` | [`TargetValue`](TCameraInterpolator.md#targetvalue-1)  |  |
 | `function` | [`OnReset`](TCameraInterpolator.md#onreset-3) `virtual` |  |
@@ -151,7 +153,7 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSim
 
 | Return | Name | Description |
 |--------|------|-------------|
-| const [`UComposableCameraSimpleSpringInterpolator`](../interpolators/UComposableCameraSimpleSpringInterpolator.md#ucomposablecamerasimplespringinterpolator) * | [`SimpleSpringInterpolator`](#simplespringinterpolator)  |  |
+| TWeakObjectPtr< const [`UComposableCameraSimpleSpringInterpolator`](../interpolators/UComposableCameraSimpleSpringInterpolator.md#ucomposablecamerasimplespringinterpolator) > | [`SimpleSpringInterpolator`](#simplespringinterpolator)  |  |
 | `float` | [`DampTime`](#damptime)  |  |
 
 ---
@@ -159,10 +161,10 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSim
 #### SimpleSpringInterpolator { #simplespringinterpolator }
 
 ```cpp
-const UComposableCameraSimpleSpringInterpolator * SimpleSpringInterpolator
+TWeakObjectPtr< const UComposableCameraSimpleSpringInterpolator > SimpleSpringInterpolator
 ```
 
-Type: const [`UComposableCameraSimpleSpringInterpolator`](../interpolators/UComposableCameraSimpleSpringInterpolator.md#ucomposablecamerasimplespringinterpolator) *
+Type: TWeakObjectPtr< const [`UComposableCameraSimpleSpringInterpolator`](../interpolators/UComposableCameraSimpleSpringInterpolator.md#ucomposablecamerasimplespringinterpolator) >
 
 Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSimpleSpringInterpolator.h:106
 

@@ -9,7 +9,7 @@
 struct FShotPriorPose
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:34
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:36
 
 ### Public Attributes
 
@@ -29,7 +29,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 FVector Position = FVector::ZeroVector
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:36
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:38
 
 ---
 
@@ -39,7 +39,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 FRotator Rotation = FRotator::ZeroRotator
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:37
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:39
 
 ---
 
@@ -49,7 +49,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 float LastDistance = -1.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:38
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:40
 
 ---
 
@@ -59,7 +59,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 float LastFOV = -1.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:39
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:41
 
 ---
 
@@ -69,4 +69,4 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 float LastRoll = TNumericLimits<float>::Max()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:40
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:42

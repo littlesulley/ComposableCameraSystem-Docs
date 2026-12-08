@@ -51,15 +51,17 @@ When `Shot.Placement.PlacementAnchor` or `Shot.Aim.AimAnchor` is unresolvable (i
 |------|------|-------|
 | [`Shot`](#shot-3) | `variable` | Declared here |
 | [`UComposableCameraCompositionFramingNode`](#ucomposablecameracompositionframingnode-1) | `function` | Declared here |
-| [`OnInitialize_Implementation`](#oninitialize_implementation-24) | `function` | Declared here |
-| [`OnTickNode_Implementation`](#onticknode_implementation-41) | `function` | Declared here |
-| [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-40) | `function` | Declared here |
+| [`OnInitialize_Implementation`](#oninitialize_implementation-27) | `function` | Declared here |
+| [`OnEvaluationStopped`](#onevaluationstopped-4) | `function` | Declared here |
+| [`OnTeardown`](#onteardown-3) | `function` | Declared here |
+| [`OnTickNode_Implementation`](#onticknode_implementation-49) | `function` | Declared here |
+| [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-49) | `function` | Declared here |
 | [`GetPatchCompatibility_Implementation`](#getpatchcompatibility_implementation-7) | `function` | Declared here |
 | [`DrawNodeDebug`](#drawnodedebug-16) | `function` | Declared here |
-| [`BeginDestroy`](#begindestroy-4) | `function` | Declared here |
 | [`SetActiveShotsFromSequencer`](#setactiveshotsfromsequencer) | `function` | Declared here |
 | [`SetExternalAspectRatioOverride`](#setexternalaspectratiooverride) | `function` | Declared here |
 | [`GetActiveInstances`](#getactiveinstances) | `function` | Declared here |
+| [`PruneStaleActiveInstances`](#prunestaleactiveinstances) | `function` | Declared here |
 | [`LocalFrameCounter`](#localframecounter) | `variable` | Declared here |
 | [`bLastTickWasUnresolved`](#blasttickwasunresolved) | `variable` | Declared here |
 | [`LastUnresolvedTargetCount`](#lastunresolvedtargetcount) | `variable` | Declared here |
@@ -81,6 +83,9 @@ When `Shot.Placement.PlacementAnchor` or `Shot.Aim.AimAnchor` is unresolvable (i
 | [`ActiveBlendAlpha`](#activeblendalpha) | `variable` | Declared here |
 | [`ExternalAspectRatioOverride`](#externalaspectratiooverride) | `variable` | Declared here |
 | [`PaletteCategory`](../uobjects-other/UComposableCameraCameraNodeBase.md#palettecategory) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`DebugPoseBeforeTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#debugposebeforetick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`DebugPoseAfterTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#debugposeaftertick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`bDebugWasTickedThisFrame`](../uobjects-other/UComposableCameraCameraNodeBase.md#bdebugwastickedthisframe) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`PostInitProperties`](../uobjects-other/UComposableCameraCameraNodeBase.md#postinitproperties) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetWorld`](../uobjects-other/UComposableCameraCameraNodeBase.md#getworld-2) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`Initialize`](../uobjects-other/UComposableCameraCameraNodeBase.md#initialize-4) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -106,13 +111,14 @@ When `Shot.Placement.PlacementAnchor` or `Shot.Aim.AimAnchor` is unresolvable (i
 | [`GetPatchCompatibility`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetPatchCompatibility_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility_implementation) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetPinDeclarations`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-12) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`SetRuntimeDataBlock`](../uobjects-other/UComposableCameraCameraNodeBase.md#setruntimedatablock) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GatherAllPinDeclarations`](../uobjects-other/UComposableCameraCameraNodeBase.md#gatherallpindeclarations) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ResolveAllInputPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#resolveallinputpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ApplyCustomModifierWithPinOwnership`](../uobjects-other/UComposableCameraCameraNodeBase.md#applycustommodifierwithpinownership) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`RegisterModifierOverrideFieldOffset`](../uobjects-other/UComposableCameraCameraNodeBase.md#registermodifieroverridefieldoffset) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`HasModifierOverrideFieldOffset`](../uobjects-other/UComposableCameraCameraNodeBase.md#hasmodifieroverridefieldoffset) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ClearModifierOverrideFieldOffsets`](../uobjects-other/UComposableCameraCameraNodeBase.md#clearmodifieroverridefieldoffsets) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`RegisterInPlaceModifierOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#registerinplacemodifieroverride) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`UnregisterInPlaceModifierOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#unregisterinplacemodifieroverride) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`FindInputPinForModifierProperty`](../uobjects-other/UComposableCameraCameraNodeBase.md#findinputpinformodifierproperty) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -174,12 +180,13 @@ When `Shot.Placement.PlacementAnchor` or `Shot.Aim.AimAnchor` is unresolvable (i
 | [`OnFirstTickNode`](../uobjects-other/UComposableCameraCameraNodeBase.md#onfirstticknode) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`OnFirstTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onfirstticknode_implementation) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`OnTickNode`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-12) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-13) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasHadFirstTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhashadfirsttick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasBlueprintFirstTickOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhasblueprintfirsttickoverride) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasBlueprintTickOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhasblueprinttickoverride) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ModifierOverrideFieldOffsets`](../uobjects-other/UComposableCameraCameraNodeBase.md#modifieroverridefieldoffsets) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`InPlaceModifierPinOverrides`](../uobjects-other/UComposableCameraCameraNodeBase.md#inplacemodifierpinoverrides) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`CachedActiveSubobjectPinBindings`](../uobjects-other/UComposableCameraCameraNodeBase.md#cachedactivesubobjectpinbindings) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`CompiledPinCopyOps`](../uobjects-other/UComposableCameraCameraNodeBase.md#compiledpincopyops) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`CompiledOutputPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#compiledoutputpins) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasCompiledPinSlices`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhascompiledpinslices) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -189,6 +196,8 @@ When `Shot.Placement.PlacementAnchor` or `Shot.Aim.AimAnchor` is unresolvable (i
 | [`DeclareSubobjectPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#declaresubobjectpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`AutoApplySubobjectPinValues`](../uobjects-other/UComposableCameraCameraNodeBase.md#autoapplysubobjectpinvalues) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ApplySubobjectPinValues`](../uobjects-other/UComposableCameraCameraNodeBase.md#applysubobjectpinvalues) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ApplySubobjectPinValuesAndCache`](../uobjects-other/UComposableCameraCameraNodeBase.md#applysubobjectpinvaluesandcache) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ResolveCachedSubobjectPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#resolvecachedsubobjectpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ReadBPEnumPropertyAsInt64`](../uobjects-other/UComposableCameraCameraNodeBase.md#readbpenumpropertyasint64) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`WriteEnumInt64ToBPProperty`](../uobjects-other/UComposableCameraCameraNodeBase.md#writeenumint64tobpproperty) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 
@@ -197,6 +206,9 @@ When `Shot.Placement.PlacementAnchor` or `Shot.Aim.AimAnchor` is unresolvable (i
 | Kind | Name | Description |
 |------|------|-------------|
 | `variable` | [`PaletteCategory`](../uobjects-other/UComposableCameraCameraNodeBase.md#palettecategory)  | Palette category in the camera-editor "Add Node" context menu. The schema reads this off the CDO and nests it under the existing "Camera Nodes" / "Compute Nodes" root via UE's "\|"-separated category path, so a value of "Rotation" surfaces as Camera Nodes->Rotation. C++ nodes set this in their constructor; Blueprint nodes (subclasses of [UComposableCameraBlueprintCameraNode](UComposableCameraBlueprintCameraNode.md#ucomposablecamerablueprintcameranode)) set it in Class Defaults. Default "Misc" is intentional. Unset nodes still appear, but they cluster in one bucket so the author notices and assigns a real category. Stored as FName for POD comparison and pool reuse; mapped to FText at palette-build time via FText::FromName. |
+| `variable` | [`DebugPoseBeforeTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#debugposebeforetick)  | Snapshot of the camera pose captured immediately before and after this node's TickNode completed. Written by TickNode's debug wrapper; read by the runtime debug panel / dump commands and the editor's debug ticker. Zero-cost in shipping builds (compiled out). |
+| `variable` | [`DebugPoseAfterTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#debugposeaftertick)  |  |
+| `variable` | [`bDebugWasTickedThisFrame`](../uobjects-other/UComposableCameraCameraNodeBase.md#bdebugwastickedthisframe)  | Set to true each frame this node is ticked, cleared at the start of TickCamera so debug surfaces can distinguish active vs. skipped nodes. |
 | `function` | [`PostInitProperties`](../uobjects-other/UComposableCameraCameraNodeBase.md#postinitproperties) `virtual` `override` |  |
 | `function` | [`GetWorld`](../uobjects-other/UComposableCameraCameraNodeBase.md#getworld-2) `virtual` `const` `override` |  |
 | `function` | [`Initialize`](../uobjects-other/UComposableCameraCameraNodeBase.md#initialize-4)  |  |
@@ -222,13 +234,14 @@ When `Shot.Placement.PlacementAnchor` or `Shot.Aim.AimAnchor` is unresolvable (i
 | `function` | [`GetPatchCompatibility`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility) `const` | Declare how this node behaves when placed in a Camera Patch graph (PatchSystemProposal Section 11). Default: Compatible. Override on nodes that synthesize pose from scratch (Incompatible) or have surprising semantics when reading from an upstream pose (CompatibleWithCaveat). |
 | `function` | [`GetPatchCompatibility_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility_implementation) `virtual` `const` `inline` |  |
 | `function` | [`GetPinDeclarations`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations) `const` | Declare this node's input and output data pins. Override in subclasses to define pins. The editor reads these to generate visual pins, and the runtime uses them to allocate the RuntimeDataBlock. |
-| `function` | [`GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-12) `virtual` `const` `inline` |  |
+| `function` | [`GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13) `virtual` `const` `inline` |  |
 | `function` | [`SetRuntimeDataBlock`](../uobjects-other/UComposableCameraCameraNodeBase.md#setruntimedatablock) `inline` | Set the runtime data block for this node. Called during camera instantiation from type assets. |
 | `function` | [`GatherAllPinDeclarations`](../uobjects-other/UComposableCameraCameraNodeBase.md#gatherallpindeclarations) `const` | Gather ALL pin declarations: calls [GetPinDeclarations()](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations) (the virtual chain), then auto-appends pins for every Instanced subobject UPROPERTY on this node. |
 | `function` | [`ResolveAllInputPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#resolveallinputpins)  | Re-resolve every declared top-level input pin into its matching UPROPERTY field on this node. Called automatically by [TickNode()](../uobjects-other/UComposableCameraCameraNodeBase.md#ticknode) before [OnTickNode()](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode) when [ShouldAutoResolveInputPins()](../uobjects-other/UComposableCameraCameraNodeBase.md#shouldautoresolveinputpins) returns true. |
 | `function` | [`ApplyCustomModifierWithPinOwnership`](../uobjects-other/UComposableCameraCameraNodeBase.md#applycustommodifierwithpinownership)  | Run a one-shot Custom Modifier after initialization and retain only the non-wired pin-backed properties it actually changes. Wired inputs may still be waiting for BeginPlay compute output and stay live. Called at camera activation, never from the evaluation hot path. |
 | `function` | [`RegisterModifierOverrideFieldOffset`](../uobjects-other/UComposableCameraCameraNodeBase.md#registermodifieroverridefieldoffset)  | Marks one top-level property as a PCM modifier override. Matching input pins no longer write this field during initialization or tick, so the modifier remains higher priority than authored wires and parameters. Called only while a camera is constructed / reactivated. |
 | `function` | [`HasModifierOverrideFieldOffset`](../uobjects-other/UComposableCameraCameraNodeBase.md#hasmodifieroverridefieldoffset) `const` | Returns true when a PCM modifier already owns this field for this camera instance. |
+| `function` | [`ClearModifierOverrideFieldOffsets`](../uobjects-other/UComposableCameraCameraNodeBase.md#clearmodifieroverridefieldoffsets) `inline` | Clear one-shot modifier ownership records when resetting node properties back to template defaults. |
 | `function` | [`RegisterInPlaceModifierOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#registerinplacemodifieroverride)  | Register a modifier override with both property and pin identity. In-place values and changed one-shot Custom fields use the same lookup so explicit GetInputPinValue calls honor their ownership. |
 | `function` | [`UnregisterInPlaceModifierOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#unregisterinplacemodifieroverride)  | Release an in-place override so the live lower pin layer is visible again. |
 | `function` | [`FindInputPinForModifierProperty`](../uobjects-other/UComposableCameraCameraNodeBase.md#findinputpinformodifierproperty) `const` | Event-time lookup used while a Modifier binding plan is built. Returns the exact top-level input pin whose name matches Property. |
@@ -290,12 +303,13 @@ When `Shot.Placement.PlacementAnchor` or `Shot.Aim.AimAnchor` is unresolvable (i
 | `function` | [`OnFirstTickNode`](../uobjects-other/UComposableCameraCameraNodeBase.md#onfirstticknode)  | Called exactly once on the first TickNode after activation, immediately after [ResolveAllInputPins()](../uobjects-other/UComposableCameraCameraNodeBase.md#resolveallinputpins) and immediately before [OnTickNode()](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode). |
 | `function` | [`OnFirstTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onfirstticknode_implementation) `virtual` `inline` |  |
 | `function` | [`OnTickNode`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode)  | Main node logic implemented here. This node can read/write pin values and/or CameraPose. |
-| `function` | [`OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-12) `virtual` `inline` |  |
+| `function` | [`OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-13) `virtual` `inline` |  |
 | `variable` | [`bHasHadFirstTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhashadfirsttick)  | Set to true after the first TickNode call. Cleared by [Initialize()](../uobjects-other/UComposableCameraCameraNodeBase.md#initialize-4) so re-activation re-triggers OnFirstTickNode on the new first frame. |
 | `variable` | [`bHasBlueprintFirstTickOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhasblueprintfirsttickoverride)  | Cached once at construction/init so native C++ nodes call _Implementation directly via vtable instead of UHT's per-frame FindFunctionChecked + ProcessEvent. |
 | `variable` | [`bHasBlueprintTickOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhasblueprinttickoverride)  |  |
 | `variable` | [`ModifierOverrideFieldOffsets`](../uobjects-other/UComposableCameraCameraNodeBase.md#modifieroverridefieldoffsets)  | Field offsets protected from per-frame pin auto-resolution by the active PCM modifier. Inline storage covers normal modifier sizes without a heap allocation; populated only during camera construction. |
 | `variable` | [`InPlaceModifierPinOverrides`](../uobjects-other/UComposableCameraCameraNodeBase.md#inplacemodifierpinoverrides)  | Explicit pin reader cache shared by in-place and one-shot Custom modifiers. |
+| `variable` | [`CachedActiveSubobjectPinBindings`](../uobjects-other/UComposableCameraCameraNodeBase.md#cachedactivesubobjectpinbindings)  |  |
 | `variable` | [`CompiledPinCopyOps`](../uobjects-other/UComposableCameraCameraNodeBase.md#compiledpincopyops)  |  |
 | `variable` | [`CompiledOutputPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#compiledoutputpins)  |  |
 | `variable` | [`bHasCompiledPinSlices`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhascompiledpinslices)  |  |
@@ -305,6 +319,8 @@ When `Shot.Placement.PlacementAnchor` or `Shot.Aim.AimAnchor` is unresolvable (i
 | `function` | [`DeclareSubobjectPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#declaresubobjectpins) `const` |  |
 | `function` | [`AutoApplySubobjectPinValues`](../uobjects-other/UComposableCameraCameraNodeBase.md#autoapplysubobjectpinvalues)  | Auto-iterate all Instanced UPROPERTY fields and apply resolved pin values. |
 | `function` | [`ApplySubobjectPinValues`](../uobjects-other/UComposableCameraCameraNodeBase.md#applysubobjectpinvalues)  |  |
+| `function` | [`ApplySubobjectPinValuesAndCache`](../uobjects-other/UComposableCameraCameraNodeBase.md#applysubobjectpinvaluesandcache)  |  |
+| `function` | [`ResolveCachedSubobjectPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#resolvecachedsubobjectpins)  |  |
 | `function` | [`ReadBPEnumPropertyAsInt64`](../uobjects-other/UComposableCameraCameraNodeBase.md#readbpenumpropertyasint64) `const` | Shared helper used by all enum CustomThunks to normalize a Blueprint-side enum property (FEnumProperty or FByteProperty) into the data block's canonical int64 representation. Returns false if the property is not an enum-backed numeric type. |
 | `function` | [`WriteEnumInt64ToBPProperty`](../uobjects-other/UComposableCameraCameraNodeBase.md#writeenumint64tobpproperty) `const` | Inverse of ReadBPEnumPropertyAsInt64: narrow-cast a normalized int64 into the caller's enum property (FEnumProperty underlying numeric width, or FByteProperty uint8). No-op on unknown kinds. Non-const because DECLARE_FUNCTION inline thunks need a matching this-pointer. The write itself is into the caller's memory, not the node. |
 
@@ -324,7 +340,7 @@ FComposableCameraShot Shot
 
 Type: [`FComposableCameraShot`](../structs/FComposableCameraShot.md#fcomposablecamerashot)
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:125
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:117
 
 Authored Shot. Drives the Composition Solver each tick. Edited in the node's Details panel. NOT pin-exposable: [`FComposableCameraShot`](../structs/FComposableCameraShot.md#fcomposablecamerashot) contains a `TArray<FShotTarget>` which violates the pin data block's POD constraint. Runtime pushes (e.g. from LS Shot Sections) mutate this struct via the [`SetActiveShotsFromSequencer`](#setactiveshotsfromsequencer) API.
 
@@ -337,12 +353,13 @@ During a two-Shot blend the field is treated as the *primary* (outgoing / lower-
 | Return | Name | Description |
 |--------|------|-------------|
 |  | [`UComposableCameraCompositionFramingNode`](#ucomposablecameracompositionframingnode-1) `inline` |  |
-| `void` | [`OnInitialize_Implementation`](#oninitialize_implementation-24) `virtual` `override` |  |
-| `void` | [`OnTickNode_Implementation`](#onticknode_implementation-41) `virtual` `override` |  |
-| `void` | [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-40) `virtual` `const` `override` |  |
+| `void` | [`OnInitialize_Implementation`](#oninitialize_implementation-27) `virtual` `override` |  |
+| `void` | [`OnEvaluationStopped`](#onevaluationstopped-4) `virtual` `override` | Release reversible world effects when this camera stops evaluating or ends play. Must be idempotent; resuming evaluation reuses node state. |
+| `void` | [`OnTeardown`](#onteardown-3) `virtual` `override` | Permanent teardown hook invoked when the owning camera actor ends play or is destroyed outside garbage collection. Destroy node-owned helper actors here, NEVER inside UObject::BeginDestroy(). |
+| `void` | [`OnTickNode_Implementation`](#onticknode_implementation-49) `virtual` `override` |  |
+| `void` | [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-49) `virtual` `const` `override` |  |
 | [`EComposableCameraNodePatchCompatibility`](../enumerations/Enumerations.md#ecomposablecameranodepatchcompatibility) | [`GetPatchCompatibility_Implementation`](#getpatchcompatibility_implementation-7) `virtual` `const` `override` |  |
 | `void` | [`DrawNodeDebug`](#drawnodedebug-16) `virtual` `const` `override` | Called each frame when the `CCS.Debug.Viewport` CVar is enabled, for every node on the currently running camera. Override to draw world-space debug gizmos via [`FComposableCameraDebugDrawSink`](../structs/FComposableCameraDebugDrawSink.md#fcomposablecameradebugdrawsink) that visualise this node's runtime state. E.g. a pivot sphere for PivotOffsetNode, a look-at line for LookAtNode, the collision trace for CollisionPushNode, a sampled spline path for SplineNode. |
-| `void` | [`BeginDestroy`](#begindestroy-4) `virtual` `override` |  |
 | `void` | [`SetActiveShotsFromSequencer`](#setactiveshotsfromsequencer)  | Push the active Shot pair from the LSComponent each frame an override is applied. |
 | `void` | [`SetExternalAspectRatioOverride`](#setexternalaspectratiooverride) `inline` | Push the effective render aspect ratio for solver use. The node by default queries `GetEffectiveViewportAspectRatio` from [`OwningPlayerCameraManager`](../uobjects-other/UComposableCameraCameraNodeBase.md#owningplayercameramanager), which is null in the LS Component path ->falls back to either GameViewport (PIE) or editor active viewport. That works for unconstrained CineCams, but with `bConstrainAspectRatio == true` the renderer letterboxes to the filmback-derived aspect regardless of viewport, and the solver needs to match. The LS Component computes the effective aspect via `GetEffectiveAspectRatioForCineCamera(OutputCineCameraComponent)` and pushes it here; OnTickNode prefers the override when > 0. |
 
@@ -360,7 +377,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositio
 
 ---
 
-#### OnInitialize_Implementation { #oninitialize_implementation-24 }
+#### OnInitialize_Implementation { #oninitialize_implementation-27 }
 
 `virtual` `override`
 
@@ -376,7 +393,43 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositio
 
 ---
 
-#### OnTickNode_Implementation { #onticknode_implementation-41 }
+#### OnEvaluationStopped { #onevaluationstopped-4 }
+
+`virtual` `override`
+
+```cpp
+virtual void OnEvaluationStopped() override
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:79
+
+Release reversible world effects when this camera stops evaluating or ends play. Must be idempotent; resuming evaluation reuses node state.
+
+##### Reimplements
+
+- [`UComposableCameraCameraNodeBase::OnEvaluationStopped`](../uobjects-other/UComposableCameraCameraNodeBase.md#onevaluationstopped)
+
+---
+
+#### OnTeardown { #onteardown-3 }
+
+`virtual` `override`
+
+```cpp
+virtual void OnTeardown() override
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:80
+
+Permanent teardown hook invoked when the owning camera actor ends play or is destroyed outside garbage collection. Destroy node-owned helper actors here, NEVER inside UObject::BeginDestroy().
+
+##### Reimplements
+
+- [`UComposableCameraCameraNodeBase::OnTeardown`](../uobjects-other/UComposableCameraCameraNodeBase.md#onteardown)
+
+---
+
+#### OnTickNode_Implementation { #onticknode_implementation-49 }
 
 `virtual` `override`
 
@@ -384,15 +437,15 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositio
 virtual void OnTickNode_Implementation(float DeltaTime, const FComposableCameraPose & CurrentCameraPose, FComposableCameraPose & OutCameraPose) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:79
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:81
 
 ##### Reimplements
 
-- [`UComposableCameraCameraNodeBase::OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-12)
+- [`UComposableCameraCameraNodeBase::OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-13)
 
 ---
 
-#### GetPinDeclarations_Implementation { #getpindeclarations_implementation-40 }
+#### GetPinDeclarations_Implementation { #getpindeclarations_implementation-49 }
 
 `virtual` `const` `override`
 
@@ -400,11 +453,11 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositio
 virtual void GetPinDeclarations_Implementation(TArray< FComposableCameraNodePinDeclaration > & OutPins) const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:82
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:84
 
 ##### Reimplements
 
-- [`UComposableCameraCameraNodeBase::GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-12)
+- [`UComposableCameraCameraNodeBase::GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13)
 
 ---
 
@@ -416,7 +469,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositio
 virtual EComposableCameraNodePatchCompatibility GetPatchCompatibility_Implementation() const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:84
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:86
 
 ##### Reimplements
 
@@ -432,7 +485,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositio
 virtual void DrawNodeDebug(FComposableCameraDebugDrawSink & Draw, bool bViewerIsOutsideCamera) const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:87
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:89
 
 Called each frame when the `CCS.Debug.Viewport` CVar is enabled, for every node on the currently running camera. Override to draw world-space debug gizmos via [`FComposableCameraDebugDrawSink`](../structs/FComposableCameraDebugDrawSink.md#fcomposablecameradebugdrawsink) that visualise this node's runtime state. E.g. a pivot sphere for PivotOffsetNode, a look-at line for LookAtNode, the collision trace for CollisionPushNode, a sampled spline path for SplineNode.
 
@@ -448,25 +501,13 @@ Default implementation does nothing. Compiled out in shipping builds.
 
 ---
 
-#### BeginDestroy { #begindestroy-4 }
-
-`virtual` `override`
-
-```cpp
-virtual void BeginDestroy() override
-```
-
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:106
-
----
-
 #### SetActiveShotsFromSequencer { #setactiveshotsfromsequencer }
 
 ```cpp
 void SetActiveShotsFromSequencer(const FComposableCameraShot & InPrimaryShot, const FComposableCameraShot * InSecondaryShot, UComposableCameraTransitionDataAsset * InTransition, float InAlpha, bool bPrimaryChanged = false, bool bPrimaryWasPreviousSecondary = false, bool bSecondaryChanged = false)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:165
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:157
 
 Push the active Shot pair from the LSComponent each frame an override is applied.
 
@@ -484,17 +525,18 @@ Persistence: the node retains the last-written state across frames. When the LSC
 inline void SetExternalAspectRatioOverride(float Aspect)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:190
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:182
 
 Push the effective render aspect ratio for solver use. The node by default queries `GetEffectiveViewportAspectRatio` from [`OwningPlayerCameraManager`](../uobjects-other/UComposableCameraCameraNodeBase.md#owningplayercameramanager), which is null in the LS Component path ->falls back to either GameViewport (PIE) or editor active viewport. That works for unconstrained CineCams, but with `bConstrainAspectRatio == true` the renderer letterboxes to the filmback-derived aspect regardless of viewport, and the solver needs to match. The LS Component computes the effective aspect via `GetEffectiveAspectRatioForCineCamera(OutputCineCameraComponent)` and pushes it here; OnTickNode prefers the override when > 0.
 
-Set every tick by [`UComposableCameraLevelSequenceComponent::TickComponent`](../uobjects-other/UComposableCameraLevelSequenceComponent.md#tickcomponent) before invoking the solver. PCM-driven path doesn't call this. Falls back to the [`OwningPlayerCameraManager`](../uobjects-other/UComposableCameraCameraNodeBase.md#owningplayercameramanager) query, which is correct for gameplay (PCM has access to PlayerController viewport).
+Set every tick by [`UComposableCameraLevelSequenceComponent::TickComponent`](../uobjects-other/UComposableCameraLevelSequenceComponent.md#tickcomponent-1) before invoking the solver. PCM-driven path doesn't call this. Falls back to the [`OwningPlayerCameraManager`](../uobjects-other/UComposableCameraCameraNodeBase.md#owningplayercameramanager) query, which is correct for gameplay (PCM has access to PlayerController viewport).
 
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| const TSet< TWeakObjectPtr< [`UComposableCameraCompositionFramingNode`](#ucomposablecameracompositionframingnode) > > & | [`GetActiveInstances`](#getactiveinstances) `static` | Per-process registry of all currently-initialized framing nodes - read by [`FComposableCameraShotZoneOverlay`](../structs/FComposableCameraShotZoneOverlay.md#fcomposablecamerashotzoneoverlay) (the LS / PIE viewport `CCS.Debug.Viewport.ShotZones` overlay) so it can paint anchor + zone gizmos for every active Shot regardless of whether the host camera is on the PCM context stack or owned by an LS Component. |
+| const TSet< TWeakObjectPtr< [`UComposableCameraCompositionFramingNode`](#ucomposablecameracompositionframingnode) > > & | [`GetActiveInstances`](#getactiveinstances) `static` | Per-process registry of all currently-evaluating framing nodes - read by [`FComposableCameraShotZoneOverlay`](../structs/FComposableCameraShotZoneOverlay.md#fcomposablecamerashotzoneoverlay) (`CCS.Debug.Viewport.ShotZones` overlay). Each instance adds itself in [`OnInitialize`](../uobjects-other/UComposableCameraCameraNodeBase.md#oninitialize) and removes itself immediately in [`OnEvaluationStopped`](#onevaluationstopped-4) / [`OnTeardown`](#onteardown-3) while still a live UObject (never in `BeginDestroy`, where `TWeakObjectPtr(this)` hashes as null). |
+| `void` | [`PruneStaleActiveInstances`](#prunestaleactiveinstances) `static` |  |
 
 ---
 
@@ -506,13 +548,21 @@ Set every tick by [`UComposableCameraLevelSequenceComponent::TickComponent`](../
 static const TSet< TWeakObjectPtr< UComposableCameraCompositionFramingNode > > & GetActiveInstances()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:102
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:97
 
-Per-process registry of all currently-initialized framing nodes - read by [`FComposableCameraShotZoneOverlay`](../structs/FComposableCameraShotZoneOverlay.md#fcomposablecamerashotzoneoverlay) (the LS / PIE viewport `CCS.Debug.Viewport.ShotZones` overlay) so it can paint anchor + zone gizmos for every active Shot regardless of whether the host camera is on the PCM context stack or owned by an LS Component.
+Per-process registry of all currently-evaluating framing nodes - read by [`FComposableCameraShotZoneOverlay`](../structs/FComposableCameraShotZoneOverlay.md#fcomposablecamerashotzoneoverlay) (`CCS.Debug.Viewport.ShotZones` overlay). Each instance adds itself in [`OnInitialize`](../uobjects-other/UComposableCameraCameraNodeBase.md#oninitialize) and removes itself immediately in [`OnEvaluationStopped`](#onevaluationstopped-4) / [`OnTeardown`](#onteardown-3) while still a live UObject (never in `BeginDestroy`, where `TWeakObjectPtr(this)` hashes as null).
 
-Ownership: each instance adds itself in [`OnInitialize`](../uobjects-other/UComposableCameraCameraNodeBase.md#oninitialize) and removes itself in [`BeginDestroy`](#begindestroy-4). `TWeakObjectPtr` keys ensure GC'd nodes silently drop out of iteration without needing manual cleanup.
+---
 
-Cost: a single static `TSet` insert/remove per camera lifecycle boundary; iteration cost is paid only when the overlay CVar is on. Compiled out in shipping.
+#### PruneStaleActiveInstances { #prunestaleactiveinstances }
+
+`static`
+
+```cpp
+static void PruneStaleActiveInstances()
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:98
 
 ### Private Attributes
 
@@ -547,7 +597,7 @@ Cost: a single static `TSet` insert/remove per camera lifecycle boundary; iterat
 int32 LocalFrameCounter = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:202
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:194
 
 Per-instance frame counter for the `Periodic` bounds-cache policy. Reset in OnInitialize, incremented at the end of every OnTickNode. [`EBoundsCachePolicy::Live`](../enumerations/Enumerations.md#eboundscachepolicy) ignores this; `StaticSnapshot` doesn't touch the cache after OnInitialize.
 
@@ -559,7 +609,7 @@ Per-instance frame counter for the `Periodic` bounds-cache policy. Reset in OnIn
 bool bLastTickWasUnresolved = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:212
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:204
 
 ---
 
@@ -569,7 +619,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositio
 int32 LastUnresolvedTargetCount = INDEX_NONE
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:213
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:205
 
 ---
 
@@ -579,7 +629,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositio
 bool bHasLastPrimaryOutputPose = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:246
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:238
 
 True iff `LastPrimaryOutputPose` carries a valid prior solve. False = next tick performs a hard solve and seeds the cache.
 
@@ -591,7 +641,7 @@ True iff `LastPrimaryOutputPose` carries a valid prior solve. False = next tick 
 FVector LastPrimaryOutputPosition = FVector::ZeroVector
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:253
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:245
 
 Position + rotation produced by the most recent successful primary solve. Read by the next tick to project Aim/Placement anchors when the corresponding zones are enabled. Only Position + Rotation are cached because the Solver re-derives FOV / Focus from the current frame's context regardless.
 
@@ -603,7 +653,7 @@ Position + rotation produced by the most recent successful primary solve. Read b
 FRotator LastPrimaryOutputRotation = FRotator::ZeroRotator
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:254
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:246
 
 ---
 
@@ -613,7 +663,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositio
 float LastPrimaryDistance = -1.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:261
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:253
 
 Last frame's effective `Placement.Distance` (post-damping + post-clamp) for the primary shot. `< 0` means no prior. Solver skips Distance damping on the next tick and uses the authored value. Cached together with the pose because both share the same activation / Section-boundary lifecycle.
 
@@ -625,7 +675,7 @@ Last frame's effective `Placement.Distance` (post-damping + post-clamp) for the 
 float LastPrimaryFOV = -1.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:267
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:259
 
 Last frame's effective FOV / Roll for the primary shot. Sentinel semantics match `FShotPriorPose::LastFOV` / `LastRoll`: `LastPrimaryFOV < 0` means no prior; `LastPrimaryRoll == FLT_MAX` means no prior. Solver skips the corresponding damping on the next tick when the prior is absent.
 
@@ -637,7 +687,7 @@ Last frame's effective FOV / Roll for the primary shot. Sentinel semantics match
 float LastPrimaryRoll = TNumericLimits<float>::Max()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:268
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:260
 
 ---
 
@@ -647,7 +697,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositio
 bool bHasLastSecondaryOutputPose = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:273
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:265
 
 Same as primary, but for the secondary (incoming) shot. Cleared whenever [`SetActiveShotsFromSequencer`](#setactiveshotsfromsequencer) transitions out of the secondary-active state.
 
@@ -659,7 +709,7 @@ Same as primary, but for the secondary (incoming) shot. Cleared whenever [`SetAc
 FVector LastSecondaryOutputPosition = FVector::ZeroVector
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:274
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:266
 
 ---
 
@@ -669,7 +719,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositio
 FRotator LastSecondaryOutputRotation = FRotator::ZeroRotator
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:275
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:267
 
 ---
 
@@ -679,7 +729,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositio
 float LastSecondaryDistance = -1.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:276
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:268
 
 ---
 
@@ -689,7 +739,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositio
 float LastSecondaryFOV = -1.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:277
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:269
 
 ---
 
@@ -699,7 +749,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositio
 float LastSecondaryRoll = TNumericLimits<float>::Max()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:278
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:270
 
 ---
 
@@ -709,7 +759,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositio
 bool bHasSecondaryShot = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:292
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:284
 
 True iff a secondary (incoming) Shot is currently active for blend. When false Shot is the sole solver input.
 
@@ -723,7 +773,7 @@ FComposableCameraShot SecondaryShot
 
 Type: [`FComposableCameraShot`](../structs/FComposableCameraShot.md#fcomposablecamerashot)
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:298
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:290
 
 Secondary Shot. The higher-row (incoming) section's effective Shot. Only consumed when `bHasSecondaryShot` is true and `ActiveBlendTransition` is non-null.
 
@@ -737,7 +787,7 @@ TObjectPtr< UComposableCameraTransitionDataAsset > ActiveBlendTransition
 
 Type: TObjectPtr< [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:305
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:297
 
 Resolved EnterTransition asset for the active two-Shot blend. Set by [`SetActiveShotsFromSequencer`](#setactiveshotsfromsequencer). Null indicates hard cut: the node treats this as "secondary Shot is unused" and runs only the primary solver path.
 
@@ -749,7 +799,7 @@ Resolved EnterTransition asset for the active two-Shot blend. Set by [`SetActive
 float ActiveBlendAlpha = 0.0f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:309
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:301
 
 Secondary's contribution weight in [0, 1] for the active blend. 0 = primary fully dominant; 1 = secondary fully dominant.
 
@@ -761,6 +811,6 @@ Secondary's contribution weight in [0, 1] for the active blend. 0 = primary full
 float ExternalAspectRatioOverride = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:316
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCompositionFramingNode.h:308
 
 Push-from-LSComponent override for the solver's `ViewportAspectRatio`. Honors CineCam's `bConstrainAspectRatio` (filmback-derived) vs unconstrained (live viewport size, including editor scrub via the [`FGetActiveEditorViewport`](../structs/FGetActiveEditorViewport.md#fgetactiveeditorviewport) hook). 0 = no override, fall back to `GetEffectiveViewportAspectRatio(OwningPlayerCameraManager)`.

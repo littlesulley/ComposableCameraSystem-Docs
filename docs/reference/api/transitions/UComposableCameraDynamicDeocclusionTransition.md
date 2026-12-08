@@ -233,7 +233,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDyna
 #### ResumeSpeed { #resumespeed }
 
 ```cpp
-float ResumeSpeed { 0.8f }
+float ResumeSpeed { 4.f }
 ```
 
 Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:106

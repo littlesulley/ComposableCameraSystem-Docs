@@ -30,7 +30,7 @@ An async action evaluating a given float curve lasting for a given duration.
 FOnTickFloatCurve OnTick
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:33
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:34
 
 ---
 
@@ -40,7 +40,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 FOnCompleteFloatCurve OnComplete
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:36
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:37
 
 ### Public Methods
 
@@ -49,6 +49,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 | `void` | [`Tick`](#tick) `virtual` `override` |  |
 | `TStatId` | [`GetStatId`](#getstatid) `virtual` `const` `override` |  |
 | `bool` | [`IsTickable`](#istickable) `virtual` `const` `override` |  |
+| `UWorld *` | [`GetTickableGameObjectWorld`](#gettickablegameobjectworld) `virtual` `const` `inline` `override` |  |
 
 ---
 
@@ -86,6 +87,18 @@ virtual bool IsTickable() const override
 
 Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:27
 
+---
+
+#### GetTickableGameObjectWorld { #gettickablegameobjectworld }
+
+`virtual` `const` `inline` `override`
+
+```cpp
+virtual inline UWorld * GetTickableGameObjectWorld() const override
+```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:28
+
 ### Public Static Methods
 
 | Return | Name | Description |
@@ -102,13 +115,15 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 static UAsyncFloatCurveEvaluator * AsyncFloatCurveEvaluator(UObject * WorldContextObject, UCurveFloat * Curve, float Duration)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:30
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:31
 
 ### Protected Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
 | `TObjectPtr< UCurveFloat >` | [`Curve`](#curve)  |  |
+| `TWeakObjectPtr< UWorld >` | [`CachedWorld`](#cachedworld)  |  |
+| `bool` | [`bHadWorldContext`](#bhadworldcontext)  |  |
 | `float` | [`Duration`](#duration)  |  |
 | `float` | [`ElapsedTime`](#elapsedtime)  |  |
 | `bool` | [`bShouldTick`](#bshouldtick)  |  |
@@ -121,7 +136,27 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 TObjectPtr< UCurveFloat > Curve { nullptr }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:40
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:41
+
+---
+
+#### CachedWorld { #cachedworld }
+
+```cpp
+TWeakObjectPtr< UWorld > CachedWorld
+```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:43
+
+---
+
+#### bHadWorldContext { #bhadworldcontext }
+
+```cpp
+bool bHadWorldContext { false }
+```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:44
 
 ---
 
@@ -131,7 +166,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 float Duration { 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:42
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:46
 
 ---
 
@@ -141,7 +176,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 float ElapsedTime { 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:43
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:47
 
 ---
 
@@ -151,4 +186,4 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 bool bShouldTick { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:49
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:53

@@ -9,7 +9,7 @@
 class UComposableCameraInterpolatorBase
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:142
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:145
 
 > **Inherits:** `UObject`
 > **Subclassed by:** [`UComposableCameraIIRInterpolator`](UComposableCameraIIRInterpolator.md#ucomposablecameraiirinterpolator), [`UComposableCameraSimpleSpringInterpolator`](UComposableCameraSimpleSpringInterpolator.md#ucomposablecamerasimplespringinterpolator), [`UComposableCameraSpringDamperInterpolator`](UComposableCameraSpringDamperInterpolator.md#ucomposablecameraspringdamperinterpolator)
@@ -34,7 +34,7 @@ Base interpolator.
 virtual inline TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > > BuildDoubleInterpolator() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:148
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:151
 
 ---
 
@@ -46,7 +46,7 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 virtual inline TUniquePtr< TCameraInterpolator< TValueTypeWrapper< FVector3d > > > BuildVector3dInterpolator() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:149
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:152
 
 ---
 
@@ -58,4 +58,4 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 virtual inline TUniquePtr< TCameraInterpolator< TValueTypeWrapper< FRotator > > > BuildRotatorInterpolator() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:150
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:153

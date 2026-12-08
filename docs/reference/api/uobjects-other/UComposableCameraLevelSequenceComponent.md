@@ -9,7 +9,7 @@
 class UComposableCameraLevelSequenceComponent
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:98
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:102
 
 > **Inherits:** `UActorComponent`
 
@@ -19,9 +19,9 @@ Holds a [FComposableCameraTypeAssetReference](../structs/FComposableCameraTypeAs
 
 Pure UActorComponent, not a USceneComponent. The component holds no transform of its own; it is a logic-and-data driver. The owning Actor is expected to provide a UCineCameraComponent as its RootComponent (that's what [AComposableCameraLevelSequenceActor](../actors/AComposableCameraLevelSequenceActor.md#acomposablecameralevelsequenceactor) does), and to hand us the reference via OutputCineCameraComponent during construction. If a designer adds this component to an arbitrary Actor (BlueprintSpawnableComponent), OnRegister falls back to FindComponentByClass<UCineCameraComponent>(GetOwner()) . The component will then drive whatever CineCamera is first found on the owning Actor, or be a no-op if none exists.
 
-{#classUComposableCameraLevelSequenceComponent_1autotoc_md5_1s1}
+{#classUComposableCameraLevelSequenceComponent_1autotoc_md3_1s1}
 
-### Why ActorComponent not SceneComponent { #classUComposableCameraLevelSequenceComponent_1autotoc_md5 }
+### Why ActorComponent not SceneComponent { #classUComposableCameraLevelSequenceComponent_1autotoc_md3 }
 Previously this was a USceneComponent whose RootComponent role doubled as a parent for the CineCamera child. That arrangement collided with UE's DefaultSubobject semantics (a component creating its own CreateDefaultSubobject<UCineCameraComponent> registered the CineCamera as a sub-subobject of the component, invisible to the Actor's component tree and therefore invisible to USceneComponent::GetChildrenComponents and AActor::FindComponentByClass<UCameraComponent>). PCM::SetViewTarget's implicit-activation filter relies on that traversal and silently bailed, which manifested as "second camera never activates" for blended Camera Cut sections. See the diagnostic log that uncovered it.
 
 With the CineCamera as the Actor's RootComponent and this component as a plain sibling UActorComponent, the engine's standard "find a CameraComponent
@@ -48,7 +48,7 @@ Compatibility & responsibilities remain unchanged:
 friend class FCCSReviewLegacyVariableTest
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:101
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:105
 
 ### Public Attributes
 
@@ -69,7 +69,7 @@ FComposableCameraTypeAssetReference TypeAssetReference
 
 Type: [`FComposableCameraTypeAssetReference`](../structs/FComposableCameraTypeAssetReference.md#fcomposablecameratypeassetreference)
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:113
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:117
 
 The TypeAsset reference + its per-instance parameter and variable bags. Editing TypeAsset from the Details panel rebuilds the bags on PostEditChangeProperty; editing individual parameter values rebuilds the internal camera so the new values are reflected in the pose. Not BlueprintReadWrite: the nested FInstancedPropertyBag fields are not Blueprint-supported (see the struct comment).
 
@@ -81,7 +81,7 @@ The TypeAsset reference + its per-instance parameter and variable bags. Editing 
 bool bCameraInstanceDriven = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:117
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:121
 
 Managed outputs are evaluated by MovieScene, including subframe render samples.
 
@@ -95,7 +95,7 @@ TObjectPtr< UMovieSceneComposableCameraInstanceTrack > CameraInstanceOwner
 
 Type: TObjectPtr< [`UMovieSceneComposableCameraInstanceTrack`](UMovieSceneComposableCameraInstanceTrack.md#umoviescenecomposablecamerainstancetrack) >
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:120
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:124
 
 Persistent ownership also distinguishes a copied track from the original output.
 
@@ -107,7 +107,7 @@ Persistent ownership also distinguishes a copied track from the original output.
 TObjectPtr< UCineCameraComponent > OutputCineCameraComponent
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:143
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:147
 
 Reference to the Actor's UCineCameraComponent used as the viewport terminal. Assigned by the owning Actor's constructor (primary path) or resolved in OnRegister via FindComponentByClass (fallback for arbitrary Actor hosts). The component does not own lifetime of the CineCamera. The Actor does.
 
@@ -124,8 +124,8 @@ No edit/visible specifier on purpose: [`AComposableCameraLevelSequenceActor`](..
 | `void` | [`InvalidateCameraInstanceResult`](#invalidatecamerainstanceresult) `inline` |  |
 | `void` | [`OnRegister`](#onregister) `virtual` `override` |  |
 | `void` | [`OnUnregister`](#onunregister) `virtual` `override` |  |
-| `void` | [`EndPlay`](#endplay-2) `virtual` `override` |  |
-| `void` | [`TickComponent`](#tickcomponent) `virtual` `override` |  |
+| `void` | [`EndPlay`](#endplay-3) `virtual` `override` |  |
+| `void` | [`TickComponent`](#tickcomponent-1) `virtual` `override` |  |
 | `void` | [`SetEvaluationEnabled`](#setevaluationenabled)  | Enable or disable component-driven evaluation. |
 | [`FComposableCameraEvaluator`](../structs/FComposableCameraEvaluator.md#fcomposablecameraevaluator) * | [`GetInternalEvaluator`](#getinternalevaluator) `const` `inline` | Access the internal non-Actor evaluator for editor-side inspection / testing. |
 | `void` | [`NotifyTypeAssetExternallyChanged`](#notifytypeassetexternallychanged)  | External "TypeAsset was just swapped" entry for non-Details-panel paths (e.g. the Sequencer track editor's "Camera Type Asset" picker). Performs the same chain `PostEditChangeProperty` does on a TypeAsset edit: rebuild parameter / variable bag layouts from the new asset, then destroy + respawn the InternalCamera so the next tick reflects the new TypeAsset. Caller is responsible for setting `TypeAssetReference.TypeAsset` before calling this. Marks the component dirty for transaction tracking. |
@@ -141,7 +141,7 @@ No edit/visible specifier on purpose: [`AComposableCameraLevelSequenceActor`](..
 UComposableCameraLevelSequenceComponent()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:104
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:108
 
 ---
 
@@ -151,7 +151,7 @@ Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLe
 void EvaluateCameraInstance(const UComposableCameraInstanceData & Values, float DeltaTime, bool bReset)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:121
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:125
 
 ---
 
@@ -161,7 +161,7 @@ Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLe
 void ReleaseCameraInstance()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:122
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:126
 
 ---
 
@@ -173,7 +173,7 @@ Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLe
 inline bool HasCameraInstanceResult() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:123
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:127
 
 ---
 
@@ -185,7 +185,7 @@ Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLe
 inline void InvalidateCameraInstanceResult()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:124
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:128
 
 ---
 
@@ -197,7 +197,7 @@ Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLe
 virtual void OnRegister() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:146
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:150
 
 ---
 
@@ -209,11 +209,11 @@ Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLe
 virtual void OnUnregister() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:147
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:151
 
 ---
 
-#### EndPlay { #endplay-2 }
+#### EndPlay { #endplay-3 }
 
 `virtual` `override`
 
@@ -221,11 +221,11 @@ Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLe
 virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:148
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:152
 
 ---
 
-#### TickComponent { #tickcomponent }
+#### TickComponent { #tickcomponent-1 }
 
 `virtual` `override`
 
@@ -233,7 +233,7 @@ Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLe
 virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction * ThisTickFunction) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:149
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:153
 
 ---
 
@@ -243,7 +243,7 @@ Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLe
 void SetEvaluationEnabled(bool bEnabled)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:164
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:168
 
 Enable or disable component-driven evaluation.
 
@@ -259,7 +259,7 @@ Level Sequence Spawn Tracks own actor lifetime. This flag is a local component s
 inline FComposableCameraEvaluator * GetInternalEvaluator() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:167
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:171
 
 Access the internal non-Actor evaluator for editor-side inspection / testing.
 
@@ -271,7 +271,7 @@ Access the internal non-Actor evaluator for editor-side inspection / testing.
 void NotifyTypeAssetExternallyChanged()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:176
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:180
 
 External "TypeAsset was just swapped" entry for non-Details-panel paths (e.g. the Sequencer track editor's "Camera Type Asset" picker). Performs the same chain `PostEditChangeProperty` does on a TypeAsset edit: rebuild parameter / variable bag layouts from the new asset, then destroy + respawn the InternalCamera so the next tick reflects the new TypeAsset. Caller is responsible for setting `TypeAssetReference.TypeAsset` before calling this. Marks the component dirty for transaction tracking.
 
@@ -283,7 +283,7 @@ External "TypeAsset was just swapped" entry for non-Details-panel paths (e.g. th
 void SetSequencerPatchOverlay(UMovieSceneComposableCameraPatchSection * Section, const FComposableCameraParameterBlock & Parameters, float EnvelopeAlpha)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:209
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:213
 
 Push (or refresh) an overlay registration for `Section`. Called every frame the section is in-range. The pre-computed `EnvelopeAlpha` (from the section's playhead position via `PatchEnvelope::ComputeStatelessAlpha`) drives the BlendBy. The component caches a transient evaluator actor per section (lazy-spawned on first use, destroyed on Remove or component teardown). Intentionally accepts the parameter block by value. Caller builds it per-frame from the section's channel curves.
 
@@ -295,7 +295,7 @@ Push (or refresh) an overlay registration for `Section`. Called every frame the 
 void RemoveSequencerPatchOverlay(UMovieSceneComposableCameraPatchSection * Section)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:217
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:221
 
 Remove an overlay registration when the section leaves its range or when the TrackInstance shuts down. Destroys the cached evaluator actor. Idempotent. Safe to call on a section that wasn't registered.
 
@@ -309,7 +309,7 @@ Remove an overlay registration when the section leaves its range or when the Tra
 void BuildSequencerPatchSnapshot(TArray< struct FComposableCameraPatchSnapshot > & OutPatches) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:227
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:231
 
 Capture this LS Component's currently-registered Sequencer patch overlays as Debug Panel snapshot rows. Called by the panel's `BuildPatchesLines` (it walks every LS Component in the world and merges results with the PatchManager-side snapshot). One snapshot row per overlay, sorted by the section's resolved LayerIndex (matches the per-tick apply order so the panel rows reflect actual composition order). Each entry has `Source = EComposableCameraPatchSource::Sequencer` and `HostActorName` populated so the renderer can prefix "[Seq]" / suffix "on Actor".
 
@@ -329,7 +329,7 @@ Capture this LS Component's currently-registered Sequencer patch overlays as Deb
 static void AddReferencedObjects(UObject * InThis, FReferenceCollector & Collector)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:331
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:332
 
 Walk UObject references inside the non-UPROPERTY-reflected `SequencerPatchOverlays` map and `InternalEvaluator`.
 
@@ -359,7 +359,7 @@ TSharedPtr< FComposableCameraEvaluator > InternalEvaluator
 
 Type: TSharedPtr< [`FComposableCameraEvaluator`](../structs/FComposableCameraEvaluator.md#fcomposablecameraevaluator) >
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:248
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:252
 
 Clear all active patch overlays (used when stopping or tearing down). Pure non-Actor internal evaluator constructed lazily on first evaluation (zero SpawnActor). Tracked via [UComposableCameraLevelSequenceComponent::AddReferencedObjects](#addreferencedobjects-14).
 
@@ -373,7 +373,7 @@ FComposableCameraParameterBlock ReusableEvaluationBlock
 
 Type: [`FComposableCameraParameterBlock`](../structs/FComposableCameraParameterBlock.md#fcomposablecameraparameterblock)
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:252
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:256
 
 Reused across EvaluateOnce ticks so per-frame bag sync does not allocate new TMap buckets.
 
@@ -387,7 +387,7 @@ TWeakObjectPtr< UComposableCameraCompositionFramingNode > CachedFramingNode
 
 Type: TWeakObjectPtr< [`UComposableCameraCompositionFramingNode`](../nodes/UComposableCameraCompositionFramingNode.md#ucomposablecameracompositionframingnode) >
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:255
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:259
 
 Cached first CompositionFramingNode on InternalEvaluator->CameraNodes (invalidated with InternalEvaluator).
 
@@ -399,7 +399,7 @@ Cached first CompositionFramingNode on InternalEvaluator->CameraNodes (invalidat
 FTransform CameraInstanceInitialTransform = FTransform::Identity
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:257
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:261
 
 ---
 
@@ -409,7 +409,7 @@ Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLe
 bool bHasCameraInstanceInitialTransform = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:258
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:262
 
 ---
 
@@ -419,7 +419,7 @@ Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLe
 uint32 CameraInstanceTypeRevision = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:259
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:263
 
 ---
 
@@ -429,7 +429,7 @@ Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLe
 bool bHasCameraInstanceResult = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:260
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:264
 
 ---
 
@@ -439,7 +439,7 @@ Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLe
 bool bEvaluationEnabled = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:263
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:267
 
 Local evaluation switch; see SetEvaluationEnabled.
 
@@ -451,7 +451,7 @@ Local evaluation switch; see SetEvaluationEnabled.
 bool bEvaluateNextTickWithZeroDelta = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:266
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:270
 
 One-shot zero-delta evaluation consumed by TickComponent after enabling.
 
@@ -465,7 +465,7 @@ TMap< TWeakObjectPtr< UMovieSceneComposableCameraPatchSection >, FComposableCame
 
 Type: TMap< TWeakObjectPtr< [`UMovieSceneComposableCameraPatchSection`](UMovieSceneComposableCameraPatchSection.md#umoviescenecomposablecamerapatchsection) >, [`FComposableCameraSequencerPatchOverlay`](../structs/FComposableCameraSequencerPatchOverlay.md#fcomposablecamerasequencerpatchoverlay) >
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:322
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:323
 
 Active overlays keyed by section. Key is `TWeakObjectPtr` (NOT `TObjectPtr`) so a stale section that's been GC'd can actually go stale. A strong-ref key would keep every Sequencer-side patch section alive forever, defeating the prune-on-tick path in `ApplySequencerPatchOverlays` that exists precisely to clean up overlays whose source section has been destroyed (Sequencer rebuild, asset reimport, undo across the section creation, etc.). TMap with TWeakObjectPtr keys cannot be UPROPERTY-reflected, so the inner `Evaluator` / `LatestParameters` UObject references are walked manually in [`AddReferencedObjects`](#addreferencedobjects-14) below. Without that override, the inner Evaluator actor would be GC-blind. The section pointer itself stays alive via Sequencer's own TrackInstance / SectionInterface ownership while it's a live edit target.
 
@@ -477,7 +477,7 @@ Active overlays keyed by section. Key is `TWeakObjectPtr` (NOT `TObjectPtr`) so 
 TWeakObjectPtr< UMovieSceneSequencePlayer > CachedOwningSequencePlayer
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:326
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:327
 
 Runtime player cache used for Sequencer-aware DeltaTime scaling. Weak because players can disappear during Sequencer rebuild / PIE teardown.
 
@@ -487,10 +487,10 @@ Runtime player cache used for Sequencer-aware DeltaTime scaling. Weak because pl
 |--------|------|-------------|
 | `void` | [`EnsureInternalCamera`](#ensureinternalcamera)  | Spawn InternalCamera if it doesn't exist yet, then call ConstructCameraFromTypeAsset with the current bag values. Safe to call repeatedly; reuses an existing camera when the TypeAsset hasn't changed. |
 | `void` | [`RebuildInternalCamera`](#rebuildinternalcamera)  | Destroy InternalCamera and spawn a fresh one. Called from PostEditChangeProperty when TypeAsset changes. |
-| [`EComposableCameraTraceProjectionStatus`](../enumerations/Enumerations.md#ecomposablecameratraceprojectionstatus) | [`ProjectPoseToCineCamera`](#projectposetocinecamera)  | Project a pose into OutputCineCameraComponent. Position and rotation are the only fields written; physical optics stay on the CineCamera (designer or Sequencer property tracks drive them). |
+| [`EComposableCameraTraceProjectionStatus`](../enumerations/Enumerations.md#ecomposablecameratraceprojectionstatus) | [`ProjectPoseToCineCamera`](#projectposetocinecamera)  | Project a pose into OutputCineCameraComponent. Position and rotation are written unconditionally unless framing failed; optics are projected for managed CameraInstance outputs or when an active Patch overlay forces FOV. |
 | `void` | [`DestroyInternalCamera`](#destroyinternalcamera)  | Release the internal evaluator and all Sequencer patch/shot overlays. |
 | `void` | [`ReleaseInternalEvaluatorOnly`](#releaseinternalevaluatoronly)  |  |
-| `void` | [`ApplySequencerPatchOverlays`](#applysequencerpatchoverlays)  | Apply every active editor-preview patch overlay (sorted by the section's resolved LayerIndex) onto `InOutPose`. Called from TickComponent in editor world only, between InternalCamera->TickCamera and ProjectPoseToCineCamera. Lazy-spawns evaluator actors as needed and prunes stale entries (section GC'd) from the overlay map. |
+| `bool` | [`ApplySequencerPatchOverlays`](#applysequencerpatchoverlays)  | Apply every active patch overlay (sorted by the section's resolved LayerIndex) onto `InOutPose`. Returns true when at least one overlay with Alpha > 0 applied. |
 | `float` | [`ResolveSequencerAwareDeltaTime`](#resolvesequencerawaredeltatime)  | Resolve a DeltaTime that follows the owning Level Sequence playback speed. Falls back to world DeltaTime when this component is not owned by a Sequencer-spawned actor or no player can be found. |
 | `UMovieSceneSequencePlayer *` | [`ResolveOwningSequencePlayer`](#resolveowningsequenceplayer)  | Find the runtime sequence player whose spawn register owns this component's Actor. Editor preview resolves through EditorHooks instead. |
 | `void` | [`EvaluateOnce`](#evaluateonce)  | Run one full evaluation pass (parameter block sync -> InternalEvaluator TickEvaluator -> patch overlays -> CineCamera projection). |
@@ -503,7 +503,7 @@ Runtime player cache used for Sequencer-aware DeltaTime scaling. Weak because pl
 void EnsureInternalCamera()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:271
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:275
 
 Spawn InternalCamera if it doesn't exist yet, then call ConstructCameraFromTypeAsset with the current bag values. Safe to call repeatedly; reuses an existing camera when the TypeAsset hasn't changed.
 
@@ -515,7 +515,7 @@ Spawn InternalCamera if it doesn't exist yet, then call ConstructCameraFromTypeA
 void RebuildInternalCamera()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:275
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:279
 
 Destroy InternalCamera and spawn a fresh one. Called from PostEditChangeProperty when TypeAsset changes.
 
@@ -524,12 +524,12 @@ Destroy InternalCamera and spawn a fresh one. Called from PostEditChangeProperty
 #### ProjectPoseToCineCamera { #projectposetocinecamera }
 
 ```cpp
-EComposableCameraTraceProjectionStatus ProjectPoseToCineCamera(const FComposableCameraPose & Pose)
+EComposableCameraTraceProjectionStatus ProjectPoseToCineCamera(const FComposableCameraPose & Pose, bool bForceProjectOptics = false)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:280
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:284
 
-Project a pose into OutputCineCameraComponent. Position and rotation are the only fields written; physical optics stay on the CineCamera (designer or Sequencer property tracks drive them).
+Project a pose into OutputCineCameraComponent. Position and rotation are written unconditionally unless framing failed; optics are projected for managed CameraInstance outputs or when an active Patch overlay forces FOV.
 
 ---
 
@@ -539,7 +539,7 @@ Project a pose into OutputCineCameraComponent. Position and rotation are the onl
 void DestroyInternalCamera()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:290
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:294
 
 Release the internal evaluator and all Sequencer patch/shot overlays.
 
@@ -551,19 +551,19 @@ Release the internal evaluator and all Sequencer patch/shot overlays.
 void ReleaseInternalEvaluatorOnly()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:291
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:295
 
 ---
 
 #### ApplySequencerPatchOverlays { #applysequencerpatchoverlays }
 
 ```cpp
-void ApplySequencerPatchOverlays(FComposableCameraPose & InOutPose, float DeltaTime)
+bool ApplySequencerPatchOverlays(FComposableCameraPose & InOutPose, float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:298
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:299
 
-Apply every active editor-preview patch overlay (sorted by the section's resolved LayerIndex) onto `InOutPose`. Called from TickComponent in editor world only, between InternalCamera->TickCamera and ProjectPoseToCineCamera. Lazy-spawns evaluator actors as needed and prunes stale entries (section GC'd) from the overlay map.
+Apply every active patch overlay (sorted by the section's resolved LayerIndex) onto `InOutPose`. Returns true when at least one overlay with Alpha > 0 applied.
 
 ---
 
@@ -573,7 +573,7 @@ Apply every active editor-preview patch overlay (sorted by the section's resolve
 float ResolveSequencerAwareDeltaTime(float WorldDeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:303
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:304
 
 Resolve a DeltaTime that follows the owning Level Sequence playback speed. Falls back to world DeltaTime when this component is not owned by a Sequencer-spawned actor or no player can be found.
 
@@ -585,7 +585,7 @@ Resolve a DeltaTime that follows the owning Level Sequence playback speed. Falls
 UMovieSceneSequencePlayer * ResolveOwningSequencePlayer()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:307
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:308
 
 Find the runtime sequence player whose spawn register owns this component's Actor. Editor preview resolves through EditorHooks instead.
 
@@ -597,6 +597,6 @@ Find the runtime sequence player whose spawn register owns this component's Acto
 void EvaluateOnce(float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:336
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:337
 
 Run one full evaluation pass (parameter block sync -> InternalEvaluator TickEvaluator -> patch overlays -> CineCamera projection).

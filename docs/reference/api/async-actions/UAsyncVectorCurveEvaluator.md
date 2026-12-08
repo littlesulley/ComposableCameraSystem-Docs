@@ -30,7 +30,7 @@ An async action evaluating a given vector curve lasting for a given duration.
 FOnTickVectorCurve OnTick
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:33
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:34
 
 ---
 
@@ -40,7 +40,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEva
 FOnCompleteVectorCurve OnComplete
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:36
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:37
 
 ### Public Methods
 
@@ -49,6 +49,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEva
 | `void` | [`Tick`](#tick-1) `virtual` `override` |  |
 | `TStatId` | [`GetStatId`](#getstatid-1) `virtual` `const` `override` |  |
 | `bool` | [`IsTickable`](#istickable-1) `virtual` `const` `override` |  |
+| `UWorld *` | [`GetTickableGameObjectWorld`](#gettickablegameobjectworld-1) `virtual` `const` `inline` `override` |  |
 
 ---
 
@@ -86,6 +87,18 @@ virtual bool IsTickable() const override
 
 Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:27
 
+---
+
+#### GetTickableGameObjectWorld { #gettickablegameobjectworld-1 }
+
+`virtual` `const` `inline` `override`
+
+```cpp
+virtual inline UWorld * GetTickableGameObjectWorld() const override
+```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:28
+
 ### Public Static Methods
 
 | Return | Name | Description |
@@ -102,13 +115,15 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEva
 static UAsyncVectorCurveEvaluator * AsyncVectorCurveEvaluator(UObject * WorldContextObject, UCurveVector * Curve, float Duration)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:30
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:31
 
 ### Protected Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
 | `TObjectPtr< UCurveVector >` | [`Curve`](#curve-1)  |  |
+| `TWeakObjectPtr< UWorld >` | [`CachedWorld`](#cachedworld-2)  |  |
+| `bool` | [`bHadWorldContext`](#bhadworldcontext-1)  |  |
 | `float` | [`Duration`](#duration-1)  |  |
 | `float` | [`ElapsedTime`](#elapsedtime-1)  |  |
 | `bool` | [`bShouldTick`](#bshouldtick-1)  |  |
@@ -121,7 +136,27 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEva
 TObjectPtr< UCurveVector > Curve { nullptr }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:40
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:41
+
+---
+
+#### CachedWorld { #cachedworld-2 }
+
+```cpp
+TWeakObjectPtr< UWorld > CachedWorld
+```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:43
+
+---
+
+#### bHadWorldContext { #bhadworldcontext-1 }
+
+```cpp
+bool bHadWorldContext { false }
+```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:44
 
 ---
 
@@ -131,7 +166,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEva
 float Duration { 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:42
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:46
 
 ---
 
@@ -141,7 +176,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEva
 float ElapsedTime { 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:43
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:47
 
 ---
 
@@ -151,4 +186,4 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEva
 bool bShouldTick { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:49
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEvaluator.h:53

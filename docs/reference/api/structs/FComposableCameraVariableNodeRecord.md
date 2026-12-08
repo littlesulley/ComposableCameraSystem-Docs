@@ -21,7 +21,7 @@ Multiple Get/Set nodes can exist for the same underlying variable. Each is track
 |--------|------|-------------|
 | `FGuid` | [`NodeGuid`](#nodeguid)  | Matches UEdGraphNode::NodeGuid of the variable graph node. |
 | `FGuid` | [`VariableGuid`](#variableguid-2)  | Stable identity of the internal variable this node points at, matching [FComposableCameraInternalVariable::VariableGuid](FComposableCameraInternalVariable.md#variableguid-1) on the owning type asset. Survives variable renames so Get/Set nodes follow the variable across edits. May be invalid on records saved before the GUID migration; in that case RebuildFromTypeAsset falls back to VariableName. |
-| `FName` | [`VariableName`](#variablename-2)  | Legacy / display fallback name of the internal variable. Authoritative identity is VariableGuid; this is kept as a debug aid and legacy fallback. |
+| `FName` | [`VariableName`](#variablename-3)  | Legacy / display fallback name of the internal variable. Authoritative identity is VariableGuid; this is kept as a debug aid and legacy fallback. |
 | `bool` | [`bIsSetter`](#bissetter)  | True for Set nodes, false for Get nodes. |
 | `bool` | [`bIsComputeChain`](#biscomputechain-1)  | Legacy node-level chain classification. For Set-variable nodes this still identifies which exec chain owns the node. For Get-variable nodes, each connection's bIsComputeChain is authoritative because a pure getter can feed camera and compute consumers independently. |
 | `FVector2D` | [`Position`](#position-4)  | Serialized position on the graph canvas. |
@@ -53,7 +53,7 @@ Stable identity of the internal variable this node points at, matching [FComposa
 
 ---
 
-#### VariableName { #variablename-2 }
+#### VariableName { #variablename-3 }
 
 ```cpp
 FName VariableName

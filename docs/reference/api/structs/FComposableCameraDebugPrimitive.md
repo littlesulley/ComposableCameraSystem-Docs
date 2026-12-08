@@ -16,8 +16,8 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes
 | Return | Name | Description |
 |--------|------|-------------|
 | [`EComposableCameraDebugPrimitiveKind`](../enumerations/Enumerations.md#ecomposablecameradebugprimitivekind) | [`Kind`](#kind)  |  |
-| `FVector` | [`A`](#a-2)  |  |
-| `FVector` | [`B`](#b-2)  |  |
+| `FVector` | [`A`](#a-4)  |  |
+| `FVector` | [`B`](#b-4)  |  |
 | `FVector` | [`C`](#c)  |  |
 | `FVector` | [`Extent`](#extent)  |  |
 | `FRotator` | [`Rotation`](#rotation-3)  |  |
@@ -43,7 +43,7 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes
 
 ---
 
-#### A { #a-2 }
+#### A { #a-4 }
 
 ```cpp
 FVector A = FVector::ZeroVector
@@ -53,7 +53,7 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes
 
 ---
 
-#### B { #b-2 }
+#### B { #b-4 }
 
 ```cpp
 FVector B = FVector::ZeroVector

@@ -2,6 +2,26 @@
 
 Reverse-chronological log of documentation updates.
 
+## 2026-12-09 — plugin `10e885b..867c7a4`
+
+**Plugin commits** ([compare](https://github.com/littlesulley/ComposableCameraSystem/compare/10e885bad494488645ff010c052f9c20a87a2ebe...867c7a443c2ed9bf0f7283aca0dcf8e06ffceb3f))
+
+- `867c7a4` Harden runtime/editor pipeline, Mesh Layer responsiveness, and Cook K2 preloading
+
+**C++ API pages regenerated:** 282 pages (14 added, 156 modified, 0 removed)
+
+**New public headers:**
+- `MeshCamera/ComposableCameraMeshLayerComponent.h` (`UComposableCameraMeshLayerComponent`)
+
+**Prose drafts added:**
+- `docs/reference/nodes.md` — `UComposableCameraCompareNode`, `UComposableCameraBooleanLogicNode`, `UComposableCameraIsValidActorNode`, `UComposableCameraVectorMathNode`, `UComposableCameraScalarDamperNode`, `UComposableCameraVectorDamperNode`, `UComposableCameraMakeVectorNode`, `UComposableCameraBreakVectorNode`
+
+**Flagged for review:**
+- `DesignDoc.md` and `ExecutionFlowExamples.md` were updated in `867c7a4`, but their top `Updated:` banner still reads `2026-12-08` vs commit date `2026-12-09` (`EditorDesignDoc.md` and `TechDoc.md` are `IN SYNC` at `2026-12-09`).
+- Review auto-drafted Math node stubs in `docs/reference/nodes.md`.
+
+---
+
 ## 2026-12-08 — plugin `c243514..10e885b`
 
 **Plugin commits** ([compare](https://github.com/littlesulley/ComposableCameraSystem/compare/c243514c5d463cb15e2e7d2ef6d02f775479e404...10e885bad494488645ff010c052f9c20a87a2ebe))

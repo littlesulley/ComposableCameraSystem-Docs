@@ -66,7 +66,7 @@ TObjectPtr< UComposableCameraPatchTypeAsset > PatchAsset
 
 Type: TObjectPtr< [`UComposableCameraPatchTypeAsset`](../data-assets/UComposableCameraPatchTypeAsset.md#ucomposablecamerapatchtypeasset) >
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraPatchSection.h:137
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraPatchSection.h:133
 
 The Patch asset to add when the section enters its range. Required - null asset ->section is a no-op.
 
@@ -80,7 +80,7 @@ FComposableCameraPatchActivateParams Params
 
 Type: [`FComposableCameraPatchActivateParams`](../structs/FComposableCameraPatchActivateParams.md#fcomposablecamerapatchactivateparams)
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraPatchSection.h:151
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraPatchSection.h:147
 
 Per-section envelope / lifetime / composition overrides. Each `bOverride*` defaults false ->the asset's default field is used. Section easing folds in too: if `bOverrideEnterDuration` is unset, `Easing.GetEaseInDuration()` is used (same for exit), so dragging the section's ease handles directly reshapes the patch envelope.
 
@@ -94,7 +94,7 @@ Note: `bExpireOnCameraChange` and the schedule channels (Duration / Manual / Con
 FInstancedPropertyBag Parameters
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraPatchSection.h:157
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraPatchSection.h:153
 
 Static default values for ExposedParameters. One bag entry per exposed parameter, typed by its PinType. Layout rebuilt on PatchAsset change. Used as fallback values when no channel curve exists for the parameter.
 
@@ -106,7 +106,7 @@ Static default values for ExposedParameters. One bag entry per exposed parameter
 FInstancedPropertyBag Variables
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraPatchSection.h:163
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraPatchSection.h:159
 
 Static default values for ExposedVariables. Same shape and lifetime as Parameters; carried separately so the track editor's parameter menu splits "Camera Parameters" vs. "Camera Variables" into distinct sections.
 
@@ -118,7 +118,7 @@ Static default values for ExposedVariables. Same shape and lifetime as Parameter
 FMovieSceneObjectBindingID TargetActorBinding
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraPatchSection.h:183
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraPatchSection.h:179
 
 Editor-preview binding. When set, the patch's effect is applied onto the bound [`AComposableCameraLevelSequenceActor`](../actors/AComposableCameraLevelSequenceActor.md#acomposablecameralevelsequenceactor)'s CineCamera while the Sequencer scrubber is in this section's range, so designers see the patch live in the editor viewport without entering PIE. The runtime (PIE / Game) path is unaffected and continues to drive patches through the active Director resolved via `PlayerIndex` / `ContextName` above.
 
@@ -131,11 +131,12 @@ Leave unset (NAME_None GUID) to disable editor preview entirely. The patch will 
 | Return | Name | Description |
 |--------|------|-------------|
 |  | [`UMovieSceneComposableCameraPatchSection`](#umoviescenecomposablecamerapatchsection-1)  |  |
-| `void` | [`PostLoad`](#postload-4) `virtual` `override` |  |
+| `void` | [`PostLoad`](#postload-5) `virtual` `override` |  |
 | `void` | [`ImportEntityImpl`](#importentityimpl) `virtual` `override` |  |
 | `bool` | [`PopulateEvaluationFieldImpl`](#populateevaluationfieldimpl) `virtual` `inline` `override` | Override the parameter-section base's PopulateEvaluationFieldImpl - which returns `true` (i.e. "I handle entity-field setup, skip the |
 | `void` | [`RebuildBagsFromPatchAsset`](#rebuildbagsfrompatchasset)  | Sync Parameters / Variables bag layouts to the current PatchAsset's exposed surface. Preserves values for entries whose name + type survive via FInstancedPropertyBag::MigrateToNewBagStruct. Resets both bags empty when PatchAsset is null. |
-| `void` | [`BuildParameterBlock`](#buildparameterblock-4) `const` | Build a parameter block at the given frame time. Channel-keyed params are sampled from their curves; un-keyed params fall back to bag values. |
+| `void` | [`BuildParameterBlock`](#buildparameterblock-4) `const` | Build a parameter block at the given subframe time. Channel-keyed params are sampled from their curves; un-keyed params fall back to bag values. Resets OutBlock while retaining its internal hash-table capacity. |
+| `void` | [`BuildParameterBlock`](#buildparameterblock-5) `const` |  |
 
 ---
 
@@ -149,7 +150,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 
 ---
 
-#### PostLoad { #postload-4 }
+#### PostLoad { #postload-5 }
 
 `virtual` `override`
 
@@ -207,16 +208,21 @@ Note: this only syncs the BAG (static defaults). Channel curves on the parent cl
 `const`
 
 ```cpp
+void BuildParameterBlock(FFrameTime CurrentTime, FComposableCameraParameterBlock & OutBlock) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraPatchSection.h:126
+
+Build a parameter block at the given subframe time. Channel-keyed params are sampled from their curves; un-keyed params fall back to bag values. Resets OutBlock while retaining its internal hash-table capacity.
+
+---
+
+#### BuildParameterBlock { #buildparameterblock-5 }
+
+`const`
+
+```cpp
 void BuildParameterBlock(FFrameNumber CurrentFrame, FComposableCameraParameterBlock & OutBlock) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraPatchSection.h:131
-
-Build a parameter block at the given frame time. Channel-keyed params are sampled from their curves; un-keyed params fall back to bag values.
-
-##### Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `CurrentFrame` | `FFrameNumber` | Frame position to sample channels at. Pass the section start frame for OnInputAdded; pass the sequence instance's current context time for OnAnimate's per-frame re-sync. |
-| `OutBlock` | [`FComposableCameraParameterBlock`](../structs/FComposableCameraParameterBlock.md#fcomposablecameraparameterblock) & | Parameter block to populate. |
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraPatchSection.h:127

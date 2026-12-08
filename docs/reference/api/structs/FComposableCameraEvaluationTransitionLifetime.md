@@ -9,7 +9,7 @@
 struct FComposableCameraEvaluationTransitionLifetime
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:31
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:32
 
 Shared retirement token for an active transition across DAG snapshots.
 
@@ -30,7 +30,7 @@ Shared retirement token for an active transition across DAG snapshots.
 inline explicit FComposableCameraEvaluationTransitionLifetime(UComposableCameraTransitionBase * InTransition)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:33
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:34
 
 ---
 
@@ -40,7 +40,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationT
 ~FComposableCameraEvaluationTransitionLifetime()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:35
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:36
 
 ### Private Attributes
 
@@ -58,4 +58,4 @@ TWeakObjectPtr< UComposableCameraTransitionBase > Transition
 
 Type: TWeakObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:38
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:39

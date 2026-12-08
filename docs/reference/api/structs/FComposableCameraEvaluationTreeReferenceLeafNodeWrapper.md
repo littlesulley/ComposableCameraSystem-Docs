@@ -1,3 +1,4 @@
+
 # FComposableCameraEvaluationTreeReferenceLeafNodeWrapper { #fcomposablecameraevaluationtreereferenceleafnodewrapper }
 
 ```cpp
@@ -8,7 +9,7 @@
 struct FComposableCameraEvaluationTreeReferenceLeafNodeWrapper
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:95
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:97
 
 Reference leaf node wrapper: a lightweight leaf that re-evaluates a captured SUBTREE SNAPSHOT, not a live Director.
 
@@ -25,6 +26,7 @@ Debug-only Director pointer: [`DebugSourceDirector`](#debugsourcedirector) is ke
 | Return | Name | Description |
 |--------|------|-------------|
 | TSharedPtr< [`FComposableCameraEvaluationTreeNode`](FComposableCameraEvaluationTreeNode.md#fcomposablecameraevaluationtreenode) > | [`SnapshotRoot`](#snapshotroot)  | Captured subtree to re-evaluate. Non-owning in the UObject sense - `TSharedPtr` keeps the tree struct alive; UObject references inside the subtree are tracked via `AddTreeReferencedObjects`. |
+| TObjectPtr< [`UComposableCameraPatchManager`](../uobjects-other/UComposableCameraPatchManager.md#ucomposablecamerapatchmanager) > | [`SourcePatchManager`](#sourcepatchmanager)  | Source context's PatchManager captured alongside SnapshotRoot so active context-scoped patches blend out smoothly during inter-context transitions. |
 | TWeakObjectPtr< [`UComposableCameraDirector`](../core/UComposableCameraDirector.md#ucomposablecameradirector) > | [`DebugSourceDirector`](#debugsourcedirector)  | Debug-only: the director that provided the snapshot. Used for human-readable labels; never dereferenced on the evaluation path. |
 | `bool` | [`bFrozen`](#bfrozen-1)  | When true, Evaluate returns the last cached pose from the snapshot without re-evaluating it. Structural pruning may still remove transitions completed through another live path; CachedPose remains unchanged. |
 | [`FComposableCameraPose`](FComposableCameraPose.md#fcomposablecamerapose) | [`CachedPose`](#cachedpose)  | Cached pose from the last live evaluation. Used both for the `bFrozen == true` path and as the cheap answer when the caller already retrieved it earlier this frame. |
@@ -40,9 +42,23 @@ TSharedPtr< FComposableCameraEvaluationTreeNode > SnapshotRoot
 
 Type: TSharedPtr< [`FComposableCameraEvaluationTreeNode`](FComposableCameraEvaluationTreeNode.md#fcomposablecameraevaluationtreenode) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:99
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:101
 
 Captured subtree to re-evaluate. Non-owning in the UObject sense - `TSharedPtr` keeps the tree struct alive; UObject references inside the subtree are tracked via `AddTreeReferencedObjects`.
+
+---
+
+#### SourcePatchManager { #sourcepatchmanager }
+
+```cpp
+TObjectPtr< UComposableCameraPatchManager > SourcePatchManager { nullptr }
+```
+
+Type: TObjectPtr< [`UComposableCameraPatchManager`](../uobjects-other/UComposableCameraPatchManager.md#ucomposablecamerapatchmanager) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:105
+
+Source context's PatchManager captured alongside SnapshotRoot so active context-scoped patches blend out smoothly during inter-context transitions.
 
 ---
 
@@ -54,7 +70,7 @@ TWeakObjectPtr< UComposableCameraDirector > DebugSourceDirector
 
 Type: TWeakObjectPtr< [`UComposableCameraDirector`](../core/UComposableCameraDirector.md#ucomposablecameradirector) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:103
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:109
 
 Debug-only: the director that provided the snapshot. Used for human-readable labels; never dereferenced on the evaluation path.
 
@@ -66,7 +82,7 @@ Debug-only: the director that provided the snapshot. Used for human-readable lab
 bool bFrozen { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:108
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:114
 
 When true, Evaluate returns the last cached pose from the snapshot without re-evaluating it. Structural pruning may still remove transitions completed through another live path; CachedPose remains unchanged.
 
@@ -80,7 +96,7 @@ FComposableCameraPose CachedPose
 
 Type: [`FComposableCameraPose`](FComposableCameraPose.md#fcomposablecamerapose)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:113
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:119
 
 Cached pose from the last live evaluation. Used both for the `bFrozen == true` path and as the cheap answer when the caller already retrieved it earlier this frame.
 
@@ -89,10 +105,10 @@ Cached pose from the last live evaluation. Used both for the `bFrozen == true` p
 #### LastEvaluatedFrameCounter { #lastevaluatedframecounter-1 }
 
 ```cpp
-uint64 LastEvaluatedFrameCounter { 0 }
+uint64 LastEvaluatedFrameCounter { MAX_uint64 }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:116
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:122
 
 GFrameCounter at the last time the snapshot was evaluated.
 
@@ -101,6 +117,7 @@ GFrameCounter at the last time the snapshot was evaluated.
 | Return | Name | Description |
 |--------|------|-------------|
 | [`FComposableCameraPose`](FComposableCameraPose.md#fcomposablecamerapose) | [`Evaluate`](#evaluate-15)  |  |
+| `void` | [`EvaluateInto`](#evaluateinto-6)  |  |
 
 ---
 
@@ -110,4 +127,14 @@ GFrameCounter at the last time the snapshot was evaluated.
 FComposableCameraPose Evaluate(float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:118
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:124
+
+---
+
+#### EvaluateInto { #evaluateinto-6 }
+
+```cpp
+void EvaluateInto(float DeltaTime, FComposableCameraPose & OutPose)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:125

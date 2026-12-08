@@ -42,7 +42,7 @@ Composition Solver for [`FComposableCameraShot`](../structs/FComposableCameraSho
 inline bool ClampAuthoredScreenPosition(FVector2D & InOutScreenPos)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:45
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:47
 
 ---
 
@@ -54,7 +54,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 inline FVector2D PreRotateScreenForRoll(const FVector2D & Authored, float CosRoll, float SinRoll, float AspectRatio)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:53
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:55
 
 ---
 
@@ -66,17 +66,17 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 inline float DampAngleDeg(float LastDeg, float TargetDeg, float DeltaTime, float Speed)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:61
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:63
 
 ---
 
 #### ResolvePlacementBasis { #resolveplacementbasis }
 
 ```cpp
-FQuat ResolvePlacementBasis(const FComposableCameraShot & Shot)
+FQuat ResolvePlacementBasis(const FComposableCameraShot & Shot, bool bLogWarnings = true)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:72
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:74
 
 ---
 
@@ -86,7 +86,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 FVector SolveAnchorOrbitPosition(const FVector & AnchorPos, const FQuat & BasisQuat, float Distance, const FVector2D & LocalCameraDirection, const FVector2D & ScreenPosition, float TanHalfHOR, float AspectRatio)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:74
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:76
 
 ---
 
@@ -96,7 +96,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 FVector2D ApplyScreenZones(const FVector2D & CurrentScreen, const FVector2D & AuthoredScreenPos, const FShotScreenZones & Zones, float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:83
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:85
 
 ---
 
@@ -106,17 +106,17 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 FVector2D ResolveEffectiveScreenTarget(const FComposableCameraAnchorSpec & Anchor, TConstArrayView< FComposableCameraShotTarget > Targets, const FVector2D & AuthoredScreenPos, const FShotScreenZones & Zones, const FShotPriorPose & PriorPose, float TanHalfHOR, float AspectRatio, float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:89
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:91
 
 ---
 
 #### SolveAnchorAtScreenPos { #solveanchoratscreenpos }
 
 ```cpp
-bool SolveAnchorAtScreenPos(const FVector & PlacementAnchorPos, FVector2D ScreenPos, float Distance, float TanHalfHOR, float AspectRatio, const FRotator & AssumedRot, FVector & OutCamPos)
+bool SolveAnchorAtScreenPos(const FVector & PlacementAnchorPos, FVector2D ScreenPos, float Distance, float TanHalfHOR, float AspectRatio, const FRotator & AssumedRot, FVector & OutCamPos, bool bLogWarnings = true)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:99
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:101
 
 ---
 
@@ -126,37 +126,37 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 FRotator SolveLookAtAnchorRotation(const FVector & CamPos, const FVector & AimAnchorPos, const FVector2D & AimScreenPosition, float RollRad, float TanHalfHOR, float AspectRatio)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:108
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:111
 
 ---
 
 #### SolveAnchorAtScreenLookAtJointSeed { #solveanchoratscreenlookatjointseed }
 
 ```cpp
-bool SolveAnchorAtScreenLookAtJointSeed(const FVector & PlacementAnchorPos, const FVector & AimAnchorPos, FVector2D PlacementScreenPos, const FVector2D & AimScreenPos, float Distance, float EffectiveRollDeg, float TanHalfHOR, float AspectRatio, const FRotator & InitialAssumedRot, FVector & OutCamPos, FRotator & OutCamRot)
+bool SolveAnchorAtScreenLookAtJointSeed(const FVector & PlacementAnchorPos, const FVector & AimAnchorPos, FVector2D PlacementScreenPos, const FVector2D & AimScreenPos, float Distance, float EffectiveRollDeg, float TanHalfHOR, float AspectRatio, const FRotator & InitialAssumedRot, FVector & OutCamPos, FRotator & OutCamRot, bool bLogWarnings = true)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:116
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:119
 
 ---
 
 #### SolvePlacement { #solveplacement }
 
 ```cpp
-bool SolvePlacement(const FComposableCameraShot & Shot, float EffectiveDistance, float TanHalfHOR, float AspectRatio, FVector & OutCamPos)
+bool SolvePlacement(const FComposableCameraShot & Shot, float EffectiveDistance, float TanHalfHOR, float AspectRatio, FVector & OutCamPos, bool bLogWarnings = true)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:129
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:133
 
 ---
 
 #### SolveAim { #solveaim }
 
 ```cpp
-bool SolveAim(const FComposableCameraShot & Shot, const FVector & CamPos, const FVector2D & EffectiveAimScreenPos, float EffectiveRollDeg, float TanHalfHOR, float AspectRatio, FRotator & OutRot)
+bool SolveAim(const FComposableCameraShot & Shot, const FVector & CamPos, const FVector2D & EffectiveAimScreenPos, float EffectiveRollDeg, float TanHalfHOR, float AspectRatio, FRotator & OutRot, bool bLogWarnings = true)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:136
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:141
 
 ---
 
@@ -166,7 +166,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 float SolvePerceptualUnionBoxFOV(const FVector & CameraPos, const FRotator & CameraRot, TConstArrayView< FComposableCameraShotTarget > Targets, float DesiredViewportFillRatio, float CurrentFOVDeg, float AspectRatio, const FFloatInterval & FOVClamp)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:145
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:151
 
 ---
 
@@ -176,7 +176,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 float SolveLens(const FComposableCameraShot & Shot, const FVector & CamPos, const FRotator & CamRot, const FShotSolveContext & Context)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:154
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:160
 
 ---
 
@@ -186,7 +186,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 float SolveFocus(const FComposableCameraShot & Shot, const FVector & CamPos, const FRotator & CamRot)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:160
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:166
 
 ---
 
@@ -196,7 +196,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 FShotSolveResult SolveShot(const FComposableCameraShot & Shot, const FShotSolveContext & Context, const FShotPriorPose * PriorPose = nullptr, float DeltaTime = 0.f)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:165
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:171
 
 ### Variables
 
@@ -214,4 +214,4 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 float ShotSolverScreenClampLimit = 0.49f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:43
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:45

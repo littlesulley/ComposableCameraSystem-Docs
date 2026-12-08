@@ -21,7 +21,7 @@ Single pre-compiled step in either the per-frame camera chain or BeginPlay compu
 | `int32` | [`NodeIndex`](#nodeindex-2)  |  |
 | `int32` | [`SourceOffset`](#sourceoffset)  |  |
 | `int32` | [`TargetOffset`](#targetoffset)  |  |
-| `int32` | [`ByteSize`](#bytesize)  |  |
+| `int32` | [`ByteSize`](#bytesize-1)  |  |
 | `int32` | [`MathPayloadIndex`](#mathpayloadindex)  |  |
 
 ---
@@ -68,7 +68,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 
 ---
 
-#### ByteSize { #bytesize }
+#### ByteSize { #bytesize-1 }
 
 ```cpp
 int32 ByteSize = 0

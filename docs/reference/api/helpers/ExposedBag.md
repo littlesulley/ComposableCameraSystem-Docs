@@ -16,7 +16,7 @@
 #### AddDescIfSupported { #adddescifsupported }
 
 ```cpp
-bool AddDescIfSupported(FName Name, EComposableCameraPinType PinType, const UScriptStruct * StructType, const UEnum * EnumType, TArray< FPropertyBagPropertyDesc > & OutDescs)
+bool AddDescIfSupported(FName Name, EComposableCameraPinType PinType, const UScriptStruct * StructType, const UEnum * EnumType, TArray< FPropertyBagPropertyDesc > & OutDescs, const FInstancedPropertyBag * ExistingBag = nullptr)
 ```
 
 Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraExposedBagUtils.h:32
@@ -35,7 +35,7 @@ Centralised here so both the LS Component ([FComposableCameraTypeAssetReference]
 void CopyBagValueIntoBlock(const FInstancedPropertyBag & Bag, FName Name, EComposableCameraPinType PinType, const UScriptStruct * StructType, const UEnum * EnumType, FComposableCameraParameterBlock & OutBlock, FName TargetBlockName = NAME_None)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraExposedBagUtils.h:46
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraExposedBagUtils.h:47
 
 Copy a single bag value (keyed by Name) into OutBlock via the matching [FComposableCameraParameterBlock](../structs/FComposableCameraParameterBlock.md#fcomposablecameraparameterblock) typed setter. If TargetBlockName is set, stores under TargetBlockName instead of Name. If the bag has no value for Name, the block is left untouched and the camera will fall back to the node's authored default during ApplyParameterBlock.
 
@@ -47,7 +47,7 @@ Copy a single bag value (keyed by Name) into OutBlock via the matching [FComposa
 bool MatchesPinType(const FPropertyBagPropertyDesc & Desc, EComposableCameraPinType PinType, const UScriptStruct * StructType, const UEnum * EnumType)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraExposedBagUtils.h:56
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraExposedBagUtils.h:57
 
 Returns true when Desc's stored bag type and metadata match the requested pin type.
 
@@ -59,7 +59,7 @@ Returns true when Desc's stored bag type and metadata match the requested pin ty
 bool SetBagValueFromString(FInstancedPropertyBag & Bag, FName Name, EComposableCameraPinType PinType, const UScriptStruct * StructType, const UEnum * EnumType, const FString & ValueString, FString * OutError = nullptr)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraExposedBagUtils.h:67
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraExposedBagUtils.h:68
 
 Ensure Bag contains a property named Name matching (PinType, StructType, EnumType) and populate it from ValueString using the canonical ApplyStringValue parser. Empty ValueString leaves the typed property default-initialized and succeeds.
 
@@ -71,6 +71,6 @@ Ensure Bag contains a property named Name matching (PinType, StructType, EnumTyp
 bool CopyBagValueToString(const FInstancedPropertyBag & Bag, FName Name, EComposableCameraPinType PinType, const UScriptStruct * StructType, const UEnum * EnumType, FString & OutString)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraExposedBagUtils.h:81
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraExposedBagUtils.h:82
 
 Export a typed property from Bag into Unreal's ExportText string format (or asset path / "None" for Object/Actor, or enum entry name for Enum). Returns false if Name is missing or its stored type does not match.

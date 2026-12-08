@@ -19,8 +19,8 @@ Describes a parameter exposed to callers from a camera type asset. Created when 
 |--------|------|-------------|
 | `FName` | [`ParameterName`](#parametername)  | Unique name of the parameter (used in K2Node pins, DataTable columns, and ParameterBlock keys). |
 | `FText` | [`DisplayName`](#displayname)  | Display name shown in the editor and K2Node. |
-| [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype) | [`PinType`](#pintype-2)  | The data type of this parameter (mirrors the source node pin's type). |
-| `TObjectPtr< UScriptStruct >` | [`StructType`](#structtype-2)  | For Struct types: the specific USTRUCT. |
+| [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype) | [`PinType`](#pintype-4)  | The data type of this parameter (mirrors the source node pin's type). |
+| `TObjectPtr< UScriptStruct >` | [`StructType`](#structtype-3)  | For Struct types: the specific USTRUCT. |
 | `TObjectPtr< UEnum >` | [`EnumType`](#enumtype)  | For Enum types: the specific UEnum. Mirrors the source node pin's EnumType. |
 | `TObjectPtr< UFunction >` | [`SignatureFunction`](#signaturefunction)  | For Delegate types: the UFunction defining the delegate signature. Mirrors the source node pin's SignatureFunction. Used by the editor to emit a PC_Delegate pin with the correct MemberReference. Ignored for other pin types. |
 | `int32` | [`TargetNodeIndex`](#targetnodeindex-1)  | Which node this parameter feeds into (index in NodeTemplates). |
@@ -56,7 +56,7 @@ Display name shown in the editor and K2Node.
 
 ---
 
-#### PinType { #pintype-2 }
+#### PinType { #pintype-4 }
 
 ```cpp
 EComposableCameraPinType PinType = EComposableCameraPinType::Float
@@ -70,7 +70,7 @@ The data type of this parameter (mirrors the source node pin's type).
 
 ---
 
-#### StructType { #structtype-2 }
+#### StructType { #structtype-3 }
 
 ```cpp
 TObjectPtr< UScriptStruct > StructType = nullptr

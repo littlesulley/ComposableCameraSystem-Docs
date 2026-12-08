@@ -17,15 +17,15 @@ A single parameter value in a ParameterBlock. POD values use bytes; object value
 
 | Return | Name | Description |
 |--------|------|-------------|
-| [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype) | [`PinType`](#pintype-1)  | The pin type of this value. |
+| [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype) | [`PinType`](#pintype-2)  | The pin type of this value. |
 | `TArray< uint8, TInlineAllocator< 96 > >` | [`Data`](#data)  | POD bytes (up to FTransform 96B inline without heap allocation), or an object-address snapshot. Object reads must use ObjectReference. |
-| `TObjectPtr< UScriptStruct >` | [`StructType`](#structtype-1)  | Exact source type for generic POD Struct bytes; null for other pin types. |
+| `TObjectPtr< UScriptStruct >` | [`StructType`](#structtype-2)  | Exact source type for generic POD Struct bytes; null for other pin types. |
 | `TObjectPtr< UObject >` | [`ObjectReference`](#objectreference)  | Authoritative object storage: collectors may rewrite this field after ARO returns. |
 | `bool` | [`bHasObjectReference`](#bhasobjectreference)  | Distinguishes legacy serialized entries from a canonical explicit null. |
 
 ---
 
-#### PinType { #pintype-1 }
+#### PinType { #pintype-2 }
 
 ```cpp
 EComposableCameraPinType PinType = EComposableCameraPinType::Float
@@ -51,7 +51,7 @@ POD bytes (up to FTransform 96B inline without heap allocation), or an object-ad
 
 ---
 
-#### StructType { #structtype-1 }
+#### StructType { #structtype-2 }
 
 ```cpp
 TObjectPtr< UScriptStruct > StructType = nullptr

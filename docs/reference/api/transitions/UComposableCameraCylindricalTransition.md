@@ -9,7 +9,7 @@
 class UComposableCameraCylindricalTransition
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:136
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:145
 
 > **Inherits:** [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase)
 
@@ -145,7 +145,7 @@ Cylindrical transition.
 float MinimumDistanceFromOrigin { 10.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:158
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:167
 
 ---
 
@@ -155,7 +155,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCyli
 bool bLockToPivot { true }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:162
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:171
 
 ### Public Methods
 
@@ -175,7 +175,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCyli
 virtual FComposableCameraPose OnEvaluate_Implementation(float DeltaTime, const FComposableCameraPose & CurrentSourcePose, const FComposableCameraPose & CurrentTargetPose) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:141
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:150
 
 ##### Reimplements
 
@@ -191,7 +191,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCyli
 virtual float GetBlendWeightAt(float NormalizedTime) const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:145
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:154
 
 Evaluate the transition's timing curve at a given normalized progress in [0, 1]. Returns the blend weight this transition would apply at that progress. I.e. the shape of its Percentage-over-duration curve.
 
@@ -215,7 +215,7 @@ Concrete overrides should be pure math. No reads of [`RemainingTime`](UComposabl
 virtual void DrawTransitionDebug(FComposableCameraDebugDrawSink & Draw, bool bViewerIsOutsideCamera) const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:152
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:161
 
 Per-transition world-space debug hook.
 

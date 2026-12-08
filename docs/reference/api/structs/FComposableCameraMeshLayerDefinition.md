@@ -9,7 +9,7 @@
 struct FComposableCameraMeshLayerDefinition
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:13
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:14
 
 ### Public Attributes
 
@@ -21,6 +21,9 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 | `TEnumAsByte< ECollisionChannel >` | [`TraceChannel`](#tracechannel)  | Channel used to pick and project this Layer's authoring surface. Existing geometry is not reprojected on change. |
 | `FLinearColor` | [`DebugColor`](#debugcolor)  |  |
 | `bool` | [`bEnabled`](#benabled-1)  |  |
+| `int32` | [`Priority`](#priority)  | Explicit layer priority. Higher priority wins before list row order across overlapping layers and sublevels. |
+| `bool` | [`bTraceComplex`](#btracecomplex)  | When true (default), authoring projections trace complex mesh triangles. Disable for stairs/grates where runtime floor hits use simple collision ramps. |
+| [`FComposableCameraExposedParameterValues`](FComposableCameraExposedParameterValues.md#fcomposablecameraexposedparametervalues) | [`ParameterOverrides`](#parameteroverrides)  | Optional per-layer parameter overrides layered on top of Profile's parameters (supports level AActor* references). |
 
 ---
 
@@ -30,7 +33,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 FGuid LayerId
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:19
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:20
 
 Stable authoring identity. Generated and maintained by the mesh-layer tool.
 
@@ -42,7 +45,7 @@ Stable authoring identity. Generated and maintained by the mesh-layer tool.
 FName Name = TEXT("Mesh Layer")
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:22
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:23
 
 ---
 
@@ -54,7 +57,7 @@ TObjectPtr< UComposableCameraMeshProfile > Profile
 
 Type: TObjectPtr< [`UComposableCameraMeshProfile`](../uobjects-other/UComposableCameraMeshProfile.md#ucomposablecamerameshprofile) >
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:25
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:26
 
 ---
 
@@ -64,7 +67,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 TEnumAsByte< ECollisionChannel > TraceChannel = ECC_Visibility
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:29
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:30
 
 Channel used to pick and project this Layer's authoring surface. Existing geometry is not reprojected on change.
 
@@ -76,7 +79,7 @@ Channel used to pick and project this Layer's authoring surface. Existing geomet
 FLinearColor DebugColor = FLinearColor(0.1f, 0.65f, 1.0f, 0.5f)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:32
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:33
 
 ---
 
@@ -86,4 +89,42 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 bool bEnabled = true
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:35
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:36
+
+---
+
+#### Priority { #priority }
+
+```cpp
+int32 Priority = 0
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:40
+
+Explicit layer priority. Higher priority wins before list row order across overlapping layers and sublevels.
+
+---
+
+#### bTraceComplex { #btracecomplex }
+
+```cpp
+bool bTraceComplex = true
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:44
+
+When true (default), authoring projections trace complex mesh triangles. Disable for stairs/grates where runtime floor hits use simple collision ramps.
+
+---
+
+#### ParameterOverrides { #parameteroverrides }
+
+```cpp
+FComposableCameraExposedParameterValues ParameterOverrides
+```
+
+Type: [`FComposableCameraExposedParameterValues`](FComposableCameraExposedParameterValues.md#fcomposablecameraexposedparametervalues)
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:48
+
+Optional per-layer parameter overrides layered on top of Profile's parameters (supports level AActor* references).

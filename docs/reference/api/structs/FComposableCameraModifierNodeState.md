@@ -9,7 +9,7 @@
 struct FComposableCameraModifierNodeState
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:142
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:143
 
 Per-runtime-node state. Multiple nodes of the same exact class remain independent.
 
@@ -30,7 +30,7 @@ TObjectPtr< UComposableCameraCameraNodeBase > Node
 
 Type: TObjectPtr< [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) >
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:147
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:148
 
 ---
 
@@ -42,4 +42,4 @@ TArray< FComposableCameraModifierPropertyState > Properties
 
 Type: TArray< [`FComposableCameraModifierPropertyState`](FComposableCameraModifierPropertyState.md#fcomposablecameramodifierpropertystate) >
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:150
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:151

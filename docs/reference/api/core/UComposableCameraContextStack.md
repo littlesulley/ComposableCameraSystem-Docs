@@ -9,7 +9,7 @@
 class UComposableCameraContextStack
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:61
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:65
 
 > **Inherits:** `UObject`
 
@@ -36,13 +36,16 @@ Popped directors release their tree ownership. Captured subtrees retain camera l
 | [`UComposableCameraDirector`](UComposableCameraDirector.md#ucomposablecameradirector) * | [`EnsureContext`](#ensurecontext)  | Ensure a context with the given name exists on the stack. If already present, returns its Director. If not, pushes a new context on top (LIFO) and returns its Director. |
 | `FName` | [`PushTemporaryContext`](#pushtemporarycontext)  | Push a caller-owned temporary context above the current stack. |
 | `void` | [`PopContext`](#popcontext)  | Pop a specific context by name. If the context is the active (top) context and a transition is available, the pop is animated: the previous context resumes with a transition from the popped context's Director. If the context is not the active one, it is removed immediately. Cannot pop the base (bottom) context if it is the last one remaining. |
+| `void` | [`PopContextWithTransitionInstance`](#popcontextwithtransitioninstance)  |  |
 | `void` | [`PopActiveContext`](#popactivecontext)  | Pop the active (top) context. Used by TerminateCurrentCamera. Cannot pop the base context if it is the last one remaining. |
 | `int32` | [`GetStackDepth`](#getstackdepth) `const` `inline` | Get the number of contexts on the stack. |
 | [`UComposableCameraDirector`](UComposableCameraDirector.md#ucomposablecameradirector) * | [`GetActiveDirector`](#getactivedirector) `const` | Get the active (top) context's Director. Returns nullptr if the stack is empty. |
 | [`UComposableCameraDirector`](UComposableCameraDirector.md#ucomposablecameradirector) * | [`GetDirectorForContext`](#getdirectorforcontext) `const` | Get the Director for a specific context by name. Returns nullptr if not on the stack. |
 | [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`GetRunningCamera`](#getrunningcamera-1) `const` | Get the active context's running camera. Returns nullptr if the stack is empty. |
 | `FName` | [`GetActiveContextName`](#getactivecontextname) `const` | Get the active context's name. Returns NAME_None if the stack is empty. |
+| `bool` | [`IsBaseContextActive`](#isbasecontextactive) `const` `inline` | True when the base context is currently at the top of the stack. |
 | [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`Evaluate`](#evaluate-4) `nodiscard` | Evaluate the active context for this frame. Only the top context is ticked (unless a lower context is referenced by a reference leaf in the active context's tree, in which case it ticks through the reference). If the active context's running camera is transient and finished, auto-pops the context. |
+| `void` | [`EvaluateInto`](#evaluateinto-1)  |  |
 | `void` | [`DemoteNonTopTransientContextsToPending`](#demotenontoptransientcontextstopending)  | Remove non-top transient contexts after inter-context activation. Their directors release owned trees immediately; any captured subtree keeps its cameras alive until the final reference path is released. |
 | `void` | [`BuildDebugSnapshot`](#builddebugsnapshot-1) `const` | Build a structured snapshot of the stack + each director's tree. The snapshot is the single source of truth for every debug consumer: the in-viewport 2D panel, the `showdebug camera` HUD, and any future dump command all format their text by walking this snapshot through [`ComposableCameraDebug::AppendTreeNodeLine`](../helpers/ComposableCameraDebug.md#appendtreenodeline). Contexts are emitted top->base (index 0 of OutSnapshot.Contexts = active/top) followed by all PendingDestroyEntries flagged bIsPendingDestroy = true. |
 
@@ -54,7 +57,7 @@ Popped directors release their tree ownership. Captured subtrees retain camera l
 UComposableCameraContextStack(const FObjectInitializer & ObjectInitializer)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:66
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:70
 
 ---
 
@@ -64,7 +67,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStac
 UComposableCameraDirector * EnsureContext(AComposableCameraPlayerCameraManager * PlayerCameraManager, FName ContextName)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:77
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:81
 
 Ensure a context with the given name exists on the stack. If already present, returns its Director. If not, pushes a new context on top (LIFO) and returns its Director.
 
@@ -84,10 +87,10 @@ The Director for the context. Returns nullptr if the name is not registered.
 #### PushTemporaryContext { #pushtemporarycontext }
 
 ```cpp
-FName PushTemporaryContext(AComposableCameraPlayerCameraManager * PlayerCameraManager, FName DebugNameHint = NAME_None)
+FName PushTemporaryContext(AComposableCameraPlayerCameraManager * PlayerCameraManager, FName DebugNameHint = NAME_None, FName InsertBelowContextName = NAME_None)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:91
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:95
 
 Push a caller-owned temporary context above the current stack.
 
@@ -103,7 +106,7 @@ A base context must already exist so popping can restore it. NAME_None is return
 void PopContext(FName ContextName, AComposableCameraPlayerCameraManager * PlayerCameraManager = nullptr, UComposableCameraTransitionDataAsset * TransitionOverride = nullptr, const FComposableCameraActivateParams & ActivationParams = FComposableCameraActivateParams())
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:107
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:112
 
 Pop a specific context by name. If the context is the active (top) context and a transition is available, the pop is animated: the previous context resumes with a transition from the popped context's Director. If the context is not the active one, it is removed immediately. Cannot pop the base (bottom) context if it is the last one remaining.
 
@@ -118,13 +121,23 @@ Pop a specific context by name. If the context is the active (top) context and a
 
 ---
 
+#### PopContextWithTransitionInstance { #popcontextwithtransitioninstance }
+
+```cpp
+void PopContextWithTransitionInstance(FName ContextName, AComposableCameraPlayerCameraManager * PlayerCameraManager, UComposableCameraTransitionBase * TransitionInstance, const FComposableCameraActivateParams & ActivationParams = FComposableCameraActivateParams())
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:118
+
+---
+
 #### PopActiveContext { #popactivecontext }
 
 ```cpp
 void PopActiveContext(AComposableCameraPlayerCameraManager * PlayerCameraManager = nullptr, UComposableCameraTransitionDataAsset * TransitionOverride = nullptr, const FComposableCameraActivateParams & ActivationParams = FComposableCameraActivateParams())
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:121
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:132
 
 Pop the active (top) context. Used by TerminateCurrentCamera. Cannot pop the base context if it is the last one remaining.
 
@@ -146,7 +159,7 @@ Pop the active (top) context. Used by TerminateCurrentCamera. Cannot pop the bas
 inline int32 GetStackDepth() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:127
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:138
 
 Get the number of contexts on the stack.
 
@@ -160,7 +173,7 @@ Get the number of contexts on the stack.
 UComposableCameraDirector * GetActiveDirector() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:130
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:141
 
 Get the active (top) context's Director. Returns nullptr if the stack is empty.
 
@@ -174,7 +187,7 @@ Get the active (top) context's Director. Returns nullptr if the stack is empty.
 UComposableCameraDirector * GetDirectorForContext(FName ContextName) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:133
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:144
 
 Get the Director for a specific context by name. Returns nullptr if not on the stack.
 
@@ -188,7 +201,7 @@ Get the Director for a specific context by name. Returns nullptr if not on the s
 UComposableCameraInstance * GetRunningCamera() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:136
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:147
 
 Get the active context's running camera. Returns nullptr if the stack is empty.
 
@@ -202,9 +215,23 @@ Get the active context's running camera. Returns nullptr if the stack is empty.
 FName GetActiveContextName() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:139
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:150
 
 Get the active context's name. Returns NAME_None if the stack is empty.
+
+---
+
+#### IsBaseContextActive { #isbasecontextactive }
+
+`const` `inline`
+
+```cpp
+inline bool IsBaseContextActive() const
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:153
+
+True when the base context is currently at the top of the stack.
 
 ---
 
@@ -216,7 +243,7 @@ Get the active context's name. Returns NAME_None if the stack is empty.
 [[nodiscard]] FComposableCameraPose Evaluate(float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:149
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:163
 
 Evaluate the active context for this frame. Only the top context is ticked (unless a lower context is referenced by a reference leaf in the active context's tree, in which case it ticks through the reference). If the active context's running camera is transient and finished, auto-pops the context.
 
@@ -226,13 +253,23 @@ The final camera pose for this frame.
 
 ---
 
+#### EvaluateInto { #evaluateinto-1 }
+
+```cpp
+void EvaluateInto(float DeltaTime, FComposableCameraPose & OutPose)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:164
+
+---
+
 #### DemoteNonTopTransientContextsToPending { #demotenontoptransientcontextstopending }
 
 ```cpp
 void DemoteNonTopTransientContextsToPending()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:156
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:171
 
 Remove non-top transient contexts after inter-context activation. Their directors release owned trees immediately; any captured subtree keeps its cameras alive until the final reference path is released.
 
@@ -246,7 +283,7 @@ Remove non-top transient contexts after inter-context activation. Their director
 void BuildDebugSnapshot(FComposableCameraContextStackSnapshot & OutSnapshot) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:165
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:180
 
 Build a structured snapshot of the stack + each director's tree. The snapshot is the single source of truth for every debug consumer: the in-viewport 2D panel, the `showdebug camera` HUD, and any future dump command all format their text by walking this snapshot through [`ComposableCameraDebug::AppendTreeNodeLine`](../helpers/ComposableCameraDebug.md#appendtreenodeline). Contexts are emitted top->base (index 0 of OutSnapshot.Contexts = active/top) followed by all PendingDestroyEntries flagged bIsPendingDestroy = true.
 
@@ -266,7 +303,7 @@ Build a structured snapshot of the stack + each director's tree. The snapshot is
 static void AddReferencedObjects(UObject * InThis, FReferenceCollector & Collector)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:168
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:183
 
 ### Private Attributes
 
@@ -286,7 +323,7 @@ TArray< FComposableCameraContextEntry > Entries
 
 Type: TArray< [`FComposableCameraContextEntry`](../structs/FComposableCameraContextEntry.md#fcomposablecameracontextentry) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:173
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:188
 
 Stack entries in LIFO order (index 0 = base, Last() = active/top).
 
@@ -300,7 +337,7 @@ TArray< FComposableCameraContextEntry > PendingDestroyEntries
 
 Type: TArray< [`FComposableCameraContextEntry`](../structs/FComposableCameraContextEntry.md#fcomposablecameracontextentry) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:179
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:194
 
 Contexts that have been popped but are kept alive during their pop transition. Their retired roots are observed weakly while captured snapshots retain camera ownership. Pruned after the final snapshot releases the retired root.
 
@@ -312,7 +349,7 @@ Contexts that have been popped but are kept alive during their pop transition. T
 uint64 NextTemporaryContextSerial = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:192
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:207
 
 Monotonic suffix for collision-free internal temporary context names.
 
@@ -334,7 +371,7 @@ Monotonic suffix for collision-free internal temporary context names.
 void RetireContext(FComposableCameraContextEntry Entry)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:182
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:197
 
 Release one exact Director instance; names never identify deferred cleanup.
 
@@ -346,7 +383,7 @@ Release one exact Director instance; names never identify deferred cleanup.
 void PruneRetiredContexts()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:183
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:198
 
 ---
 
@@ -358,7 +395,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStac
 int32 FindContextIndex(FName ContextName) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:186
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:201
 
 Find the index of a context by name. Returns INDEX_NONE if not found.
 
@@ -372,7 +409,7 @@ Find the index of a context by name. Returns INDEX_NONE if not found.
 bool IsContextNameInUse(FName ContextName) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:189
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:204
 
 Includes active and pending-destroy entries.
 
@@ -381,9 +418,9 @@ Includes active and pending-destroy entries.
 #### PopActiveContextInternal { #popactivecontextinternal }
 
 ```cpp
-void PopActiveContextInternal(AComposableCameraPlayerCameraManager * PlayerCameraManager, UComposableCameraTransitionDataAsset * TransitionOverride)
+void PopActiveContextInternal(AComposableCameraPlayerCameraManager * PlayerCameraManager, UComposableCameraTransitionDataAsset * TransitionOverride, const FComposableCameraActivateParams & ActivationParams = FComposableCameraActivateParams(), UComposableCameraTransitionBase * DirectTransitionInstance = nullptr)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:198
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:213
 
 Internal: execute a pop of the active context with optional transition. Handles the transition setup, pending destruction, and cleanup.

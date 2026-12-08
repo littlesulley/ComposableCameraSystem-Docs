@@ -28,13 +28,14 @@ A transition which utilizes a path-(spline) to guide its position during transit
 | [`OnEvaluate_Implementation`](#onevaluate_implementation-6) | `function` | Declared here |
 | [`GetBlendWeightAt`](#getblendweightat-5) | `function` | Declared here |
 | [`OnTransitionRetired`](#ontransitionretired-1) | `function` | Declared here |
-| [`BeginDestroy`](#begindestroy-2) | `function` | Declared here |
+| [`BeginDestroy`](#begindestroy-1) | `function` | Declared here |
 | [`DrawTransitionDebug`](#drawtransitiondebug-6) | `function` | Declared here |
 | [`AddReferencedObjects`](#addreferencedobjects-13) | `function` | Declared here |
 | [`IntermediateEvaluator`](#intermediateevaluator) | `variable` | Declared here |
 | [`Rail`](#rail-1) | `variable` | Declared here |
 | [`EnterTransition`](#entertransition-4) | `variable` | Declared here |
 | [`ExitTransition`](#exittransition-1) | `variable` | Declared here |
+| [`bExitTransitionArmed`](#bexittransitionarmed) | `variable` | Declared here |
 | [`InternalSplineCurves`](#internalsplinecurves) | `variable` | Declared here |
 | [`InternalSplineTransform`](#internalsplinetransform) | `variable` | Declared here |
 | [`bHasInternalSpline`](#bhasinternalspline) | `variable` | Declared here |
@@ -219,7 +220,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPath
 | [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`OnEvaluate_Implementation`](#onevaluate_implementation-6) `virtual` `override` |  |
 | `float` | [`GetBlendWeightAt`](#getblendweightat-5) `virtual` `const` `override` | Evaluate the transition's timing curve at a given normalized progress in [0, 1]. Returns the blend weight this transition would apply at that progress. I.e. the shape of its Percentage-over-duration curve. |
 | `void` | [`OnTransitionRetired`](#ontransitionretired-1) `virtual` `override` | Deterministic teardown hook invoked when the evaluation tree releases the last inner-node reference to this transition outside garbage collection. |
-| `void` | [`BeginDestroy`](#begindestroy-2) `virtual` `override` |  |
+| `void` | [`BeginDestroy`](#begindestroy-1) `virtual` `override` |  |
 | `void` | [`DrawTransitionDebug`](#drawtransitiondebug-6) `virtual` `const` `override` | Per-transition world-space debug hook. |
 
 ---
@@ -298,7 +299,7 @@ Deterministic teardown hook invoked when the evaluation tree releases the last i
 
 ---
 
-#### BeginDestroy { #begindestroy-2 }
+#### BeginDestroy { #begindestroy-1 }
 
 `virtual` `override`
 
@@ -365,6 +366,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPath
 | `TObjectPtr< ACameraRig_Rail >` | [`Rail`](#rail-1)  |  |
 | TObjectPtr< [`UComposableCameraInertializedTransition`](UComposableCameraInertializedTransition.md#ucomposablecamerainertializedtransition) > | [`EnterTransition`](#entertransition-4)  |  |
 | TObjectPtr< [`UComposableCameraInertializedTransition`](UComposableCameraInertializedTransition.md#ucomposablecamerainertializedtransition) > | [`ExitTransition`](#exittransition-1)  |  |
+| `bool` | [`bExitTransitionArmed`](#bexittransitionarmed)  |  |
 | `FSplineCurves` | [`InternalSplineCurves`](#internalsplinecurves)  | Pure non-Actor spline curves + world transform used in Auto mode (zero SpawnActor / USplineComponent). |
 | `FTransform` | [`InternalSplineTransform`](#internalsplinetransform)  |  |
 | `bool` | [`bHasInternalSpline`](#bhasinternalspline)  |  |
@@ -419,13 +421,23 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPath
 
 ---
 
+#### bExitTransitionArmed { #bexittransitionarmed }
+
+```cpp
+bool bExitTransitionArmed = false
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPathGuidedTransition.h:93
+
+---
+
 #### InternalSplineCurves { #internalsplinecurves }
 
 ```cpp
 FSplineCurves InternalSplineCurves
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPathGuidedTransition.h:94
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPathGuidedTransition.h:96
 
 Pure non-Actor spline curves + world transform used in Auto mode (zero SpawnActor / USplineComponent).
 
@@ -437,7 +449,7 @@ Pure non-Actor spline curves + world transform used in Auto mode (zero SpawnActo
 FTransform InternalSplineTransform = FTransform::Identity
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPathGuidedTransition.h:95
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPathGuidedTransition.h:97
 
 ---
 
@@ -447,7 +459,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPath
 bool bHasInternalSpline = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPathGuidedTransition.h:96
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPathGuidedTransition.h:98
 
 ### Private Methods
 
@@ -465,7 +477,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPath
 bool ResolveAndValidateRail()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPathGuidedTransition.h:99
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPathGuidedTransition.h:101
 
 ---
 
@@ -475,7 +487,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPath
 void ResetEvaluatorState()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPathGuidedTransition.h:100
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPathGuidedTransition.h:102
 
 ---
 
@@ -485,4 +497,4 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPath
 bool BuildInternalSpline(const FComposableCameraPose & CurrentTargetPose)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPathGuidedTransition.h:101
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPathGuidedTransition.h:103

@@ -97,11 +97,24 @@ Serialized names of NodeTemplate properties explicitly enabled by the author.
 
 | Return | Name | Description |
 |--------|------|-------------|
+| `void` | [`PostLoad`](#postload-3) `virtual` `override` |  |
 | TSubclassOf< [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) > | [`GetTargetNodeClass`](#gettargetnodeclass) `const` | Returns the exact node class targeted by this modifier. |
 | `bool` | [`UsesNodeTemplateOverride`](#usesnodetemplateoverride) `const` | True when the active branch copies a node template before initialization. |
 | `void` | [`ApplyModifierToNode`](#applymodifiertonode)  | Applies checked NodeTemplate properties, or the legacy Blueprint callback. |
 | `bool` | [`ApplyModifierPropertyToNode`](#applymodifierpropertytonode)  | Applies one checked NodeTemplate property. Used by per-property selection. |
 | `void` | [`ApplyModifier`](#applymodifier)  | Legacy extension point. New modifier assets do not need a Blueprint class or this function: select a node type and check the properties to override. |
+
+---
+
+#### PostLoad { #postload-3 }
+
+`virtual` `override`
+
+```cpp
+virtual void PostLoad() override
+```
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierBase.h:51
 
 ---
 
@@ -113,7 +126,7 @@ Serialized names of NodeTemplate properties explicitly enabled by the author.
 TSubclassOf< UComposableCameraCameraNodeBase > GetTargetNodeClass() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierBase.h:52
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierBase.h:57
 
 Returns the exact node class targeted by this modifier.
 
@@ -127,7 +140,7 @@ Returns the exact node class targeted by this modifier.
 bool UsesNodeTemplateOverride() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierBase.h:55
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierBase.h:60
 
 True when the active branch copies a node template before initialization.
 
@@ -139,7 +152,7 @@ True when the active branch copies a node template before initialization.
 void ApplyModifierToNode(UComposableCameraCameraNodeBase * Node)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierBase.h:58
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierBase.h:63
 
 Applies checked NodeTemplate properties, or the legacy Blueprint callback.
 
@@ -151,7 +164,7 @@ Applies checked NodeTemplate properties, or the legacy Blueprint callback.
 bool ApplyModifierPropertyToNode(UComposableCameraCameraNodeBase * Node, FName PropertyName)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierBase.h:61
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierBase.h:66
 
 Applies one checked NodeTemplate property. Used by per-property selection.
 
@@ -163,7 +176,7 @@ Applies one checked NodeTemplate property. Used by per-property selection.
 void ApplyModifier(UComposableCameraCameraNodeBase * Node)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierBase.h:76
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierBase.h:81
 
 Legacy extension point. New modifier assets do not need a Blueprint class or this function: select a node type and check the properties to override.
 
@@ -184,7 +197,7 @@ Legacy extension point. New modifier assets do not need a Blueprint class or thi
 static bool IsNodePropertyOverridable(const FProperty * Property)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierBase.h:66
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierBase.h:71
 
 Shared runtime/editor eligibility rule for a node property.
 
@@ -198,6 +211,6 @@ Shared runtime/editor eligibility rule for a node property.
 static bool IsNodePropertyContinuouslyBlendable(const FProperty * Property)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierBase.h:69
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierBase.h:74
 
 True when the property has a built-in continuous value blender.

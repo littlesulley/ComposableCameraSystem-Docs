@@ -17,6 +17,8 @@ FormatX(...) . Returns a freshly-allocated FString. Thin wrapper around AppendX.
 | `void` | [`AppendTransform`](#appendtransform) `inline` | Append an FTransform with Loc/Rot/Scale components. |
 | `void` | [`AppendTypedValue`](#appendtypedvalue) `inline` | Read a typed value at a byte offset from the data block and append as text. EnumType is consulted only when PinType == Enum; when supplied, the int64 slot is rendered as the authored entry name. When omitted for an Enum slot, the raw int64 is printed so debug output never silently lies about the slot. |
 | `void` | [`AppendOutputPinValue`](#appendoutputpinvalue) `inline` | Read a typed output pin value from the data block and append as text. |
+| `bool` | [`TryAppendInputPinValue`](#tryappendinputpinvalue) `inline` | Try to format a wired, exposed-parameter, or authored-override input pin value from DataBlock. Returns true and sets OutSourceTag ("wire" / "param" / "override") when resolved from DataBlock; returns false for plain C++ default inputs so callers can skip cluttering debug output. |
+| `bool` | [`TryAppendNodePoseDelta`](#tryappendnodeposedelta) `inline` | Append compact non-zero pose delta contributed by a single node tick; returns true if any component changed. |
 | `void` | [`AppendIndent`](#appendindent) `inline` | Append `N` spaces to the builder. |
 | `void` | [`AppendTreeNodeLine`](#appendtreenodeline) `inline` | Append one tree-node snapshot as a single text line (no trailing newline). `BaseIndentCols` is the number of spaces prefixed before the per-depth indent (2 spaces per Depth level). Used by both `showdebug camera` and any future dump command that emits the tree as text. |
 | `FString` | [`FormatTypedValue`](#formattypedvalue) `inline` |  |
@@ -108,6 +110,34 @@ Read a typed output pin value from the data block and append as text.
 
 ---
 
+#### TryAppendInputPinValue { #tryappendinputpinvalue }
+
+`inline`
+
+```cpp
+inline bool TryAppendInputPinValue(FStringBuilderBase & Builder, const FComposableCameraRuntimeDataBlock & DataBlock, int32 NodeIndex, FName PinName, EComposableCameraPinType PinType, const UEnum * EnumType, const TCHAR *& OutSourceTag)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraDebugFormatUtils.h:187
+
+Try to format a wired, exposed-parameter, or authored-override input pin value from DataBlock. Returns true and sets OutSourceTag ("wire" / "param" / "override") when resolved from DataBlock; returns false for plain C++ default inputs so callers can skip cluttering debug output.
+
+---
+
+#### TryAppendNodePoseDelta { #tryappendnodeposedelta }
+
+`inline`
+
+```cpp
+inline bool TryAppendNodePoseDelta(FStringBuilderBase & Builder, const FComposableCameraPose & Before, const FComposableCameraPose & After)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraDebugFormatUtils.h:220
+
+Append compact non-zero pose delta contributed by a single node tick; returns true if any component changed.
+
+---
+
 #### AppendIndent { #appendindent }
 
 `inline`
@@ -116,7 +146,7 @@ Read a typed output pin value from the data block and append as text.
 inline void AppendIndent(FStringBuilderBase & Builder, int32 N)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraDebugFormatUtils.h:185
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraDebugFormatUtils.h:257
 
 Append `N` spaces to the builder.
 
@@ -130,7 +160,7 @@ Append `N` spaces to the builder.
 inline void AppendTreeNodeLine(FStringBuilderBase & Builder, const FComposableCameraTreeNodeSnapshot & Node, int32 BaseIndentCols)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraDebugFormatUtils.h:197
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraDebugFormatUtils.h:269
 
 Append one tree-node snapshot as a single text line (no trailing newline). `BaseIndentCols` is the number of spaces prefixed before the per-depth indent (2 spaces per Depth level). Used by both `showdebug camera` and any future dump command that emits the tree as text.
 
@@ -144,7 +174,7 @@ Append one tree-node snapshot as a single text line (no trailing newline). `Base
 inline FString FormatTypedValue(const FComposableCameraRuntimeDataBlock & DataBlock, int32 Offset, EComposableCameraPinType PinType, const UEnum * EnumType = nullptr)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraDebugFormatUtils.h:247
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraDebugFormatUtils.h:319
 
 ---
 
@@ -156,4 +186,4 @@ Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraDebugForma
 inline FString FormatOutputPinValue(const FComposableCameraRuntimeDataBlock & DataBlock, int32 NodeIndex, FName PinName, EComposableCameraPinType PinType, const UEnum * EnumType = nullptr)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraDebugFormatUtils.h:258
+Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraDebugFormatUtils.h:330

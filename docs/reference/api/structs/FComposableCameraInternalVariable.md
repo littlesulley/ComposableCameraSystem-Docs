@@ -25,9 +25,9 @@ All fields apply to both usages; none are ignored in either case.
 | Return | Name | Description |
 |--------|------|-------------|
 | `FGuid` | [`VariableGuid`](#variableguid-1)  | Stable identifier for this variable, independent of VariableName. |
-| `FName` | [`VariableName`](#variablename-1)  | Name of this variable. |
+| `FName` | [`VariableName`](#variablename-2)  | Name of this variable. |
 | [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype) | [`VariableType`](#variabletype)  |  |
-| `TObjectPtr< UScriptStruct >` | [`StructType`](#structtype-3)  |  |
+| `TObjectPtr< UScriptStruct >` | [`StructType`](#structtype-4)  |  |
 | `TObjectPtr< UEnum >` | [`EnumType`](#enumtype-1)  | For VariableType == Enum: the specific UEnum this variable represents. Stored internally as a normalized int64 (matching Enum pin behavior). |
 | `FInstancedPropertyBag` | [`InitialValueBag`](#initialvaluebag)  | Typed initial value at camera instantiation backed by UE's FInstancedPropertyBag. Stores a single property named InitialValuePropertyName matching (VariableType, StructType, EnumType). |
 | `FString` | [`InitialValueString`](#initialvaluestring)  | Legacy string-serialized initial value retained for backward compatibility with existing assets and tests. Auto-migrated into InitialValueBag in PostLoad. |
@@ -52,7 +52,7 @@ This field is never read by the runtime. It exists purely for editor identity tr
 
 ---
 
-#### VariableName { #variablename-1 }
+#### VariableName { #variablename-2 }
 
 ```cpp
 FName VariableName
@@ -78,7 +78,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 
 ---
 
-#### StructType { #structtype-3 }
+#### StructType { #structtype-4 }
 
 ```cpp
 TObjectPtr< UScriptStruct > StructType = nullptr

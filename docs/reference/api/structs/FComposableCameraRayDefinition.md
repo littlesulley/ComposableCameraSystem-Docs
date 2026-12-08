@@ -27,7 +27,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCyli
 FVector Origin
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:123
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:132
 
 ---
 
@@ -37,7 +37,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCyli
 FVector Direction
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:126
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:135
 
 ---
 
@@ -47,7 +47,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCyli
 float MinimumDistance
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:129
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraCylindricalTransition.h:138
 
 ### Public Methods
 

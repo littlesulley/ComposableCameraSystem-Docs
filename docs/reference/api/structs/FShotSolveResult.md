@@ -9,7 +9,7 @@
 struct FShotSolveResult
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:23
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:25
 
 ### Public Attributes
 
@@ -31,7 +31,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 bool bValid = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:25
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:27
 
 ---
 
@@ -41,7 +41,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 FVector CameraPosition = FVector::ZeroVector
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:26
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:28
 
 ---
 
@@ -51,7 +51,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 FRotator CameraRotation = FRotator::ZeroRotator
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:27
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:29
 
 ---
 
@@ -61,7 +61,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 float FieldOfView = 79.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:28
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:30
 
 ---
 
@@ -71,7 +71,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 float FocusDistance = 200.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:29
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:31
 
 ---
 
@@ -81,7 +81,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 float Aperture = 2.8f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:30
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:32
 
 ---
 
@@ -91,4 +91,4 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.
 float EffectiveDistance = -1.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:31
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraShotSolver.h:33

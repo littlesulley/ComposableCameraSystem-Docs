@@ -12,8 +12,8 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 | Return | Name | Description |
 |--------|------|-------------|
 | TWeakObjectPtr< [`UComposableCameraMeshProfile`](../uobjects-other/UComposableCameraMeshProfile.md#ucomposablecamerameshprofile) > | [`Profile`](#profile)  |  |
-| `TArray< FSoftObjectPath, TInlineAllocator< 2 > >` | [`AssetPaths`](#assetpaths)  |  |
-| `TArray< TObjectPtr< UObject >, TInlineAllocator< 2 > >` | [`LoadedAssets`](#loadedassets)  | Manual GC mirror also covers already-loaded transient test/PIE assets. |
+| `TArray< FSoftObjectPath, TInlineAllocator< 3 > >` | [`AssetPaths`](#assetpaths)  |  |
+| `TArray< TObjectPtr< UObject >, TInlineAllocator< 3 > >` | [`LoadedAssets`](#loadedassets)  | Manual GC mirror also covers already-loaded transient test/PIE assets. |
 | `TSharedPtr< FStreamableHandle >` | [`Handle`](#handle)  |  |
 | `bool` | [`bResolved`](#bresolved)  |  |
 
@@ -34,7 +34,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 #### AssetPaths { #assetpaths }
 
 ```cpp
-TArray< FSoftObjectPath, TInlineAllocator< 2 > > AssetPaths
+TArray< FSoftObjectPath, TInlineAllocator< 3 > > AssetPaths
 ```
 
 Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:80
@@ -44,7 +44,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 #### LoadedAssets { #loadedassets }
 
 ```cpp
-TArray< TObjectPtr< UObject >, TInlineAllocator< 2 > > LoadedAssets
+TArray< TObjectPtr< UObject >, TInlineAllocator< 3 > > LoadedAssets
 ```
 
 Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:82
@@ -84,8 +84,8 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 | Return | Name | Description |
 |--------|------|-------------|
 | TWeakObjectPtr< [`UComposableCameraMeshProfile`](../uobjects-other/UComposableCameraMeshProfile.md#ucomposablecamerameshprofile) > | [`Profile`](#profile)  |  |
-| `TArray< FSoftObjectPath, TInlineAllocator< 2 > >` | [`AssetPaths`](#assetpaths)  |  |
-| `TArray< TObjectPtr< UObject >, TInlineAllocator< 2 > >` | [`LoadedAssets`](#loadedassets)  | Manual GC mirror also covers already-loaded transient test/PIE assets. |
+| `TArray< FSoftObjectPath, TInlineAllocator< 3 > >` | [`AssetPaths`](#assetpaths)  |  |
+| `TArray< TObjectPtr< UObject >, TInlineAllocator< 3 > >` | [`LoadedAssets`](#loadedassets)  | Manual GC mirror also covers already-loaded transient test/PIE assets. |
 | `TSharedPtr< FStreamableHandle >` | [`Handle`](#handle)  |  |
 | `bool` | [`bResolved`](#bresolved)  |  |
 
@@ -106,7 +106,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 #### AssetPaths { #assetpaths }
 
 ```cpp
-TArray< FSoftObjectPath, TInlineAllocator< 2 > > AssetPaths
+TArray< FSoftObjectPath, TInlineAllocator< 3 > > AssetPaths
 ```
 
 Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:80
@@ -116,7 +116,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 #### LoadedAssets { #loadedassets }
 
 ```cpp
-TArray< TObjectPtr< UObject >, TInlineAllocator< 2 > > LoadedAssets
+TArray< TObjectPtr< UObject >, TInlineAllocator< 3 > > LoadedAssets
 ```
 
 Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:82

@@ -9,7 +9,7 @@
 class UComposableCameraCollisionPushNode
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:28
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:29
 
 > **Inherits:** [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase)
 
@@ -36,15 +36,21 @@ The first we call it TraceCollision, and the second SelfCollision, both dealt wi
 | [`ExtraPushDistance`](#extrapushdistance) | `variable` | Declared here |
 | [`PushInterpolator`](#pushinterpolator) | `variable` | Declared here |
 | [`PullInterpolator`](#pullinterpolator) | `variable` | Declared here |
+| [`PullOutDelay`](#pulloutdelay) | `variable` | Declared here |
+| [`bEnableWhiskerRays`](#benablewhiskerrays) | `variable` | Declared here |
+| [`WhiskerAngleDegrees`](#whiskerangledegrees) | `variable` | Declared here |
+| [`WhiskerDistanceRatio`](#whiskerdistanceratio) | `variable` | Declared here |
+| [`WhiskerPullInWeight`](#whiskerpullinweight) | `variable` | Declared here |
+| [`CollisionCompressionAlpha`](#collisioncompressionalpha) | `variable` | Declared here |
 | [`PivotZOffset`](#pivotzoffset-1) | `variable` | Declared here |
 | [`bUseBoneForDetection`](#busebonefordetection-1) | `variable` | Declared here |
 | [`BoneName`](#bonename-2) | `variable` | Declared here |
 | [`UComposableCameraCollisionPushNode`](#ucomposablecameracollisionpushnode-1) | `function` | Declared here |
-| [`OnInitialize_Implementation`](#oninitialize_implementation-12) | `function` | Declared here |
-| [`OnTickNode_Implementation`](#onticknode_implementation-25) | `function` | Declared here |
 | [`WantsPreTick`](#wantspretick-1) | `function` | Declared here |
 | [`OnPreTick`](#onpretick-1) | `function` | Declared here |
-| [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-25) | `function` | Declared here |
+| [`OnInitialize_Implementation`](#oninitialize_implementation-15) | `function` | Declared here |
+| [`OnTickNode_Implementation`](#onticknode_implementation-33) | `function` | Declared here |
+| [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-34) | `function` | Declared here |
 | [`DrawNodeDebug`](#drawnodedebug-7) | `function` | Declared here |
 | [`PushInterpolator_T`](#pushinterpolator_t) | `variable` | Declared here |
 | [`PullInterpolator_T`](#pullinterpolator_t) | `variable` | Declared here |
@@ -52,19 +58,25 @@ The first we call it TraceCollision, and the second SelfCollision, both dealt wi
 | [`LastResolvedPivotActor`](#lastresolvedpivotactor) | `variable` | Declared here |
 | [`ActorsToIgnoreWeak`](#actorstoignoreweak) | `variable` | Declared here |
 | [`ResolvedActorsToIgnore`](#resolvedactorstoignore) | `variable` | Declared here |
+| [`SelfHitResultsScratch`](#selfhitresultsscratch) | `variable` | Declared here |
 | [`ElapsedExemptionTime`](#elapsedexemptiontime) | `variable` | Declared here |
+| [`ElapsedPullOutDelay`](#elapsedpulloutdelay) | `variable` | Declared here |
 | [`CurrentDistanceFromCamera`](#currentdistancefromcamera) | `variable` | Declared here |
 | [`OriginalCameraPosition`](#originalcameraposition) | `variable` | Declared here |
+| [`LastOutputCameraPosition`](#lastoutputcameraposition) | `variable` | Declared here |
 | [`bHasOriginalCameraPosition`](#bhasoriginalcameraposition) | `variable` | Declared here |
+| [`bHasWarnedMissingPivot`](#bhaswarnedmissingpivot) | `variable` | Declared here |
 | [`LastTraceStart`](#lasttracestart) | `variable` | Declared here |
 | [`LastTraceEnd`](#lasttraceend) | `variable` | Declared here |
 | [`LastTraceHitLocation`](#lasttracehitlocation) | `variable` | Declared here |
 | [`LastSelfSphereCenter`](#lastselfspherecenter) | `variable` | Declared here |
 | [`bLastTraceBlocked`](#blasttraceblocked) | `variable` | Declared here |
 | [`FindCollisionPoint`](#findcollisionpoint) | `function` | Declared here |
-| [`StartResolveCollision`](#startresolvecollision) | `function` | Declared here |
-| [`ResumeFromCollision`](#resumefromcollision) | `function` | Declared here |
+| [`ResolveArmCompression`](#resolvearmcompression) | `function` | Declared here |
 | [`PaletteCategory`](../uobjects-other/UComposableCameraCameraNodeBase.md#palettecategory) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`DebugPoseBeforeTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#debugposebeforetick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`DebugPoseAfterTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#debugposeaftertick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`bDebugWasTickedThisFrame`](../uobjects-other/UComposableCameraCameraNodeBase.md#bdebugwastickedthisframe) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`PostInitProperties`](../uobjects-other/UComposableCameraCameraNodeBase.md#postinitproperties) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetWorld`](../uobjects-other/UComposableCameraCameraNodeBase.md#getworld-2) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`Initialize`](../uobjects-other/UComposableCameraCameraNodeBase.md#initialize-4) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -90,13 +102,14 @@ The first we call it TraceCollision, and the second SelfCollision, both dealt wi
 | [`GetPatchCompatibility`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetPatchCompatibility_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility_implementation) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetPinDeclarations`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-12) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`SetRuntimeDataBlock`](../uobjects-other/UComposableCameraCameraNodeBase.md#setruntimedatablock) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GatherAllPinDeclarations`](../uobjects-other/UComposableCameraCameraNodeBase.md#gatherallpindeclarations) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ResolveAllInputPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#resolveallinputpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ApplyCustomModifierWithPinOwnership`](../uobjects-other/UComposableCameraCameraNodeBase.md#applycustommodifierwithpinownership) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`RegisterModifierOverrideFieldOffset`](../uobjects-other/UComposableCameraCameraNodeBase.md#registermodifieroverridefieldoffset) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`HasModifierOverrideFieldOffset`](../uobjects-other/UComposableCameraCameraNodeBase.md#hasmodifieroverridefieldoffset) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ClearModifierOverrideFieldOffsets`](../uobjects-other/UComposableCameraCameraNodeBase.md#clearmodifieroverridefieldoffsets) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`RegisterInPlaceModifierOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#registerinplacemodifieroverride) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`UnregisterInPlaceModifierOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#unregisterinplacemodifieroverride) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`FindInputPinForModifierProperty`](../uobjects-other/UComposableCameraCameraNodeBase.md#findinputpinformodifierproperty) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -158,12 +171,13 @@ The first we call it TraceCollision, and the second SelfCollision, both dealt wi
 | [`OnFirstTickNode`](../uobjects-other/UComposableCameraCameraNodeBase.md#onfirstticknode) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`OnFirstTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onfirstticknode_implementation) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`OnTickNode`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-12) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-13) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasHadFirstTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhashadfirsttick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasBlueprintFirstTickOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhasblueprintfirsttickoverride) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasBlueprintTickOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhasblueprinttickoverride) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ModifierOverrideFieldOffsets`](../uobjects-other/UComposableCameraCameraNodeBase.md#modifieroverridefieldoffsets) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`InPlaceModifierPinOverrides`](../uobjects-other/UComposableCameraCameraNodeBase.md#inplacemodifierpinoverrides) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`CachedActiveSubobjectPinBindings`](../uobjects-other/UComposableCameraCameraNodeBase.md#cachedactivesubobjectpinbindings) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`CompiledPinCopyOps`](../uobjects-other/UComposableCameraCameraNodeBase.md#compiledpincopyops) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`CompiledOutputPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#compiledoutputpins) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasCompiledPinSlices`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhascompiledpinslices) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -173,6 +187,8 @@ The first we call it TraceCollision, and the second SelfCollision, both dealt wi
 | [`DeclareSubobjectPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#declaresubobjectpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`AutoApplySubobjectPinValues`](../uobjects-other/UComposableCameraCameraNodeBase.md#autoapplysubobjectpinvalues) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ApplySubobjectPinValues`](../uobjects-other/UComposableCameraCameraNodeBase.md#applysubobjectpinvalues) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ApplySubobjectPinValuesAndCache`](../uobjects-other/UComposableCameraCameraNodeBase.md#applysubobjectpinvaluesandcache) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ResolveCachedSubobjectPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#resolvecachedsubobjectpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ReadBPEnumPropertyAsInt64`](../uobjects-other/UComposableCameraCameraNodeBase.md#readbpenumpropertyasint64) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`WriteEnumInt64ToBPProperty`](../uobjects-other/UComposableCameraCameraNodeBase.md#writeenumint64tobpproperty) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 
@@ -181,6 +197,9 @@ The first we call it TraceCollision, and the second SelfCollision, both dealt wi
 | Kind | Name | Description |
 |------|------|-------------|
 | `variable` | [`PaletteCategory`](../uobjects-other/UComposableCameraCameraNodeBase.md#palettecategory)  | Palette category in the camera-editor "Add Node" context menu. The schema reads this off the CDO and nests it under the existing "Camera Nodes" / "Compute Nodes" root via UE's "\|"-separated category path, so a value of "Rotation" surfaces as Camera Nodes->Rotation. C++ nodes set this in their constructor; Blueprint nodes (subclasses of [UComposableCameraBlueprintCameraNode](UComposableCameraBlueprintCameraNode.md#ucomposablecamerablueprintcameranode)) set it in Class Defaults. Default "Misc" is intentional. Unset nodes still appear, but they cluster in one bucket so the author notices and assigns a real category. Stored as FName for POD comparison and pool reuse; mapped to FText at palette-build time via FText::FromName. |
+| `variable` | [`DebugPoseBeforeTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#debugposebeforetick)  | Snapshot of the camera pose captured immediately before and after this node's TickNode completed. Written by TickNode's debug wrapper; read by the runtime debug panel / dump commands and the editor's debug ticker. Zero-cost in shipping builds (compiled out). |
+| `variable` | [`DebugPoseAfterTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#debugposeaftertick)  |  |
+| `variable` | [`bDebugWasTickedThisFrame`](../uobjects-other/UComposableCameraCameraNodeBase.md#bdebugwastickedthisframe)  | Set to true each frame this node is ticked, cleared at the start of TickCamera so debug surfaces can distinguish active vs. skipped nodes. |
 | `function` | [`PostInitProperties`](../uobjects-other/UComposableCameraCameraNodeBase.md#postinitproperties) `virtual` `override` |  |
 | `function` | [`GetWorld`](../uobjects-other/UComposableCameraCameraNodeBase.md#getworld-2) `virtual` `const` `override` |  |
 | `function` | [`Initialize`](../uobjects-other/UComposableCameraCameraNodeBase.md#initialize-4)  |  |
@@ -206,13 +225,14 @@ The first we call it TraceCollision, and the second SelfCollision, both dealt wi
 | `function` | [`GetPatchCompatibility`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility) `const` | Declare how this node behaves when placed in a Camera Patch graph (PatchSystemProposal Section 11). Default: Compatible. Override on nodes that synthesize pose from scratch (Incompatible) or have surprising semantics when reading from an upstream pose (CompatibleWithCaveat). |
 | `function` | [`GetPatchCompatibility_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility_implementation) `virtual` `const` `inline` |  |
 | `function` | [`GetPinDeclarations`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations) `const` | Declare this node's input and output data pins. Override in subclasses to define pins. The editor reads these to generate visual pins, and the runtime uses them to allocate the RuntimeDataBlock. |
-| `function` | [`GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-12) `virtual` `const` `inline` |  |
+| `function` | [`GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13) `virtual` `const` `inline` |  |
 | `function` | [`SetRuntimeDataBlock`](../uobjects-other/UComposableCameraCameraNodeBase.md#setruntimedatablock) `inline` | Set the runtime data block for this node. Called during camera instantiation from type assets. |
 | `function` | [`GatherAllPinDeclarations`](../uobjects-other/UComposableCameraCameraNodeBase.md#gatherallpindeclarations) `const` | Gather ALL pin declarations: calls [GetPinDeclarations()](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations) (the virtual chain), then auto-appends pins for every Instanced subobject UPROPERTY on this node. |
 | `function` | [`ResolveAllInputPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#resolveallinputpins)  | Re-resolve every declared top-level input pin into its matching UPROPERTY field on this node. Called automatically by [TickNode()](../uobjects-other/UComposableCameraCameraNodeBase.md#ticknode) before [OnTickNode()](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode) when [ShouldAutoResolveInputPins()](../uobjects-other/UComposableCameraCameraNodeBase.md#shouldautoresolveinputpins) returns true. |
 | `function` | [`ApplyCustomModifierWithPinOwnership`](../uobjects-other/UComposableCameraCameraNodeBase.md#applycustommodifierwithpinownership)  | Run a one-shot Custom Modifier after initialization and retain only the non-wired pin-backed properties it actually changes. Wired inputs may still be waiting for BeginPlay compute output and stay live. Called at camera activation, never from the evaluation hot path. |
 | `function` | [`RegisterModifierOverrideFieldOffset`](../uobjects-other/UComposableCameraCameraNodeBase.md#registermodifieroverridefieldoffset)  | Marks one top-level property as a PCM modifier override. Matching input pins no longer write this field during initialization or tick, so the modifier remains higher priority than authored wires and parameters. Called only while a camera is constructed / reactivated. |
 | `function` | [`HasModifierOverrideFieldOffset`](../uobjects-other/UComposableCameraCameraNodeBase.md#hasmodifieroverridefieldoffset) `const` | Returns true when a PCM modifier already owns this field for this camera instance. |
+| `function` | [`ClearModifierOverrideFieldOffsets`](../uobjects-other/UComposableCameraCameraNodeBase.md#clearmodifieroverridefieldoffsets) `inline` | Clear one-shot modifier ownership records when resetting node properties back to template defaults. |
 | `function` | [`RegisterInPlaceModifierOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#registerinplacemodifieroverride)  | Register a modifier override with both property and pin identity. In-place values and changed one-shot Custom fields use the same lookup so explicit GetInputPinValue calls honor their ownership. |
 | `function` | [`UnregisterInPlaceModifierOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#unregisterinplacemodifieroverride)  | Release an in-place override so the live lower pin layer is visible again. |
 | `function` | [`FindInputPinForModifierProperty`](../uobjects-other/UComposableCameraCameraNodeBase.md#findinputpinformodifierproperty) `const` | Event-time lookup used while a Modifier binding plan is built. Returns the exact top-level input pin whose name matches Property. |
@@ -274,12 +294,13 @@ The first we call it TraceCollision, and the second SelfCollision, both dealt wi
 | `function` | [`OnFirstTickNode`](../uobjects-other/UComposableCameraCameraNodeBase.md#onfirstticknode)  | Called exactly once on the first TickNode after activation, immediately after [ResolveAllInputPins()](../uobjects-other/UComposableCameraCameraNodeBase.md#resolveallinputpins) and immediately before [OnTickNode()](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode). |
 | `function` | [`OnFirstTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onfirstticknode_implementation) `virtual` `inline` |  |
 | `function` | [`OnTickNode`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode)  | Main node logic implemented here. This node can read/write pin values and/or CameraPose. |
-| `function` | [`OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-12) `virtual` `inline` |  |
+| `function` | [`OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-13) `virtual` `inline` |  |
 | `variable` | [`bHasHadFirstTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhashadfirsttick)  | Set to true after the first TickNode call. Cleared by [Initialize()](../uobjects-other/UComposableCameraCameraNodeBase.md#initialize-4) so re-activation re-triggers OnFirstTickNode on the new first frame. |
 | `variable` | [`bHasBlueprintFirstTickOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhasblueprintfirsttickoverride)  | Cached once at construction/init so native C++ nodes call _Implementation directly via vtable instead of UHT's per-frame FindFunctionChecked + ProcessEvent. |
 | `variable` | [`bHasBlueprintTickOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhasblueprinttickoverride)  |  |
 | `variable` | [`ModifierOverrideFieldOffsets`](../uobjects-other/UComposableCameraCameraNodeBase.md#modifieroverridefieldoffsets)  | Field offsets protected from per-frame pin auto-resolution by the active PCM modifier. Inline storage covers normal modifier sizes without a heap allocation; populated only during camera construction. |
 | `variable` | [`InPlaceModifierPinOverrides`](../uobjects-other/UComposableCameraCameraNodeBase.md#inplacemodifierpinoverrides)  | Explicit pin reader cache shared by in-place and one-shot Custom modifiers. |
+| `variable` | [`CachedActiveSubobjectPinBindings`](../uobjects-other/UComposableCameraCameraNodeBase.md#cachedactivesubobjectpinbindings)  |  |
 | `variable` | [`CompiledPinCopyOps`](../uobjects-other/UComposableCameraCameraNodeBase.md#compiledpincopyops)  |  |
 | `variable` | [`CompiledOutputPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#compiledoutputpins)  |  |
 | `variable` | [`bHasCompiledPinSlices`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhascompiledpinslices)  |  |
@@ -289,6 +310,8 @@ The first we call it TraceCollision, and the second SelfCollision, both dealt wi
 | `function` | [`DeclareSubobjectPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#declaresubobjectpins) `const` |  |
 | `function` | [`AutoApplySubobjectPinValues`](../uobjects-other/UComposableCameraCameraNodeBase.md#autoapplysubobjectpinvalues)  | Auto-iterate all Instanced UPROPERTY fields and apply resolved pin values. |
 | `function` | [`ApplySubobjectPinValues`](../uobjects-other/UComposableCameraCameraNodeBase.md#applysubobjectpinvalues)  |  |
+| `function` | [`ApplySubobjectPinValuesAndCache`](../uobjects-other/UComposableCameraCameraNodeBase.md#applysubobjectpinvaluesandcache)  |  |
+| `function` | [`ResolveCachedSubobjectPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#resolvecachedsubobjectpins)  |  |
 | `function` | [`ReadBPEnumPropertyAsInt64`](../uobjects-other/UComposableCameraCameraNodeBase.md#readbpenumpropertyasint64) `const` | Shared helper used by all enum CustomThunks to normalize a Blueprint-side enum property (FEnumProperty or FByteProperty) into the data block's canonical int64 representation. Returns false if the property is not an enum-backed numeric type. |
 | `function` | [`WriteEnumInt64ToBPProperty`](../uobjects-other/UComposableCameraCameraNodeBase.md#writeenumint64tobpproperty) `const` | Inverse of ReadBPEnumPropertyAsInt64: narrow-cast a normalized int64 into the caller's enum property (FEnumProperty underlying numeric width, or FByteProperty uint8). No-op on unknown kinds. Non-const because DECLARE_FUNCTION inline thunks need a matching this-pointer. The write itself is into the caller's memory, not the node. |
 
@@ -309,6 +332,12 @@ The first we call it TraceCollision, and the second SelfCollision, both dealt wi
 | `double` | [`ExtraPushDistance`](#extrapushdistance)  |  |
 | TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) > | [`PushInterpolator`](#pushinterpolator)  |  |
 | TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) > | [`PullInterpolator`](#pullinterpolator)  |  |
+| `double` | [`PullOutDelay`](#pulloutdelay)  | Optional hold delay (seconds) after an obstacle clears before pulling the camera back out (prevents rapid pumping behind pillars/railings). |
+| `bool` | [`bEnableWhiskerRays`](#benablewhiskerrays)  | Enable predictive side whisker rays from the pivot to soften corner snaps before the main arm trace is blocked. |
+| `double` | [`WhiskerAngleDegrees`](#whiskerangledegrees)  | Horizontal yaw spread angle (degrees) of left/right predictive whisker rays around the desired camera arm. |
+| `double` | [`WhiskerDistanceRatio`](#whiskerdistanceratio)  | Fraction [0.05..1.0] of desired arm length probed by side whisker rays. |
+| `double` | [`WhiskerPullInWeight`](#whiskerpullinweight)  | Blend weight [0..1] determining how strongly a side whisker hit pre-compresses the camera arm. |
+| `float` | [`CollisionCompressionAlpha`](#collisioncompressionalpha)  | Normalized arm compression [0..1] (0 = full desired arm length, 1 = pushed all the way to pivot). Published as an output pin each tick. |
 | `double` | [`PivotZOffset`](#pivotzoffset-1)  |  |
 | `bool` | [`bUseBoneForDetection`](#busebonefordetection-1)  |  |
 | `FName` | [`BoneName`](#bonename-2)  |  |
@@ -323,7 +352,7 @@ EComposableCameraActorInputSource PivotActorSource { EComposableCameraActorInput
 
 Type: [`EComposableCameraActorInputSource`](../enumerations/Enumerations.md#ecomposablecameraactorinputsource)
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:53
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:54
 
 ---
 
@@ -333,7 +362,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 TObjectPtr< AActor > PivotActor
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:60
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:61
 
 ---
 
@@ -343,7 +372,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 TEnumAsByte< ETraceTypeQuery > TraceCollisionChannel
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:64
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:65
 
 ---
 
@@ -353,7 +382,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 bool bTraceUseSphere { true }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:68
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:69
 
 ---
 
@@ -363,7 +392,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 double TraceSphereRadius { 12. }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:72
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:73
 
 ---
 
@@ -373,7 +402,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 double TraceOcclusionExemptionTime { 0. }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:76
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:77
 
 ---
 
@@ -383,7 +412,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 TEnumAsByte< ETraceTypeQuery > SelfCollisionChannel
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:80
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:81
 
 ---
 
@@ -393,7 +422,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 double SelfSphereRadius { 12. }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:84
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:85
 
 ---
 
@@ -403,7 +432,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 double SelfSphereDistanceOffsetFromCenter { 10. }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:88
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:89
 
 ---
 
@@ -413,7 +442,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 TArray< TSoftClassPtr< AActor > > ActorTypesToIgnore
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:92
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:93
 
 ---
 
@@ -423,7 +452,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 double ExtraPushDistance { 5. }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:96
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:97
 
 ---
 
@@ -435,7 +464,7 @@ TObjectPtr< UComposableCameraInterpolatorBase > PushInterpolator
 
 Type: TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:100
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:101
 
 ---
 
@@ -447,7 +476,79 @@ TObjectPtr< UComposableCameraInterpolatorBase > PullInterpolator
 
 Type: TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:104
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:105
+
+---
+
+#### PullOutDelay { #pulloutdelay }
+
+```cpp
+double PullOutDelay { 0.0 }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:109
+
+Optional hold delay (seconds) after an obstacle clears before pulling the camera back out (prevents rapid pumping behind pillars/railings).
+
+---
+
+#### bEnableWhiskerRays { #benablewhiskerrays }
+
+```cpp
+bool bEnableWhiskerRays { false }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:113
+
+Enable predictive side whisker rays from the pivot to soften corner snaps before the main arm trace is blocked.
+
+---
+
+#### WhiskerAngleDegrees { #whiskerangledegrees }
+
+```cpp
+double WhiskerAngleDegrees { 25.0 }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:117
+
+Horizontal yaw spread angle (degrees) of left/right predictive whisker rays around the desired camera arm.
+
+---
+
+#### WhiskerDistanceRatio { #whiskerdistanceratio }
+
+```cpp
+double WhiskerDistanceRatio { 0.65 }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:121
+
+Fraction [0.05..1.0] of desired arm length probed by side whisker rays.
+
+---
+
+#### WhiskerPullInWeight { #whiskerpullinweight }
+
+```cpp
+double WhiskerPullInWeight { 0.5 }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:125
+
+Blend weight [0..1] determining how strongly a side whisker hit pre-compresses the camera arm.
+
+---
+
+#### CollisionCompressionAlpha { #collisioncompressionalpha }
+
+```cpp
+float CollisionCompressionAlpha { 0.f }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:129
+
+Normalized arm compression [0..1] (0 = full desired arm length, 1 = pushed all the way to pivot). Published as an output pin each tick.
 
 ---
 
@@ -457,7 +558,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 double PivotZOffset { 50. }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:108
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:133
 
 ---
 
@@ -467,7 +568,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 bool bUseBoneForDetection { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:112
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:137
 
 ---
 
@@ -477,18 +578,18 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 FName BoneName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:116
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:141
 
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
 |  | [`UComposableCameraCollisionPushNode`](#ucomposablecameracollisionpushnode-1) `inline` |  |
-| `void` | [`OnInitialize_Implementation`](#oninitialize_implementation-12) `virtual` `override` |  |
-| `void` | [`OnTickNode_Implementation`](#onticknode_implementation-25) `virtual` `override` |  |
 | `bool` | [`WantsPreTick`](#wantspretick-1) `virtual` `const` `inline` `override` | Capability flags gating per-camera OnPreTick / OnPostTick multicast binding. Override to return true on C++ nodes that implement OnPreTick / OnPostTick. |
 | `void` | [`OnPreTick`](#onpretick-1) `virtual` `override` |  |
-| `void` | [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-25) `virtual` `const` `override` |  |
+| `void` | [`OnInitialize_Implementation`](#oninitialize_implementation-15) `virtual` `override` |  |
+| `void` | [`OnTickNode_Implementation`](#onticknode_implementation-33) `virtual` `override` |  |
+| `void` | [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-34) `virtual` `const` `override` |  |
 | `void` | [`DrawNodeDebug`](#drawnodedebug-7) `virtual` `const` `override` | Called each frame when the `CCS.Debug.Viewport` CVar is enabled, for every node on the currently running camera. Override to draw world-space debug gizmos via [`FComposableCameraDebugDrawSink`](../structs/FComposableCameraDebugDrawSink.md#fcomposablecameradebugdrawsink) that visualise this node's runtime state. E.g. a pivot sphere for PivotOffsetNode, a look-at line for LookAtNode, the collision trace for CollisionPushNode, a sampled spline path for SplineNode. |
 
 ---
@@ -501,39 +602,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 inline UComposableCameraCollisionPushNode()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:34
-
----
-
-#### OnInitialize_Implementation { #oninitialize_implementation-12 }
-
-`virtual` `override`
-
-```cpp
-virtual void OnInitialize_Implementation() override
-```
-
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:37
-
-##### Reimplements
-
-- [`UComposableCameraCameraNodeBase::OnInitialize_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#oninitialize_implementation-5)
-
----
-
-#### OnTickNode_Implementation { #onticknode_implementation-25 }
-
-`virtual` `override`
-
-```cpp
-virtual void OnTickNode_Implementation(float DeltaTime, const FComposableCameraPose & CurrentCameraPose, FComposableCameraPose & OutCameraPose) override
-```
-
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:38
-
-##### Reimplements
-
-- [`UComposableCameraCameraNodeBase::OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-12)
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:35
 
 ---
 
@@ -545,7 +614,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 virtual inline bool WantsPreTick() const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:39
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:38
 
 Capability flags gating per-camera OnPreTick / OnPostTick multicast binding. Override to return true on C++ nodes that implement OnPreTick / OnPostTick.
 
@@ -563,7 +632,7 @@ Capability flags gating per-camera OnPreTick / OnPostTick multicast binding. Ove
 virtual void OnPreTick(float DeltaTime, const FComposableCameraPose & CurrentCameraPose, FComposableCameraPose & OutCameraPose) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:40
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:39
 
 ##### Reimplements
 
@@ -571,7 +640,39 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 
 ---
 
-#### GetPinDeclarations_Implementation { #getpindeclarations_implementation-25 }
+#### OnInitialize_Implementation { #oninitialize_implementation-15 }
+
+`virtual` `override`
+
+```cpp
+virtual void OnInitialize_Implementation() override
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:40
+
+##### Reimplements
+
+- [`UComposableCameraCameraNodeBase::OnInitialize_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#oninitialize_implementation-5)
+
+---
+
+#### OnTickNode_Implementation { #onticknode_implementation-33 }
+
+`virtual` `override`
+
+```cpp
+virtual void OnTickNode_Implementation(float DeltaTime, const FComposableCameraPose & CurrentCameraPose, FComposableCameraPose & OutCameraPose) override
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:41
+
+##### Reimplements
+
+- [`UComposableCameraCameraNodeBase::OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-13)
+
+---
+
+#### GetPinDeclarations_Implementation { #getpindeclarations_implementation-34 }
 
 `virtual` `const` `override`
 
@@ -579,11 +680,11 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 virtual void GetPinDeclarations_Implementation(TArray< FComposableCameraNodePinDeclaration > & OutPins) const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:41
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:42
 
 ##### Reimplements
 
-- [`UComposableCameraCameraNodeBase::GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-12)
+- [`UComposableCameraCameraNodeBase::GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13)
 
 ---
 
@@ -595,7 +696,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 virtual void DrawNodeDebug(FComposableCameraDebugDrawSink & Draw, bool bViewerIsOutsideCamera) const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:44
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:45
 
 Called each frame when the `CCS.Debug.Viewport` CVar is enabled, for every node on the currently running camera. Override to draw world-space debug gizmos via [`FComposableCameraDebugDrawSink`](../structs/FComposableCameraDebugDrawSink.md#fcomposablecameradebugdrawsink) that visualise this node's runtime state. E.g. a pivot sphere for PivotOffsetNode, a look-at line for LookAtNode, the collision trace for CollisionPushNode, a sampled spline path for SplineNode.
 
@@ -619,10 +720,14 @@ Default implementation does nothing. Compiled out in shipping builds.
 | `TWeakObjectPtr< AActor >` | [`LastResolvedPivotActor`](#lastresolvedpivotactor)  |  |
 | `TArray< TWeakObjectPtr< AActor > >` | [`ActorsToIgnoreWeak`](#actorstoignoreweak)  |  |
 | `TArray< AActor * >` | [`ResolvedActorsToIgnore`](#resolvedactorstoignore)  |  |
+| `TArray< FHitResult >` | [`SelfHitResultsScratch`](#selfhitresultsscratch)  |  |
 | `double` | [`ElapsedExemptionTime`](#elapsedexemptiontime)  |  |
-| `double` | [`CurrentDistanceFromCamera`](#currentdistancefromcamera)  |  |
+| `double` | [`ElapsedPullOutDelay`](#elapsedpulloutdelay)  |  |
+| `double` | [`CurrentDistanceFromCamera`](#currentdistancefromcamera)  | Compression along the (DesiredCameraPosition - PivotPosition) arm, clamped to [0, DesiredArmLength]. |
 | `FVector` | [`OriginalCameraPosition`](#originalcameraposition)  |  |
+| `FVector` | [`LastOutputCameraPosition`](#lastoutputcameraposition)  |  |
 | `bool` | [`bHasOriginalCameraPosition`](#bhasoriginalcameraposition)  |  |
+| `bool` | [`bHasWarnedMissingPivot`](#bhaswarnedmissingpivot)  |  |
 | `FVector` | [`LastTraceStart`](#lasttracestart)  | Cache populated in FindCollisionPoint each frame so DrawNodeDebug can repaint the trace + self-collision sphere without re-running the physics queries. All fields reset to ZeroVector / false each tick. |
 | `FVector` | [`LastTraceEnd`](#lasttraceend)  |  |
 | `FVector` | [`LastTraceHitLocation`](#lasttracehitlocation)  |  |
@@ -639,7 +744,7 @@ TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > > PushInterpolato
 
 Type: TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:124
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:148
 
 ---
 
@@ -651,7 +756,7 @@ TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > > PullInterpolato
 
 Type: TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:125
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:149
 
 ---
 
@@ -661,7 +766,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 TWeakObjectPtr< USkeletalMeshComponent > SkeletalMeshComponentForPivotActor
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:135
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:159
 
 ---
 
@@ -671,7 +776,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 TWeakObjectPtr< AActor > LastResolvedPivotActor
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:136
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:160
 
 ---
 
@@ -681,7 +786,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 TArray< TWeakObjectPtr< AActor > > ActorsToIgnoreWeak
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:147
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:171
 
 ---
 
@@ -691,7 +796,17 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 TArray< AActor * > ResolvedActorsToIgnore
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:148
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:172
+
+---
+
+#### SelfHitResultsScratch { #selfhitresultsscratch }
+
+```cpp
+TArray< FHitResult > SelfHitResultsScratch
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:173
 
 ---
 
@@ -701,7 +816,17 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 double ElapsedExemptionTime { 0. }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:150
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:175
+
+---
+
+#### ElapsedPullOutDelay { #elapsedpulloutdelay }
+
+```cpp
+double ElapsedPullOutDelay { 0. }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:176
 
 ---
 
@@ -711,17 +836,29 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 double CurrentDistanceFromCamera { 0. }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:151
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:178
+
+Compression along the (DesiredCameraPosition - PivotPosition) arm, clamped to [0, DesiredArmLength].
 
 ---
 
 #### OriginalCameraPosition { #originalcameraposition }
 
 ```cpp
-FVector OriginalCameraPosition
+FVector OriginalCameraPosition { FVector::ZeroVector }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:153
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:180
+
+---
+
+#### LastOutputCameraPosition { #lastoutputcameraposition }
+
+```cpp
+FVector LastOutputCameraPosition { FVector::ZeroVector }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:181
 
 ---
 
@@ -731,7 +868,17 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 bool bHasOriginalCameraPosition { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:154
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:182
+
+---
+
+#### bHasWarnedMissingPivot { #bhaswarnedmissingpivot }
+
+```cpp
+bool bHasWarnedMissingPivot { false }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:183
 
 ---
 
@@ -741,7 +888,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 FVector LastTraceStart { FVector::ZeroVector }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:160
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:189
 
 Cache populated in FindCollisionPoint each frame so DrawNodeDebug can repaint the trace + self-collision sphere without re-running the physics queries. All fields reset to ZeroVector / false each tick.
 
@@ -753,7 +900,7 @@ Cache populated in FindCollisionPoint each frame so DrawNodeDebug can repaint th
 FVector LastTraceEnd { FVector::ZeroVector }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:161
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:190
 
 ---
 
@@ -763,7 +910,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 FVector LastTraceHitLocation { FVector::ZeroVector }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:162
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:191
 
 ---
 
@@ -773,7 +920,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 FVector LastSelfSphereCenter { FVector::ZeroVector }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:163
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:192
 
 ---
 
@@ -783,42 +930,31 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 bool bLastTraceBlocked { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:164
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:193
 
 ### Private Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
 | [`FComposableCameraHitResult`](../structs/FComposableCameraHitResult.md#fcomposablecamerahitresult) | [`FindCollisionPoint`](#findcollisionpoint)  |  |
-| `FVector` | [`StartResolveCollision`](#startresolvecollision)  |  |
-| `FVector` | [`ResumeFromCollision`](#resumefromcollision)  |  |
+| `FVector` | [`ResolveArmCompression`](#resolvearmcompression)  |  |
 
 ---
 
 #### FindCollisionPoint { #findcollisionpoint }
 
 ```cpp
-FComposableCameraHitResult FindCollisionPoint(double DeltaTime, const FVector & Start, const FVector & End, const FRotator & CameraRotation)
+FComposableCameraHitResult FindCollisionPoint(double DeltaTime, const FVector & Start, const FVector & End, const FRotator & CameraRotation, AActor * InPivotActor)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:119
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:144
 
 ---
 
-#### StartResolveCollision { #startresolvecollision }
+#### ResolveArmCompression { #resolvearmcompression }
 
 ```cpp
-FVector StartResolveCollision(double DeltaTime, const FVector & TargetLocation, const FVector & CameraPosition)
+FVector ResolveArmCompression(double DeltaTime, const FVector & PivotPosition, const FVector & DesiredCameraPosition, const FComposableCameraHitResult & HitResult)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:120
-
----
-
-#### ResumeFromCollision { #resumefromcollision }
-
-```cpp
-FVector ResumeFromCollision(double DeltaTime, const FVector & PivotPosition, const FVector & CameraPosition)
-```
-
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:121
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:145

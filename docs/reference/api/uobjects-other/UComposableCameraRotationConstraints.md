@@ -42,11 +42,14 @@ Node for constraining rotation's yaw or pitch. <br/>
 | [`VectorForPitchConstrain`](#vectorforpitchconstrain) | `variable` | Declared here |
 | [`PitchRange`](#pitchrange-2) | `variable` | Declared here |
 | [`UComposableCameraRotationConstraints`](#ucomposablecamerarotationconstraints-1) | `function` | Declared here |
-| [`OnTickNode_Implementation`](#onticknode_implementation-34) | `function` | Declared here |
-| [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-34) | `function` | Declared here |
+| [`OnTickNode_Implementation`](#onticknode_implementation-42) | `function` | Declared here |
+| [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-43) | `function` | Declared here |
 | [`FindTargetYawInRange`](#findtargetyawinrange) | `function` | Declared here |
 | [`FindTargetPitchInRange`](#findtargetpitchinrange) | `function` | Declared here |
 | [`PaletteCategory`](UComposableCameraCameraNodeBase.md#palettecategory) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`DebugPoseBeforeTick`](UComposableCameraCameraNodeBase.md#debugposebeforetick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`DebugPoseAfterTick`](UComposableCameraCameraNodeBase.md#debugposeaftertick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`bDebugWasTickedThisFrame`](UComposableCameraCameraNodeBase.md#bdebugwastickedthisframe) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`PostInitProperties`](UComposableCameraCameraNodeBase.md#postinitproperties) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetWorld`](UComposableCameraCameraNodeBase.md#getworld-2) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`Initialize`](UComposableCameraCameraNodeBase.md#initialize-4) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -72,13 +75,14 @@ Node for constraining rotation's yaw or pitch. <br/>
 | [`GetPatchCompatibility`](UComposableCameraCameraNodeBase.md#getpatchcompatibility) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetPatchCompatibility_Implementation`](UComposableCameraCameraNodeBase.md#getpatchcompatibility_implementation) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetPinDeclarations`](UComposableCameraCameraNodeBase.md#getpindeclarations) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`GetPinDeclarations_Implementation`](UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-12) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetPinDeclarations_Implementation`](UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`SetRuntimeDataBlock`](UComposableCameraCameraNodeBase.md#setruntimedatablock) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GatherAllPinDeclarations`](UComposableCameraCameraNodeBase.md#gatherallpindeclarations) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ResolveAllInputPins`](UComposableCameraCameraNodeBase.md#resolveallinputpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ApplyCustomModifierWithPinOwnership`](UComposableCameraCameraNodeBase.md#applycustommodifierwithpinownership) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`RegisterModifierOverrideFieldOffset`](UComposableCameraCameraNodeBase.md#registermodifieroverridefieldoffset) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`HasModifierOverrideFieldOffset`](UComposableCameraCameraNodeBase.md#hasmodifieroverridefieldoffset) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ClearModifierOverrideFieldOffsets`](UComposableCameraCameraNodeBase.md#clearmodifieroverridefieldoffsets) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`RegisterInPlaceModifierOverride`](UComposableCameraCameraNodeBase.md#registerinplacemodifieroverride) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`UnregisterInPlaceModifierOverride`](UComposableCameraCameraNodeBase.md#unregisterinplacemodifieroverride) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`FindInputPinForModifierProperty`](UComposableCameraCameraNodeBase.md#findinputpinformodifierproperty) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -140,12 +144,13 @@ Node for constraining rotation's yaw or pitch. <br/>
 | [`OnFirstTickNode`](UComposableCameraCameraNodeBase.md#onfirstticknode) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`OnFirstTickNode_Implementation`](UComposableCameraCameraNodeBase.md#onfirstticknode_implementation) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`OnTickNode`](UComposableCameraCameraNodeBase.md#onticknode) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`OnTickNode_Implementation`](UComposableCameraCameraNodeBase.md#onticknode_implementation-12) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`OnTickNode_Implementation`](UComposableCameraCameraNodeBase.md#onticknode_implementation-13) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasHadFirstTick`](UComposableCameraCameraNodeBase.md#bhashadfirsttick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasBlueprintFirstTickOverride`](UComposableCameraCameraNodeBase.md#bhasblueprintfirsttickoverride) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasBlueprintTickOverride`](UComposableCameraCameraNodeBase.md#bhasblueprinttickoverride) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ModifierOverrideFieldOffsets`](UComposableCameraCameraNodeBase.md#modifieroverridefieldoffsets) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`InPlaceModifierPinOverrides`](UComposableCameraCameraNodeBase.md#inplacemodifierpinoverrides) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`CachedActiveSubobjectPinBindings`](UComposableCameraCameraNodeBase.md#cachedactivesubobjectpinbindings) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`CompiledPinCopyOps`](UComposableCameraCameraNodeBase.md#compiledpincopyops) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`CompiledOutputPins`](UComposableCameraCameraNodeBase.md#compiledoutputpins) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasCompiledPinSlices`](UComposableCameraCameraNodeBase.md#bhascompiledpinslices) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -155,6 +160,8 @@ Node for constraining rotation's yaw or pitch. <br/>
 | [`DeclareSubobjectPins`](UComposableCameraCameraNodeBase.md#declaresubobjectpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`AutoApplySubobjectPinValues`](UComposableCameraCameraNodeBase.md#autoapplysubobjectpinvalues) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ApplySubobjectPinValues`](UComposableCameraCameraNodeBase.md#applysubobjectpinvalues) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ApplySubobjectPinValuesAndCache`](UComposableCameraCameraNodeBase.md#applysubobjectpinvaluesandcache) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ResolveCachedSubobjectPins`](UComposableCameraCameraNodeBase.md#resolvecachedsubobjectpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ReadBPEnumPropertyAsInt64`](UComposableCameraCameraNodeBase.md#readbpenumpropertyasint64) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`WriteEnumInt64ToBPProperty`](UComposableCameraCameraNodeBase.md#writeenumint64tobpproperty) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 
@@ -163,6 +170,9 @@ Node for constraining rotation's yaw or pitch. <br/>
 | Kind | Name | Description |
 |------|------|-------------|
 | `variable` | [`PaletteCategory`](UComposableCameraCameraNodeBase.md#palettecategory)  | Palette category in the camera-editor "Add Node" context menu. The schema reads this off the CDO and nests it under the existing "Camera Nodes" / "Compute Nodes" root via UE's "\|"-separated category path, so a value of "Rotation" surfaces as Camera Nodes->Rotation. C++ nodes set this in their constructor; Blueprint nodes (subclasses of [UComposableCameraBlueprintCameraNode](../nodes/UComposableCameraBlueprintCameraNode.md#ucomposablecamerablueprintcameranode)) set it in Class Defaults. Default "Misc" is intentional. Unset nodes still appear, but they cluster in one bucket so the author notices and assigns a real category. Stored as FName for POD comparison and pool reuse; mapped to FText at palette-build time via FText::FromName. |
+| `variable` | [`DebugPoseBeforeTick`](UComposableCameraCameraNodeBase.md#debugposebeforetick)  | Snapshot of the camera pose captured immediately before and after this node's TickNode completed. Written by TickNode's debug wrapper; read by the runtime debug panel / dump commands and the editor's debug ticker. Zero-cost in shipping builds (compiled out). |
+| `variable` | [`DebugPoseAfterTick`](UComposableCameraCameraNodeBase.md#debugposeaftertick)  |  |
+| `variable` | [`bDebugWasTickedThisFrame`](UComposableCameraCameraNodeBase.md#bdebugwastickedthisframe)  | Set to true each frame this node is ticked, cleared at the start of TickCamera so debug surfaces can distinguish active vs. skipped nodes. |
 | `function` | [`PostInitProperties`](UComposableCameraCameraNodeBase.md#postinitproperties) `virtual` `override` |  |
 | `function` | [`GetWorld`](UComposableCameraCameraNodeBase.md#getworld-2) `virtual` `const` `override` |  |
 | `function` | [`Initialize`](UComposableCameraCameraNodeBase.md#initialize-4)  |  |
@@ -188,13 +198,14 @@ Node for constraining rotation's yaw or pitch. <br/>
 | `function` | [`GetPatchCompatibility`](UComposableCameraCameraNodeBase.md#getpatchcompatibility) `const` | Declare how this node behaves when placed in a Camera Patch graph (PatchSystemProposal Section 11). Default: Compatible. Override on nodes that synthesize pose from scratch (Incompatible) or have surprising semantics when reading from an upstream pose (CompatibleWithCaveat). |
 | `function` | [`GetPatchCompatibility_Implementation`](UComposableCameraCameraNodeBase.md#getpatchcompatibility_implementation) `virtual` `const` `inline` |  |
 | `function` | [`GetPinDeclarations`](UComposableCameraCameraNodeBase.md#getpindeclarations) `const` | Declare this node's input and output data pins. Override in subclasses to define pins. The editor reads these to generate visual pins, and the runtime uses them to allocate the RuntimeDataBlock. |
-| `function` | [`GetPinDeclarations_Implementation`](UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-12) `virtual` `const` `inline` |  |
+| `function` | [`GetPinDeclarations_Implementation`](UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13) `virtual` `const` `inline` |  |
 | `function` | [`SetRuntimeDataBlock`](UComposableCameraCameraNodeBase.md#setruntimedatablock) `inline` | Set the runtime data block for this node. Called during camera instantiation from type assets. |
 | `function` | [`GatherAllPinDeclarations`](UComposableCameraCameraNodeBase.md#gatherallpindeclarations) `const` | Gather ALL pin declarations: calls [GetPinDeclarations()](UComposableCameraCameraNodeBase.md#getpindeclarations) (the virtual chain), then auto-appends pins for every Instanced subobject UPROPERTY on this node. |
 | `function` | [`ResolveAllInputPins`](UComposableCameraCameraNodeBase.md#resolveallinputpins)  | Re-resolve every declared top-level input pin into its matching UPROPERTY field on this node. Called automatically by [TickNode()](UComposableCameraCameraNodeBase.md#ticknode) before [OnTickNode()](UComposableCameraCameraNodeBase.md#onticknode) when [ShouldAutoResolveInputPins()](UComposableCameraCameraNodeBase.md#shouldautoresolveinputpins) returns true. |
 | `function` | [`ApplyCustomModifierWithPinOwnership`](UComposableCameraCameraNodeBase.md#applycustommodifierwithpinownership)  | Run a one-shot Custom Modifier after initialization and retain only the non-wired pin-backed properties it actually changes. Wired inputs may still be waiting for BeginPlay compute output and stay live. Called at camera activation, never from the evaluation hot path. |
 | `function` | [`RegisterModifierOverrideFieldOffset`](UComposableCameraCameraNodeBase.md#registermodifieroverridefieldoffset)  | Marks one top-level property as a PCM modifier override. Matching input pins no longer write this field during initialization or tick, so the modifier remains higher priority than authored wires and parameters. Called only while a camera is constructed / reactivated. |
 | `function` | [`HasModifierOverrideFieldOffset`](UComposableCameraCameraNodeBase.md#hasmodifieroverridefieldoffset) `const` | Returns true when a PCM modifier already owns this field for this camera instance. |
+| `function` | [`ClearModifierOverrideFieldOffsets`](UComposableCameraCameraNodeBase.md#clearmodifieroverridefieldoffsets) `inline` | Clear one-shot modifier ownership records when resetting node properties back to template defaults. |
 | `function` | [`RegisterInPlaceModifierOverride`](UComposableCameraCameraNodeBase.md#registerinplacemodifieroverride)  | Register a modifier override with both property and pin identity. In-place values and changed one-shot Custom fields use the same lookup so explicit GetInputPinValue calls honor their ownership. |
 | `function` | [`UnregisterInPlaceModifierOverride`](UComposableCameraCameraNodeBase.md#unregisterinplacemodifieroverride)  | Release an in-place override so the live lower pin layer is visible again. |
 | `function` | [`FindInputPinForModifierProperty`](UComposableCameraCameraNodeBase.md#findinputpinformodifierproperty) `const` | Event-time lookup used while a Modifier binding plan is built. Returns the exact top-level input pin whose name matches Property. |
@@ -256,12 +267,13 @@ Node for constraining rotation's yaw or pitch. <br/>
 | `function` | [`OnFirstTickNode`](UComposableCameraCameraNodeBase.md#onfirstticknode)  | Called exactly once on the first TickNode after activation, immediately after [ResolveAllInputPins()](UComposableCameraCameraNodeBase.md#resolveallinputpins) and immediately before [OnTickNode()](UComposableCameraCameraNodeBase.md#onticknode). |
 | `function` | [`OnFirstTickNode_Implementation`](UComposableCameraCameraNodeBase.md#onfirstticknode_implementation) `virtual` `inline` |  |
 | `function` | [`OnTickNode`](UComposableCameraCameraNodeBase.md#onticknode)  | Main node logic implemented here. This node can read/write pin values and/or CameraPose. |
-| `function` | [`OnTickNode_Implementation`](UComposableCameraCameraNodeBase.md#onticknode_implementation-12) `virtual` `inline` |  |
+| `function` | [`OnTickNode_Implementation`](UComposableCameraCameraNodeBase.md#onticknode_implementation-13) `virtual` `inline` |  |
 | `variable` | [`bHasHadFirstTick`](UComposableCameraCameraNodeBase.md#bhashadfirsttick)  | Set to true after the first TickNode call. Cleared by [Initialize()](UComposableCameraCameraNodeBase.md#initialize-4) so re-activation re-triggers OnFirstTickNode on the new first frame. |
 | `variable` | [`bHasBlueprintFirstTickOverride`](UComposableCameraCameraNodeBase.md#bhasblueprintfirsttickoverride)  | Cached once at construction/init so native C++ nodes call _Implementation directly via vtable instead of UHT's per-frame FindFunctionChecked + ProcessEvent. |
 | `variable` | [`bHasBlueprintTickOverride`](UComposableCameraCameraNodeBase.md#bhasblueprinttickoverride)  |  |
 | `variable` | [`ModifierOverrideFieldOffsets`](UComposableCameraCameraNodeBase.md#modifieroverridefieldoffsets)  | Field offsets protected from per-frame pin auto-resolution by the active PCM modifier. Inline storage covers normal modifier sizes without a heap allocation; populated only during camera construction. |
 | `variable` | [`InPlaceModifierPinOverrides`](UComposableCameraCameraNodeBase.md#inplacemodifierpinoverrides)  | Explicit pin reader cache shared by in-place and one-shot Custom modifiers. |
+| `variable` | [`CachedActiveSubobjectPinBindings`](UComposableCameraCameraNodeBase.md#cachedactivesubobjectpinbindings)  |  |
 | `variable` | [`CompiledPinCopyOps`](UComposableCameraCameraNodeBase.md#compiledpincopyops)  |  |
 | `variable` | [`CompiledOutputPins`](UComposableCameraCameraNodeBase.md#compiledoutputpins)  |  |
 | `variable` | [`bHasCompiledPinSlices`](UComposableCameraCameraNodeBase.md#bhascompiledpinslices)  |  |
@@ -271,6 +283,8 @@ Node for constraining rotation's yaw or pitch. <br/>
 | `function` | [`DeclareSubobjectPins`](UComposableCameraCameraNodeBase.md#declaresubobjectpins) `const` |  |
 | `function` | [`AutoApplySubobjectPinValues`](UComposableCameraCameraNodeBase.md#autoapplysubobjectpinvalues)  | Auto-iterate all Instanced UPROPERTY fields and apply resolved pin values. |
 | `function` | [`ApplySubobjectPinValues`](UComposableCameraCameraNodeBase.md#applysubobjectpinvalues)  |  |
+| `function` | [`ApplySubobjectPinValuesAndCache`](UComposableCameraCameraNodeBase.md#applysubobjectpinvaluesandcache)  |  |
+| `function` | [`ResolveCachedSubobjectPins`](UComposableCameraCameraNodeBase.md#resolvecachedsubobjectpins)  |  |
 | `function` | [`ReadBPEnumPropertyAsInt64`](UComposableCameraCameraNodeBase.md#readbpenumpropertyasint64) `const` | Shared helper used by all enum CustomThunks to normalize a Blueprint-side enum property (FEnumProperty or FByteProperty) into the data block's canonical int64 representation. Returns false if the property is not an enum-backed numeric type. |
 | `function` | [`WriteEnumInt64ToBPProperty`](UComposableCameraCameraNodeBase.md#writeenumint64tobpproperty) `const` | Inverse of ReadBPEnumPropertyAsInt64: narrow-cast a normalized int64 into the caller's enum property (FEnumProperty underlying numeric width, or FByteProperty uint8). No-op on unknown kinds. Non-const because DECLARE_FUNCTION inline thunks need a matching this-pointer. The write itself is into the caller's memory, not the node. |
 
@@ -424,8 +438,8 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraRotationCo
 | Return | Name | Description |
 |--------|------|-------------|
 |  | [`UComposableCameraRotationConstraints`](#ucomposablecamerarotationconstraints-1) `inline` |  |
-| `void` | [`OnTickNode_Implementation`](#onticknode_implementation-34) `virtual` `override` |  |
-| `void` | [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-34) `virtual` `const` `override` |  |
+| `void` | [`OnTickNode_Implementation`](#onticknode_implementation-42) `virtual` `override` |  |
+| `void` | [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-43) `virtual` `const` `override` |  |
 
 ---
 
@@ -441,7 +455,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraRotationCo
 
 ---
 
-#### OnTickNode_Implementation { #onticknode_implementation-34 }
+#### OnTickNode_Implementation { #onticknode_implementation-42 }
 
 `virtual` `override`
 
@@ -453,11 +467,11 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraRotationCo
 
 ##### Reimplements
 
-- [`UComposableCameraCameraNodeBase::OnTickNode_Implementation`](UComposableCameraCameraNodeBase.md#onticknode_implementation-12)
+- [`UComposableCameraCameraNodeBase::OnTickNode_Implementation`](UComposableCameraCameraNodeBase.md#onticknode_implementation-13)
 
 ---
 
-#### GetPinDeclarations_Implementation { #getpindeclarations_implementation-34 }
+#### GetPinDeclarations_Implementation { #getpindeclarations_implementation-43 }
 
 `virtual` `const` `override`
 
@@ -469,7 +483,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraRotationCo
 
 ##### Reimplements
 
-- [`UComposableCameraCameraNodeBase::GetPinDeclarations_Implementation`](UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-12)
+- [`UComposableCameraCameraNodeBase::GetPinDeclarations_Implementation`](UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13)
 
 ### Private Methods
 

@@ -215,11 +215,11 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FRotator` | [`Value`](#value-6)  |  |
+| `FRotator` | [`Value`](#value-9)  |  |
 
 ---
 
-#### Value { #value-6 }
+#### Value { #value-9 }
 
 ```cpp
 FRotator Value {}

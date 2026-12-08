@@ -23,13 +23,13 @@ Each of these passes the `Offset + sizeof(T) <= Storage.Num()` bounds check (the
 
 | Return | Name | Description |
 |--------|------|-------------|
-| [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype) | [`PinType`](#pintype-3)  |  |
+| [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype) | [`PinType`](#pintype-5)  |  |
 | `int32` | [`Size`](#size-1)  |  |
-| `TObjectPtr< UScriptStruct >` | [`StructType`](#structtype-4)  | Only meaningful when `PinType == Struct`. The exact `UScriptStruct` the slot was allocated for. Templated `ReadValue<T>` / `WriteValue<T>` must verify `T::StaticStruct() == StructType` before letting `CopyScriptStruct` touch the slot. The struct- slot offset table can deliver a wrong-shape T if it ever desyncs (stale type asset, hand-edited connection, asset saved before validation existed), and `CopyScriptStruct` walks T's property layout against whatever bytes the slot actually holds, which is heap corruption / GC pollution territory under non-POD struct fields (FString operator=, UObject ref overwrites, embedded TArray copy). The previous-pass `check()` guards before this field were debug-only safety nets that stripped in Shipping; this metadata promotes the same check to a real return-on-mismatch in every build. |
+| `TObjectPtr< UScriptStruct >` | [`StructType`](#structtype-5)  | Only meaningful when `PinType == Struct`. The exact `UScriptStruct` the slot was allocated for. Templated `ReadValue<T>` / `WriteValue<T>` must verify `T::StaticStruct() == StructType` before letting `CopyScriptStruct` touch the slot. The struct- slot offset table can deliver a wrong-shape T if it ever desyncs (stale type asset, hand-edited connection, asset saved before validation existed), and `CopyScriptStruct` walks T's property layout against whatever bytes the slot actually holds, which is heap corruption / GC pollution territory under non-POD struct fields (FString operator=, UObject ref overwrites, embedded TArray copy). The previous-pass `check()` guards before this field were debug-only safety nets that stripped in Shipping; this metadata promotes the same check to a real return-on-mismatch in every build. |
 
 ---
 
-#### PinType { #pintype-3 }
+#### PinType { #pintype-5 }
 
 ```cpp
 EComposableCameraPinType PinType = EComposableCameraPinType::Float
@@ -51,7 +51,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeData
 
 ---
 
-#### StructType { #structtype-4 }
+#### StructType { #structtype-5 }
 
 ```cpp
 TObjectPtr< UScriptStruct > StructType = nullptr
@@ -85,13 +85,13 @@ Each of these passes the `Offset + sizeof(T) <= Storage.Num()` bounds check (the
 
 | Return | Name | Description |
 |--------|------|-------------|
-| [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype) | [`PinType`](#pintype-3)  |  |
+| [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype) | [`PinType`](#pintype-5)  |  |
 | `int32` | [`Size`](#size-1)  |  |
-| `TObjectPtr< UScriptStruct >` | [`StructType`](#structtype-4)  | Only meaningful when `PinType == Struct`. The exact `UScriptStruct` the slot was allocated for. Templated `ReadValue<T>` / `WriteValue<T>` must verify `T::StaticStruct() == StructType` before letting `CopyScriptStruct` touch the slot. The struct- slot offset table can deliver a wrong-shape T if it ever desyncs (stale type asset, hand-edited connection, asset saved before validation existed), and `CopyScriptStruct` walks T's property layout against whatever bytes the slot actually holds, which is heap corruption / GC pollution territory under non-POD struct fields (FString operator=, UObject ref overwrites, embedded TArray copy). The previous-pass `check()` guards before this field were debug-only safety nets that stripped in Shipping; this metadata promotes the same check to a real return-on-mismatch in every build. |
+| `TObjectPtr< UScriptStruct >` | [`StructType`](#structtype-5)  | Only meaningful when `PinType == Struct`. The exact `UScriptStruct` the slot was allocated for. Templated `ReadValue<T>` / `WriteValue<T>` must verify `T::StaticStruct() == StructType` before letting `CopyScriptStruct` touch the slot. The struct- slot offset table can deliver a wrong-shape T if it ever desyncs (stale type asset, hand-edited connection, asset saved before validation existed), and `CopyScriptStruct` walks T's property layout against whatever bytes the slot actually holds, which is heap corruption / GC pollution territory under non-POD struct fields (FString operator=, UObject ref overwrites, embedded TArray copy). The previous-pass `check()` guards before this field were debug-only safety nets that stripped in Shipping; this metadata promotes the same check to a real return-on-mismatch in every build. |
 
 ---
 
-#### PinType { #pintype-3 }
+#### PinType { #pintype-5 }
 
 ```cpp
 EComposableCameraPinType PinType = EComposableCameraPinType::Float
@@ -113,7 +113,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeData
 
 ---
 
-#### StructType { #structtype-4 }
+#### StructType { #structtype-5 }
 
 ```cpp
 TObjectPtr< UScriptStruct > StructType = nullptr

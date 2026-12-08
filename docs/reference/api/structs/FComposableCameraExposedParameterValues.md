@@ -55,6 +55,8 @@ Legacy string-serialized parameter overrides retained for backward compatibility
 | `bool` | [`HasTypedValue`](#hastypedvalue) `const` | True when PropertyBag holds an override for Name matching the requested pin type. |
 | `bool` | [`HasAnyOverride`](#hasanyoverride) `const` | True when either PropertyBag or legacy Values contains an override for Name. |
 | `bool` | [`IsEmpty`](#isempty-2) `const` | True when neither PropertyBag nor legacy Values contains any entries. |
+| `void` | [`ApplyOverridesToTypeParameterBlock`](#applyoverridestotypeparameterblock) `const` | Overlay any overridden entries onto an existing parameter block built for TypeAsset. |
+| `void` | [`ApplyOverridesToActionParameterBlock`](#applyoverridestoactionparameterblock) `const` | Overlay any overridden entries onto an existing parameter block built for ActionAsset. |
 
 ---
 
@@ -97,3 +99,31 @@ bool IsEmpty() const
 Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:65
 
 True when neither PropertyBag nor legacy Values contains any entries.
+
+---
+
+#### ApplyOverridesToTypeParameterBlock { #applyoverridestotypeparameterblock }
+
+`const`
+
+```cpp
+void ApplyOverridesToTypeParameterBlock(const UComposableCameraTypeAsset & TypeAsset, FComposableCameraParameterBlock & InOutParameters, const FString & SourceDescription) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:68
+
+Overlay any overridden entries onto an existing parameter block built for TypeAsset.
+
+---
+
+#### ApplyOverridesToActionParameterBlock { #applyoverridestoactionparameterblock }
+
+`const`
+
+```cpp
+void ApplyOverridesToActionParameterBlock(const class UComposableCameraActionTypeAsset & ActionAsset, FComposableCameraParameterBlock & InOutParameters) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:74
+
+Overlay any overridden entries onto an existing parameter block built for ActionAsset.

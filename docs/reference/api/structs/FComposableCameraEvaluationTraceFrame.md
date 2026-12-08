@@ -26,6 +26,9 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes
 | [`EComposableCameraTraceProjectionStatus`](../enumerations/Enumerations.md#ecomposablecameratraceprojectionstatus) | [`ProjectionStatus`](#projectionstatus)  |  |
 | `FName` | [`CameraTypeAssetName`](#cameratypeassetname)  |  |
 | `FName` | [`ContextName`](#contextname-4)  |  |
+| `int32` | [`ContextStackDepth`](#contextstackdepth)  |  |
+| `FName` | [`TransitionName`](#transitionname)  |  |
+| `float` | [`TransitionBlendWeight`](#transitionblendweight)  |  |
 | [`FComposableCameraTracePose`](FComposableCameraTracePose.md#fcomposablecameratracepose) | [`CCSPose`](#ccspose)  |  |
 | TArray< [`FComposableCameraDebugPrimitive`](FComposableCameraDebugPrimitive.md#fcomposablecameradebugprimitive) > | [`Primitives`](#primitives-1)  |  |
 
@@ -145,6 +148,36 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes
 
 ---
 
+#### ContextStackDepth { #contextstackdepth }
+
+```cpp
+int32 ContextStackDepth = 0
+```
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes.h:142
+
+---
+
+#### TransitionName { #transitionname }
+
+```cpp
+FName TransitionName = NAME_None
+```
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes.h:143
+
+---
+
+#### TransitionBlendWeight { #transitionblendweight }
+
+```cpp
+float TransitionBlendWeight = -1.0f
+```
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes.h:144
+
+---
+
 #### CCSPose { #ccspose }
 
 ```cpp
@@ -153,7 +186,7 @@ FComposableCameraTracePose CCSPose
 
 Type: [`FComposableCameraTracePose`](FComposableCameraTracePose.md#fcomposablecameratracepose)
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes.h:142
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes.h:145
 
 ---
 
@@ -165,4 +198,4 @@ TArray< FComposableCameraDebugPrimitive > Primitives
 
 Type: TArray< [`FComposableCameraDebugPrimitive`](FComposableCameraDebugPrimitive.md#fcomposablecameradebugprimitive) >
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes.h:143
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes.h:146

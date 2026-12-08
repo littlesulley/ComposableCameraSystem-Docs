@@ -129,7 +129,7 @@ Called when the camera instance finishes constructed, before BeginPlayCamera is 
 bool SerializeComposableCameraDebugPrimitives(const TArray< FComposableCameraDebugPrimitive > & Primitives, TArray< uint8 > & OutBytes)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes.h:146
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes.h:149
 
 ---
 
@@ -139,7 +139,7 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes
 bool DeserializeComposableCameraDebugPrimitives(const TArray< uint8 > & Bytes, TArray< FComposableCameraDebugPrimitive > & OutPrimitives)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes.h:150
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes.h:153
 
 ---
 
@@ -149,7 +149,7 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes
 bool DoesComposableCameraEvaluationMatchActiveFrame(const FComposableCameraActiveTraceFrame & ActiveFrame, const FComposableCameraEvaluationTraceFrame & EvaluationFrame)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes.h:154
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTraceTypes.h:157
 
 ---
 
@@ -195,7 +195,7 @@ Raw transport requires both bytewise C++ copy safety and no GC work. POD can be 
 inline bool TryMapPropertyToPinType(const FProperty * Property, EComposableCameraPinType & OutPinType, UScriptStruct *& OutStructType, UEnum *& OutEnumType, UFunction ** OutSignatureFunction = nullptr)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraNodePinTypes.h:546
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraNodePinTypes.h:549
 
 Attempt to map an FProperty (from UClass reflection) to an [EComposableCameraPinType](../enumerations/Enumerations.md#ecomposablecamerapintype).
 
@@ -215,7 +215,7 @@ Used by DeclareSubobjectPins to auto-discover exposable sub-properties of an Ins
 inline int32 GetPinTypeSize(EComposableCameraPinType PinType, UScriptStruct * StructType = nullptr)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraNodePinTypes.h:658
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraNodePinTypes.h:661
 
 Returns the size in bytes of a given pin type. For Struct types, returns 0. Caller must query StructType->GetStructureSize().
 
@@ -229,7 +229,7 @@ Returns the size in bytes of a given pin type. For Struct types, returns 0. Call
 inline int32 GetVariableSlotSize(EComposableCameraPinType PinType, UScriptStruct * StructType = nullptr)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraNodePinTypes.h:702
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraNodePinTypes.h:705
 
 Resolve the value to store in [`FComposableCameraExecEntry::VariableSlotSize`](../structs/FComposableCameraExecEntry.md#variableslotsize) for a SetVariable exec entry whose target variable has the given (PinType, StructType).
 
@@ -249,7 +249,7 @@ Used by editor-side exec-chain construction (`UComposableCameraNodeGraph:: Build
 inline int32 GetPinTypeAlignment(EComposableCameraPinType PinType, UScriptStruct * StructType = nullptr)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraNodePinTypes.h:716
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraNodePinTypes.h:719
 
 Returns the alignment requirement of a given pin type.
 

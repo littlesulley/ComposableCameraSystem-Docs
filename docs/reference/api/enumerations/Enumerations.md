@@ -162,6 +162,60 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMathNodes.
 
 ---
 
+### EComposableCameraCompareOperation { #ecomposablecameracompareoperation }
+
+```cpp
+enum EComposableCameraCompareOperation
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMathNodes.h:170
+
+| Value | Description |
+|-------|-------------|
+| `Greater` |  |
+| `GreaterOrEqual` |  |
+| `Less` |  |
+| `LessOrEqual` |  |
+| `NearlyEqual` |  |
+| `NotEqual` |  |
+
+---
+
+### EComposableCameraBooleanOperation { #ecomposablecamerabooleanoperation }
+
+```cpp
+enum EComposableCameraBooleanOperation
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMathNodes.h:202
+
+| Value | Description |
+|-------|-------------|
+| `AND` |  |
+| `OR` |  |
+| `XOR` |  |
+| `NOT` |  |
+
+---
+
+### EComposableCameraVectorOperation { #ecomposablecameravectoroperation }
+
+```cpp
+enum EComposableCameraVectorOperation
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMathNodes.h:245
+
+| Value | Description |
+|-------|-------------|
+| `Add` |  |
+| `Subtract` |  |
+| `Multiply` |  |
+| `Scale` |  |
+| `Lerp` |  |
+
+---
+
 ### EComposableCameraActionExpirationType { #ecomposablecameraactionexpirationtype }
 
 ```cpp
@@ -806,7 +860,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraSetRotatio
 enum EComposableCameraMeshShapeType
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:104
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:117
 
 | Value | Description |
 |-------|-------------|
@@ -945,7 +999,7 @@ How runtime changes to this Modifier asset affect the current camera.
 enum EComposableCameraHitchcockZoomDriver
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraHitchcockZoomNode.h:31
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraHitchcockZoomNode.h:32
 
 Which authored quantity the node drives. The other is solved from the frame-zero lock constant.
 

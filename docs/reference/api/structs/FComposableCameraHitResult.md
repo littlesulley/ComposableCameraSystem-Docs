@@ -16,6 +16,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 | Return | Name | Description |
 |--------|------|-------------|
 | `bool` | [`bHasHit`](#bhashit)  |  |
+| `bool` | [`bInExemptionWindow`](#binexemptionwindow)  |  |
 | `FVector` | [`HitTargetLocation`](#hittargetlocation)  |  |
 
 ---
@@ -23,17 +24,27 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionP
 #### bHasHit { #bhashit }
 
 ```cpp
-bool bHasHit
+bool bHasHit { false }
 ```
 
 Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:16
 
 ---
 
-#### HitTargetLocation { #hittargetlocation }
+#### bInExemptionWindow { #binexemptionwindow }
 
 ```cpp
-FVector HitTargetLocation
+bool bInExemptionWindow { false }
 ```
 
 Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:17
+
+---
+
+#### HitTargetLocation { #hittargetlocation }
+
+```cpp
+FVector HitTargetLocation { FVector::ZeroVector }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCollisionPushNode.h:18

@@ -9,7 +9,7 @@
 class UComposableCameraInertializedTransition
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:220
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:253
 
 > **Inherits:** [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase)
 
@@ -155,7 +155,7 @@ Inertialized transition.
 bool bAutoTransitionTime { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:238
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:271
 
 ---
 
@@ -165,7 +165,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 float MaxAcceleration { 100.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:242
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:275
 
 ---
 
@@ -175,7 +175,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 TObjectPtr< UCurveFloat > AdditiveCurve { nullptr }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:246
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:279
 
 ---
 
@@ -185,7 +185,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 float AdditiveCurveWeight { 0.5f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:250
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:283
 
 ---
 
@@ -195,7 +195,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 float AdditiveCurveShape { 10.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:254
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:287
 
 ### Public Methods
 
@@ -215,7 +215,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 virtual void OnBeginPlay_Implementation(float DeltaTime, const FComposableCameraPose & CurrentSourcePose, const FComposableCameraPose & CurrentTargetPose) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:225
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:258
 
 ##### Reimplements
 
@@ -231,7 +231,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 virtual FComposableCameraPose OnEvaluate_Implementation(float DeltaTime, const FComposableCameraPose & CurrentSourcePose, const FComposableCameraPose & CurrentTargetPose) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:226
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:259
 
 ##### Reimplements
 
@@ -247,7 +247,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 virtual void DrawTransitionDebug(FComposableCameraDebugDrawSink & Draw, bool bViewerIsOutsideCamera) const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:232
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:265
 
 Per-transition world-space debug hook.
 
@@ -286,7 +286,7 @@ ComposableCameraInitializer< FRotator, ComposableCameraRotationalInertializer > 
 
 Type: [`ComposableCameraInitializer`](../helpers/ComposableCameraInitializer.md#composablecamerainitializer)< FRotator, [`ComposableCameraRotationalInertializer`](../helpers/ComposableCameraRotationalInertializer.md#composablecamerarotationalinertializer) >
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:257
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:290
 
 ---
 
@@ -298,7 +298,7 @@ ComposableCameraInitializer< FVector, ComposableCameraIndependentPositionalInert
 
 Type: [`ComposableCameraInitializer`](../helpers/ComposableCameraInitializer.md#composablecamerainitializer)< FVector, [`ComposableCameraIndependentPositionalInertializer`](../helpers/ComposableCameraIndependentPositionalInertializer.md#composablecameraindependentpositionalinertializer) >
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:258
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:291
 
 ---
 
@@ -308,7 +308,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 TArray< FVector > DebugPathOffsets
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:273
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:306
 
 ### Private Methods
 
@@ -324,4 +324,4 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 float GetActualBlendTime(float DeltaTime, const FComposableCameraPose & LastSourceCameraPose, const FComposableCameraPose & ThisSourceCameraPose, const FComposableCameraPose & CurrentTargetPose)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:260
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:293

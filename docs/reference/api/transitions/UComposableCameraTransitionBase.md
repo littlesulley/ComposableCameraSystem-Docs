@@ -322,7 +322,7 @@ Compiled out in shipping builds.
 #### TransitionTime { #transitiontime }
 
 ```cpp
-float TransitionTime
+float TransitionTime { 0.5f }
 ```
 
 Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:258
@@ -332,7 +332,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTran
 #### RemainingTime { #remainingtime }
 
 ```cpp
-float RemainingTime
+float RemainingTime { 0.5f }
 ```
 
 Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:262

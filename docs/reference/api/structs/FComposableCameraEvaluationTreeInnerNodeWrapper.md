@@ -9,7 +9,7 @@
 struct FComposableCameraEvaluationTreeInnerNodeWrapper
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:132
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:139
 
 Inner node wrapper: wraps a transition that blends between a source (left) and target (right) subtree. Owns its child nodes via shared pointers.
 
@@ -36,7 +36,7 @@ TObjectPtr< UComposableCameraTransitionBase > Transition { nullptr }
 
 Type: TObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:134
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:141
 
 ---
 
@@ -48,7 +48,7 @@ TSharedPtr< FComposableCameraEvaluationTransitionLifetime > TransitionLifetime
 
 Type: TSharedPtr< [`FComposableCameraEvaluationTransitionLifetime`](FComposableCameraEvaluationTransitionLifetime.md#fcomposablecameraevaluationtransitionlifetime) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:135
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:142
 
 ---
 
@@ -60,7 +60,7 @@ TSharedPtr< FComposableCameraEvaluationTreeNode > LeftNode
 
 Type: TSharedPtr< [`FComposableCameraEvaluationTreeNode`](FComposableCameraEvaluationTreeNode.md#fcomposablecameraevaluationtreenode) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:136
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:143
 
 ---
 
@@ -72,17 +72,17 @@ TSharedPtr< FComposableCameraEvaluationTreeNode > RightNode
 
 Type: TSharedPtr< [`FComposableCameraEvaluationTreeNode`](FComposableCameraEvaluationTreeNode.md#fcomposablecameraevaluationtreenode) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:137
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:144
 
 ---
 
 #### LastEvaluatedFrameCounter { #lastevaluatedframecounter }
 
 ```cpp
-uint64 LastEvaluatedFrameCounter { 0 }
+uint64 LastEvaluatedFrameCounter { MAX_uint64 }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:140
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:147
 
 GFrameCounter at the last time this node's Evaluate advanced the transition.
 
@@ -96,7 +96,7 @@ FComposableCameraPose CachedBlendedPose
 
 Type: [`FComposableCameraPose`](FComposableCameraPose.md#fcomposablecamerapose)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:143
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:150
 
 Blended pose from the last Evaluate at [`LastEvaluatedFrameCounter`](#lastevaluatedframecounter).
 
@@ -105,6 +105,7 @@ Blended pose from the last Evaluate at [`LastEvaluatedFrameCounter`](#lastevalua
 | Return | Name | Description |
 |--------|------|-------------|
 | [`FComposableCameraPose`](FComposableCameraPose.md#fcomposablecamerapose) | [`Evaluate`](#evaluate-12)  |  |
+| `void` | [`EvaluateInto`](#evaluateinto-5)  |  |
 
 ---
 
@@ -114,4 +115,14 @@ Blended pose from the last Evaluate at [`LastEvaluatedFrameCounter`](#lastevalua
 FComposableCameraPose Evaluate(float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:145
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:152
+
+---
+
+#### EvaluateInto { #evaluateinto-5 }
+
+```cpp
+void EvaluateInto(float DeltaTime, FComposableCameraPose & OutPose)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:153

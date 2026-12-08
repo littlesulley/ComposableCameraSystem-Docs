@@ -28,7 +28,7 @@ Data asset for node modifiers. Every entry is a fixed base wrapper selecting eit
 | TObjectPtr< [`UComposableCameraModifierTransitionBase`](../transitions/UComposableCameraModifierTransitionBase.md#ucomposablecameramodifiertransitionbase) > | [`OverrideExitValueTransition`](#overrideexitvaluetransition)  | Value transition for properties owned only by this previous in-place Modifier. Null means immediate. |
 | `FGameplayTagQuery` | [`CameraTagQuery`](#cameratagquery)  | Boolean gameplay-tag expression selecting cameras for this modifier group. Empty means all cameras. Supports nested ALL / ANY / NONE expressions. |
 | `FGameplayTagContainer` | [`CameraTags`](#cameratags-3)  | Legacy exact-match list. Migrated to an ANY query during PostLoad. |
-| `int32` | [`Priority`](#priority)  |  |
+| `int32` | [`Priority`](#priority-2)  |  |
 
 ---
 
@@ -41,7 +41,7 @@ EComposableCameraModifierApplyMode::ReactivateCamera
 
 Type: [`EComposableCameraModifierApplyMode`](../enumerations/Enumerations.md#ecomposablecameramodifierapplymode)
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:47
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:48
 
 Existing assets deserialize to ReactivateCamera because it is value zero. ModifyExistingInstance is opt-in and never inserts nodes into the Evaluation Tree.
 
@@ -55,7 +55,7 @@ TArray< TObjectPtr< UComposableCameraModifierBase > > Modifiers
 
 Type: TArray< TObjectPtr< [`UComposableCameraModifierBase`](../modifiers/UComposableCameraModifierBase.md#ucomposablecameramodifierbase) > >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:52
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:53
 
 ---
 
@@ -67,7 +67,7 @@ TObjectPtr< UComposableCameraTransitionBase > OverrideEnterTransition
 
 Type: TObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:57
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:58
 
 ---
 
@@ -79,7 +79,7 @@ TObjectPtr< UComposableCameraTransitionBase > OverrideExitTransition
 
 Type: TObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:62
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:63
 
 ---
 
@@ -91,7 +91,7 @@ TObjectPtr< UComposableCameraModifierTransitionBase > OverrideEnterValueTransiti
 
 Type: TObjectPtr< [`UComposableCameraModifierTransitionBase`](../transitions/UComposableCameraModifierTransitionBase.md#ucomposablecameramodifiertransitionbase) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:68
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:69
 
 Value transition for properties owned only by this newly effective in-place Modifier. Null means immediate.
 
@@ -105,7 +105,7 @@ TObjectPtr< UComposableCameraModifierTransitionBase > OverrideReplaceValueTransi
 
 Type: TObjectPtr< [`UComposableCameraModifierTransitionBase`](../transitions/UComposableCameraModifierTransitionBase.md#ucomposablecameramodifiertransitionbase) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:79
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:80
 
 Value transition used when a property is overridden by both the old and new effective in-place Modifiers. Null preserves legacy selection: desired Enter when its priority is at least the previous priority, otherwise previous Exit. Use a zero-duration transition for an explicitly immediate replacement.
 
@@ -119,7 +119,7 @@ TObjectPtr< UComposableCameraModifierTransitionBase > OverrideExitValueTransitio
 
 Type: TObjectPtr< [`UComposableCameraModifierTransitionBase`](../transitions/UComposableCameraModifierTransitionBase.md#ucomposablecameramodifiertransitionbase) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:85
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:86
 
 Value transition for properties owned only by this previous in-place Modifier. Null means immediate.
 
@@ -131,7 +131,7 @@ Value transition for properties owned only by this previous in-place Modifier. N
 FGameplayTagQuery CameraTagQuery
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:90
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:91
 
 Boolean gameplay-tag expression selecting cameras for this modifier group. Empty means all cameras. Supports nested ALL / ANY / NONE expressions.
 
@@ -143,26 +143,26 @@ Boolean gameplay-tag expression selecting cameras for this modifier group. Empty
 FGameplayTagContainer CameraTags
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:95
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:96
 
 Legacy exact-match list. Migrated to an ANY query during PostLoad.
 
 ---
 
-#### Priority { #priority }
+#### Priority { #priority-2 }
 
 ```cpp
 int32 Priority { 0 }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:100
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:101
 
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
 | `bool` | [`MatchesCameraTags`](#matchescameratags) `const` | Empty queries match every camera. |
-| `void` | [`PostLoad`](#postload-3) `virtual` `override` |  |
+| `void` | [`PostLoad`](#postload-4) `virtual` `override` |  |
 
 ---
 
@@ -174,13 +174,13 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModif
 bool MatchesCameraTags(const FGameplayTagContainer & InCameraTags) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:103
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:104
 
 Empty queries match every camera.
 
 ---
 
-#### PostLoad { #postload-3 }
+#### PostLoad { #postload-4 }
 
 `virtual` `override`
 
@@ -188,4 +188,4 @@ Empty queries match every camera.
 virtual void PostLoad() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:105
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModifierDataAsset.h:106

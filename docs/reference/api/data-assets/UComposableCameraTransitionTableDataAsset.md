@@ -9,7 +9,7 @@
 class UComposableCameraTransitionTableDataAsset
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:76
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:102
 
 > **Inherits:** `UDataAsset`
 
@@ -49,7 +49,7 @@ TArray< FComposableCameraTransitionTableEntry > Entries
 
 Type: TArray< [`FComposableCameraTransitionTableEntry`](../structs/FComposableCameraTransitionTableEntry.md#fcomposablecameratransitiontableentry) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:85
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:111
 
 The transition routing entries. Exact-match by (Source, Target) pair; first matching entry in declaration order wins.
 
@@ -57,12 +57,12 @@ The transition routing entries. Exact-match by (Source, Target) pair; first matc
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`PostLoad`](#postload-6) `virtual` `override` |  |
+| `void` | [`PostLoad`](#postload-8) `virtual` `override` |  |
 | [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) * | [`FindTransition`](#findtransition) `const` | Look up the transition for an exact (Source, Target) pair. |
 
 ---
 
-#### PostLoad { #postload-6 }
+#### PostLoad { #postload-8 }
 
 `virtual` `override`
 
@@ -70,7 +70,7 @@ The transition routing entries. Exact-match by (Source, Target) pair; first matc
 virtual void PostLoad() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:92
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:118
 
 ---
 
@@ -82,7 +82,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTrans
 UComposableCameraTransitionBase * FindTransition(const UComposableCameraTypeAsset * Source, const UComposableCameraTypeAsset * Target) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:102
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:128
 
 Look up the transition for an exact (Source, Target) pair.
 

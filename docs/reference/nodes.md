@@ -463,6 +463,94 @@ Math nodes run on the **Start chain**. Put the math node before any node that re
 
 `Math: Float To Double` and `Math: Double To Float` make precision changes explicit. Connect them whenever a float pin feeds a double pin or the reverse: mixed-precision wires are build-validation errors. Double-to-float saturates finite values to the float range and outputs zero for non-finite input.
 
+### UComposableCameraCompareNode
+
+!!! note "Auto-drafted from header — please review"
+    Generated from class doc comment. Expand with usage notes, pin descriptions, and an example.
+
+Compares two scalar values each frame (`Greater`, `GreaterOrEqual`, `Less`, `LessOrEqual`, `NearlyEqual`, `NotEqual`) and outputs a `Bool` for conditional branching (e.g. `Select` nodes).
+
+**Display name:** `Math: Compare`  
+**Header:** `Nodes/ComposableCameraMathNodes.h`  
+**C++ reference:** [`UComposableCameraCompareNode`](api/nodes/UComposableCameraCompareNode.md)
+
+### UComposableCameraBooleanLogicNode
+
+!!! note "Auto-drafted from header — please review"
+    Generated from class doc comment. Expand with usage notes, pin descriptions, and an example.
+
+Evaluates boolean logic (`AND` / `OR` / `XOR` / `NOT`) on per-frame boolean pins.
+
+**Display name:** `Math: Boolean Logic`  
+**Header:** `Nodes/ComposableCameraMathNodes.h`  
+**C++ reference:** [`UComposableCameraBooleanLogicNode`](api/nodes/UComposableCameraBooleanLogicNode.md)
+
+### UComposableCameraIsValidActorNode
+
+!!! note "Auto-drafted from header — please review"
+    Generated from class doc comment. Expand with usage notes, pin descriptions, and an example.
+
+Outputs `true` when the supplied `Actor` input pin resolves to a live, non-destroyed actor.
+
+**Display name:** `Math: Is Valid Actor`  
+**Header:** `Nodes/ComposableCameraMathNodes.h`  
+**C++ reference:** [`UComposableCameraIsValidActorNode`](api/nodes/UComposableCameraIsValidActorNode.md)
+
+### UComposableCameraVectorMathNode
+
+!!! note "Auto-drafted from header — please review"
+    Generated from class doc comment. Expand with usage notes, pin descriptions, and an example.
+
+Per-frame 3D vector arithmetic and interpolation (`Add`, `Subtract`, `Multiply`, `Scale`, `Lerp`). Does not change camera pose directly.
+
+**Display name:** `Math: Vector`  
+**Header:** `Nodes/ComposableCameraMathNodes.h`  
+**C++ reference:** [`UComposableCameraVectorMathNode`](api/nodes/UComposableCameraVectorMathNode.md)
+
+### UComposableCameraScalarDamperNode
+
+!!! note "Auto-drafted from header — please review"
+    Generated from class doc comment. Expand with usage notes, pin descriptions, and an example.
+
+Stateful frame-rate independent exponential smoothing operator for scalar signals.
+
+**Display name:** `Math: Scalar Damper`  
+**Header:** `Nodes/ComposableCameraMathNodes.h`  
+**C++ reference:** [`UComposableCameraScalarDamperNode`](api/nodes/UComposableCameraScalarDamperNode.md)
+
+### UComposableCameraVectorDamperNode
+
+!!! note "Auto-drafted from header — please review"
+    Generated from class doc comment. Expand with usage notes, pin descriptions, and an example.
+
+Stateful frame-rate independent exponential smoothing operator for 3D vector signals.
+
+**Display name:** `Math: Vector Damper`  
+**Header:** `Nodes/ComposableCameraMathNodes.h`  
+**C++ reference:** [`UComposableCameraVectorDamperNode`](api/nodes/UComposableCameraVectorDamperNode.md)
+
+### UComposableCameraMakeVectorNode
+
+!!! note "Auto-drafted from header — please review"
+    Generated from class doc comment. Expand with usage notes, pin descriptions, and an example.
+
+Assembles a 3D `Vector` from `X`, `Y`, and `Z` scalar inputs each frame.
+
+**Display name:** `Math: Make Vector`  
+**Header:** `Nodes/ComposableCameraMathNodes.h`  
+**C++ reference:** [`UComposableCameraMakeVectorNode`](api/nodes/UComposableCameraMakeVectorNode.md)
+
+### UComposableCameraBreakVectorNode
+
+!!! note "Auto-drafted from header — please review"
+    Generated from class doc comment. Expand with usage notes, pin descriptions, and an example.
+
+Splits a 3D `Vector` into `X`, `Y`, and `Z` scalar outputs each frame.
+
+**Display name:** `Math: Break Vector`  
+**Header:** `Nodes/ComposableCameraMathNodes.h`  
+**C++ reference:** [`UComposableCameraBreakVectorNode`](api/nodes/UComposableCameraBreakVectorNode.md)
+
 ---
 
 ## Node base class

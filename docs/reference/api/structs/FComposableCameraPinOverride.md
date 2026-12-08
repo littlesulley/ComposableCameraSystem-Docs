@@ -26,7 +26,7 @@ The source of truth lives on [UComposableCameraTypeAsset::NodePinOverrides](../d
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FName` | [`PinName`](#pinname-1)  | Which declared pin this override applies to. Matches [FComposableCameraNodePinDeclaration::PinName](FComposableCameraNodePinDeclaration.md#pinname-5) on the node class. |
+| `FName` | [`PinName`](#pinname-1)  | Which declared pin this override applies to. Matches [FComposableCameraNodePinDeclaration::PinName](FComposableCameraNodePinDeclaration.md#pinname-6) on the node class. |
 | `bool` | [`bAsPin`](#baspin)  | Whether this pin is exposed as a wire on the graph node. When false, the pin is Details-only and does not appear on the graph. It cannot be wired, and it cannot be exposed as a camera parameter. The Details panel still shows the editable default value, which is used directly as the constant input at runtime. |
 | `bool` | [`bHasDefaultOverride`](#bhasdefaultoverride)  | True when DefaultValueOverride below should be used in place of the C++ declaration's class-level default. A separate flag (rather than sniffing "DefaultValueOverride is empty") is required to distinguish "user |
 | `FString` | [`DefaultValueOverride`](#defaultvalueoverride)  | Per-asset override of the pin's default value. Serialized as a string in the same format as [FComposableCameraNodePinDeclaration::DefaultValueString](FComposableCameraNodePinDeclaration.md#defaultvaluestring), so the same parser can be used at runtime. Ignored when bHasDefaultOverride is false. |
@@ -41,7 +41,7 @@ FName PinName
 
 Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraNodePinTypes.h:171
 
-Which declared pin this override applies to. Matches [FComposableCameraNodePinDeclaration::PinName](FComposableCameraNodePinDeclaration.md#pinname-5) on the node class.
+Which declared pin this override applies to. Matches [FComposableCameraNodePinDeclaration::PinName](FComposableCameraNodePinDeclaration.md#pinname-6) on the node class.
 
 ---
 

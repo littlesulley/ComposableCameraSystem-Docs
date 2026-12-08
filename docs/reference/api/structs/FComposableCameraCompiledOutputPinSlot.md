@@ -17,14 +17,14 @@ Pre-resolved output-pin slot descriptor for O(1) SetOutputPinValue writes withou
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FName` | [`PinName`](#pinname-6)  |  |
-| `int32` | [`Offset`](#offset-2)  |  |
-| `int32` | [`ByteSize`](#bytesize-2)  |  |
-| [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype) | [`PinType`](#pintype-6)  |  |
+| `FName` | [`PinName`](#pinname-7)  |  |
+| `int32` | [`Offset`](#offset-3)  |  |
+| `int32` | [`ByteSize`](#bytesize-3)  |  |
+| [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype) | [`PinType`](#pintype-8)  |  |
 
 ---
 
-#### PinName { #pinname-6 }
+#### PinName { #pinname-7 }
 
 ```cpp
 FName PinName
@@ -34,7 +34,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 
 ---
 
-#### Offset { #offset-2 }
+#### Offset { #offset-3 }
 
 ```cpp
 int32 Offset = INDEX_NONE
@@ -44,7 +44,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 
 ---
 
-#### ByteSize { #bytesize-2 }
+#### ByteSize { #bytesize-3 }
 
 ```cpp
 int32 ByteSize = 0
@@ -54,7 +54,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 
 ---
 
-#### PinType { #pintype-6 }
+#### PinType { #pintype-8 }
 
 ```cpp
 EComposableCameraPinType PinType = EComposableCameraPinType::Float

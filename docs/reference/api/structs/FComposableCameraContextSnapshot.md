@@ -19,7 +19,7 @@ One context entry in the stack snapshot. Produced by [UComposableCameraDirector:
 |--------|------|-------------|
 | `FName` | [`ContextName`](#contextname-1)  | Name of this context (from project settings). |
 | `bool` | [`bIsActive`](#bisactive-1)  | True if this is the active (top-of-stack) context. |
-| `bool` | [`bIsBase`](#bisbase)  | True if this is the base (index 0) context. |
+| `bool` | [`bIsBase`](#bisbase-1)  | True if this is the base (index 0) context. |
 | `bool` | [`bIsPendingDestroy`](#bispendingdestroy)  | True if this entry is in PendingDestroyEntries (popped but still evaluating as a reference leaf during a transition). |
 | TArray< [`FComposableCameraTreeNodeSnapshot`](FComposableCameraTreeNodeSnapshot.md#fcomposablecameratreenodesnapshot) > | [`TreeNodes`](#treenodes)  | DFS pre-order flattened tree nodes for this context's Director. |
 | TArray< [`FComposableCameraPatchSnapshot`](FComposableCameraPatchSnapshot.md#fcomposablecamerapatchsnapshot) > | [`Patches`](#patches-1)  | Active patches on this context's Director, in Apply iteration order. |
@@ -52,7 +52,7 @@ True if this is the active (top-of-stack) context.
 
 ---
 
-#### bIsBase { #bisbase }
+#### bIsBase { #bisbase-1 }
 
 ```cpp
 bool bIsBase = false

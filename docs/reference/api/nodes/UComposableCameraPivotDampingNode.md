@@ -34,11 +34,16 @@ Node for damping (interpolating) the pivot position. This is done in the space p
 | [`RightwardInterpolator`](#rightwardinterpolator) | `variable` | Declared here |
 | [`ForwardInterpolator`](#forwardinterpolator) | `variable` | Declared here |
 | [`BackwardInterpolator`](#backwardinterpolator) | `variable` | Declared here |
+| [`bUseAirborneZDamping`](#buseairbornezdamping) | `variable` | Declared here |
+| [`bGrounded`](#bgrounded) | `variable` | Declared here |
+| [`AirborneZDampingTime`](#airbornezdampingtime) | `variable` | Declared here |
+| [`LandingCatchupDampingTime`](#landingcatchupdampingtime) | `variable` | Declared here |
+| [`LandingCatchupDuration`](#landingcatchupduration) | `variable` | Declared here |
 | [`UComposableCameraPivotDampingNode`](#ucomposablecamerapivotdampingnode-1) | `function` | Declared here |
-| [`OnInitialize_Implementation`](#oninitialize_implementation-10) | `function` | Declared here |
+| [`OnInitialize_Implementation`](#oninitialize_implementation-11) | `function` | Declared here |
 | [`OnFirstTickNode_Implementation`](#onfirstticknode_implementation-1) | `function` | Declared here |
-| [`OnTickNode_Implementation`](#onticknode_implementation-23) | `function` | Declared here |
-| [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-23) | `function` | Declared here |
+| [`OnTickNode_Implementation`](#onticknode_implementation-29) | `function` | Declared here |
+| [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-30) | `function` | Declared here |
 | [`DrawNodeDebug`](#drawnodedebug-6) | `function` | Declared here |
 | [`UpwardInterpolator_T`](#upwardinterpolator_t) | `variable` | Declared here |
 | [`DownwardInterpolator_T`](#downwardinterpolator_t) | `variable` | Declared here |
@@ -47,7 +52,12 @@ Node for damping (interpolating) the pivot position. This is done in the space p
 | [`ForwardInterpolator_T`](#forwardinterpolator_t) | `variable` | Declared here |
 | [`BackwardInterpolator_T`](#backwardinterpolator_t) | `variable` | Declared here |
 | [`LastPivotPosition`](#lastpivotposition) | `variable` | Declared here |
+| [`RemainingLandingCatchupTime`](#remaininglandingcatchuptime) | `variable` | Declared here |
+| [`bWasGroundedLastTick`](#bwasgroundedlasttick) | `variable` | Declared here |
 | [`PaletteCategory`](../uobjects-other/UComposableCameraCameraNodeBase.md#palettecategory) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`DebugPoseBeforeTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#debugposebeforetick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`DebugPoseAfterTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#debugposeaftertick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`bDebugWasTickedThisFrame`](../uobjects-other/UComposableCameraCameraNodeBase.md#bdebugwastickedthisframe) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`PostInitProperties`](../uobjects-other/UComposableCameraCameraNodeBase.md#postinitproperties) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetWorld`](../uobjects-other/UComposableCameraCameraNodeBase.md#getworld-2) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`Initialize`](../uobjects-other/UComposableCameraCameraNodeBase.md#initialize-4) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -73,13 +83,14 @@ Node for damping (interpolating) the pivot position. This is done in the space p
 | [`GetPatchCompatibility`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetPatchCompatibility_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility_implementation) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetPinDeclarations`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-12) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`SetRuntimeDataBlock`](../uobjects-other/UComposableCameraCameraNodeBase.md#setruntimedatablock) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GatherAllPinDeclarations`](../uobjects-other/UComposableCameraCameraNodeBase.md#gatherallpindeclarations) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ResolveAllInputPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#resolveallinputpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ApplyCustomModifierWithPinOwnership`](../uobjects-other/UComposableCameraCameraNodeBase.md#applycustommodifierwithpinownership) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`RegisterModifierOverrideFieldOffset`](../uobjects-other/UComposableCameraCameraNodeBase.md#registermodifieroverridefieldoffset) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`HasModifierOverrideFieldOffset`](../uobjects-other/UComposableCameraCameraNodeBase.md#hasmodifieroverridefieldoffset) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ClearModifierOverrideFieldOffsets`](../uobjects-other/UComposableCameraCameraNodeBase.md#clearmodifieroverridefieldoffsets) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`RegisterInPlaceModifierOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#registerinplacemodifieroverride) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`UnregisterInPlaceModifierOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#unregisterinplacemodifieroverride) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`FindInputPinForModifierProperty`](../uobjects-other/UComposableCameraCameraNodeBase.md#findinputpinformodifierproperty) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -141,12 +152,13 @@ Node for damping (interpolating) the pivot position. This is done in the space p
 | [`OnFirstTickNode`](../uobjects-other/UComposableCameraCameraNodeBase.md#onfirstticknode) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`OnFirstTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onfirstticknode_implementation) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`OnTickNode`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-12) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-13) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasHadFirstTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhashadfirsttick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasBlueprintFirstTickOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhasblueprintfirsttickoverride) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasBlueprintTickOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhasblueprinttickoverride) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ModifierOverrideFieldOffsets`](../uobjects-other/UComposableCameraCameraNodeBase.md#modifieroverridefieldoffsets) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`InPlaceModifierPinOverrides`](../uobjects-other/UComposableCameraCameraNodeBase.md#inplacemodifierpinoverrides) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`CachedActiveSubobjectPinBindings`](../uobjects-other/UComposableCameraCameraNodeBase.md#cachedactivesubobjectpinbindings) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`CompiledPinCopyOps`](../uobjects-other/UComposableCameraCameraNodeBase.md#compiledpincopyops) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`CompiledOutputPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#compiledoutputpins) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasCompiledPinSlices`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhascompiledpinslices) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -156,6 +168,8 @@ Node for damping (interpolating) the pivot position. This is done in the space p
 | [`DeclareSubobjectPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#declaresubobjectpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`AutoApplySubobjectPinValues`](../uobjects-other/UComposableCameraCameraNodeBase.md#autoapplysubobjectpinvalues) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ApplySubobjectPinValues`](../uobjects-other/UComposableCameraCameraNodeBase.md#applysubobjectpinvalues) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ApplySubobjectPinValuesAndCache`](../uobjects-other/UComposableCameraCameraNodeBase.md#applysubobjectpinvaluesandcache) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ResolveCachedSubobjectPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#resolvecachedsubobjectpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ReadBPEnumPropertyAsInt64`](../uobjects-other/UComposableCameraCameraNodeBase.md#readbpenumpropertyasint64) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`WriteEnumInt64ToBPProperty`](../uobjects-other/UComposableCameraCameraNodeBase.md#writeenumint64tobpproperty) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 
@@ -164,6 +178,9 @@ Node for damping (interpolating) the pivot position. This is done in the space p
 | Kind | Name | Description |
 |------|------|-------------|
 | `variable` | [`PaletteCategory`](../uobjects-other/UComposableCameraCameraNodeBase.md#palettecategory)  | Palette category in the camera-editor "Add Node" context menu. The schema reads this off the CDO and nests it under the existing "Camera Nodes" / "Compute Nodes" root via UE's "\|"-separated category path, so a value of "Rotation" surfaces as Camera Nodes->Rotation. C++ nodes set this in their constructor; Blueprint nodes (subclasses of [UComposableCameraBlueprintCameraNode](UComposableCameraBlueprintCameraNode.md#ucomposablecamerablueprintcameranode)) set it in Class Defaults. Default "Misc" is intentional. Unset nodes still appear, but they cluster in one bucket so the author notices and assigns a real category. Stored as FName for POD comparison and pool reuse; mapped to FText at palette-build time via FText::FromName. |
+| `variable` | [`DebugPoseBeforeTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#debugposebeforetick)  | Snapshot of the camera pose captured immediately before and after this node's TickNode completed. Written by TickNode's debug wrapper; read by the runtime debug panel / dump commands and the editor's debug ticker. Zero-cost in shipping builds (compiled out). |
+| `variable` | [`DebugPoseAfterTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#debugposeaftertick)  |  |
+| `variable` | [`bDebugWasTickedThisFrame`](../uobjects-other/UComposableCameraCameraNodeBase.md#bdebugwastickedthisframe)  | Set to true each frame this node is ticked, cleared at the start of TickCamera so debug surfaces can distinguish active vs. skipped nodes. |
 | `function` | [`PostInitProperties`](../uobjects-other/UComposableCameraCameraNodeBase.md#postinitproperties) `virtual` `override` |  |
 | `function` | [`GetWorld`](../uobjects-other/UComposableCameraCameraNodeBase.md#getworld-2) `virtual` `const` `override` |  |
 | `function` | [`Initialize`](../uobjects-other/UComposableCameraCameraNodeBase.md#initialize-4)  |  |
@@ -189,13 +206,14 @@ Node for damping (interpolating) the pivot position. This is done in the space p
 | `function` | [`GetPatchCompatibility`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility) `const` | Declare how this node behaves when placed in a Camera Patch graph (PatchSystemProposal Section 11). Default: Compatible. Override on nodes that synthesize pose from scratch (Incompatible) or have surprising semantics when reading from an upstream pose (CompatibleWithCaveat). |
 | `function` | [`GetPatchCompatibility_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility_implementation) `virtual` `const` `inline` |  |
 | `function` | [`GetPinDeclarations`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations) `const` | Declare this node's input and output data pins. Override in subclasses to define pins. The editor reads these to generate visual pins, and the runtime uses them to allocate the RuntimeDataBlock. |
-| `function` | [`GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-12) `virtual` `const` `inline` |  |
+| `function` | [`GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13) `virtual` `const` `inline` |  |
 | `function` | [`SetRuntimeDataBlock`](../uobjects-other/UComposableCameraCameraNodeBase.md#setruntimedatablock) `inline` | Set the runtime data block for this node. Called during camera instantiation from type assets. |
 | `function` | [`GatherAllPinDeclarations`](../uobjects-other/UComposableCameraCameraNodeBase.md#gatherallpindeclarations) `const` | Gather ALL pin declarations: calls [GetPinDeclarations()](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations) (the virtual chain), then auto-appends pins for every Instanced subobject UPROPERTY on this node. |
 | `function` | [`ResolveAllInputPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#resolveallinputpins)  | Re-resolve every declared top-level input pin into its matching UPROPERTY field on this node. Called automatically by [TickNode()](../uobjects-other/UComposableCameraCameraNodeBase.md#ticknode) before [OnTickNode()](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode) when [ShouldAutoResolveInputPins()](../uobjects-other/UComposableCameraCameraNodeBase.md#shouldautoresolveinputpins) returns true. |
 | `function` | [`ApplyCustomModifierWithPinOwnership`](../uobjects-other/UComposableCameraCameraNodeBase.md#applycustommodifierwithpinownership)  | Run a one-shot Custom Modifier after initialization and retain only the non-wired pin-backed properties it actually changes. Wired inputs may still be waiting for BeginPlay compute output and stay live. Called at camera activation, never from the evaluation hot path. |
 | `function` | [`RegisterModifierOverrideFieldOffset`](../uobjects-other/UComposableCameraCameraNodeBase.md#registermodifieroverridefieldoffset)  | Marks one top-level property as a PCM modifier override. Matching input pins no longer write this field during initialization or tick, so the modifier remains higher priority than authored wires and parameters. Called only while a camera is constructed / reactivated. |
 | `function` | [`HasModifierOverrideFieldOffset`](../uobjects-other/UComposableCameraCameraNodeBase.md#hasmodifieroverridefieldoffset) `const` | Returns true when a PCM modifier already owns this field for this camera instance. |
+| `function` | [`ClearModifierOverrideFieldOffsets`](../uobjects-other/UComposableCameraCameraNodeBase.md#clearmodifieroverridefieldoffsets) `inline` | Clear one-shot modifier ownership records when resetting node properties back to template defaults. |
 | `function` | [`RegisterInPlaceModifierOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#registerinplacemodifieroverride)  | Register a modifier override with both property and pin identity. In-place values and changed one-shot Custom fields use the same lookup so explicit GetInputPinValue calls honor their ownership. |
 | `function` | [`UnregisterInPlaceModifierOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#unregisterinplacemodifieroverride)  | Release an in-place override so the live lower pin layer is visible again. |
 | `function` | [`FindInputPinForModifierProperty`](../uobjects-other/UComposableCameraCameraNodeBase.md#findinputpinformodifierproperty) `const` | Event-time lookup used while a Modifier binding plan is built. Returns the exact top-level input pin whose name matches Property. |
@@ -257,12 +275,13 @@ Node for damping (interpolating) the pivot position. This is done in the space p
 | `function` | [`OnFirstTickNode`](../uobjects-other/UComposableCameraCameraNodeBase.md#onfirstticknode)  | Called exactly once on the first TickNode after activation, immediately after [ResolveAllInputPins()](../uobjects-other/UComposableCameraCameraNodeBase.md#resolveallinputpins) and immediately before [OnTickNode()](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode). |
 | `function` | [`OnFirstTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onfirstticknode_implementation) `virtual` `inline` |  |
 | `function` | [`OnTickNode`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode)  | Main node logic implemented here. This node can read/write pin values and/or CameraPose. |
-| `function` | [`OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-12) `virtual` `inline` |  |
+| `function` | [`OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-13) `virtual` `inline` |  |
 | `variable` | [`bHasHadFirstTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhashadfirsttick)  | Set to true after the first TickNode call. Cleared by [Initialize()](../uobjects-other/UComposableCameraCameraNodeBase.md#initialize-4) so re-activation re-triggers OnFirstTickNode on the new first frame. |
 | `variable` | [`bHasBlueprintFirstTickOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhasblueprintfirsttickoverride)  | Cached once at construction/init so native C++ nodes call _Implementation directly via vtable instead of UHT's per-frame FindFunctionChecked + ProcessEvent. |
 | `variable` | [`bHasBlueprintTickOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhasblueprinttickoverride)  |  |
 | `variable` | [`ModifierOverrideFieldOffsets`](../uobjects-other/UComposableCameraCameraNodeBase.md#modifieroverridefieldoffsets)  | Field offsets protected from per-frame pin auto-resolution by the active PCM modifier. Inline storage covers normal modifier sizes without a heap allocation; populated only during camera construction. |
 | `variable` | [`InPlaceModifierPinOverrides`](../uobjects-other/UComposableCameraCameraNodeBase.md#inplacemodifierpinoverrides)  | Explicit pin reader cache shared by in-place and one-shot Custom modifiers. |
+| `variable` | [`CachedActiveSubobjectPinBindings`](../uobjects-other/UComposableCameraCameraNodeBase.md#cachedactivesubobjectpinbindings)  |  |
 | `variable` | [`CompiledPinCopyOps`](../uobjects-other/UComposableCameraCameraNodeBase.md#compiledpincopyops)  |  |
 | `variable` | [`CompiledOutputPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#compiledoutputpins)  |  |
 | `variable` | [`bHasCompiledPinSlices`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhascompiledpinslices)  |  |
@@ -272,6 +291,8 @@ Node for damping (interpolating) the pivot position. This is done in the space p
 | `function` | [`DeclareSubobjectPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#declaresubobjectpins) `const` |  |
 | `function` | [`AutoApplySubobjectPinValues`](../uobjects-other/UComposableCameraCameraNodeBase.md#autoapplysubobjectpinvalues)  | Auto-iterate all Instanced UPROPERTY fields and apply resolved pin values. |
 | `function` | [`ApplySubobjectPinValues`](../uobjects-other/UComposableCameraCameraNodeBase.md#applysubobjectpinvalues)  |  |
+| `function` | [`ApplySubobjectPinValuesAndCache`](../uobjects-other/UComposableCameraCameraNodeBase.md#applysubobjectpinvaluesandcache)  |  |
+| `function` | [`ResolveCachedSubobjectPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#resolvecachedsubobjectpins)  |  |
 | `function` | [`ReadBPEnumPropertyAsInt64`](../uobjects-other/UComposableCameraCameraNodeBase.md#readbpenumpropertyasint64) `const` | Shared helper used by all enum CustomThunks to normalize a Blueprint-side enum property (FEnumProperty or FByteProperty) into the data block's canonical int64 representation. Returns false if the property is not an enum-backed numeric type. |
 | `function` | [`WriteEnumInt64ToBPProperty`](../uobjects-other/UComposableCameraCameraNodeBase.md#writeenumint64tobpproperty) `const` | Inverse of ReadBPEnumPropertyAsInt64: narrow-cast a normalized int64 into the caller's enum property (FEnumProperty underlying numeric width, or FByteProperty uint8). No-op on unknown kinds. Non-const because DECLARE_FUNCTION inline thunks need a matching this-pointer. The write itself is into the caller's memory, not the node. |
 
@@ -287,6 +308,11 @@ Node for damping (interpolating) the pivot position. This is done in the space p
 | TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) > | [`RightwardInterpolator`](#rightwardinterpolator)  |  |
 | TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) > | [`ForwardInterpolator`](#forwardinterpolator)  |  |
 | TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) > | [`BackwardInterpolator`](#backwardinterpolator)  |  |
+| `bool` | [`bUseAirborneZDamping`](#buseairbornezdamping)  | Enable dual-state airborne vs grounded Z damping (filters jump bobbing while catching up smoothly on landing). |
+| `bool` | [`bGrounded`](#bgrounded)  | Grounded state input (true = character on floor/stairs, false = jumping/falling). Can be exposed as an input pin. |
+| `float` | [`AirborneZDampingTime`](#airbornezdampingtime)  | Exponential Z damping time (seconds) while airborne (!bGrounded). Larger values suppress jump Z bobbing. |
+| `float` | [`LandingCatchupDampingTime`](#landingcatchupdampingtime)  | Exponential Z damping time (seconds) immediately after landing (bGrounded false -> true) to smoothly settle onto the new floor height. |
+| `float` | [`LandingCatchupDuration`](#landingcatchupduration)  | Duration (seconds) after landing during which LandingCatchupDampingTime remains active before returning to Upward/Downward interpolators. |
 
 ---
 
@@ -380,15 +406,75 @@ Type: TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UCompos
 
 Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:75
 
+---
+
+#### bUseAirborneZDamping { #buseairbornezdamping }
+
+```cpp
+bool bUseAirborneZDamping { false }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:79
+
+Enable dual-state airborne vs grounded Z damping (filters jump bobbing while catching up smoothly on landing).
+
+---
+
+#### bGrounded { #bgrounded }
+
+```cpp
+bool bGrounded { true }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:83
+
+Grounded state input (true = character on floor/stairs, false = jumping/falling). Can be exposed as an input pin.
+
+---
+
+#### AirborneZDampingTime { #airbornezdampingtime }
+
+```cpp
+float AirborneZDampingTime { 0.45f }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:87
+
+Exponential Z damping time (seconds) while airborne (!bGrounded). Larger values suppress jump Z bobbing.
+
+---
+
+#### LandingCatchupDampingTime { #landingcatchupdampingtime }
+
+```cpp
+float LandingCatchupDampingTime { 0.12f }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:91
+
+Exponential Z damping time (seconds) immediately after landing (bGrounded false -> true) to smoothly settle onto the new floor height.
+
+---
+
+#### LandingCatchupDuration { #landingcatchupduration }
+
+```cpp
+float LandingCatchupDuration { 0.25f }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:95
+
+Duration (seconds) after landing during which LandingCatchupDampingTime remains active before returning to Upward/Downward interpolators.
+
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
 |  | [`UComposableCameraPivotDampingNode`](#ucomposablecamerapivotdampingnode-1) `inline` |  |
-| `void` | [`OnInitialize_Implementation`](#oninitialize_implementation-10) `virtual` `override` |  |
+| `void` | [`OnInitialize_Implementation`](#oninitialize_implementation-11) `virtual` `override` |  |
 | `void` | [`OnFirstTickNode_Implementation`](#onfirstticknode_implementation-1) `virtual` `override` |  |
-| `void` | [`OnTickNode_Implementation`](#onticknode_implementation-23) `virtual` `override` |  |
-| `void` | [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-23) `virtual` `const` `override` |  |
+| `void` | [`OnTickNode_Implementation`](#onticknode_implementation-29) `virtual` `override` |  |
+| `void` | [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-30) `virtual` `const` `override` |  |
 | `void` | [`DrawNodeDebug`](#drawnodedebug-6) `virtual` `const` `override` | Called each frame when the `CCS.Debug.Viewport` CVar is enabled, for every node on the currently running camera. Override to draw world-space debug gizmos via [`FComposableCameraDebugDrawSink`](../structs/FComposableCameraDebugDrawSink.md#fcomposablecameradebugdrawsink) that visualise this node's runtime state. E.g. a pivot sphere for PivotOffsetNode, a look-at line for LookAtNode, the collision trace for CollisionPushNode, a sampled spline path for SplineNode. |
 
 ---
@@ -405,7 +491,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampi
 
 ---
 
-#### OnInitialize_Implementation { #oninitialize_implementation-10 }
+#### OnInitialize_Implementation { #oninitialize_implementation-11 }
 
 `virtual` `override`
 
@@ -437,7 +523,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampi
 
 ---
 
-#### OnTickNode_Implementation { #onticknode_implementation-23 }
+#### OnTickNode_Implementation { #onticknode_implementation-29 }
 
 `virtual` `override`
 
@@ -449,11 +535,11 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampi
 
 ##### Reimplements
 
-- [`UComposableCameraCameraNodeBase::OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-12)
+- [`UComposableCameraCameraNodeBase::OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-13)
 
 ---
 
-#### GetPinDeclarations_Implementation { #getpindeclarations_implementation-23 }
+#### GetPinDeclarations_Implementation { #getpindeclarations_implementation-30 }
 
 `virtual` `const` `override`
 
@@ -465,7 +551,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampi
 
 ##### Reimplements
 
-- [`UComposableCameraCameraNodeBase::GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-12)
+- [`UComposableCameraCameraNodeBase::GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13)
 
 ---
 
@@ -502,6 +588,8 @@ Default implementation does nothing. Compiled out in shipping builds.
 | TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > > | [`ForwardInterpolator_T`](#forwardinterpolator_t)  |  |
 | TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > > | [`BackwardInterpolator_T`](#backwardinterpolator_t)  |  |
 | `FVector` | [`LastPivotPosition`](#lastpivotposition)  |  |
+| `float` | [`RemainingLandingCatchupTime`](#remaininglandingcatchuptime)  |  |
+| `bool` | [`bWasGroundedLastTick`](#bwasgroundedlasttick)  |  |
 
 ---
 
@@ -513,7 +601,7 @@ TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > > UpwardInterpola
 
 Type: TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:78
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:98
 
 ---
 
@@ -525,7 +613,7 @@ TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > > DownwardInterpo
 
 Type: TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:79
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:99
 
 ---
 
@@ -537,7 +625,7 @@ TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > > LeftwardInterpo
 
 Type: TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:80
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:100
 
 ---
 
@@ -549,7 +637,7 @@ TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > > RightwardInterp
 
 Type: TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:81
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:101
 
 ---
 
@@ -561,7 +649,7 @@ TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > > ForwardInterpol
 
 Type: TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:82
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:102
 
 ---
 
@@ -573,7 +661,7 @@ TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > > BackwardInterpo
 
 Type: TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:83
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:103
 
 ---
 
@@ -583,4 +671,24 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampi
 FVector LastPivotPosition
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:85
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:105
+
+---
+
+#### RemainingLandingCatchupTime { #remaininglandingcatchuptime }
+
+```cpp
+float RemainingLandingCatchupTime { 0.f }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:106
+
+---
+
+#### bWasGroundedLastTick { #bwasgroundedlasttick }
+
+```cpp
+bool bWasGroundedLastTick { true }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:107

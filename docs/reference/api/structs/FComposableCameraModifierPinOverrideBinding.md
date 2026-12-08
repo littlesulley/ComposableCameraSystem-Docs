@@ -17,13 +17,13 @@ Cached pin/property identity for an active Modifier override.
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FName` | [`PinName`](#pinname-7)  |  |
-| `const FProperty *` | [`Property`](#property-2)  |  |
+| `FName` | [`PinName`](#pinname-8)  |  |
+| `const FProperty *` | [`Property`](#property-3)  |  |
 | `int32` | [`FieldOffset`](#fieldoffset-2)  |  |
 
 ---
 
-#### PinName { #pinname-7 }
+#### PinName { #pinname-8 }
 
 ```cpp
 FName PinName
@@ -33,7 +33,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNode
 
 ---
 
-#### Property { #property-2 }
+#### Property { #property-3 }
 
 ```cpp
 const FProperty * Property = nullptr

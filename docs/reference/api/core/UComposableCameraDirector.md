@@ -25,12 +25,16 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:
 | [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ResumeCurrentCameraWithReferenceSource`](#resumecurrentcamerawithreferencesource)  |  |
 | [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ReactivateCurrentCamera`](#reactivatecurrentcamera)  | Recreate the current camera; returns the new instance only if it remains the tree's target. |
 | [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`Evaluate`](#evaluate) `nodiscard` |  |
+| `void` | [`EvaluateInto`](#evaluateinto)  |  |
 | [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`GetRunningCamera`](#getrunningcamera) `const` `inline` | Get the currently running (target) camera in this Director's evaluation tree. |
 | [`UComposableCameraEvaluationTree`](UComposableCameraEvaluationTree.md#ucomposablecameraevaluationtree) * | [`GetEvaluationTree`](#getevaluationtree) `const` `inline` | Read-only access to the director's evaluation tree. Intended for debug tooling (viewport debug transition walker, snapshot builders, tests). Returns the raw pointer. Do not cache it across activations, since the tree is torn down with the director. |
 | [`UComposableCameraPatchManager`](../uobjects-other/UComposableCameraPatchManager.md#ucomposablecamerapatchmanager) * | [`GetPatchManager`](#getpatchmanager) `const` `inline` | Access to this director's PatchManager. Owns active camera patches and applies them after the evaluation tree. |
 | const [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) & | [`GetLastEvaluatedPose`](#getlastevaluatedpose) `const` `inline` | Get the last evaluated (blended) pose from this Director. |
 | const [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) & | [`GetPreviousEvaluatedPose`](#getpreviousevaluatedpose) `const` `inline` | Get the previous frame's evaluated (blended) pose from this Director. |
+| `uint8` | [`GetValidPoseHistoryCount`](#getvalidposehistorycount) `const` `inline` | Number of evaluated frames stored in pose history (0, 1, or 2). |
+| `void` | [`ResolveTransitionSourcePoses`](#resolvetransitionsourceposes) `const` | Resolve current & previous source poses safely even on Frame 0/1 before 2 ticks have run. |
 | `void` | [`DestroyAllCameras`](#destroyallcameras)  | Destroy all cameras in this Director's evaluation tree. Called when a context is popped. |
+| `void` | [`DestroyAllPatches`](#destroyallpatches)  | Tear down active patches on this Director after any retired pop snapshot finishes. |
 | `void` | [`BuildDebugSnapshot`](#builddebugsnapshot) `const` | Populate the context snapshot's director-owned fields: RunningCameraDisplay, LastPose, and the flattened TreeNodes (via the evaluation tree). The ContextName / active / base / pending-destroy flags are populated by the caller ([UComposableCameraContextStack::BuildDebugSnapshot](UComposableCameraContextStack.md#builddebugsnapshot-1)) since only the stack knows its own structure. |
 
 ---
@@ -121,6 +125,16 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:
 
 ---
 
+#### EvaluateInto { #evaluateinto }
+
+```cpp
+void EvaluateInto(float DeltaTime, FComposableCameraPose & OutPose)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:73
+
+---
+
 #### GetRunningCamera { #getrunningcamera }
 
 `const` `inline`
@@ -129,7 +143,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:
 inline UComposableCameraInstance * GetRunningCamera() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:75
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:76
 
 Get the currently running (target) camera in this Director's evaluation tree.
 
@@ -143,7 +157,7 @@ Get the currently running (target) camera in this Director's evaluation tree.
 inline UComposableCameraEvaluationTree * GetEvaluationTree() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:81
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:82
 
 Read-only access to the director's evaluation tree. Intended for debug tooling (viewport debug transition walker, snapshot builders, tests). Returns the raw pointer. Do not cache it across activations, since the tree is torn down with the director.
 
@@ -157,7 +171,7 @@ Read-only access to the director's evaluation tree. Intended for debug tooling (
 inline UComposableCameraPatchManager * GetPatchManager() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:85
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:86
 
 Access to this director's PatchManager. Owns active camera patches and applies them after the evaluation tree.
 
@@ -171,7 +185,7 @@ Access to this director's PatchManager. Owns active camera patches and applies t
 inline const FComposableCameraPose & GetLastEvaluatedPose() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:88
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:89
 
 Get the last evaluated (blended) pose from this Director.
 
@@ -185,21 +199,61 @@ Get the last evaluated (blended) pose from this Director.
 inline const FComposableCameraPose & GetPreviousEvaluatedPose() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:91
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:92
 
 Get the previous frame's evaluated (blended) pose from this Director.
+
+---
+
+#### GetValidPoseHistoryCount { #getvalidposehistorycount }
+
+`const` `inline`
+
+```cpp
+inline uint8 GetValidPoseHistoryCount() const
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:95
+
+Number of evaluated frames stored in pose history (0, 1, or 2).
+
+---
+
+#### ResolveTransitionSourcePoses { #resolvetransitionsourceposes }
+
+`const`
+
+```cpp
+void ResolveTransitionSourcePoses(FComposableCameraPose & OutCurrentPose, FComposableCameraPose & OutPreviousPose) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:98
+
+Resolve current & previous source poses safely even on Frame 0/1 before 2 ticks have run.
 
 ---
 
 #### DestroyAllCameras { #destroyallcameras }
 
 ```cpp
-void DestroyAllCameras()
+void DestroyAllCameras(bool bDestroyPatches = true)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:94
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:101
 
 Destroy all cameras in this Director's evaluation tree. Called when a context is popped.
+
+---
+
+#### DestroyAllPatches { #destroyallpatches }
+
+```cpp
+void DestroyAllPatches()
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:104
+
+Tear down active patches on this Director after any retired pop snapshot finishes.
 
 ---
 
@@ -211,7 +265,7 @@ Destroy all cameras in this Director's evaluation tree. Called when a context is
 void BuildDebugSnapshot(FComposableCameraContextSnapshot & OutSnapshot) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:101
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:111
 
 Populate the context snapshot's director-owned fields: RunningCameraDisplay, LastPose, and the flattened TreeNodes (via the evaluation tree). The ContextName / active / base / pending-destroy flags are populated by the caller ([UComposableCameraContextStack::BuildDebugSnapshot](UComposableCameraContextStack.md#builddebugsnapshot-1)) since only the stack knows its own structure.
 
@@ -231,7 +285,7 @@ Populate the context snapshot's director-owned fields: RunningCameraDisplay, Las
 static void AddReferencedObjects(UObject * InThis, FReferenceCollector & Collector)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:108
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:118
 
 Walk UObject references inside the non-UPROPERTY cached poses `LastEvaluatedPose` / `PreviousEvaluatedPose`. Both poses' embedded `FPostProcessSettings` carries TObjectPtr references to materials / textures / WeightedBlendables that would otherwise be GC-blind here (the poses are not reflected fields on this UObject).
 
@@ -244,6 +298,7 @@ Walk UObject references inside the non-UPROPERTY cached poses `LastEvaluatedPose
 | TObjectPtr< [`UComposableCameraPatchManager`](../uobjects-other/UComposableCameraPatchManager.md#ucomposablecamerapatchmanager) > | [`PatchManager`](#patchmanager)  |  |
 | [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`LastEvaluatedPose`](#lastevaluatedpose)  |  |
 | [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`PreviousEvaluatedPose`](#previousevaluatedpose)  |  |
+| `uint8` | [`ValidPoseHistoryCount`](#validposehistorycount)  |  |
 
 ---
 
@@ -255,7 +310,7 @@ TObjectPtr< UComposableCameraEvaluationTree > EvaluationTree { nullptr }
 
 Type: TObjectPtr< [`UComposableCameraEvaluationTree`](UComposableCameraEvaluationTree.md#ucomposablecameraevaluationtree) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:112
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:122
 
 ---
 
@@ -267,7 +322,7 @@ TObjectPtr< UComposableCameraInstance > RunningCamera { nullptr }
 
 Type: TObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:115
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:125
 
 ---
 
@@ -279,7 +334,7 @@ TObjectPtr< UComposableCameraPatchManager > PatchManager
 
 Type: TObjectPtr< [`UComposableCameraPatchManager`](../uobjects-other/UComposableCameraPatchManager.md#ucomposablecamerapatchmanager) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:118
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:128
 
 ---
 
@@ -291,7 +346,7 @@ FComposableCameraPose LastEvaluatedPose
 
 Type: [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:120
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:130
 
 ---
 
@@ -303,4 +358,14 @@ FComposableCameraPose PreviousEvaluatedPose
 
 Type: [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:121
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:131
+
+---
+
+#### ValidPoseHistoryCount { #validposehistorycount }
+
+```cpp
+uint8 ValidPoseHistoryCount { 0 }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:132

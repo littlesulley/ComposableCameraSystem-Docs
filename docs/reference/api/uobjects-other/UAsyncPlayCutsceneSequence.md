@@ -39,13 +39,14 @@ Blueprint usage: The "Play Cutscene Sequence" K2 node (UK2Node_PlayCutsceneSeque
 friend class FComposableCameraCutsceneOwnershipTest
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:82
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:86
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FOnCutsceneSequenceFinished` | [`OnFinished`](#onfinished)  | Fires when the level sequence finishes playing (not fired on infinite loop or manual stop). |
+| `FOnCutsceneSequenceFinished` | [`OnFinished`](#onfinished)  | Fires when the level sequence finishes playing naturally (not fired on infinite loop, manual stop, or setup failure). |
+| `FOnCutsceneSequenceFinished` | [`OnCancelled`](#oncancelled)  | Fires when playback is stopped early (StopCutsceneSequence / SequencePlayer->Stop / world teardown) or cancelled due to invalid setup. |
 
 ---
 
@@ -57,7 +58,19 @@ FOnCutsceneSequenceFinished OnFinished
 
 Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:76
 
-Fires when the level sequence finishes playing (not fired on infinite loop or manual stop).
+Fires when the level sequence finishes playing naturally (not fired on infinite loop, manual stop, or setup failure).
+
+---
+
+#### OnCancelled { #oncancelled }
+
+```cpp
+FOnCutsceneSequenceFinished OnCancelled
+```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:80
+
+Fires when playback is stopped early (StopCutsceneSequence / SequencePlayer->Stop / world teardown) or cancelled due to invalid setup.
 
 ### Public Methods
 
@@ -94,7 +107,7 @@ Stop the cutscene, pop the cutscene context, and clean up all resources. Trigger
 virtual void Activate() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:79
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:83
 
 ### Public Static Methods
 
@@ -127,13 +140,14 @@ This is a plain C++ static, not a UFUNCTION. The Blueprint entry point is [UComp
 | `TObjectPtr< ALevelSequenceActor >` | [`SequenceActor`](#sequenceactor)  |  |
 | TObjectPtr< [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) > | [`EnterTransition`](#entertransition)  |  |
 | TWeakObjectPtr< [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) > | [`CachedPCM`](#cachedpcm)  |  |
-| `TWeakObjectPtr< UWorld >` | [`CachedWorld`](#cachedworld)  | Cached from the WorldContextObject in the factory. GetWorld() on the base class is unreliable. |
+| `TWeakObjectPtr< UWorld >` | [`CachedWorld`](#cachedworld-1)  | Cached from the WorldContextObject in the factory. GetWorld() on the base class is unreliable. |
 | TWeakObjectPtr< [`UComposableCameraDirector`](../core/UComposableCameraDirector.md#ucomposablecameradirector) > | [`OwnedContextDirector`](#ownedcontextdirector)  | Only this Director instance may be popped by this action. |
 | TWeakObjectPtr< class [`UComposableCameraInstance`](UComposableCameraInstance.md#ucomposablecamerainstance) > | [`InitialCamera`](#initialcamera)  |  |
 | `bool` | [`bCapturingContext`](#bcapturingcontext)  |  |
 | `bool` | [`bCleaningUp`](#bcleaningup)  |  |
 | `FName` | [`CutsceneContextName`](#cutscenecontextname)  |  |
 | `FMovieSceneSequencePlaybackSettings` | [`CachedPlaybackSettings`](#cachedplaybacksettings)  |  |
+| `FDelegateHandle` | [`WorldCleanupHandle`](#worldcleanuphandle)  |  |
 | `bool` | [`bIsActive`](#bisactive)  |  |
 
 ---
@@ -144,7 +158,7 @@ This is a plain C++ static, not a UFUNCTION. The Blueprint entry point is [UComp
 TObjectPtr< ULevelSequence > LevelSequence
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:96
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:106
 
 ---
 
@@ -154,7 +168,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSe
 TObjectPtr< ULevelSequencePlayer > SequencePlayer
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:99
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:109
 
 ---
 
@@ -164,7 +178,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSe
 TObjectPtr< ALevelSequenceActor > SequenceActor
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:102
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:112
 
 ---
 
@@ -176,7 +190,7 @@ TObjectPtr< UComposableCameraTransitionDataAsset > EnterTransition
 
 Type: TObjectPtr< [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) >
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:105
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:115
 
 ---
 
@@ -188,17 +202,17 @@ TWeakObjectPtr< AComposableCameraPlayerCameraManager > CachedPCM
 
 Type: TWeakObjectPtr< [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) >
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:108
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:118
 
 ---
 
-#### CachedWorld { #cachedworld }
+#### CachedWorld { #cachedworld-1 }
 
 ```cpp
 TWeakObjectPtr< UWorld > CachedWorld
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:111
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:121
 
 Cached from the WorldContextObject in the factory. GetWorld() on the base class is unreliable.
 
@@ -212,7 +226,7 @@ TWeakObjectPtr< UComposableCameraDirector > OwnedContextDirector
 
 Type: TWeakObjectPtr< [`UComposableCameraDirector`](../core/UComposableCameraDirector.md#ucomposablecameradirector) >
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:114
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:124
 
 Only this Director instance may be popped by this action.
 
@@ -226,7 +240,7 @@ TWeakObjectPtr< class UComposableCameraInstance > InitialCamera
 
 Type: TWeakObjectPtr< class [`UComposableCameraInstance`](UComposableCameraInstance.md#ucomposablecamerainstance) >
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:115
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:125
 
 ---
 
@@ -236,7 +250,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSe
 bool bCapturingContext = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:116
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:126
 
 ---
 
@@ -246,7 +260,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSe
 bool bCleaningUp = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:117
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:127
 
 ---
 
@@ -256,7 +270,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSe
 FName CutsceneContextName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:119
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:129
 
 ---
 
@@ -266,7 +280,17 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSe
 FMovieSceneSequencePlaybackSettings CachedPlaybackSettings
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:120
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:130
+
+---
+
+#### WorldCleanupHandle { #worldcleanuphandle }
+
+```cpp
+FDelegateHandle WorldCleanupHandle
+```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:131
 
 ---
 
@@ -276,13 +300,15 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSe
 bool bIsActive { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:121
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:132
 
 ### Private Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
 | `void` | [`OnSequenceFinished`](#onsequencefinished)  | Called when the LS player reports playback finished. |
+| `void` | [`OnSequenceStopped`](#onsequencestopped)  | Called when the LS player stops externally (e.g. direct SequencePlayer->Stop()). |
+| `void` | [`HandleWorldCleanup`](#handleworldcleanup)  |  |
 | `void` | [`CaptureContextOwner`](#capturecontextowner)  |  |
 | `void` | [`CleanUp`](#cleanup)  | Stop/destroy the player, then pop only the still-owned Context instance. |
 
@@ -294,9 +320,31 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSe
 void OnSequenceFinished()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:86
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:90
 
 Called when the LS player reports playback finished.
+
+---
+
+#### OnSequenceStopped { #onsequencestopped }
+
+```cpp
+void OnSequenceStopped()
+```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:94
+
+Called when the LS player stops externally (e.g. direct SequencePlayer->Stop()).
+
+---
+
+#### HandleWorldCleanup { #handleworldcleanup }
+
+```cpp
+void HandleWorldCleanup(UWorld * InWorld, bool bSessionEnded, bool bCleanupResources)
+```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:96
 
 ---
 
@@ -306,7 +354,7 @@ Called when the LS player reports playback finished.
 void CaptureContextOwner(class UComposableCameraInstance * Camera)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:89
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:99
 
 ---
 
@@ -316,6 +364,6 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSe
 void CleanUp(UComposableCameraTransitionDataAsset * PopTransition = nullptr)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:92
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSequence.h:102
 
 Stop/destroy the player, then pop only the still-owned Context instance.

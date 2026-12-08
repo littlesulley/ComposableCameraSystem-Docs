@@ -23,7 +23,7 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTrace.h:12
     virtual TUniquePtr<TCameraInterpolator<TValueTypeWrapper<FRotator>>> BuildRotatorInterpolator() const override;
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:153
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:156
 
 ---
 
@@ -44,14 +44,4 @@ TUniquePtr<TCameraInterpolator<TValueTypeWrapper<FRotator>>> ThisClass::BuildRot
 }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:159
-
----
-
-### LOCTEXT_NAMESPACE { #loctext_namespace }
-
-```cpp
-#define LOCTEXT_NAMESPACE "ComposableCameraSystemBlueprintLibrary"
-```
-
-Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraBlueprintLibrary.h:30
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:162

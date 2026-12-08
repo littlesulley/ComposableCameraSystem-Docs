@@ -42,7 +42,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 | `void` | [`Evaluate`](#evaluate-10) `const` |  |
 | `void` | [`RebuildChannelProxy`](#rebuildchannelproxy)  |  |
 | `EMovieSceneChannelProxyType` | [`CacheChannelProxy`](#cachechannelproxy) `virtual` `override` |  |
-| `void` | [`PostLoad`](#postload-7) `virtual` `override` |  |
+| `void` | [`PostLoad`](#postload-9) `virtual` `override` |  |
 | `void` | [`ImportEntityImpl`](#importentityimpl-1) `virtual` `override` |  |
 
 ---
@@ -101,7 +101,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 
 ---
 
-#### PostLoad { #postload-7 }
+#### PostLoad { #postload-9 }
 
 `virtual` `override`
 

@@ -30,11 +30,12 @@ If one camera instance is not valid, its weight will be set to zero, then a squa
 | [`Cameras`](#cameras-1) | `variable` | Declared here |
 | [`OnReceiveMixingCameraWeights`](#onreceivemixingcameraweights) | `variable` | Declared here |
 | [`UComposableCameraMixingCameraNode`](#ucomposablecameramixingcameranode-1) | `function` | Declared here |
-| [`OnInitialize_Implementation`](#oninitialize_implementation-9) | `function` | Declared here |
-| [`OnTickNode_Implementation`](#onticknode_implementation-21) | `function` | Declared here |
+| [`OnInitialize_Implementation`](#oninitialize_implementation-10) | `function` | Declared here |
+| [`OnTickNode_Implementation`](#onticknode_implementation-27) | `function` | Declared here |
+| [`OnEvaluationStopped`](#onevaluationstopped-1) | `function` | Declared here |
 | [`OnTeardown`](#onteardown-1) | `function` | Declared here |
 | [`BeginDestroy`](#begindestroy) | `function` | Declared here |
-| [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-21) | `function` | Declared here |
+| [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-28) | `function` | Declared here |
 | [`GetLevelSequenceCompatibility_Implementation`](#getlevelsequencecompatibility_implementation-2) | `function` | Declared here |
 | [`GetPatchCompatibility_Implementation`](#getpatchcompatibility_implementation-1) | `function` | Declared here |
 | [`SetUpdateWeights`](#setupdateweights) | `function` | Declared here |
@@ -43,6 +44,7 @@ If one camera instance is not valid, its weight will be set to zero, then a squa
 | [`PosesScratch`](#posesscratch) | `variable` | Declared here |
 | [`RotationsScratch`](#rotationsscratch) | `variable` | Declared here |
 | [`bEvaluatingMix`](#bevaluatingmix) | `variable` | Declared here |
+| [`bHasWarnedWeightCountMismatch`](#bhaswarnedweightcountmismatch) | `variable` | Declared here |
 | [`InitialEigenVector`](#initialeigenvector) | `variable` | Declared here |
 | [`PrepareEvaluationBuffers`](#prepareevaluationbuffers) | `function` | Declared here |
 | [`NormalizeWeights`](#normalizeweights) | `function` | Declared here |
@@ -51,6 +53,9 @@ If one camera instance is not valid, its weight will be set to zero, then a squa
 | [`GetMixedRotation`](#getmixedrotation) | `function` | Declared here |
 | [`GetMixedFieldOfView`](#getmixedfieldofview) | `function` | Declared here |
 | [`PaletteCategory`](../uobjects-other/UComposableCameraCameraNodeBase.md#palettecategory) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`DebugPoseBeforeTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#debugposebeforetick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`DebugPoseAfterTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#debugposeaftertick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`bDebugWasTickedThisFrame`](../uobjects-other/UComposableCameraCameraNodeBase.md#bdebugwastickedthisframe) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`PostInitProperties`](../uobjects-other/UComposableCameraCameraNodeBase.md#postinitproperties) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetWorld`](../uobjects-other/UComposableCameraCameraNodeBase.md#getworld-2) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`Initialize`](../uobjects-other/UComposableCameraCameraNodeBase.md#initialize-4) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -76,13 +81,14 @@ If one camera instance is not valid, its weight will be set to zero, then a squa
 | [`GetPatchCompatibility`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetPatchCompatibility_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility_implementation) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetPinDeclarations`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-12) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`SetRuntimeDataBlock`](../uobjects-other/UComposableCameraCameraNodeBase.md#setruntimedatablock) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GatherAllPinDeclarations`](../uobjects-other/UComposableCameraCameraNodeBase.md#gatherallpindeclarations) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ResolveAllInputPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#resolveallinputpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ApplyCustomModifierWithPinOwnership`](../uobjects-other/UComposableCameraCameraNodeBase.md#applycustommodifierwithpinownership) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`RegisterModifierOverrideFieldOffset`](../uobjects-other/UComposableCameraCameraNodeBase.md#registermodifieroverridefieldoffset) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`HasModifierOverrideFieldOffset`](../uobjects-other/UComposableCameraCameraNodeBase.md#hasmodifieroverridefieldoffset) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ClearModifierOverrideFieldOffsets`](../uobjects-other/UComposableCameraCameraNodeBase.md#clearmodifieroverridefieldoffsets) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`RegisterInPlaceModifierOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#registerinplacemodifieroverride) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`UnregisterInPlaceModifierOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#unregisterinplacemodifieroverride) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`FindInputPinForModifierProperty`](../uobjects-other/UComposableCameraCameraNodeBase.md#findinputpinformodifierproperty) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -144,12 +150,13 @@ If one camera instance is not valid, its weight will be set to zero, then a squa
 | [`OnFirstTickNode`](../uobjects-other/UComposableCameraCameraNodeBase.md#onfirstticknode) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`OnFirstTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onfirstticknode_implementation) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`OnTickNode`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-12) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-13) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasHadFirstTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhashadfirsttick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasBlueprintFirstTickOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhasblueprintfirsttickoverride) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasBlueprintTickOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhasblueprinttickoverride) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ModifierOverrideFieldOffsets`](../uobjects-other/UComposableCameraCameraNodeBase.md#modifieroverridefieldoffsets) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`InPlaceModifierPinOverrides`](../uobjects-other/UComposableCameraCameraNodeBase.md#inplacemodifierpinoverrides) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`CachedActiveSubobjectPinBindings`](../uobjects-other/UComposableCameraCameraNodeBase.md#cachedactivesubobjectpinbindings) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`CompiledPinCopyOps`](../uobjects-other/UComposableCameraCameraNodeBase.md#compiledpincopyops) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`CompiledOutputPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#compiledoutputpins) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasCompiledPinSlices`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhascompiledpinslices) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -159,6 +166,8 @@ If one camera instance is not valid, its weight will be set to zero, then a squa
 | [`DeclareSubobjectPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#declaresubobjectpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`AutoApplySubobjectPinValues`](../uobjects-other/UComposableCameraCameraNodeBase.md#autoapplysubobjectpinvalues) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ApplySubobjectPinValues`](../uobjects-other/UComposableCameraCameraNodeBase.md#applysubobjectpinvalues) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ApplySubobjectPinValuesAndCache`](../uobjects-other/UComposableCameraCameraNodeBase.md#applysubobjectpinvaluesandcache) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ResolveCachedSubobjectPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#resolvecachedsubobjectpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ReadBPEnumPropertyAsInt64`](../uobjects-other/UComposableCameraCameraNodeBase.md#readbpenumpropertyasint64) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`WriteEnumInt64ToBPProperty`](../uobjects-other/UComposableCameraCameraNodeBase.md#writeenumint64tobpproperty) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 
@@ -167,6 +176,9 @@ If one camera instance is not valid, its weight will be set to zero, then a squa
 | Kind | Name | Description |
 |------|------|-------------|
 | `variable` | [`PaletteCategory`](../uobjects-other/UComposableCameraCameraNodeBase.md#palettecategory)  | Palette category in the camera-editor "Add Node" context menu. The schema reads this off the CDO and nests it under the existing "Camera Nodes" / "Compute Nodes" root via UE's "\|"-separated category path, so a value of "Rotation" surfaces as Camera Nodes->Rotation. C++ nodes set this in their constructor; Blueprint nodes (subclasses of [UComposableCameraBlueprintCameraNode](UComposableCameraBlueprintCameraNode.md#ucomposablecamerablueprintcameranode)) set it in Class Defaults. Default "Misc" is intentional. Unset nodes still appear, but they cluster in one bucket so the author notices and assigns a real category. Stored as FName for POD comparison and pool reuse; mapped to FText at palette-build time via FText::FromName. |
+| `variable` | [`DebugPoseBeforeTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#debugposebeforetick)  | Snapshot of the camera pose captured immediately before and after this node's TickNode completed. Written by TickNode's debug wrapper; read by the runtime debug panel / dump commands and the editor's debug ticker. Zero-cost in shipping builds (compiled out). |
+| `variable` | [`DebugPoseAfterTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#debugposeaftertick)  |  |
+| `variable` | [`bDebugWasTickedThisFrame`](../uobjects-other/UComposableCameraCameraNodeBase.md#bdebugwastickedthisframe)  | Set to true each frame this node is ticked, cleared at the start of TickCamera so debug surfaces can distinguish active vs. skipped nodes. |
 | `function` | [`PostInitProperties`](../uobjects-other/UComposableCameraCameraNodeBase.md#postinitproperties) `virtual` `override` |  |
 | `function` | [`GetWorld`](../uobjects-other/UComposableCameraCameraNodeBase.md#getworld-2) `virtual` `const` `override` |  |
 | `function` | [`Initialize`](../uobjects-other/UComposableCameraCameraNodeBase.md#initialize-4)  |  |
@@ -192,13 +204,14 @@ If one camera instance is not valid, its weight will be set to zero, then a squa
 | `function` | [`GetPatchCompatibility`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility) `const` | Declare how this node behaves when placed in a Camera Patch graph (PatchSystemProposal Section 11). Default: Compatible. Override on nodes that synthesize pose from scratch (Incompatible) or have surprising semantics when reading from an upstream pose (CompatibleWithCaveat). |
 | `function` | [`GetPatchCompatibility_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility_implementation) `virtual` `const` `inline` |  |
 | `function` | [`GetPinDeclarations`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations) `const` | Declare this node's input and output data pins. Override in subclasses to define pins. The editor reads these to generate visual pins, and the runtime uses them to allocate the RuntimeDataBlock. |
-| `function` | [`GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-12) `virtual` `const` `inline` |  |
+| `function` | [`GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13) `virtual` `const` `inline` |  |
 | `function` | [`SetRuntimeDataBlock`](../uobjects-other/UComposableCameraCameraNodeBase.md#setruntimedatablock) `inline` | Set the runtime data block for this node. Called during camera instantiation from type assets. |
 | `function` | [`GatherAllPinDeclarations`](../uobjects-other/UComposableCameraCameraNodeBase.md#gatherallpindeclarations) `const` | Gather ALL pin declarations: calls [GetPinDeclarations()](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations) (the virtual chain), then auto-appends pins for every Instanced subobject UPROPERTY on this node. |
 | `function` | [`ResolveAllInputPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#resolveallinputpins)  | Re-resolve every declared top-level input pin into its matching UPROPERTY field on this node. Called automatically by [TickNode()](../uobjects-other/UComposableCameraCameraNodeBase.md#ticknode) before [OnTickNode()](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode) when [ShouldAutoResolveInputPins()](../uobjects-other/UComposableCameraCameraNodeBase.md#shouldautoresolveinputpins) returns true. |
 | `function` | [`ApplyCustomModifierWithPinOwnership`](../uobjects-other/UComposableCameraCameraNodeBase.md#applycustommodifierwithpinownership)  | Run a one-shot Custom Modifier after initialization and retain only the non-wired pin-backed properties it actually changes. Wired inputs may still be waiting for BeginPlay compute output and stay live. Called at camera activation, never from the evaluation hot path. |
 | `function` | [`RegisterModifierOverrideFieldOffset`](../uobjects-other/UComposableCameraCameraNodeBase.md#registermodifieroverridefieldoffset)  | Marks one top-level property as a PCM modifier override. Matching input pins no longer write this field during initialization or tick, so the modifier remains higher priority than authored wires and parameters. Called only while a camera is constructed / reactivated. |
 | `function` | [`HasModifierOverrideFieldOffset`](../uobjects-other/UComposableCameraCameraNodeBase.md#hasmodifieroverridefieldoffset) `const` | Returns true when a PCM modifier already owns this field for this camera instance. |
+| `function` | [`ClearModifierOverrideFieldOffsets`](../uobjects-other/UComposableCameraCameraNodeBase.md#clearmodifieroverridefieldoffsets) `inline` | Clear one-shot modifier ownership records when resetting node properties back to template defaults. |
 | `function` | [`RegisterInPlaceModifierOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#registerinplacemodifieroverride)  | Register a modifier override with both property and pin identity. In-place values and changed one-shot Custom fields use the same lookup so explicit GetInputPinValue calls honor their ownership. |
 | `function` | [`UnregisterInPlaceModifierOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#unregisterinplacemodifieroverride)  | Release an in-place override so the live lower pin layer is visible again. |
 | `function` | [`FindInputPinForModifierProperty`](../uobjects-other/UComposableCameraCameraNodeBase.md#findinputpinformodifierproperty) `const` | Event-time lookup used while a Modifier binding plan is built. Returns the exact top-level input pin whose name matches Property. |
@@ -260,12 +273,13 @@ If one camera instance is not valid, its weight will be set to zero, then a squa
 | `function` | [`OnFirstTickNode`](../uobjects-other/UComposableCameraCameraNodeBase.md#onfirstticknode)  | Called exactly once on the first TickNode after activation, immediately after [ResolveAllInputPins()](../uobjects-other/UComposableCameraCameraNodeBase.md#resolveallinputpins) and immediately before [OnTickNode()](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode). |
 | `function` | [`OnFirstTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onfirstticknode_implementation) `virtual` `inline` |  |
 | `function` | [`OnTickNode`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode)  | Main node logic implemented here. This node can read/write pin values and/or CameraPose. |
-| `function` | [`OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-12) `virtual` `inline` |  |
+| `function` | [`OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-13) `virtual` `inline` |  |
 | `variable` | [`bHasHadFirstTick`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhashadfirsttick)  | Set to true after the first TickNode call. Cleared by [Initialize()](../uobjects-other/UComposableCameraCameraNodeBase.md#initialize-4) so re-activation re-triggers OnFirstTickNode on the new first frame. |
 | `variable` | [`bHasBlueprintFirstTickOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhasblueprintfirsttickoverride)  | Cached once at construction/init so native C++ nodes call _Implementation directly via vtable instead of UHT's per-frame FindFunctionChecked + ProcessEvent. |
 | `variable` | [`bHasBlueprintTickOverride`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhasblueprinttickoverride)  |  |
 | `variable` | [`ModifierOverrideFieldOffsets`](../uobjects-other/UComposableCameraCameraNodeBase.md#modifieroverridefieldoffsets)  | Field offsets protected from per-frame pin auto-resolution by the active PCM modifier. Inline storage covers normal modifier sizes without a heap allocation; populated only during camera construction. |
 | `variable` | [`InPlaceModifierPinOverrides`](../uobjects-other/UComposableCameraCameraNodeBase.md#inplacemodifierpinoverrides)  | Explicit pin reader cache shared by in-place and one-shot Custom modifiers. |
+| `variable` | [`CachedActiveSubobjectPinBindings`](../uobjects-other/UComposableCameraCameraNodeBase.md#cachedactivesubobjectpinbindings)  |  |
 | `variable` | [`CompiledPinCopyOps`](../uobjects-other/UComposableCameraCameraNodeBase.md#compiledpincopyops)  |  |
 | `variable` | [`CompiledOutputPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#compiledoutputpins)  |  |
 | `variable` | [`bHasCompiledPinSlices`](../uobjects-other/UComposableCameraCameraNodeBase.md#bhascompiledpinslices)  |  |
@@ -275,6 +289,8 @@ If one camera instance is not valid, its weight will be set to zero, then a squa
 | `function` | [`DeclareSubobjectPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#declaresubobjectpins) `const` |  |
 | `function` | [`AutoApplySubobjectPinValues`](../uobjects-other/UComposableCameraCameraNodeBase.md#autoapplysubobjectpinvalues)  | Auto-iterate all Instanced UPROPERTY fields and apply resolved pin values. |
 | `function` | [`ApplySubobjectPinValues`](../uobjects-other/UComposableCameraCameraNodeBase.md#applysubobjectpinvalues)  |  |
+| `function` | [`ApplySubobjectPinValuesAndCache`](../uobjects-other/UComposableCameraCameraNodeBase.md#applysubobjectpinvaluesandcache)  |  |
+| `function` | [`ResolveCachedSubobjectPins`](../uobjects-other/UComposableCameraCameraNodeBase.md#resolvecachedsubobjectpins)  |  |
 | `function` | [`ReadBPEnumPropertyAsInt64`](../uobjects-other/UComposableCameraCameraNodeBase.md#readbpenumpropertyasint64) `const` | Shared helper used by all enum CustomThunks to normalize a Blueprint-side enum property (FEnumProperty or FByteProperty) into the data block's canonical int64 representation. Returns false if the property is not an enum-backed numeric type. |
 | `function` | [`WriteEnumInt64ToBPProperty`](../uobjects-other/UComposableCameraCameraNodeBase.md#writeenumint64tobpproperty) `const` | Inverse of ReadBPEnumPropertyAsInt64: narrow-cast a normalized int64 into the caller's enum property (FEnumProperty underlying numeric width, or FByteProperty uint8). No-op on unknown kinds. Non-const because DECLARE_FUNCTION inline thunks need a matching this-pointer. The write itself is into the caller's memory, not the node. |
 
@@ -315,7 +331,7 @@ EComposableCameraMixingCameraMode MixMode { EComposableCameraMixingCameraMode::B
 
 Type: [`EComposableCameraMixingCameraMode`](../enumerations/Enumerations.md#ecomposablecameramixingcameramode)
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:136
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:137
 
 ---
 
@@ -327,7 +343,7 @@ EComposableCameraMixingCameraWeightNormalizationMethod WeightNormalizationMethod
 
 Type: [`EComposableCameraMixingCameraWeightNormalizationMethod`](../enumerations/Enumerations.md#ecomposablecameramixingcameraweightnormalizationmethod)
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:140
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:141
 
 ---
 
@@ -339,7 +355,7 @@ EComposableCameraMixingCameraRotationMethod MixRotationMethod { EComposableCamer
 
 Type: [`EComposableCameraMixingCameraRotationMethod`](../enumerations/Enumerations.md#ecomposablecameramixingcamerarotationmethod)
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:144
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:145
 
 ---
 
@@ -349,7 +365,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 float CircularInterpEpsilon { 0.25f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:148
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:149
 
 ---
 
@@ -361,7 +377,7 @@ TArray< FComposableCameraMixingCameraNodeCameraDefinition > Cameras
 
 Type: TArray< [`FComposableCameraMixingCameraNodeCameraDefinition`](../structs/FComposableCameraMixingCameraNodeCameraDefinition.md#fcomposablecameramixingcameranodecameradefinition) >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:152
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:153
 
 ---
 
@@ -371,18 +387,19 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 FOnReceiveMixingCameraWeights OnReceiveMixingCameraWeights
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:156
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:157
 
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
 |  | [`UComposableCameraMixingCameraNode`](#ucomposablecameramixingcameranode-1) `inline` |  |
-| `void` | [`OnInitialize_Implementation`](#oninitialize_implementation-9) `virtual` `override` |  |
-| `void` | [`OnTickNode_Implementation`](#onticknode_implementation-21) `virtual` `override` |  |
+| `void` | [`OnInitialize_Implementation`](#oninitialize_implementation-10) `virtual` `override` |  |
+| `void` | [`OnTickNode_Implementation`](#onticknode_implementation-27) `virtual` `override` |  |
+| `void` | [`OnEvaluationStopped`](#onevaluationstopped-1) `virtual` `override` | Release reversible world effects when this camera stops evaluating or ends play. Must be idempotent; resuming evaluation reuses node state. |
 | `void` | [`OnTeardown`](#onteardown-1) `virtual` `override` | Permanent teardown hook invoked when the owning camera actor ends play or is destroyed outside garbage collection. Destroy node-owned helper actors here, NEVER inside UObject::BeginDestroy(). |
 | `void` | [`BeginDestroy`](#begindestroy) `virtual` `override` |  |
-| `void` | [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-21) `virtual` `const` `override` |  |
+| `void` | [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-28) `virtual` `const` `override` |  |
 | [`EComposableCameraNodeLevelSequenceCompatibility`](../enumerations/Enumerations.md#ecomposablecameranodelevelsequencecompatibility) | [`GetLevelSequenceCompatibility_Implementation`](#getlevelsequencecompatibility_implementation-2) `virtual` `const` `inline` `override` |  |
 | [`EComposableCameraNodePatchCompatibility`](../enumerations/Enumerations.md#ecomposablecameranodepatchcompatibility) | [`GetPatchCompatibility_Implementation`](#getpatchcompatibility_implementation-1) `virtual` `const` `inline` `override` |  |
 | `void` | [`SetUpdateWeights`](#setupdateweights)  |  |
@@ -401,7 +418,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 
 ---
 
-#### OnInitialize_Implementation { #oninitialize_implementation-9 }
+#### OnInitialize_Implementation { #oninitialize_implementation-10 }
 
 `virtual` `override`
 
@@ -417,7 +434,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 
 ---
 
-#### OnTickNode_Implementation { #onticknode_implementation-21 }
+#### OnTickNode_Implementation { #onticknode_implementation-27 }
 
 `virtual` `override`
 
@@ -429,7 +446,25 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 
 ##### Reimplements
 
-- [`UComposableCameraCameraNodeBase::OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-12)
+- [`UComposableCameraCameraNodeBase::OnTickNode_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#onticknode_implementation-13)
+
+---
+
+#### OnEvaluationStopped { #onevaluationstopped-1 }
+
+`virtual` `override`
+
+```cpp
+virtual void OnEvaluationStopped() override
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:110
+
+Release reversible world effects when this camera stops evaluating or ends play. Must be idempotent; resuming evaluation reuses node state.
+
+##### Reimplements
+
+- [`UComposableCameraCameraNodeBase::OnEvaluationStopped`](../uobjects-other/UComposableCameraCameraNodeBase.md#onevaluationstopped)
 
 ---
 
@@ -441,7 +476,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 virtual void OnTeardown() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:110
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:111
 
 Permanent teardown hook invoked when the owning camera actor ends play or is destroyed outside garbage collection. Destroy node-owned helper actors here, NEVER inside UObject::BeginDestroy().
 
@@ -459,11 +494,11 @@ Permanent teardown hook invoked when the owning camera actor ends play or is des
 virtual void BeginDestroy() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:111
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:112
 
 ---
 
-#### GetPinDeclarations_Implementation { #getpindeclarations_implementation-21 }
+#### GetPinDeclarations_Implementation { #getpindeclarations_implementation-28 }
 
 `virtual` `const` `override`
 
@@ -471,11 +506,11 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 virtual void GetPinDeclarations_Implementation(TArray< FComposableCameraNodePinDeclaration > & OutPins) const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:115
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:116
 
 ##### Reimplements
 
-- [`UComposableCameraCameraNodeBase::GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-12)
+- [`UComposableCameraCameraNodeBase::GetPinDeclarations_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13)
 
 ---
 
@@ -487,7 +522,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 virtual inline EComposableCameraNodeLevelSequenceCompatibility GetLevelSequenceCompatibility_Implementation() const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:120
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:121
 
 ##### Reimplements
 
@@ -503,7 +538,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 virtual inline EComposableCameraNodePatchCompatibility GetPatchCompatibility_Implementation() const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:128
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:129
 
 ##### Reimplements
 
@@ -517,7 +552,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 void SetUpdateWeights(FOnReceiveMixingCameraWeights OnUpdateMixingCameraWeights)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:160
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:161
 
 ### Public Static Methods
 
@@ -545,6 +580,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 | TArray< [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) > | [`PosesScratch`](#posesscratch)  | Reused evaluation storage. Pose references remain visible to GC between ticks. |
 | `TArray< FRotator >` | [`RotationsScratch`](#rotationsscratch)  |  |
 | `bool` | [`bEvaluatingMix`](#bevaluatingmix)  |  |
+| `bool` | [`bHasWarnedWeightCountMismatch`](#bhaswarnedweightcountmismatch)  |  |
 | `FVector4` | [`InitialEigenVector`](#initialeigenvector)  |  |
 
 ---
@@ -557,7 +593,7 @@ TArray< TSharedPtr< FComposableCameraEvaluator > > ChildEvaluators
 
 Type: TArray< TSharedPtr< [`FComposableCameraEvaluator`](../structs/FComposableCameraEvaluator.md#fcomposablecameraevaluator) > >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:164
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:165
 
 Pure non-Actor child evaluators (zero SpawnActor). Tracked via AddReferencedObjects.
 
@@ -571,7 +607,7 @@ TArray< FComposableCameraPose > PosesScratch
 
 Type: TArray< [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:168
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:169
 
 Reused evaluation storage. Pose references remain visible to GC between ticks.
 
@@ -583,7 +619,7 @@ Reused evaluation storage. Pose references remain visible to GC between ticks.
 TArray< FRotator > RotationsScratch
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:169
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:170
 
 ---
 
@@ -593,7 +629,17 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 bool bEvaluatingMix = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:170
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:171
+
+---
+
+#### bHasWarnedWeightCountMismatch { #bhaswarnedweightcountmismatch }
+
+```cpp
+bool bHasWarnedWeightCountMismatch = false
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:172
 
 ---
 
@@ -603,14 +649,14 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 FVector4 InitialEigenVector { 0, 0, 0, 1 }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:181
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:183
 
 ### Private Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
 | `void` | [`PrepareEvaluationBuffers`](#prepareevaluationbuffers)  |  |
-| `void` | [`NormalizeWeights`](#normalizeweights)  |  |
+| `bool` | [`NormalizeWeights`](#normalizeweights)  |  |
 | `void` | [`TickCameras`](#tickcameras)  |  |
 | `FVector` | [`GetMixedPosition`](#getmixedposition)  |  |
 | `FRotator` | [`GetMixedRotation`](#getmixedrotation)  |  |
@@ -624,17 +670,17 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 void PrepareEvaluationBuffers()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:173
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:175
 
 ---
 
 #### NormalizeWeights { #normalizeweights }
 
 ```cpp
-void NormalizeWeights(TArray< float > & Array)
+bool NormalizeWeights(TArray< float > & Array)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:174
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:176
 
 ---
 
@@ -644,7 +690,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 void TickCameras(TArray< FComposableCameraPose > & Poses, float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:175
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:177
 
 ---
 
@@ -654,7 +700,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 FVector GetMixedPosition(const TArray< FComposableCameraPose > & Poses, const TArray< float > & Weights)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:177
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:179
 
 ---
 
@@ -664,7 +710,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 FRotator GetMixedRotation(const TArray< FComposableCameraPose > & Poses, const TArray< float > & Weights)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:178
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:180
 
 ---
 
@@ -674,4 +720,4 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 double GetMixedFieldOfView(const TArray< FComposableCameraPose > & Poses, const TArray< float > & Weights)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:179
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:181

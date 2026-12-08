@@ -17,13 +17,13 @@ Cooked compact record for a Variable Get -> Node Input Pin connection so editor-
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FName` | [`VariableName`](#variablename-3)  |  |
+| `FName` | [`VariableName`](#variablename-4)  |  |
 | `int32` | [`RuntimeNodeIndex`](#runtimenodeindex-1)  |  |
 | `FName` | [`TargetPinName`](#targetpinname-2)  |  |
 
 ---
 
-#### VariableName { #variablename-3 }
+#### VariableName { #variablename-4 }
 
 ```cpp
 FName VariableName

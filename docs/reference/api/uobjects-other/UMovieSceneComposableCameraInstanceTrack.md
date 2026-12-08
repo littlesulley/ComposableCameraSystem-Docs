@@ -64,6 +64,7 @@ Only this generated Cut may be maintained by the instance editor.
 |  | [`UMovieSceneComposableCameraInstanceTrack`](#umoviescenecomposablecamerainstancetrack-1)  |  |
 | `bool` | [`IsInMovieScene`](#isinmoviescene) `const` | Also accepts prototype root tracks, for non-destructive editor migration. |
 | `void` | [`EvaluateParameters`](#evaluateparameters) `const` |  |
+| `void` | [`PostLoad`](#postload-7) `virtual` `override` |  |
 | `void` | [`AddSection`](#addsection-1) `virtual` `override` |  |
 | `bool` | [`SupportsType`](#supportstype-1) `virtual` `const` `override` |  |
 | `UMovieSceneSection *` | [`CreateNewSection`](#createnewsection-1) `virtual` `override` |  |
@@ -109,7 +110,19 @@ Also accepts prototype root tracks, for non-destructive editor migration.
 void EvaluateParameters(FFrameTime Time, TArrayView< const FComposableCameraInstanceField > Fields) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:34
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:36
+
+---
+
+#### PostLoad { #postload-7 }
+
+`virtual` `override`
+
+```cpp
+virtual void PostLoad() override
+```
+
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:37
 
 ---
 
@@ -121,7 +134,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 virtual void AddSection(UMovieSceneSection & Section) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:35
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:38
 
 ---
 
@@ -133,7 +146,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 virtual bool SupportsType(TSubclassOf< UMovieSceneSection > SectionClass) const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:36
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:39
 
 ---
 
@@ -145,7 +158,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 virtual UMovieSceneSection * CreateNewSection() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:37
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:40
 
 ---
 
@@ -157,7 +170,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 virtual inline bool SupportsMultipleRows() const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:38
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:41
 
 ---
 
@@ -169,7 +182,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 virtual const TArray< UMovieSceneSection * > & GetAllSections() const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:39
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:42
 
 ---
 
@@ -181,7 +194,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 virtual bool HasSection(const UMovieSceneSection & Section) const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:40
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:43
 
 ---
 
@@ -193,7 +206,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 virtual bool IsEmpty() const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:41
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:44
 
 ---
 
@@ -205,7 +218,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 virtual void RemoveSection(UMovieSceneSection & Section) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:42
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:45
 
 ---
 
@@ -217,7 +230,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 virtual void RemoveSectionAt(int32 Index) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:43
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:46
 
 ---
 
@@ -229,7 +242,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 virtual void RemoveAllAnimationData() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:44
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:47
 
 ### Public Static Methods
 
@@ -238,6 +251,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 | [`UMovieSceneComposableCameraInstanceTrack`](#umoviescenecomposablecamerainstancetrack) * | [`Find`](#find) `static` |  |
 | [`UMovieSceneComposableCameraInstanceTrack`](#umoviescenecomposablecamerainstancetrack) * | [`FindForSection`](#findforsection) `static` |  |
 | [`UMovieSceneComposableCameraInstanceSection`](UMovieSceneComposableCameraInstanceSection.md#umoviescenecomposablecamerainstancesection) * | [`FindActiveSection`](#findactivesection) `static` |  |
+| `bool` | [`RepairConsolidatedMigratedCameraCuts`](#repairconsolidatedmigratedcameracuts) `static` | Repairs legacy multi-shot migrations where one consolidated CameraCutSection spanned multiple unmanaged InstanceTracks. |
 
 ---
 
@@ -275,6 +289,20 @@ static UMovieSceneComposableCameraInstanceSection * FindActiveSection(const UMov
 
 Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:33
 
+---
+
+#### RepairConsolidatedMigratedCameraCuts { #repairconsolidatedmigratedcameracuts }
+
+`static`
+
+```cpp
+static bool RepairConsolidatedMigratedCameraCuts(UMovieScene & Scene)
+```
+
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:35
+
+Repairs legacy multi-shot migrations where one consolidated CameraCutSection spanned multiple unmanaged InstanceTracks.
+
 ### Private Attributes
 
 | Return | Name | Description |
@@ -289,4 +317,4 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 TArray< TObjectPtr< UMovieSceneSection > > Sections
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:50
+Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableCameraInstanceTrack.h:53

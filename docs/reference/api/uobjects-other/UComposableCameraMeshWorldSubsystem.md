@@ -245,7 +245,7 @@ TArray< TWeakObjectPtr< AComposableCameraMeshSurfaceStorageActor > > StorageActo
 
 Type: TArray< TWeakObjectPtr< [`AComposableCameraMeshSurfaceStorageActor`](../actors/AComposableCameraMeshSurfaceStorageActor.md#acomposablecamerameshsurfacestorageactor) > >
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:133
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:140
 
 ---
 
@@ -255,7 +255,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 TArray< FPlayerLayerState > PlayerStates
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:134
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:141
 
 ---
 
@@ -265,7 +265,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 TArray< FProfilePreloadState > ProfilePreloads
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:135
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:142
 
 ---
 
@@ -275,7 +275,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 TArray< FMutationRequest > PendingMutations
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:158
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:165
 
 ---
 
@@ -285,7 +285,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 bool bProcessingMutation = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:159
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:166
 
 ---
 
@@ -295,7 +295,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 bool bDeinitialized = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:160
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:167
 
 ### Private Methods
 
@@ -307,6 +307,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 | `void` | [`EnterLayer`](#enterlayer)  |  |
 | `void` | [`ExitLayer`](#exitlayer)  |  |
 | `void` | [`RemoveStateEffects`](#removestateeffects)  |  |
+| `bool` | [`QueryMeshLayersWithHysteresis`](#querymeshlayerswithhysteresis) `const` |  |
 | `FProfilePreloadState &` | [`EnsureProfilePreload`](#ensureprofilepreload)  |  |
 | `bool` | [`AreProfileAssetsReady`](#areprofileassetsready)  |  |
 | `void` | [`RefreshProfilePreloads`](#refreshprofilepreloads)  |  |
@@ -354,7 +355,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 #### EnterLayer { #enterlayer }
 
 ```cpp
-void EnterLayer(FPlayerLayerState & State, AComposableCameraPlayerCameraManager * CameraManager, const FComposableCameraMeshLayerQueryResult & Layer)
+void EnterLayer(FPlayerLayerState & State, AComposableCameraPlayerCameraManager * CameraManager, const FComposableCameraMeshLayerQueryResult & Layer, int32 InsertActiveIndex = INDEX_NONE, FName InsertBelowCameraContextName = NAME_None)
 ```
 
 Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:119
@@ -367,7 +368,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 void ExitLayer(FActiveLayerState & LayerState, AComposableCameraPlayerCameraManager * CameraManager)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:124
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:126
 
 ---
 
@@ -377,7 +378,19 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 void RemoveStateEffects(FPlayerLayerState & State)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:128
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:130
+
+---
+
+#### QueryMeshLayersWithHysteresis { #querymeshlayerswithhysteresis }
+
+`const`
+
+```cpp
+bool QueryMeshLayersWithHysteresis(const FHitResult & GroundHit, const FComposableCameraMeshGroundQueryParams & QueryParams, const FPlayerLayerState * ExistingState, FComposableCameraMeshLayerQueryResults & OutResults) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:131
 
 ---
 
@@ -387,7 +400,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 FProfilePreloadState & EnsureProfilePreload(UComposableCameraMeshProfile * Profile)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:129
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:136
 
 ---
 
@@ -397,7 +410,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 bool AreProfileAssetsReady(UComposableCameraMeshProfile * Profile)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:130
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:137
 
 ---
 
@@ -407,7 +420,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 void RefreshProfilePreloads()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:131
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:138
 
 ---
 
@@ -417,7 +430,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 bool SubmitMutation(const FMutationRequest & Request)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:149
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:156
 
 ---
 
@@ -427,7 +440,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 bool ExecuteMutation(const FMutationRequest & Request)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:150
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:157
 
 ---
 
@@ -437,7 +450,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 bool UpdateMeshLayersInternal(APlayerController * PlayerController, const FHitResult & GroundHit, const FComposableCameraMeshGroundQueryParams & QueryParams)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:151
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:158
 
 ---
 
@@ -447,7 +460,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 void ClearMeshLayersInternal(TWeakObjectPtr< APlayerController > Owner)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:153
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:160
 
 ---
 
@@ -457,7 +470,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 void RegisterStorageActorInternal(AComposableCameraMeshSurfaceStorageActor * StorageActor)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:154
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:161
 
 ---
 
@@ -467,7 +480,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 void UnregisterStorageActorInternal(TWeakObjectPtr< AActor > RemovedStorage)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:155
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:162
 
 ---
 
@@ -477,7 +490,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 void OnPlayerOwnerEndPlayInternal(TWeakObjectPtr< AActor > Owner)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:156
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:163
 
 ---
 
@@ -487,4 +500,4 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 void DeinitializeInternal()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:157
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:164

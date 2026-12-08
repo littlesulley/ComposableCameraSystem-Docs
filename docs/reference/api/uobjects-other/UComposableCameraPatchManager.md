@@ -27,7 +27,7 @@ Constructed by [UComposableCameraDirector](../core/UComposableCameraDirector.md#
 | [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`Apply`](#apply) `nodiscard` | Per-frame application pass. |
 | `void` | [`DestroyAll`](#destroyall)  | Synchronous teardown of every active Patch. Called when the owning context is popped immediately (non-top context) or the Director itself is being destroyed. Patches in flight do NOT get an exit blend through this path - matching how EvaluationTree is dropped synchronously in the same situations. AddPatch is rejected until teardown returns; recursive DestroyAll is a no-op. |
 | `void` | [`ExpireAll`](#expireall)  | Soft "expire every active Patch". Flips each one to Exiting via the normal envelope ramp (mirroring per-handle ExpirePatch). Patches mid-Entering fade out from their current alpha; Active-phase patches fade from 1. Already-Exiting / Expired entries are left alone (idempotent). Removal happens in the next Apply pass's end-of-frame sweep, NOT inside this call. |
-| `void` | [`ApplyParameterBlockToActivePatch`](#applyparameterblocktoactivepatch)  | Mid-life parameter mutation. Re-applies a parameter block onto the Patch evaluator's runtime data block via the source asset's ApplyParameterBlock. Exactly the path the LS Component uses on its own per-tick re-sync (see [UComposableCameraLevelSequenceComponent::TickComponent](UComposableCameraLevelSequenceComponent.md#tickcomponent)). |
+| `void` | [`ApplyParameterBlockToActivePatch`](#applyparameterblocktoactivepatch)  | Mid-life parameter mutation. Re-applies a parameter block onto the Patch evaluator's runtime data block via the source asset's ApplyParameterBlock. Exactly the path the LS Component uses on its own per-tick re-sync (see [UComposableCameraLevelSequenceComponent::TickComponent](UComposableCameraLevelSequenceComponent.md#tickcomponent-1)). |
 | `int32` | [`GetActivePatchCount`](#getactivepatchcount) `const` `inline` |  |
 | `void` | [`BuildDebugSnapshot`](#builddebugsnapshot-2) `const` | Capture the current ActivePatches array as a value-type snapshot consumed by the debug HUD / dump commands. Walks ActivePatches in iteration order (sorted by LayerIndex asc, PushSequence asc. Same order Apply uses). |
 
@@ -90,7 +90,7 @@ Live patches flip to Exiting and are removed by Apply after the exit envelope re
 `nodiscard`
 
 ```cpp
-[[nodiscard]] FComposableCameraPose Apply(float DeltaTime, const FComposableCameraPose & InputPose)
+[[nodiscard]] FComposableCameraPose Apply(float DeltaTime, const FComposableCameraPose & InputPose, bool bDeduplicateWithinFrame = false)
 ```
 
 Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:74
@@ -107,7 +107,7 @@ Iterates sorted ActivePatches. Each non-expired patch sees the pose produced by 
 void DestroyAll()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:83
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:85
 
 Synchronous teardown of every active Patch. Called when the owning context is popped immediately (non-top context) or the Director itself is being destroyed. Patches in flight do NOT get an exit blend through this path - matching how EvaluationTree is dropped synchronously in the same situations. AddPatch is rejected until teardown returns; recursive DestroyAll is a no-op.
 
@@ -119,7 +119,7 @@ Synchronous teardown of every active Patch. Called when the owning context is po
 void ExpireAll(float ExitDurationOverride = -1.f)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:95
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:97
 
 Soft "expire every active Patch". Flips each one to Exiting via the normal envelope ramp (mirroring per-handle ExpirePatch). Patches mid-Entering fade out from their current alpha; Active-phase patches fade from 1. Already-Exiting / Expired entries are left alone (idempotent). Removal happens in the next Apply pass's end-of-frame sweep, NOT inside this call.
 
@@ -137,9 +137,9 @@ Soft "expire every active Patch". Flips each one to Exiting via the normal envel
 void ApplyParameterBlockToActivePatch(UComposableCameraPatchHandle * Handle, const FComposableCameraParameterBlock & Parameters)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:120
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:122
 
-Mid-life parameter mutation. Re-applies a parameter block onto the Patch evaluator's runtime data block via the source asset's ApplyParameterBlock. Exactly the path the LS Component uses on its own per-tick re-sync (see [UComposableCameraLevelSequenceComponent::TickComponent](UComposableCameraLevelSequenceComponent.md#tickcomponent)).
+Mid-life parameter mutation. Re-applies a parameter block onto the Patch evaluator's runtime data block via the source asset's ApplyParameterBlock. Exactly the path the LS Component uses on its own per-tick re-sync (see [UComposableCameraLevelSequenceComponent::TickComponent](UComposableCameraLevelSequenceComponent.md#tickcomponent-1)).
 
 Drives Sequencer integration's per-frame parameter keying: the patch track's TrackInstance::OnAnimate rebuilds a block from the section's current bag values and pushes it through this entry once per frame for every still-active section.
 
@@ -157,7 +157,7 @@ NOTE: this is NOT the broader `SetPatchParameter(handle, name, value)` runtime m
 inline int32 GetActivePatchCount() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:124
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:126
 
 ---
 
@@ -169,7 +169,7 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchMan
 void BuildDebugSnapshot(TArray< struct FComposableCameraPatchSnapshot > & OutPatches) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:129
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:131
 
 Capture the current ActivePatches array as a value-type snapshot consumed by the debug HUD / dump commands. Walks ActivePatches in iteration order (sorted by LayerIndex asc, PushSequence asc. Same order Apply uses).
 
@@ -181,6 +181,7 @@ Capture the current ActivePatches array as a value-type snapshot consumed by the
 | TArray< TObjectPtr< [`UComposableCameraPatchInstance`](UComposableCameraPatchInstance.md#ucomposablecamerapatchinstance) > > | [`ApplyingPatches`](#applyingpatches)  | Reused, GC-tracked Apply snapshot. Capacity grows only in AddPatch. |
 | `bool` | [`bApplyingPatches`](#bapplyingpatches)  |  |
 | `bool` | [`bDestroyingAllPatches`](#bdestroyingallpatches)  |  |
+| `uint64` | [`LastEnvelopeStepFrame`](#lastenvelopestepframe)  |  |
 | `int32` | [`NextPushSequence`](#nextpushsequence)  | Monotonic counter. Assigned to each new instance's PushSequence on insert. |
 
 ---
@@ -193,7 +194,7 @@ TArray< TObjectPtr< UComposableCameraPatchInstance > > ActivePatches
 
 Type: TArray< TObjectPtr< [`UComposableCameraPatchInstance`](UComposableCameraPatchInstance.md#ucomposablecamerapatchinstance) > >
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:134
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:136
 
 Sorted by (LayerIndex ascending, PushSequence ascending).
 
@@ -207,7 +208,7 @@ TArray< TObjectPtr< UComposableCameraPatchInstance > > ApplyingPatches
 
 Type: TArray< TObjectPtr< [`UComposableCameraPatchInstance`](UComposableCameraPatchInstance.md#ucomposablecamerapatchinstance) > >
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:138
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:140
 
 Reused, GC-tracked Apply snapshot. Capacity grows only in AddPatch.
 
@@ -219,7 +220,7 @@ Reused, GC-tracked Apply snapshot. Capacity grows only in AddPatch.
 bool bApplyingPatches = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:140
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:142
 
 ---
 
@@ -229,7 +230,17 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchMan
 bool bDestroyingAllPatches = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:141
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:143
+
+---
+
+#### LastEnvelopeStepFrame { #lastenvelopestepframe }
+
+```cpp
+uint64 LastEnvelopeStepFrame = MAX_uint64
+```
+
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:144
 
 ---
 
@@ -239,6 +250,6 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchMan
 int32 NextPushSequence = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:145
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:148
 
 Monotonic counter. Assigned to each new instance's PushSequence on insert.

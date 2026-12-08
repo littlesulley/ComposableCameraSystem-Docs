@@ -25,6 +25,7 @@ A camera action is a hook where you can do anything before/after a camera is eva
 | `uint8` | [`ExpirationType`](#expirationtype)  |  |
 | `float` | [`Duration`](#duration-2)  |  |
 | `bool` | [`bOnlyForCurrentCamera`](#bonlyforcurrentcamera)  |  |
+| `bool` | [`bExclusiveByClass`](#bexclusivebyclass)  | When true, registering a new instance of this action class automatically expires any existing active instance of the same class. |
 | TObjectPtr< [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) > | [`PlayerCameraManager`](#playercameramanager)  |  |
 
 ---
@@ -79,7 +80,19 @@ Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBa
 bool bOnlyForCurrentCamera { true }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:113
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:116
+
+---
+
+#### bExclusiveByClass { #bexclusivebyclass }
+
+```cpp
+bool bExclusiveByClass { false }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:120
+
+When true, registering a new instance of this action class automatically expires any existing active instance of the same class.
 
 ---
 
@@ -91,7 +104,7 @@ TObjectPtr< AComposableCameraPlayerCameraManager > PlayerCameraManager { nullptr
 
 Type: TObjectPtr< [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) >
 
-Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:116
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:123
 
 ### Public Methods
 
@@ -104,6 +117,7 @@ Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBa
 | `void` | [`OnExecute`](#onexecute)  |  |
 | `void` | [`OnExecute_Implementation`](#onexecute_implementation) `virtual` `inline` |  |
 | `void` | [`ExpireAction`](#expireaction) `inline` |  |
+| `void` | [`BindScopedCamera`](#bindscopedcamera)  | Bind a camera-scoped (bOnlyForCurrentCamera) action to its owning camera instance so it automatically expires once that camera retires. |
 | `float` | [`GetElapsedTime`](#getelapsedtime) `const` `inline` | Time since this action began ticking, in seconds. Only meaningful when ExpirationType has the Duration bit set (Duration expiration fires when ElapsedTime >= Duration). Exposed for debug tooling (the Actions panel region); gameplay code should not poll it. Use the lifecycle hooks instead. |
 
 ---
@@ -196,6 +210,18 @@ Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBa
 
 ---
 
+#### BindScopedCamera { #bindscopedcamera }
+
+```cpp
+void BindScopedCamera(UComposableCameraInstance * InCamera)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:112
+
+Bind a camera-scoped (bOnlyForCurrentCamera) action to its owning camera instance so it automatically expires once that camera retires.
+
+---
+
 #### GetElapsedTime { #getelapsedtime }
 
 `const` `inline`
@@ -204,7 +230,7 @@ Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBa
 inline float GetElapsedTime() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:124
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:131
 
 Time since this action began ticking, in seconds. Only meaningful when ExpirationType has the Duration bit set (Duration expiration fires when ElapsedTime >= Duration). Exposed for debug tooling (the Actions panel region); gameplay code should not poll it. Use the lifecycle hooks instead.
 
@@ -214,6 +240,7 @@ Time since this action began ticking, in seconds. Only meaningful when Expiratio
 |--------|------|-------------|
 | `UEnhancedInputLocalPlayerSubsystem *` | [`ResolveInputSubsystem`](#resolveinputsubsystem)  | Walk PCM -> OwningPC -> LocalPlayer with per-link IsValid and controller-swap cache invalidation. |
 | `bool` | [`HasNonZero2DActionInput`](#hasnonzero2dactioninput)  | True when InputAction resolves to a non-zero 2D look axis vector on the owning local player. |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`GetCurrentExecutingCamera`](#getcurrentexecutingcamera) `const` `inline` | Camera instance currently invoking CanExecute / OnExecute inside ExecuteForCamera. |
 
 ---
 
@@ -223,7 +250,7 @@ Time since this action began ticking, in seconds. Only meaningful when Expiratio
 UEnhancedInputLocalPlayerSubsystem * ResolveInputSubsystem()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:128
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:135
 
 Walk PCM -> OwningPC -> LocalPlayer with per-link IsValid and controller-swap cache invalidation.
 
@@ -235,9 +262,23 @@ Walk PCM -> OwningPC -> LocalPlayer with per-link IsValid and controller-swap ca
 bool HasNonZero2DActionInput(const UInputAction * InputAction)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:131
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:138
 
 True when InputAction resolves to a non-zero 2D look axis vector on the owning local player.
+
+---
+
+#### GetCurrentExecutingCamera { #getcurrentexecutingcamera }
+
+`const` `inline`
+
+```cpp
+inline UComposableCameraInstance * GetCurrentExecutingCamera() const
+```
+
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:141
+
+Camera instance currently invoking CanExecute / OnExecute inside ExecuteForCamera.
 
 ### Private Attributes
 
@@ -245,6 +286,9 @@ True when InputAction resolves to a non-zero 2D look axis vector on the owning l
 |--------|------|-------------|
 | `TWeakObjectPtr< UEnhancedInputLocalPlayerSubsystem >` | [`CachedSubsystem`](#cachedsubsystem)  |  |
 | `TWeakObjectPtr< ULocalPlayer >` | [`CachedLocalPlayer`](#cachedlocalplayer)  |  |
+| TWeakObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) > | [`ScopedCamera`](#scopedcamera)  |  |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`CurrentExecutingCamera`](#currentexecutingcamera)  |  |
+| `bool` | [`bHasScopedCamera`](#bhasscopedcamera)  |  |
 | `bool` | [`bCanExecuteInstant`](#bcanexecuteinstant)  |  |
 | `bool` | [`bCanExecuteDuration`](#bcanexecuteduration)  |  |
 | `bool` | [`bCanExecuteManual`](#bcanexecutemanual)  |  |
@@ -260,7 +304,7 @@ True when InputAction resolves to a non-zero 2D look axis vector on the owning l
 TWeakObjectPtr< UEnhancedInputLocalPlayerSubsystem > CachedSubsystem
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:134
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:144
 
 ---
 
@@ -270,7 +314,41 @@ Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBa
 TWeakObjectPtr< ULocalPlayer > CachedLocalPlayer
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:135
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:145
+
+---
+
+#### ScopedCamera { #scopedcamera }
+
+```cpp
+TWeakObjectPtr< UComposableCameraInstance > ScopedCamera
+```
+
+Type: TWeakObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) >
+
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:146
+
+---
+
+#### CurrentExecutingCamera { #currentexecutingcamera }
+
+```cpp
+UComposableCameraInstance * CurrentExecutingCamera { nullptr }
+```
+
+Type: [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) *
+
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:147
+
+---
+
+#### bHasScopedCamera { #bhasscopedcamera }
+
+```cpp
+bool bHasScopedCamera { false }
+```
+
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:148
 
 ---
 
@@ -280,7 +358,7 @@ Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBa
 bool bCanExecuteInstant { true }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:137
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:150
 
 ---
 
@@ -290,7 +368,7 @@ Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBa
 bool bCanExecuteDuration { true }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:138
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:151
 
 ---
 
@@ -300,7 +378,7 @@ Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBa
 bool bCanExecuteManual { true }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:139
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:152
 
 ---
 
@@ -310,7 +388,7 @@ Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBa
 bool bCanExecuteCondition { true }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:140
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:153
 
 ---
 
@@ -320,7 +398,7 @@ Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBa
 bool bConditionCheckedThisUpdate { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:141
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:154
 
 ---
 
@@ -330,4 +408,4 @@ Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBa
 float ElapsedTime { 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:143
+Defined in Source/ComposableCameraSystem/Public/Actions/ComposableCameraActionBase.h:156

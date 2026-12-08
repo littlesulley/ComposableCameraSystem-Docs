@@ -31,6 +31,7 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 |  | [`~TCameraInterpolator`](#tcamerainterpolator-2) `virtual` | Defaulted destructor. |
 | `void` | [`Reset`](#reset-5) `inline` |  |
 | `ValueType` | [`Run`](#run-3) `virtual` |  |
+| `void` | [`ResetState`](#resetstate-3) `virtual` `inline` | Clear any persistent internal velocity / target-history state on discontinuous teleports. |
 
 ---
 
@@ -88,6 +89,25 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 - [`TSimpleSpringInterpolator::Run`](TSimpleSpringInterpolator.md#run-1)
 - [`TSpringDamperInterpolator::Run`](TSpringDamperInterpolator.md#run-2)
 
+---
+
+#### ResetState { #resetstate-3 }
+
+`virtual` `inline`
+
+```cpp
+virtual inline void ResetState()
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:131
+
+Clear any persistent internal velocity / target-history state on discontinuous teleports.
+
+##### Reimplemented by
+
+- [`TIIRInterpolator::ResetState`](TIIRInterpolator.md#resetstate)
+- [`TSpringDamperInterpolator::ResetState`](TSpringDamperInterpolator.md#resetstate-1)
+
 ### Protected Attributes
 
 | Return | Name | Description |
@@ -105,7 +125,7 @@ WrappedValueType CurrentValue
 
 Type: [`WrappedValueType`](#wrappedvaluetype-3)
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:134
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:137
 
 ---
 
@@ -117,7 +137,7 @@ WrappedValueType TargetValue
 
 Type: [`WrappedValueType`](#wrappedvaluetype-3)
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:135
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:138
 
 ### Protected Methods
 
@@ -135,7 +155,7 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 virtual void OnReset(ConstValueType OldCurrentValue, ConstValueType OldTargetValue, ConstValueType NewCurrentValue, ConstValueType NewTargetValue)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:131
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:134
 
 ### Public Types
 

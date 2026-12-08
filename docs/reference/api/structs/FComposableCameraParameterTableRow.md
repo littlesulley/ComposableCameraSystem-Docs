@@ -9,7 +9,7 @@
 struct FComposableCameraParameterTableRow
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:83
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:94
 
 > **Inherits:** `FTableRowBase`
 
@@ -24,6 +24,7 @@ Parameter values are stored as strings inside [FComposableCameraExposedParameter
 | TSoftObjectPtr< [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) > | [`CameraType`](#cameratype)  | The camera type this row activates. Soft-referenced so DataTable assets don't force-load every camera type in the project at boot. |
 | `FName` | [`ContextName`](#contextname-3)  | Context to activate into. If NAME_None, the active context is used. |
 | TSoftObjectPtr< [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) > | [`TransitionOverride`](#transitionoverride)  | Optional transition override. If null, the type asset's default transition is used. |
+| TSoftObjectPtr< [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) > | [`ExitTransitionOverride`](#exittransitionoverride)  | Optional exit transition override used when popping a temporary context (e.g. exiting a Mesh Camera Layer). |
 | [`FComposableCameraActivateParams`](FComposableCameraActivateParams.md#fcomposablecameraactivateparams) | [`ActivationParams`](#activationparams-1)  | Activation parameters forwarded to the context stack when this row is used. Contains pose preservation, initial transform, transient settings, etc.. Identical to the struct exposed on the K2 node. |
 | [`FComposableCameraExposedParameterValues`](FComposableCameraExposedParameterValues.md#fcomposablecameraexposedparametervalues) | [`Parameters`](#parameters-2)  | Per-parameter values for this row's CameraType. The wrapper struct exists so the editor can hang an IPropertyTypeCustomization off it - customizations do not fire at the root of FStructureDetailsView, only on child struct properties. |
 
@@ -37,7 +38,7 @@ TSoftObjectPtr< UComposableCameraTypeAsset > CameraType
 
 Type: TSoftObjectPtr< [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:90
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:101
 
 The camera type this row activates. Soft-referenced so DataTable assets don't force-load every camera type in the project at boot.
 
@@ -49,7 +50,7 @@ The camera type this row activates. Soft-referenced so DataTable assets don't fo
 FName ContextName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:95
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:106
 
 Context to activate into. If NAME_None, the active context is used.
 
@@ -63,9 +64,23 @@ TSoftObjectPtr< UComposableCameraTransitionDataAsset > TransitionOverride
 
 Type: TSoftObjectPtr< [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:100
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:111
 
 Optional transition override. If null, the type asset's default transition is used.
+
+---
+
+#### ExitTransitionOverride { #exittransitionoverride }
+
+```cpp
+TSoftObjectPtr< UComposableCameraTransitionDataAsset > ExitTransitionOverride
+```
+
+Type: TSoftObjectPtr< [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) >
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:115
+
+Optional exit transition override used when popping a temporary context (e.g. exiting a Mesh Camera Layer).
 
 ---
 
@@ -77,7 +92,7 @@ FComposableCameraActivateParams ActivationParams
 
 Type: [`FComposableCameraActivateParams`](FComposableCameraActivateParams.md#fcomposablecameraactivateparams)
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:106
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:121
 
 Activation parameters forwarded to the context stack when this row is used. Contains pose preservation, initial transform, transient settings, etc.. Identical to the struct exposed on the K2 node.
 
@@ -91,7 +106,7 @@ FComposableCameraExposedParameterValues Parameters
 
 Type: [`FComposableCameraExposedParameterValues`](FComposableCameraExposedParameterValues.md#fcomposablecameraexposedparametervalues)
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:114
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:129
 
 Per-parameter values for this row's CameraType. The wrapper struct exists so the editor can hang an IPropertyTypeCustomization off it - customizations do not fire at the root of FStructureDetailsView, only on child struct properties.
 
@@ -111,7 +126,7 @@ Per-parameter values for this row's CameraType. The wrapper struct exists so the
 void BuildParameterBlock(const UComposableCameraTypeAsset & TypeAsset, FComposableCameraParameterBlock & OutParameters, const FString & SourceDescription) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:128
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraParameterTableRow.h:143
 
 Build the typed runtime parameter block represented by this row.
 

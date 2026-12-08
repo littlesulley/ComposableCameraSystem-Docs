@@ -17,6 +17,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshP
 |--------|------|-------------|
 | TSoftObjectPtr< [`UComposableCameraPatchTypeAsset`](../data-assets/UComposableCameraPatchTypeAsset.md#ucomposablecamerapatchtypeasset) > | [`PatchAsset`](#patchasset)  |  |
 | [`FComposableCameraPatchActivateParams`](FComposableCameraPatchActivateParams.md#fcomposablecamerapatchactivateparams) | [`ActivationParams`](#activationparams)  |  |
+| `bool` | [`bContextScoped`](#bcontextscoped)  | When false (default), attaches to PCM's GlobalPatchManager so overlapping temporary CameraType layers do not suspend or destroy this Patch. When true, attaches to the active context's Director PatchManager at entry time. |
 | [`FComposableCameraExposedParameterValues`](FComposableCameraExposedParameterValues.md#fcomposablecameraexposedparametervalues) | [`Parameters`](#parameters)  |  |
 
 ---
@@ -45,6 +46,18 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshP
 
 ---
 
+#### bContextScoped { #bcontextscoped }
+
+```cpp
+bool bContextScoped = false
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:89
+
+When false (default), attaches to PCM's GlobalPatchManager so overlapping temporary CameraType layers do not suspend or destroy this Patch. When true, attaches to the active context's Director PatchManager at entry time.
+
+---
+
 #### Parameters { #parameters }
 
 ```cpp
@@ -53,7 +66,7 @@ FComposableCameraExposedParameterValues Parameters
 
 Type: [`FComposableCameraExposedParameterValues`](FComposableCameraExposedParameterValues.md#fcomposablecameraexposedparametervalues)
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:88
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:92
 
 ### Public Methods
 
@@ -71,4 +84,4 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshP
 void BuildParameterBlock(const UComposableCameraPatchTypeAsset & Asset, FComposableCameraParameterBlock & OutParameters) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:90
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraMeshProfile.h:94

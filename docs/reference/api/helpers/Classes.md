@@ -29,6 +29,7 @@
 | [`UComposableCameraSelectNode`](../nodes/UComposableCameraSelectNode.md#ucomposablecameraselectnode) |  |
 | [`UComposableCameraSpiralNode`](../nodes/UComposableCameraSpiralNode.md#ucomposablecameraspiralnode) | Positions the camera on a helical path around a pivot point. |
 | [`UComposableCameraSplineNode`](../splines/UComposableCameraSplineNode.md#ucomposablecamerasplinenode) | Node for placing the camera on a given spline. |
+| [`UComposableCameraCompareNode`](../nodes/UComposableCameraCompareNode.md#ucomposablecameracomparenode) |  |
 | [`UComposableCameraMeshProfile`](../uobjects-other/UComposableCameraMeshProfile.md#ucomposablecamerameshprofile) | Camera behavior invoked when a player enters a mesh surface layer. |
 | [`UComposableCameraPatchHandle`](../uobjects-other/UComposableCameraPatchHandle.md#ucomposablecamerapatchhandle) | Caller-facing opaque handle to an active Patch. |
 | [`FComposableCameraSystemModule`](../structs/FComposableCameraSystemModule.md#fcomposablecamerasystemmodule) |  |
@@ -48,13 +49,16 @@
 | [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) | Base node for all camera nodes. |
 | [`UComposableCameraEaseTransition`](../transitions/UComposableCameraEaseTransition.md#ucomposablecameraeasetransition) | EaseInOut transition. |
 | [`UComposableCameraEvaluationTree`](../core/UComposableCameraEvaluationTree.md#ucomposablecameraevaluationtree) | Evaluation tree for composable cameras. Manages the blending tree of active cameras and transitions. |
+| [`UComposableCameraMakeVectorNode`](../nodes/UComposableCameraMakeVectorNode.md#ucomposablecameramakevectornode) |  |
 | [`UComposableCameraPatchTypeAsset`](../data-assets/UComposableCameraPatchTypeAsset.md#ucomposablecamerapatchtypeasset) | Data asset describing a Camera Patch type. A small, time-bounded, additively- composable overlay that reads upstream pose, applies a node graph, writes a modified pose. Authored in the same visual editor as [UComposableCameraTypeAsset](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset), with no schema change (PatchSystemProposal Section 5 / Section 16.8). |
 | [`UComposableCameraRotateToAction`](../actions/UComposableCameraRotateToAction.md#ucomposablecamerarotatetoaction) | Rotate camera to a given target rotation with some interpolator. If the camera rotates to the target rotation or there is user input, the action will expire. |
 | [`UComposableCameraScalarMathNode`](../nodes/UComposableCameraScalarMathNode.md#ucomposablecamerascalarmathnode) |  |
 | [`UComposableCameraScalarNodeBase`](../uobjects-other/UComposableCameraScalarNodeBase.md#ucomposablecamerascalarnodebase) | Stateless data operators on the per-frame Start chain. Place before consumers. They preserve the incoming pose; disconnected operators are not evaluated on demand. |
 | [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) | Base class for transition evaluation. |
+| [`UComposableCameraVectorMathNode`](../nodes/UComposableCameraVectorMathNode.md#ucomposablecameravectormathnode) |  |
 | [`FComposableCameraShotZoneOverlay`](../structs/FComposableCameraShotZoneOverlay.md#fcomposablecamerashotzoneoverlay) | Cinemachine-style framing-zone overlay for the LS / PIE / Game viewport. |
 | [`UComposableCameraActionTypeAsset`](../data-assets/UComposableCameraActionTypeAsset.md#ucomposablecameraactiontypeasset) | An authored Action template. Each activation duplicates the template so Blueprint execution state and caller-supplied values remain per Action. |
+| [`UComposableCameraBreakVectorNode`](../nodes/UComposableCameraBreakVectorNode.md#ucomposablecamerabreakvectornode) |  |
 | [`UComposableCameraComputeNodeBase`](../uobjects-other/UComposableCameraComputeNodeBase.md#ucomposablecameracomputenodebase) | Base class for one-shot compute nodes that run on the BeginPlay chain. |
 | [`UComposableCameraCubicTransition`](../transitions/UComposableCameraCubicTransition.md#ucomposablecameracubictransition) | Cubic transition. |
 | [`UComposableCameraCurveSampleNode`](../nodes/UComposableCameraCurveSampleNode.md#ucomposablecameracurvesamplenode) |  |
@@ -67,16 +71,20 @@
 | [`UComposableCameraProjectSettings`](../data-assets/UComposableCameraProjectSettings.md#ucomposablecameraprojectsettings) | Developer settings for composable camera system. |
 | [`UComposableCameraSetRotationNode`](../nodes/UComposableCameraSetRotationNode.md#ucomposablecamerasetrotationnode) | Node for replacing the current camera rotation from an actor forward vector, an explicit forward vector, a literal rotator, or the direction between two actors. |
 | [`UComposableCameraBlueprintLibrary`](../blueprint/UComposableCameraBlueprintLibrary.md#ucomposablecamerablueprintlibrary) | Blueprint library. |
+| [`UComposableCameraBooleanLogicNode`](../nodes/UComposableCameraBooleanLogicNode.md#ucomposablecamerabooleanlogicnode) |  |
 | [`UComposableCameraCameraOffsetNode`](../nodes/UComposableCameraCameraOffsetNode.md#ucomposablecameracameraoffsetnode) | Applies a positional offset to the camera in camera-local space. |
 | [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) | Base interpolator. |
+| [`UComposableCameraIsValidActorNode`](../nodes/UComposableCameraIsValidActorNode.md#ucomposablecameraisvalidactornode) |  |
 | [`UComposableCameraLinearTransition`](../transitions/UComposableCameraLinearTransition.md#ucomposablecameralineartransition) | Linear transition. |
 | [`UComposableCameraMixingCameraNode`](../nodes/UComposableCameraMixingCameraNode.md#ucomposablecameramixingcameranode) | Node for mixing multiple cameras. <br/> |
 | [`UComposableCameraOrthographicNode`](../nodes/UComposableCameraOrthographicNode.md#ucomposablecameraorthographicnode) | Switches the camera pose into orthographic projection and authors the associated ortho parameters (view width and clip planes). Mirrors Epic's UOrthographicCameraNode, but uses the CCS pose-authoritative policy: values written here override whatever CineCameraComponent defaults would otherwise apply, and transitions snap the projection-mode boolean at 50% blend weight per the BlendBy() contract in [FComposableCameraPose](../structs/FComposableCameraPose.md#fcomposablecamerapose). |
 | [`UComposableCameraPivotDampingNode`](../nodes/UComposableCameraPivotDampingNode.md#ucomposablecamerapivotdampingnode) | Node for damping (interpolating) the pivot position. This is done in the space projected onto the XY plane. <br/> |
 | [`UComposableCameraResetPitchAction`](../actions/UComposableCameraResetPitchAction.md#ucomposablecameraresetpitchaction) | This action smoothly resets pitch to a target value. If the camera rotates to the target rotation or there is user input, the action will expire. |
+| [`UComposableCameraScalarDamperNode`](../nodes/UComposableCameraScalarDamperNode.md#ucomposablecamerascalardampernode) |  |
 | [`UComposableCameraSmoothTransition`](../transitions/UComposableCameraSmoothTransition.md#ucomposablecamerasmoothtransition) | Smooth and smoother transition. |
 | [`UComposableCameraSplineTransition`](../transitions/UComposableCameraSplineTransition.md#ucomposablecamerasplinetransition) | Spline transition. |
 | [`UComposableCameraTwoPointMoveNode`](../nodes/UComposableCameraTwoPointMoveNode.md#ucomposablecameratwopointmovenode) | Moves the camera from SourceTransform to TargetTransform over Duration. |
+| [`UComposableCameraVectorDamperNode`](../nodes/UComposableCameraVectorDamperNode.md#ucomposablecameravectordampernode) |  |
 | [`FComposableCameraLiveDebugDrawSink`](../structs/FComposableCameraLiveDebugDrawSink.md#fcomposablecameralivedebugdrawsink) |  |
 | [`UComposableCameraCollisionPushNode`](../nodes/UComposableCameraCollisionPushNode.md#ucomposablecameracollisionpushnode) | Node for resolving collision using self-spherical collision and trace collision.<br/> |
 | [`UComposableCameraControlRotateNode`](../nodes/UComposableCameraControlRotateNode.md#ucomposablecameracontrolrotatenode) | Node for receiving user input and applying it to camera rotation. <br/> |
@@ -86,7 +94,9 @@
 | [`UComposableCameraOcclusionFadeNode`](../nodes/UComposableCameraOcclusionFadeNode.md#ucomposablecameraocclusionfadenode) | Fades objects between the camera and a target actor (or near the camera) by replacing their materials with a user-supplied transparency material. |
 | [`AComposableCameraLevelSequenceActor`](../actors/AComposableCameraLevelSequenceActor.md#acomposablecameralevelsequenceactor) | Actor dedicated to binding composable cameras into a Level Sequence. |
 | [`UComposableCameraLockOnAimPointNode`](../nodes/UComposableCameraLockOnAimPointNode.md#ucomposablecameralockonaimpointnode) | Builds a per-frame virtual aim point for lock-on composition. |
+| [`UComposableCameraMeshLayerComponent`](../uobjects-other/UComposableCameraMeshLayerComponent.md#ucomposablecamerameshlayercomponent) | Ready-to-use component that drives [UComposableCameraMeshWorldSubsystem](../uobjects-other/UComposableCameraMeshWorldSubsystem.md#ucomposablecamerameshworldsubsystem) automatically from an owning ACharacter, APawn, or APlayerController. |
 | [`UComposableCameraMeshWorldSubsystem`](../uobjects-other/UComposableCameraMeshWorldSubsystem.md#ucomposablecamerameshworldsubsystem) | Explicit surface queries and caller-driven Profile reconciliation. Never polls players or Pawns. |
+| [`UComposableCameraPatchConditionBase`](../uobjects-other/UComposableCameraPatchConditionBase.md#ucomposablecamerapatchconditionbase) | Instanced per-Patch runtime condition subobject evaluated by the Condition expiration channel. Duplicated per [UComposableCameraPatchInstance](../uobjects-other/UComposableCameraPatchInstance.md#ucomposablecamerapatchinstance) at AddPatch time so Blueprint or C++ subclasses have isolated per-instance state and a valid UWorld via their outer chain (Condition -> PatchInstance -> PatchManager). |
 | [`UComposableCameraPivotLookAheadNode`](../nodes/UComposableCameraPivotLookAheadNode.md#ucomposablecamerapivotlookaheadnode) | Projects a pivot position forward by a velocity-derived look-ahead offset. |
 | [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) |  |
 | [`UComposableCameraBlueprintCameraNode`](../nodes/UComposableCameraBlueprintCameraNode.md#ucomposablecamerablueprintcameranode) | Base class for user-authored camera nodes written in Blueprint. |
@@ -172,6 +182,7 @@
 | [`FComposableCameraParameterValue`](../structs/FComposableCameraParameterValue.md#fcomposablecameraparametervalue) | A single parameter value in a ParameterBlock. POD values use bytes; object values use a GC-visible reference field. |
 | [`TSimpleSpringInterpolatorTraits`](../templates/TSimpleSpringInterpolatorTraits.md#tsimplespringinterpolatortraits) |  |
 | [`TSpringDamperInterpolatorTraits`](../templates/TSpringDamperInterpolatorTraits.md#tspringdamperinterpolatortraits) |  |
+| [`FComposableCameraCompiledResetOp`](../structs/FComposableCameraCompiledResetOp.md#fcomposablecameracompiledresetop) | Pre-compiled per-frame reset operation for [FComposableCameraInternalVariable](../structs/FComposableCameraInternalVariable.md#fcomposablecamerainternalvariable) with bResetEveryFrame == true. |
 | [`FComposableCameraContextSnapshot`](../structs/FComposableCameraContextSnapshot.md#fcomposablecameracontextsnapshot) | One context entry in the stack snapshot. Produced by [UComposableCameraDirector::BuildDebugSnapshot](../core/UComposableCameraDirector.md#builddebugsnapshot) (via the stack). |
 | [`FComposableCameraInstanceBinding`](../structs/FComposableCameraInstanceBinding.md#fcomposablecamerainstancebinding) |  |
 | [`FComposableCameraInstanceChannel`](../structs/FComposableCameraInstanceChannel.md#fcomposablecamerainstancechannel) |  |
@@ -253,14 +264,19 @@
 | [`TSimpleSpringInterpolatorTraits< FVector2d >`](../templates/TSimpleSpringInterpolatorTraits.md#tsimplespringinterpolatortraitsfvector2d) |  |
 | [`TSimpleSpringInterpolatorTraits< FVector3d >`](../templates/TSimpleSpringInterpolatorTraits.md#tsimplespringinterpolatortraitsfvector3d) |  |
 | [`TStructOpsTypeTraits< FComposableCameraPose >`](../templates/TStructOpsTypeTraits.md#tstructopstypetraitsfcomposablecamerapose) |  |
+| [`FPerCameraMoveState`](../structs/FPerCameraMoveState.md#fpercameramovestate) |  |
 | [`FComposableCameraEvaluationTreeReferenceLeafNodeWrapper`](../structs/FComposableCameraEvaluationTreeReferenceLeafNodeWrapper.md#fcomposablecameraevaluationtreereferenceleafnodewrapper) | Reference leaf node wrapper: a lightweight leaf that re-evaluates a captured SUBTREE SNAPSHOT, not a live Director. |
 | [`FMutationRequest`](../structs/FMutationRequest.md#fmutationrequest) |  |
 | [`FSpatialNode`](../structs/FSpatialNode.md#fspatialnode) |  |
 | [`FActiveLayerState`](../structs/FActiveLayerState.md#factivelayerstate) |  |
+| [`FPerCameraInterpState`](../structs/FPerCameraInterpState.md#fpercamerainterpstate) |  |
 | [`FPlayerLayerState`](../structs/FPlayerLayerState.md#fplayerlayerstate) |  |
 | [`FResolvedVolume`](../structs/FResolvedVolume.md#fresolvedvolume) | Resolved volume packed for the debug draw + clamp logic. All fields populated in-tick; not persisted across ticks (node is otherwise stateless and scrubbable). |
+| [`FPerCameraInterpState`](../structs/FPerCameraInterpState.md#fpercamerainterpstate-1) |  |
 | [`FProfilePreloadState`](../structs/FProfilePreloadState.md#fprofilepreloadstate) |  |
 | [`FTransitionDebugSnapshot`](../structs/FTransitionDebugSnapshot.md#ftransitiondebugsnapshot) | Per-frame pose snapshot captured for debug visualization. |
+| [`FCachedSubobjectPinBinding`](../structs/FCachedSubobjectPinBinding.md#fcachedsubobjectpinbinding) |  |
 | [`TStructOpsTypeTraits< FComposableCameraParameterBlock >`](../templates/TStructOpsTypeTraits.md#tstructopstypetraitsfcomposablecameraparameterblock) |  |
 | [`TStructOpsTypeTraits< FComposableCameraParameterValue >`](../templates/TStructOpsTypeTraits.md#tstructopstypetraitsfcomposablecameraparametervalue) |  |
 | [`FComposableCameraModifierData`](../structs/FComposableCameraModifierData.md#fcomposablecameramodifierdata) |  |
+| [`TStructOpsTypeTraits< FComposableCameraMeshSurfaceEditorPreview >`](../templates/TStructOpsTypeTraits.md#tstructopstypetraitsfcomposablecamerameshsurfaceeditorpreview) |  |

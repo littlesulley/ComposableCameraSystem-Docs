@@ -21,15 +21,15 @@ Only top-level pins matched to a top-level UPROPERTY on the node are recorded he
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FName` | [`PinName`](#pinname-3)  | Pin name as declared in GetPinDeclarations and matched against a UPROPERTY FName. |
-| [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype) | [`PinType`](#pintype)  | Pin type for typed dispatch at resolve time. |
-| `UScriptStruct *` | [`StructType`](#structtype)  | For PinType == Struct: the specific USTRUCT type. Ignored otherwise. |
+| `FName` | [`PinName`](#pinname-4)  | Pin name as declared in GetPinDeclarations and matched against a UPROPERTY FName. |
+| [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype) | [`PinType`](#pintype-1)  | Pin type for typed dispatch at resolve time. |
+| `UScriptStruct *` | [`StructType`](#structtype-1)  | For PinType == Struct: the specific USTRUCT type. Ignored otherwise. |
 | `const FProperty *` | [`BackingProperty`](#backingproperty)  | Backing FProperty captured when the binding table is built. Enum dispatch uses it to narrow-cast canonical int64 values; object and struct dispatch use it for reflected type validation. |
 | `int32` | [`FieldOffset`](#fieldoffset)  | Byte offset of the backing UPROPERTY into the node UObject (via FProperty::GetOffset_ForInternal). |
 
 ---
 
-#### PinName { #pinname-3 }
+#### PinName { #pinname-4 }
 
 ```cpp
 FName PinName
@@ -41,7 +41,7 @@ Pin name as declared in GetPinDeclarations and matched against a UPROPERTY FName
 
 ---
 
-#### PinType { #pintype }
+#### PinType { #pintype-1 }
 
 ```cpp
 EComposableCameraPinType PinType = EComposableCameraPinType::Float
@@ -55,7 +55,7 @@ Pin type for typed dispatch at resolve time.
 
 ---
 
-#### StructType { #structtype }
+#### StructType { #structtype-1 }
 
 ```cpp
 UScriptStruct * StructType = nullptr

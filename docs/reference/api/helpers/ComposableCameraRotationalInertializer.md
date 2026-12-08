@@ -9,7 +9,7 @@
 struct ComposableCameraRotationalInertializer
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:156
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:179
 
 ### Public Methods
 
@@ -32,7 +32,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 ComposableCameraRotationalInertializer() = default
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:159
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:182
 
 Defaulted constructor.
 
@@ -44,7 +44,7 @@ Defaulted constructor.
 ComposableCameraRotationalInertializer(const ComposableCameraRotationalInertializer &) = default
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:160
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:183
 
 Defaulted constructor.
 
@@ -56,7 +56,7 @@ Defaulted constructor.
 ComposableCameraRotationalInertializer(ComposableCameraRotationalInertializer &&) = default
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:161
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:184
 
 Defaulted constructor.
 
@@ -68,7 +68,7 @@ Defaulted constructor.
 ComposableCameraRotationalInertializer & operator=(const ComposableCameraRotationalInertializer &) = default
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:162
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:185
 
 Defaulted assignment operator.
 
@@ -80,7 +80,7 @@ Defaulted assignment operator.
 ComposableCameraRotationalInertializer & operator=(ComposableCameraRotationalInertializer &&) = default
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:163
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:186
 
 Defaulted assignment operator.
 
@@ -94,7 +94,7 @@ Defaulted assignment operator.
 inline ComposableCameraRotationalInertializer(const FComposableCameraPose & LastSourceCameraPose, const FComposableCameraPose & ThisSourceCameraPose, const FComposableCameraPose & ThisTargetCameraPose, float BlendTime, float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:165
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:188
 
 ---
 
@@ -106,7 +106,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 inline FRotator Evaluate(float BlendDuration, FRotator TargetRotation)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:197
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:230
 
 ---
 
@@ -118,7 +118,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 inline FRotator Evaluate(float BlendDuration, FRotator TargetRotation, float BlendCurveValue, float BlendWeight)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:203
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:236
 
 ### Private Attributes
 
@@ -135,7 +135,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 FVector _InitialDirection
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:212
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:245
 
 ---
 
@@ -147,4 +147,4 @@ ComposableCameraPolynomial< 5, FVector > Poly
 
 Type: [`ComposableCameraPolynomial`](ComposableCameraPolynomial.md#composablecamerapolynomial)< 5, FVector >
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:213
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:246

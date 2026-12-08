@@ -41,7 +41,7 @@ Optional project-wide transition routing table. Consulted when switching between
 #### ContextNames { #contextnames }
 
 ```cpp
-TArray< FName > ContextNames
+TArray< FName > ContextNames { FName(TEXT("Gameplay")) }
 ```
 
 Defined in Source/ComposableCameraSystem/Public/Utils/ComposableCameraProjectSettings.h:33

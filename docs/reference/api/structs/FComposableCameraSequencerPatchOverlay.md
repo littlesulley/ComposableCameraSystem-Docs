@@ -22,6 +22,8 @@ Top-level USTRUCT (not nested) because UHT rejects USTRUCT-inside-UCLASS. One en
 | TSharedPtr< [`FComposableCameraEvaluator`](FComposableCameraEvaluator.md#fcomposablecameraevaluator) > | [`Evaluator`](#evaluator-2)  | Lazy-constructed non-Actor evaluator for this section (zero SpawnActor). GC references inside Evaluator are walked via [UComposableCameraLevelSequenceComponent::AddReferencedObjects](../uobjects-other/UComposableCameraLevelSequenceComponent.md#addreferencedobjects-14). |
 | [`FComposableCameraParameterBlock`](FComposableCameraParameterBlock.md#fcomposablecameraparameterblock) | [`LatestParameters`](#latestparameters)  | Latest parameter block sampled from the section's channels at the current playhead frame; re-pushed every frame the section is in-range so per-tick application sees animated values. |
 | `float` | [`Alpha`](#alpha-3)  | Envelope alpha at the current frame, computed by the caller via PatchEnvelope::ComputeStatelessAlpha. 0 = no contribution, 1 = full. |
+| TWeakObjectPtr< class [`UComposableCameraPatchTypeAsset`](../data-assets/UComposableCameraPatchTypeAsset.md#ucomposablecamerapatchtypeasset) > | [`BuiltPatchAsset`](#builtpatchasset)  | PatchAsset and compiled EvaluationRevision used to build Evaluator. Rebuilt on mismatch. |
+| `uint32` | [`BuiltRevision`](#builtrevision)  |  |
 
 ---
 
@@ -62,3 +64,27 @@ float Alpha = 0.f
 Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:48
 
 Envelope alpha at the current frame, computed by the caller via PatchEnvelope::ComputeStatelessAlpha. 0 = no contribution, 1 = full.
+
+---
+
+#### BuiltPatchAsset { #builtpatchasset }
+
+```cpp
+TWeakObjectPtr< class UComposableCameraPatchTypeAsset > BuiltPatchAsset
+```
+
+Type: TWeakObjectPtr< class [`UComposableCameraPatchTypeAsset`](../data-assets/UComposableCameraPatchTypeAsset.md#ucomposablecamerapatchtypeasset) >
+
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:51
+
+PatchAsset and compiled EvaluationRevision used to build Evaluator. Rebuilt on mismatch.
+
+---
+
+#### BuiltRevision { #builtrevision }
+
+```cpp
+uint32 BuiltRevision = 0
+```
+
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraLevelSequenceComponent.h:52

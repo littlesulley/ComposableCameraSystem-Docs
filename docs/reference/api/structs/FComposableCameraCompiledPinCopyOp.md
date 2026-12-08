@@ -21,11 +21,11 @@ Built once when [UComposableCameraTypeAsset](../data-assets/UComposableCameraTyp
 |--------|------|-------------|
 | `int32` | [`SourceDataOffset`](#sourcedataoffset)  |  |
 | `int32` | [`DestPropertyOffset`](#destpropertyoffset)  |  |
-| `int32` | [`ByteSize`](#bytesize-1)  |  |
-| [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype) | [`PinType`](#pintype-4)  |  |
+| `int32` | [`ByteSize`](#bytesize-2)  |  |
+| [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype) | [`PinType`](#pintype-6)  |  |
 | `uint8` | [`EnumDestWidth`](#enumdestwidth)  | Destination integer width in bytes (1, 2, 4, or 8) when PinType == Enum. |
 | `bool` | [`bIsNativeBool`](#bisnativebool)  | True when PinType == Bool and BackingProperty is a native C++ bool (false for uint8 : 1 bitfields). |
-| `FName` | [`PinName`](#pinname-4)  |  |
+| `FName` | [`PinName`](#pinname-5)  |  |
 | `const FProperty *` | [`BackingProperty`](#backingproperty-1)  |  |
 
 ---
@@ -50,7 +50,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 
 ---
 
-#### ByteSize { #bytesize-1 }
+#### ByteSize { #bytesize-2 }
 
 ```cpp
 int32 ByteSize = 0
@@ -60,7 +60,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 
 ---
 
-#### PinType { #pintype-4 }
+#### PinType { #pintype-6 }
 
 ```cpp
 EComposableCameraPinType PinType = EComposableCameraPinType::Float
@@ -96,7 +96,7 @@ True when PinType == Bool and BackingProperty is a native C++ bool (false for ui
 
 ---
 
-#### PinName { #pinname-4 }
+#### PinName { #pinname-5 }
 
 ```cpp
 FName PinName
