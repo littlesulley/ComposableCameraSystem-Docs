@@ -9,7 +9,7 @@
 struct FComposableCameraParameterBlock
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:187
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:208
 
 Container for parameter values passed by callers when activating a camera from a type asset.
 
@@ -35,7 +35,7 @@ TMap< FName, FComposableCameraParameterValue > Values
 
 Type: TMap< FName, [`FComposableCameraParameterValue`](FComposableCameraParameterValue.md#fcomposablecameraparametervalue) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:194
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:215
 
 Typed object references and POD parameter values, keyed by name. Delegates are stored in DelegateValues instead.
 
@@ -47,7 +47,7 @@ Typed object references and POD parameter values, keyed by name. Delegates are s
 TMap< FName, TObjectPtr< AActor > > ActorValues
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:198
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:219
 
 Compatibility mirror. Values.ObjectReference owns reads and copies.
 
@@ -59,7 +59,7 @@ Compatibility mirror. Values.ObjectReference owns reads and copies.
 TMap< FName, TObjectPtr< UObject > > ObjectValues
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:202
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:223
 
 Compatibility mirror. Never import this map during ordinary reads or copies.
 
@@ -71,7 +71,7 @@ Compatibility mirror. Never import this map during ordinary reads or copies.
 TMap< FName, FScriptDelegate > DelegateValues
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:209
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:230
 
 Parallel storage for single-cast delegate bindings. Delegates are not POD and cannot be stored in the byte-array-based [FComposableCameraParameterValue](FComposableCameraParameterValue.md#fcomposablecameraparametervalue). They are applied at activation time via ApplyDelegateBindings (on the type asset), which writes them into the target node's FDelegateProperty UPROPERTY via reflection.
 
@@ -83,7 +83,7 @@ Parallel storage for single-cast delegate bindings. Delegates are not POD and ca
 TMap< FName, FInstancedStruct > StructValues
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:221
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:242
 
 Parallel storage for non-POD struct values (USTRUCTs containing FString / FText / TArray / object refs / delegates &ndash; anything [`IsBytewiseSafeStruct`](../free-functions/Functions.md#isbytewisesafestruct) rejects). The byte-array [`Values`](#values) map cannot transport these because raw memcpy aliases heap-owned storage and makes the GC blind to embedded references; FInstancedStruct owns its memory, runs proper constructors / destructors, and surfaces UObject references via AddStructReferencedObjects. POD struct values (FVector / FRotator / FTransform / etc.) still go through the byte-array [`Values`](#values) map &ndash; they're memcpy-safe and the existing offset tables in RuntimeDataBlock are tighter.
 
@@ -92,14 +92,14 @@ Parallel storage for non-POD struct values (USTRUCTs containing FString / FText 
 | Return | Name | Description |
 |--------|------|-------------|
 | `void` | [`Reserve`](#reserve) `inline` |  |
-| `void` | [`Reset`](#reset-1) `inline` | Clear all entries while retaining hash-table bucket capacity for zero-alloc per-frame reuse. |
+| `void` | [`Reset`](#reset-2) `inline` | Clear all entries while retaining hash-table bucket capacity for zero-alloc per-frame reuse. |
 | `bool` | [`IsEmpty`](#isempty) `const` `inline` |  |
 | `void` | [`RemoveValue`](#removevalue) `inline` | Drop any value stored under Name across every storage class (Values / ActorValues / ObjectValues / StructValues / DelegateValues). After this call, `HasValue(Name)` returns false and downstream reads fall through to the type asset's authored default. |
 | `void` | [`StoreValue`](#storevalue) `inline` |  |
 | `void` | [`SetStruct`](#setstruct) `inline` | Set a non-POD struct parameter. The struct is copied into a fresh FInstancedStruct via InitializeAs(StructType, Memory), which runs the proper per-property copy (FString operator=, TArray copy, UObject ptr etc.) and owns the result for the lifetime of this map entry. The parallel [`Values`](#values) / [`ActorValues`](#actorvalues) / [`ObjectValues`](#objectvalues) / [`DelegateValues`](#delegatevalues) entries under the same Name are cleared so a subsequent Get-by-name cannot read a stale POD-shaped entry for what is now a struct value. |
-| `void` | [`AddReferencedObjects`](#addreferencedobjects-8)  |  |
+| `void` | [`AddReferencedObjects`](#addreferencedobjects-11)  |  |
 | `void` | [`PostSerialize`](#postserialize)  |  |
-| `void` | [`AddStructReferencedObjects`](#addstructreferencedobjects-1) `const` `inline` | Engine reflection hook. Called automatically by `AddPropertyReferencesWithStructARO` (and any UPROPERTY-driven GC walk that reaches this struct) once the matching `TStructOpsTypeTraits` opt-in is declared below. Without this hook, embedding the struct as a UPROPERTY (`UComposableCameraPatchInstance::CachedParameters`, [`UComposableCameraLevelSequenceComponent`](../uobjects-other/UComposableCameraLevelSequenceComponent.md#ucomposablecameralevelsequencecomponent) overlay surfaces, ...) only walked the struct's reflected fields -[`ActorValues`](#actorvalues) / [`ObjectValues`](#objectvalues) / [`StructValues`](#structvalues) are `UPROPERTY` so reflection sees them, but [`DelegateValues`](#delegatevalues) is non-`UPROPERTY` and the `FScriptDelegate`'s bound target's strong-mark step (see [`AddReferencedObjects`](#addreferencedobjects-8) body) was therefore unreachable from any reflection-driven owner. Same hole for the [`StructValues`](#structvalues)-side `UScriptStruct` mark: reflection walks members, not type identity. Routing through [`AddReferencedObjects`](#addreferencedobjects-8) closes both gaps. |
+| `void` | [`AddStructReferencedObjects`](#addstructreferencedobjects-1) `const` `inline` | Engine reflection hook. Called automatically by `AddPropertyReferencesWithStructARO` (and any UPROPERTY-driven GC walk that reaches this struct) once the matching `TStructOpsTypeTraits` opt-in is declared below. Without this hook, embedding the struct as a UPROPERTY (`UComposableCameraPatchInstance::CachedParameters`, [`UComposableCameraLevelSequenceComponent`](../uobjects-other/UComposableCameraLevelSequenceComponent.md#ucomposablecameralevelsequencecomponent) overlay surfaces, ...) only walked the struct's reflected fields -[`ActorValues`](#actorvalues) / [`ObjectValues`](#objectvalues) / [`StructValues`](#structvalues) are `UPROPERTY` so reflection sees them, but [`DelegateValues`](#delegatevalues) is non-`UPROPERTY` and the `FScriptDelegate`'s bound target's strong-mark step (see [`AddReferencedObjects`](#addreferencedobjects-11) body) was therefore unreachable from any reflection-driven owner. Same hole for the [`StructValues`](#structvalues)-side `UScriptStruct` mark: reflection walks members, not type identity. Routing through [`AddReferencedObjects`](#addreferencedobjects-11) closes both gaps. |
 | `void` | [`SetBool`](#setbool) `inline` | Set a bool parameter. |
 | `void` | [`SetInt32`](#setint32) `inline` | Set an int32 parameter. |
 | `void` | [`SetFloat`](#setfloat) `inline` | Set a float parameter. |
@@ -113,7 +113,7 @@ Parallel storage for non-POD struct values (USTRUCTs containing FString / FText 
 | `void` | [`SetEnum`](#setenum) `inline` | Set an enum parameter. Enums are always normalized to int64 in the data storage, regardless of the backing property's actual underlying width. The narrow-cast into the final storage happens at resolve time, where the owning FProperty is known (see WriteEnumInt64ToProperty). |
 | `void` | [`SetDelegate`](#setdelegate) `inline` | Set a single-cast delegate binding. The delegate is stored in a parallel map (not the POD byte array) and applied at activation time via ApplyDelegateBindings on the type asset. |
 | `bool` | [`HasValue`](#hasvalue) `const` `inline` | Check if a parameter exists by name (POD / actor / object / struct / delegate). |
-| `bool` | [`Get`](#get-1) `const` `inline` | Try to get a typed value. Returns false if not found or type mismatch. |
+| `bool` | [`Get`](#get-3) `const` `inline` | Try to get a typed value. Returns false if not found or type mismatch. |
 | `int32` | [`CopyRawTo`](#copyrawto) `const` `inline` | Copy a parameter's raw bytes into a destination buffer, with strict PinType + exact-size validation, plus exact type identity for generic Structs. |
 
 ---
@@ -126,11 +126,11 @@ Parallel storage for non-POD struct values (USTRUCTs containing FString / FText 
 inline void Reserve(int32 Num)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:223
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:244
 
 ---
 
-#### Reset { #reset-1 }
+#### Reset { #reset-2 }
 
 `inline`
 
@@ -138,7 +138,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBl
 inline void Reset()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:231
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:252
 
 Clear all entries while retaining hash-table bucket capacity for zero-alloc per-frame reuse.
 
@@ -152,7 +152,7 @@ Clear all entries while retaining hash-table bucket capacity for zero-alloc per-
 inline bool IsEmpty() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:240
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:261
 
 ---
 
@@ -164,7 +164,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBl
 inline void RemoveValue(FName Name)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:259
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:280
 
 Drop any value stored under Name across every storage class (Values / ActorValues / ObjectValues / StructValues / DelegateValues). After this call, `HasValue(Name)` returns false and downstream reads fall through to the type asset's authored default.
 
@@ -181,7 +181,7 @@ preserved". Public so callers that want to explicitly clear a slot (e.g. a desig
 inline void StoreValue(FName Name, FComposableCameraParameterValue && Entry)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:268
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:289
 
 ---
 
@@ -193,19 +193,19 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBl
 inline void SetStruct(FName Name, const UScriptStruct * Struct, const void * Memory)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:298
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:319
 
 Set a non-POD struct parameter. The struct is copied into a fresh FInstancedStruct via InitializeAs(StructType, Memory), which runs the proper per-property copy (FString operator=, TArray copy, UObject ptr etc.) and owns the result for the lifetime of this map entry. The parallel [`Values`](#values) / [`ActorValues`](#actorvalues) / [`ObjectValues`](#objectvalues) / [`DelegateValues`](#delegatevalues) entries under the same Name are cleared so a subsequent Get-by-name cannot read a stale POD-shaped entry for what is now a struct value.
 
 ---
 
-#### AddReferencedObjects { #addreferencedobjects-8 }
+#### AddReferencedObjects { #addreferencedobjects-11 }
 
 ```cpp
 void AddReferencedObjects(FReferenceCollector & Collector)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:371
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:392
 
 ---
 
@@ -215,7 +215,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBl
 void PostSerialize(const FArchive & Ar)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:372
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:393
 
 ---
 
@@ -227,11 +227,11 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBl
 inline void AddStructReferencedObjects(FReferenceCollector & Collector) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:391
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:416
 
-Engine reflection hook. Called automatically by `AddPropertyReferencesWithStructARO` (and any UPROPERTY-driven GC walk that reaches this struct) once the matching `TStructOpsTypeTraits` opt-in is declared below. Without this hook, embedding the struct as a UPROPERTY (`UComposableCameraPatchInstance::CachedParameters`, [`UComposableCameraLevelSequenceComponent`](../uobjects-other/UComposableCameraLevelSequenceComponent.md#ucomposablecameralevelsequencecomponent) overlay surfaces, ...) only walked the struct's reflected fields -[`ActorValues`](#actorvalues) / [`ObjectValues`](#objectvalues) / [`StructValues`](#structvalues) are `UPROPERTY` so reflection sees them, but [`DelegateValues`](#delegatevalues) is non-`UPROPERTY` and the `FScriptDelegate`'s bound target's strong-mark step (see [`AddReferencedObjects`](#addreferencedobjects-8) body) was therefore unreachable from any reflection-driven owner. Same hole for the [`StructValues`](#structvalues)-side `UScriptStruct` mark: reflection walks members, not type identity. Routing through [`AddReferencedObjects`](#addreferencedobjects-8) closes both gaps.
+Engine reflection hook. Called automatically by `AddPropertyReferencesWithStructARO` (and any UPROPERTY-driven GC walk that reaches this struct) once the matching `TStructOpsTypeTraits` opt-in is declared below. Without this hook, embedding the struct as a UPROPERTY (`UComposableCameraPatchInstance::CachedParameters`, [`UComposableCameraLevelSequenceComponent`](../uobjects-other/UComposableCameraLevelSequenceComponent.md#ucomposablecameralevelsequencecomponent) overlay surfaces, ...) only walked the struct's reflected fields -[`ActorValues`](#actorvalues) / [`ObjectValues`](#objectvalues) / [`StructValues`](#structvalues) are `UPROPERTY` so reflection sees them, but [`DelegateValues`](#delegatevalues) is non-`UPROPERTY` and the `FScriptDelegate`'s bound target's strong-mark step (see [`AddReferencedObjects`](#addreferencedobjects-11) body) was therefore unreachable from any reflection-driven owner. Same hole for the [`StructValues`](#structvalues)-side `UScriptStruct` mark: reflection walks members, not type identity. Routing through [`AddReferencedObjects`](#addreferencedobjects-11) closes both gaps.
 
-Const because the trait expects `const`; the implementation `const_cast`s through to the non-const [`AddReferencedObjects`](#addreferencedobjects-8) since `FReferenceCollector::AddReferencedObject` needs a mutable `TObjectPtr<>&` reference.
+Const because the trait expects `const`; the implementation `const_cast`s through to the non-const [`AddReferencedObjects`](#addreferencedobjects-11) since `FReferenceCollector::AddReferencedObject` needs a mutable `TObjectPtr<>&` reference.
 
 ---
 
@@ -243,7 +243,7 @@ Const because the trait expects `const`; the implementation `const_cast`s throug
 inline void SetBool(FName Name, bool Value)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:397
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:422
 
 Set a bool parameter.
 
@@ -257,7 +257,7 @@ Set a bool parameter.
 inline void SetInt32(FName Name, int32 Value)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:405
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:430
 
 Set an int32 parameter.
 
@@ -271,7 +271,7 @@ Set an int32 parameter.
 inline void SetFloat(FName Name, float Value)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:413
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:438
 
 Set a float parameter.
 
@@ -285,7 +285,7 @@ Set a float parameter.
 inline void SetDouble(FName Name, double Value)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:421
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:446
 
 Set a double parameter.
 
@@ -299,7 +299,7 @@ Set a double parameter.
 inline void SetVector(FName Name, const FVector & Value)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:429
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:454
 
 Set a Vector parameter.
 
@@ -313,7 +313,7 @@ Set a Vector parameter.
 inline void SetRotator(FName Name, const FRotator & Value)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:437
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:462
 
 Set a Rotator parameter.
 
@@ -327,7 +327,7 @@ Set a Rotator parameter.
 inline void SetTransform(FName Name, const FTransform & Value)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:445
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:470
 
 Set a Transform parameter.
 
@@ -341,7 +341,7 @@ Set a Transform parameter.
 inline void SetActor(FName Name, AActor * Value)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:453
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:478
 
 Set an Actor pointer parameter.
 
@@ -355,7 +355,7 @@ Set an Actor pointer parameter.
 inline void SetObject(FName Name, UObject * Value)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:461
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:486
 
 Set a UObject pointer parameter.
 
@@ -369,7 +369,7 @@ Set a UObject pointer parameter.
 inline void SetName(FName Name, FName Value)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:470
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:495
 
 Set an FName parameter. FName is POD (NAME_INDEX + NAME_NUMBER, 8 bytes) and is memcpy-safe in the type-erased data storage.
 
@@ -383,7 +383,7 @@ Set an FName parameter. FName is POD (NAME_INDEX + NAME_NUMBER, 8 bytes) and is 
 inline void SetEnum(FName Name, int64 Value)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:481
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:506
 
 Set an enum parameter. Enums are always normalized to int64 in the data storage, regardless of the backing property's actual underlying width. The narrow-cast into the final storage happens at resolve time, where the owning FProperty is known (see WriteEnumInt64ToProperty).
 
@@ -397,7 +397,7 @@ Set an enum parameter. Enums are always normalized to int64 in the data storage,
 inline void SetDelegate(FName Name, const FScriptDelegate & Value)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:491
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:516
 
 Set a single-cast delegate binding. The delegate is stored in a parallel map (not the POD byte array) and applied at activation time via ApplyDelegateBindings on the type asset.
 
@@ -411,13 +411,13 @@ Set a single-cast delegate binding. The delegate is stored in a parallel map (no
 inline bool HasValue(FName Name) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:501
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:526
 
 Check if a parameter exists by name (POD / actor / object / struct / delegate).
 
 ---
 
-#### Get { #get-1 }
+#### Get { #get-3 }
 
 `const` `inline`
 
@@ -425,7 +425,7 @@ Check if a parameter exists by name (POD / actor / object / struct / delegate).
 template<typename T> inline bool Get(FName Name, T & OutValue) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:509
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:534
 
 Try to get a typed value. Returns false if not found or type mismatch.
 
@@ -439,7 +439,7 @@ Try to get a typed value. Returns false if not found or type mismatch.
 inline int32 CopyRawTo(FName Name, uint8 * Dest, int32 DestSize, EComposableCameraPinType ExpectedPinType, const UScriptStruct * ExpectedStructType = nullptr) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:542
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:567
 
 Copy a parameter's raw bytes into a destination buffer, with strict PinType + exact-size validation, plus exact type identity for generic Structs.
 
@@ -465,7 +465,7 @@ Generic Struct callers must provide ExpectedStructType. Equal byte sizes do not 
 static bool ApplyStringValue(FComposableCameraParameterBlock & OutBlock, FName ParameterName, EComposableCameraPinType PinType, UScriptStruct * StructType, UEnum * EnumType, const FString & ValueString, FString * OutError = nullptr)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:622
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:647
 
 Parse a serialized string into a typed entry and store it under ParameterName.
 

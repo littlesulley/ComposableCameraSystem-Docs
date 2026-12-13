@@ -9,24 +9,24 @@
 struct FComposableCameraCompiledFloatInput
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:56
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:60
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `int32` | [`DataOffset`](#dataoffset-1)  |  |
+| `int32` | [`DataOffset`](#dataoffset-7)  |  |
 | `float` | [`Constant`](#constant)  |  |
 
 ---
 
-#### DataOffset { #dataoffset-1 }
+#### DataOffset { #dataoffset-7 }
 
 ```cpp
 int32 DataOffset = INDEX_NONE
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:58
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:62
 
 ---
 
@@ -36,7 +36,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 float Constant = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:59
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:63
 
 ### Public Methods
 
@@ -54,4 +54,4 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 inline float Read(const uint8 * StorageData, int32 StorageSize) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:61
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:65

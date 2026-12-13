@@ -39,10 +39,10 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 |--------|------|-------------|
 |  | [`UMovieSceneComposableCameraInstanceSection`](#umoviescenecomposablecamerainstancesection-1)  |  |
 | `bool` | [`AddKey`](#addkey)  |  |
-| `void` | [`Evaluate`](#evaluate-10) `const` |  |
+| `void` | [`Evaluate`](#evaluate-12) `const` |  |
 | `void` | [`RebuildChannelProxy`](#rebuildchannelproxy)  |  |
 | `EMovieSceneChannelProxyType` | [`CacheChannelProxy`](#cachechannelproxy) `virtual` `override` |  |
-| `void` | [`PostLoad`](#postload-9) `virtual` `override` |  |
+| `void` | [`PostLoad`](#postload-10) `virtual` `override` |  |
 | `void` | [`ImportEntityImpl`](#importentityimpl-1) `virtual` `override` |  |
 
 ---
@@ -67,7 +67,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 
 ---
 
-#### Evaluate { #evaluate-10 }
+#### Evaluate { #evaluate-12 }
 
 `const`
 
@@ -101,7 +101,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 
 ---
 
-#### PostLoad { #postload-9 }
+#### PostLoad { #postload-10 }
 
 `virtual` `override`
 

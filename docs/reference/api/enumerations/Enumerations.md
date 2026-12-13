@@ -123,6 +123,61 @@ Reference-frame selector for AnchorOrbit's `LocalCameraDirection`. Lives at [`FS
 
 ---
 
+### EComposableCameraNoisePlaySpace { #ecomposablecameranoiseplayspace }
+
+```cpp
+enum EComposableCameraNoisePlaySpace
+```
+
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraNoise.h:15
+
+Coordinate space in which procedural camera noise and directional shake offsets are applied.
+
+| Value | Description |
+|-------|-------------|
+| `CameraLocal` | Offsets apply along the current camera pose's local Forward / Right / Up and Pitch / Yaw / Roll axes. |
+| `World` | Offsets apply along world X / Y / Z and world-space rotation axes. |
+| `UserDefined` | Offsets apply in a caller- or pin-supplied world orientation frame (e.g. Epicenter -> Camera direction). |
+
+---
+
+### EComposableCameraNoiseWaveform { #ecomposablecameranoisewaveform }
+
+```cpp
+enum EComposableCameraNoiseWaveform
+```
+
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraNoise.h:31
+
+Periodic waveform shapes for [UComposableCameraWaveShakeNode](../nodes/UComposableCameraWaveShakeNode.md#ucomposablecamerawaveshakenode).
+
+| Value | Description |
+|-------|-------------|
+| `Sine` |  |
+| `Triangle` |  |
+| `Sawtooth` |  |
+| `Square` |  |
+
+---
+
+### EComposableCameraWaveInitialPhase { #ecomposablecamerawaveinitialphase }
+
+```cpp
+enum EComposableCameraWaveInitialPhase
+```
+
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraNoise.h:43
+
+Initial phase policy for individual harmonic wave axes.
+
+| Value | Description |
+|-------|-------------|
+| `Zero` | Starts at 0 degrees (plus PhaseOffsetDegrees). |
+| `Random` | Draws a random starting phase in [0, 360) on activation (deterministic when bDeterministicSeed is true). |
+| `CustomDegrees` | Uses PhaseOffsetDegrees directly. |
+
+---
+
 ### EComposableCameraBuildStatus { #ecomposablecamerabuildstatus }
 
 ```cpp
@@ -168,7 +223,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMathNodes.
 enum EComposableCameraCompareOperation
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMathNodes.h:170
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMathNodes.h:178
 
 | Value | Description |
 |-------|-------------|
@@ -187,7 +242,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMathNodes.
 enum EComposableCameraBooleanOperation
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMathNodes.h:202
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMathNodes.h:211
 
 | Value | Description |
 |-------|-------------|
@@ -204,7 +259,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMathNodes.
 enum EComposableCameraVectorOperation
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMathNodes.h:245
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMathNodes.h:256
 
 | Value | Description |
 |-------|-------------|
@@ -281,7 +336,7 @@ Cache refresh policy for AutoFromComponentBounds bounds shape. Only meaningful w
 
 | Value | Description |
 |-------|-------------|
-| `StaticSnapshot` | Cached once when the Shot becomes the active shot in LS; never refreshed for the lifetime of the Shot section. Cheapest; right for non-deforming scene actors. Default. |
+| `StaticSnapshot` | Cache bounds at initialization. Use for non-deforming actors. This is the default. |
 | `Periodic` | Re-cached every BoundsRefreshIntervalFrames frames. Right for slowly- deforming actors (vehicles with moving parts, characters whose pose changes slowly). |
 | `Live` | Re-cached every frame. Most accurate, most expensive. Use sparingly, only for highly animated characters whose BB matters frame-to-frame. |
 
@@ -553,6 +608,25 @@ Entering : alpha ramping 0 ->1 over EnterDuration. Patch evaluator already ticks
 
 ---
 
+### EComposableCameraPatchSingleInstancePolicy { #ecomposablecamerapatchsingleinstancepolicy }
+
+```cpp
+enum EComposableCameraPatchSingleInstancePolicy
+```
+
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:77
+
+Concurrency policy when adding a Patch whose asset already has a live instance on the same PatchManager.
+
+| Value | Description |
+|-------|-------------|
+| `AllowMultiple` | Multiple instances of the same Patch asset run and blend concurrently (default). |
+| `RestartExisting` | Reuses the existing live instance, restarting its envelope and resetting node evaluators (zero new allocations). |
+| `IgnoreIfActive` | Ignores the new request if an instance of the same Patch asset is currently Entering or Active. |
+| `RefreshAndMaxScale` | Resets active duration elapsed time, promotes Scale to Max(ExistingScale, NewScale), and resumes Entering if mid-Exiting. |
+
+---
+
 ### EComposableCameraImpulseBoxDistanceType { #ecomposablecameraimpulseboxdistancetype }
 
 ```cpp
@@ -617,7 +691,7 @@ Per-local-player source for inputs that would be wired on a K2 node.
 enum EComposableCameraInstanceFieldType
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:14
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:15
 
 | Value | Description |
 |-------|-------------|
@@ -694,13 +768,33 @@ The execution chain is a linear sequence of operations the camera runs each fram
 
 ---
 
+### EComposableCameraNodeEvaluatorFlags { #ecomposablecameranodeevaluatorflags }
+
+```cpp
+enum EComposableCameraNodeEvaluatorFlags
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:31
+
+Capability & lifecycle flags declared on [FComposableCameraNodeEvaluator](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) subclasses.
+
+| Value | Description |
+|-------|-------------|
+| `None` |  |
+| `WantsPreTick` |  |
+| `WantsPostTick` |  |
+| `NeedsAddReferencedObjects` |  |
+| `IsLegacyUObjectWrapper` |  |
+
+---
+
 ### EComposableCameraCompiledStepKind { #ecomposablecameracompiledstepkind }
 
 ```cpp
 enum EComposableCameraCompiledStepKind
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:124
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:145
 
 | Value | Description |
 |-------|-------------|
@@ -716,6 +810,11 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 | `MathSelect` |  |
 | `MathFloatToDouble` |  |
 | `MathDoubleToFloat` |  |
+| `MathCompare` |  |
+| `MathBooleanLogic` |  |
+| `MathVector` |  |
+| `MathMakeVector` |  |
+| `MathBreakVector` |  |
 
 ---
 
@@ -783,7 +882,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraAutoRotate
 enum EComposableCameraNodeLevelSequenceCompatibility
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:87
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:88
 
 How a node class behaves when evaluated in a Level-Sequence context, where the camera is driven by a [UComposableCameraLevelSequenceComponent](../uobjects-other/UComposableCameraLevelSequenceComponent.md#ucomposablecameralevelsequencecomponent) and no UComposableCameraPlayerCameraManager is present.
 
@@ -805,7 +904,7 @@ Default is Compatible; override in node classes that cannot run without a PCM, o
 enum EComposableCameraNodePatchCompatibility
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:116
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:117
 
 Declares how a node behaves when placed in a Camera Patch graph (per PatchSystemProposal Section 11). A Patch evaluator receives an upstream pose each frame and expects its nodes to read-modify-write that pose. Nodes that synthesize pose from scratch or delegate to external sources produce surprising results in a Patch context.
 
@@ -860,7 +959,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraSetRotatio
 enum EComposableCameraMeshShapeType
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:117
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:118
 
 | Value | Description |
 |-------|-------------|
@@ -993,6 +1092,25 @@ How runtime changes to this Modifier asset affect the current camera.
 
 ---
 
+### EComposableCameraInterpolatorKind { #ecomposablecamerainterpolatorkind }
+
+```cpp
+enum EComposableCameraInterpolatorKind
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:15
+
+Runtime algorithm family for zero-heap, non-virtual inline interpolator states embedded directly inside [FComposableCameraNodeEvaluator](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) Arena memory.
+
+| Value | Description |
+|-------|-------------|
+| `None` |  |
+| `IIR` |  |
+| `SimpleSpring` |  |
+| `SpringDamper` |  |
+
+---
+
 ### EComposableCameraHitchcockZoomDriver { #ecomposablecamerahitchcockzoomdriver }
 
 ```cpp
@@ -1048,6 +1166,23 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraLockOnAimP
 |-------|-------------|
 | `WorldPosition` |  |
 | `ActorPosition` |  |
+
+---
+
+### EComposableCameraKickExcitationMode { #ecomposablecamerakickexcitationmode }
+
+```cpp
+enum EComposableCameraKickExcitationMode
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraDirectionalKickNode.h:14
+
+Initial excitation profile for [UComposableCameraDirectionalKickNode](../nodes/UComposableCameraDirectionalKickNode.md#ucomposablecameradirectionalkicknode).
+
+| Value | Description |
+|-------|-------------|
+| `ImpulseWhip` | Starts at zero displacement on Frame 0 and injects a peak-calibrated initial velocity so the camera whips smoothly out to the authored Kick amplitude before springing back (ideal for impacts, explosions, and landings). |
+| `InstantDisplacement` | Starts immediately at the authored Kick displacement and springs back toward zero (ideal for crisp firearm recoil snaps when paired with a very short Patch EnterDuration). |
 
 ---
 
@@ -1194,6 +1329,40 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraPath
 
 ---
 
+### EComposableCameraAutoDirectorContextPolicy { #ecomposablecameraautodirectorcontextpolicy }
+
+```cpp
+enum EComposableCameraAutoDirectorContextPolicy
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraAutoDirectorDataAsset.h:24
+
+Determines how [UComposableCameraAutoDirectorComponent](../uobjects-other/UComposableCameraAutoDirectorComponent.md#ucomposablecameraautodirectorcomponent) interacts with Tier-1 ContextStack.
+
+| Value | Description |
+|-------|-------------|
+| `BaseContext` | Evaluates and activates rules inside the target gameplay context (defaults to the foundational base context). Mode switches blend smoothly in Tier-2 without pushing temporary contexts. If a modal context (e.g. Cutscene) sits above on ContextStack, updates the underlying context director in the background without pulling it to top or hijacking the modal camera. |
+| `ManagedTemporaryContext` | Pushes a component-owned temporary context when any rule matches, inserting below any active external modal context (Cutscene) via FindLowestExternalContextAbove, and smoothly pops when no rule matches. |
+
+---
+
+### EComposableCameraAutoDirectorCameraSource { #ecomposablecameraautodirectorcamerasource }
+
+```cpp
+enum EComposableCameraAutoDirectorCameraSource
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraAutoDirectorDataAsset.h:46
+
+Selects how a rule specifies its target camera configuration.
+
+| Value | Description |
+|-------|-------------|
+| `CameraTypeAsset` | Direct reference to a Camera Type Asset plus inline typed Exposed Parameter overrides. |
+| `DataTableRow` | Row handle into a DataTable of [FComposableCameraParameterTableRow](../structs/FComposableCameraParameterTableRow.md#fcomposablecameraparametertablerow) presets. |
+
+---
+
 ### EComposableCameraRelativeFixedPoseMethod { #ecomposablecamerarelativefixedposemethod }
 
 ```cpp
@@ -1206,3 +1375,22 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraRelativeFi
 |-------|-------------|
 | `RelativeToTransform` |  |
 | `RelativeToActor` |  |
+
+---
+
+### EComposableCameraTransitionResolutionSource { #ecomposablecameratransitionresolutionsource }
+
+```cpp
+enum EComposableCameraTransitionResolutionSource
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:80
+
+How a (Source, Target) camera pair resolved across the TransitionTable + asset fallback chain.
+
+| Value | Description |
+|-------|-------------|
+| `ExplicitTableEntry` | Matched an explicit rule in [UComposableCameraTransitionTableDataAsset::Entries](../data-assets/UComposableCameraTransitionTableDataAsset.md#entries-1). |
+| `SourceExitFallback` | No table rule matched; fell back to Source->ExitTransition. |
+| `TargetEnterFallback` | No table rule or Source->ExitTransition; fell back to Target->EnterTransition. |
+| `HardCut` | No transition matched anywhere; executes an immediate 0s hard cut. |

@@ -9,7 +9,7 @@
 struct FComposableCameraParameterValue
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:37
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:58
 
 A single parameter value in a ParameterBlock. POD values use bytes; object values use a GC-visible reference field.
 
@@ -33,7 +33,7 @@ EComposableCameraPinType PinType = EComposableCameraPinType::Float
 
 Type: [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:43
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:64
 
 The pin type of this value.
 
@@ -45,7 +45,7 @@ The pin type of this value.
 TArray< uint8, TInlineAllocator< 96 > > Data
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:47
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:68
 
 POD bytes (up to FTransform 96B inline without heap allocation), or an object-address snapshot. Object reads must use ObjectReference.
 
@@ -57,7 +57,7 @@ POD bytes (up to FTransform 96B inline without heap allocation), or an object-ad
 TObjectPtr< UScriptStruct > StructType = nullptr
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:51
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:72
 
 Exact source type for generic POD Struct bytes; null for other pin types.
 
@@ -69,7 +69,7 @@ Exact source type for generic POD Struct bytes; null for other pin types.
 TObjectPtr< UObject > ObjectReference = nullptr
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:55
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:76
 
 Authoritative object storage: collectors may rewrite this field after ARO returns.
 
@@ -81,7 +81,7 @@ Authoritative object storage: collectors may rewrite this field after ARO return
 bool bHasObjectReference = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:59
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:80
 
 Distinguishes legacy serialized entries from a canonical explicit null.
 
@@ -91,7 +91,7 @@ Distinguishes legacy serialized entries from a canonical explicit null.
 |--------|------|-------------|
 | `void` | [`PostSerialize`](#postserialize-1)  |  |
 | `void` | [`Set`](#set) `inline` | Set a typed bytewise value. Generic Struct values requiring GC or typed ownership are rejected; use [FComposableCameraParameterBlock::SetStruct](FComposableCameraParameterBlock.md#setstruct). |
-| `bool` | [`Get`](#get-2) `const` `inline` | Get a typed value. Returns false on: |
+| `bool` | [`Get`](#get-4) `const` `inline` | Get a typed value. Returns false on: |
 
 ---
 
@@ -101,7 +101,7 @@ Distinguishes legacy serialized entries from a canonical explicit null.
 void PostSerialize(const FArchive & Ar)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:61
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:82
 
 ---
 
@@ -113,13 +113,13 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBl
 template<typename T> inline void Set(EComposableCameraPinType InPinType, const T & Value)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:66
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:87
 
 Set a typed bytewise value. Generic Struct values requiring GC or typed ownership are rejected; use [FComposableCameraParameterBlock::SetStruct](FComposableCameraParameterBlock.md#setstruct).
 
 ---
 
-#### Get { #get-2 }
+#### Get { #get-4 }
 
 `const` `inline`
 
@@ -127,7 +127,7 @@ Set a typed bytewise value. Generic Struct values requiring GC or typed ownershi
 template<typename T> inline bool Get(T & OutValue) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:104
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:125
 
 Get a typed value. Returns false on:
 

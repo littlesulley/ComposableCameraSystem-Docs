@@ -4,18 +4,18 @@ A transition blends the source and target poses into one output each frame. The 
 
 ## Lifecycle
 
-Every transition has four phases:
+The asset holds a shared transition definition. Each active blend has a separate [transition evaluator](../../reference/api/structs/FComposableCameraTransitionEvaluator.md). Built-in transitions keep their state in C++. Custom UObject transitions use the following callbacks through an adapter.
 
 ```
 TransitionEnabled(InitParams)   — once, when the tree gets rewritten
 OnBeginPlay()                    — once, on the first Evaluate frame
-OnEvaluate()                     — every frame thereafter
+OnEvaluate()                     — each step with time remaining
 OnFinished()                     — once, when RemainingTime ≤ 0
 ```
 
 - **`TransitionEnabled(InitParams)`** fires the moment the transition is first wired into a tree inner node (see [Evaluation Tree](evaluation-tree.md#how-the-tree-grows-when-you-activate-a-camera)). It receives a small struct describing the world state *at the instant the transition was created*, not at the first frame it evaluates.
 - **`OnBeginPlay()`** fires just before the first `OnEvaluate()`. Transitions use it to set up internal state that depends on the live source/target cameras — spline control points derived from both poses, polynomial coefficients for inertialization, and so on.
-- **`OnEvaluate()`** fires every subsequent frame. It receives the *live* source and target poses (re-evaluated every frame) and the current `Percentage` (0 → 1 over `TransitionDuration`), and returns the blended pose.
+- **`OnEvaluate()`** receives delta time and the live source and target poses. It computes the blend weight and returns a pose. Once time runs out the base returns the target directly.
 - **`OnFinished()`** fires once when `RemainingTime` drops to zero. The inner node that owns this transition will be collapsed on the same frame (see [Evaluation Tree → collapse rule](evaluation-tree.md#the-collapse-rule-why-trees-stay-small)).
 
 ## InitParams — why velocity matters
@@ -40,17 +40,14 @@ When the PCM is asked to switch from camera A (built from `SourceTypeAsset`) to 
 
 1. **Caller-supplied override** — whatever you passed to `TransitionOverride` on the activation call (`ActivateCamera`, `ActivateComposableCameraFromTypeAsset`, `PopCameraContext`, `TerminateCurrentCamera`). Always wins. Use this when a specific gameplay event needs a specific blend regardless of the cameras involved.
 	![[assets/images/Pasted image 20260416203601.png]]
-2. **Transition table lookup** — the project-wide `UComposableCameraTransitionTableDataAsset` declared in *Project Settings → ComposableCameraSystem → TransitionTable*. Holds an array of `(SourceTypeAsset, TargetTypeAsset, Transition)` triples. Performs **exact-match only** on the pair; first matching entry in declaration order wins. There are intentionally no wildcards.
-	![[assets/images/Pasted image 20260416203506.png]]
-	![[assets/images/Pasted image 20260416203521.png]]
+2. **Transition table lookup** — the [Routing Matrix](../transitions-and-blending.md#authoring-the-transition-table) scores each endpoint by exact asset, tag query, or explicit wildcard. The highest combined score with a usable transition wins. Array order breaks ties.
 3. **Source's `ExitTransition`** — declared on `SourceTypeAsset`. "Whenever this camera leaves, blend out like this, regardless of target."
 	![[assets/images/Pasted image 20260416203631.png]]
 4. **Target's `EnterTransition`** — declared on `TargetTypeAsset`. "Whenever this camera is activated, blend in like this, regardless of source."
 	![[assets/images/Pasted image 20260416203648.png]]
 5. **Hard cut** — no transition resolved; the new camera appears instantly and the tree is replaced (no inner node is created).
 
-!!! note "Why no wildcards in the table"
-    It's tempting to want `(AnyCamera, CutsceneA) → SpecialBlend`. But once wildcards exist, they tend to shadow the per-camera `EnterTransition`/`ExitTransition` defaults silently — now every author needs to remember whether a wildcard exists before setting their camera's default transition. Per-camera `ExitTransition` (tier 3) and `EnterTransition` (tier 4) cover the common "always leave/enter this camera a certain way" intent without that footgun. The table stays reserved for explicit pair-specific routing.
+A matching wildcard can override both camera defaults. Check both directions if you enable **Bidirectional**. Without a usable source pose, the tree cuts directly to the target.
 
 The resolution call is identical for in-context activations (inside one context) and inter-context pops (across a context boundary). If you add an entry to the transition table for `(CutsceneA, Gameplay)`, it will fire on the pop from a cutscene context back to gameplay.
 
@@ -65,7 +62,7 @@ The resolution call is identical for in-context activations (inside one context)
 | `CylindricalTransition` | Arc around a pivot derived from ray intersection — good for orbital feels. |
 | `InertializedTransition` | Velocity-aware 5th-order polynomial blends for position and rotation. Optional auto-computed duration from a max-acceleration bound. Optional additive curve for shape control. |
 | `SplineTransition` | Camera follows a computed spline (Hermite, Bezier, Catmull-Rom, or Arc) with configurable evaluation curves. |
-| `PathGuidedTransition` | Three-phase (inertialized enter → follow a rail → inertialized exit), using an intermediate camera on the rail. Good for cinematic swoops. |
+| `PathGuidedTransition` | Three-phase (inertialized enter → follow a rail → inertialized exit), sampling the rail directly. Good for cinematic swoops. |
 | `CompositionPreservingTransition` | Wrapper that keeps a selected subject's source-camera composition while a nested transition drives rotation and timing. |
 | `DynamicDeocclusionTransition` | Wrapper over another transition; scales blend weight down when the target would be occluded, up when clear. |
 
@@ -80,6 +77,6 @@ Because transitions never touch cameras or Directors, these things all work with
 - stacking blends (the source might itself be a blend in progress — the transition's left input is just a pose either way),
 - pausing the source camera's node evaluation — the transition wouldn't notice as long as it still gets a pose.
 
-To write your own blend, implement `OnEvaluate` with the two poses and the blend percentage. See [Custom Transitions](../../extending/custom-transitions.md).
+To write your own blend, implement `OnEvaluate` with delta time and the two poses. See [Custom Transitions](../../extending/custom-transitions.md).
 
 Next: [how modifiers tweak a camera's behavior without building new cameras](modifiers.md).

@@ -42,7 +42,7 @@ These assets live in `CameraPresets/Preset_Shots` and are `UComposableCameraShot
 | OTS Close | `CameraShot_OTS_Close_L`, `CameraShot_OTS_Close_R` | Close over-the-shoulder shots for emphasis. |
 | OTS Extreme Close | `CameraShot_OTS_ExtClose_L`, `CameraShot_OTS_ExtClose_R` | Very tight reaction or detail shots. |
 
-Drag a Shot preset onto a `AComposableCameraLevelSequenceShotActor` binding or assign it to a Composable Camera Shot Section in `AssetReference` mode. The section snapshots the Shot into local overrides, so Sequencer edits affect that section without mutating the shared preset asset.
+Drag a Shot preset into Sequencer to create a [Camera Instance](sequencer-camera-instances.md) at the playhead. Bind its subjects to the sequence. The instance keeps a local copy of the composition.
 
 ## Transition presets
 
@@ -55,18 +55,18 @@ These assets live in `CameraPresets/Preset_Transitions` and are reusable
 
 Assign a Transition preset anywhere a transition data asset is accepted:
 activation overrides, transition-table entries, camera type enter/exit
-transitions, or Sequencer shot overlap transitions.
+transitions and Auto-Director rule overrides.
 
 ## Choosing a preset
 
 - **Camera Type** gives you a runnable graph. Wire your actor inputs, Enhanced Input actions, and collision settings.
-- **Shot** gives you a framing setup. Bind its targets in Sequencer, then tune Placement, Aim, Lens, Focus, and overlap in the Shot Editor.
+- **Shot** gives you a framing setup. Bind its targets in Sequencer, then tune Placement, Aim, Lens, Focus, and timing in the Shot Editor.
 - **Transition** gives you a tuned blend to reuse across camera pairs or activation calls.
 
 ## Related pages
 
 - [Authoring Camera Types](../user-guide/authoring-camera-types.md) - how to build and tune TypeAsset camera graphs.
 - [CCS Camera in Sequencer](../tutorials/level-sequence-authoring.md) - using Camera Type assets as Sequencer Spawnables.
-- [Shot-Based Keyframing in Sequencer](../tutorials/shot-based-keyframing.md) - using Shot presets and Shot Sections.
+- [Shot-Based Keyframing in Sequencer](../tutorials/shot-based-keyframing.md) - using Shot presets and Camera Instances.
 - [Node Catalog](nodes.md) - behavior of the nodes used inside the Camera Type presets.
 - [Transition Catalog](transitions.md) - behavior of the transitions used inside Transition presets.

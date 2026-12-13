@@ -10,7 +10,7 @@ template<size_t Order, typename ElementType>
 class ComposableCameraPolynomial
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:14
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:15
 
 ### Public Methods
 
@@ -29,7 +29,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 template<class... CoefficientTypes> inline ComposableCameraPolynomial(CoefficientTypes &&... coefficients)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:18
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:19
 
 ---
 
@@ -41,7 +41,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 inline ElementType Evaluate(float TimeStamp)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:23
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:24
 
 ### Private Attributes
 
@@ -57,4 +57,4 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 TStaticArray< ElementType, Order+1 > Coefficients
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:34
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:35

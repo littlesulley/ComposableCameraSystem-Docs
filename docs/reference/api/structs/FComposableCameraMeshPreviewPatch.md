@@ -9,7 +9,7 @@
 struct FComposableCameraMeshPreviewPatch
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:207
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:208
 
 Editor-only derived polygons. GUIDs keep metadata/color independent of geometry.
 
@@ -29,7 +29,7 @@ Editor-only derived polygons. GUIDs keep metadata/color independent of geometry.
 FGuid LayerId
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:210
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:211
 
 ---
 
@@ -39,7 +39,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 FVector Normal = FVector::UpVector
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:211
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:212
 
 ---
 
@@ -49,4 +49,4 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 TArray< FVector > Vertices
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:212
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:213

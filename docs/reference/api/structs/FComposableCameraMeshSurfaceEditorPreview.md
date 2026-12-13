@@ -9,7 +9,7 @@
 struct FComposableCameraMeshSurfaceEditorPreview
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:228
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:229
 
 Stored only in the actor's WITH_EDITORONLY_DATA property; legacy Levels have Version=0.
 
@@ -30,7 +30,7 @@ Stored only in the actor's WITH_EDITORONLY_DATA property; legacy Levels have Ver
 int32 Version = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:231
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:232
 
 ---
 
@@ -40,7 +40,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 double CellSize = 10.0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:232
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:233
 
 ---
 
@@ -50,7 +50,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 FBox2D Bounds = FBox2D(ForceInit)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:233
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:234
 
 ---
 
@@ -62,7 +62,7 @@ TArray< FComposableCameraMeshPreviewCell > Cells
 
 Type: TArray< [`FComposableCameraMeshPreviewCell`](FComposableCameraMeshPreviewCell.md#fcomposablecamerameshpreviewcell) >
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:234
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:235
 
 ### Public Methods
 
@@ -78,4 +78,4 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 bool Serialize(FArchive & Ar)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:236
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:237

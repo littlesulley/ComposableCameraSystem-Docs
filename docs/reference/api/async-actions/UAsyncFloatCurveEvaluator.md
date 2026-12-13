@@ -30,7 +30,7 @@ An async action evaluating a given float curve lasting for a given duration.
 FOnTickFloatCurve OnTick
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:34
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:35
 
 ---
 
@@ -40,7 +40,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 FOnCompleteFloatCurve OnComplete
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:37
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:38
 
 ### Public Methods
 
@@ -50,6 +50,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 | `TStatId` | [`GetStatId`](#getstatid) `virtual` `const` `override` |  |
 | `bool` | [`IsTickable`](#istickable) `virtual` `const` `override` |  |
 | `UWorld *` | [`GetTickableGameObjectWorld`](#gettickablegameobjectworld) `virtual` `const` `inline` `override` |  |
+| `void` | [`BeginDestroy`](#begindestroy) `virtual` `override` |  |
 
 ---
 
@@ -99,6 +100,18 @@ virtual inline UWorld * GetTickableGameObjectWorld() const override
 
 Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:28
 
+---
+
+#### BeginDestroy { #begindestroy }
+
+`virtual` `override`
+
+```cpp
+virtual void BeginDestroy() override
+```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:29
+
 ### Public Static Methods
 
 | Return | Name | Description |
@@ -115,7 +128,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 static UAsyncFloatCurveEvaluator * AsyncFloatCurveEvaluator(UObject * WorldContextObject, UCurveFloat * Curve, float Duration)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:31
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:32
 
 ### Protected Attributes
 
@@ -123,6 +136,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 |--------|------|-------------|
 | `TObjectPtr< UCurveFloat >` | [`Curve`](#curve)  |  |
 | `TWeakObjectPtr< UWorld >` | [`CachedWorld`](#cachedworld)  |  |
+| `FDelegateHandle` | [`WorldCleanupHandle`](#worldcleanuphandle)  |  |
 | `bool` | [`bHadWorldContext`](#bhadworldcontext)  |  |
 | `float` | [`Duration`](#duration)  |  |
 | `float` | [`ElapsedTime`](#elapsedtime)  |  |
@@ -136,7 +150,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 TObjectPtr< UCurveFloat > Curve { nullptr }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:41
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:45
 
 ---
 
@@ -146,7 +160,17 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 TWeakObjectPtr< UWorld > CachedWorld
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:43
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:47
+
+---
+
+#### WorldCleanupHandle { #worldcleanuphandle }
+
+```cpp
+FDelegateHandle WorldCleanupHandle
+```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:48
 
 ---
 
@@ -156,7 +180,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 bool bHadWorldContext { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:44
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:49
 
 ---
 
@@ -166,7 +190,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 float Duration { 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:46
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:51
 
 ---
 
@@ -176,7 +200,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 float ElapsedTime { 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:47
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:52
 
 ---
 
@@ -186,4 +210,31 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 bool bShouldTick { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:53
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:58
+
+### Protected Methods
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `void` | [`StopAndCleanup`](#stopandcleanup)  |  |
+| `void` | [`HandleWorldCleanup`](#handleworldcleanup)  |  |
+
+---
+
+#### StopAndCleanup { #stopandcleanup }
+
+```cpp
+void StopAndCleanup()
+```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:41
+
+---
+
+#### HandleWorldCleanup { #handleworldcleanup }
+
+```cpp
+void HandleWorldCleanup(UWorld * World, bool bSessionEnded, bool bCleanupResources)
+```
+
+Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEvaluator.h:42

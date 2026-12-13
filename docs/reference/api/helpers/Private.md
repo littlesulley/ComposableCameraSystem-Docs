@@ -5,8 +5,13 @@
 
 | Name | Description |
 |------|-------------|
-| [`TParameterStructType`](../templates/TParameterStructType.md#tparameterstructtype) | TBaseStructure also covers native engine structs without StaticStruct(). |
-| [`Get())> >`](Get______.md#get-4) |  |
+| [`THasBaseStructure`](../templates/THasBaseStructure.md#thasbasestructure) | TBaseStructure covers native engine structs without StaticStruct(); fallback to T::StaticStruct() covers custom C++ POD USTRUCTs. |
+| [`THasBaseStructure specialization`](Get______.md#get-8) |  |
+| [`THasStaticStruct`](../templates/THasStaticStruct.md#thasstaticstruct) |  |
+| [`THasStaticStruct specialization`](StaticStruct______.md#staticstruct) |  |
+| [`TNodePinScriptStructResolver`](../templates/TNodePinScriptStructResolver.md#tnodepinscriptstructresolver) |  |
+| [`TNodePinScriptStructResolver specialization`](StaticStruct______.md#staticstruct-1) |  |
+| [`TParameterStructType`](../templates/TParameterStructType.md#tparameterstructtype) |  |
 
 ### Functions
 

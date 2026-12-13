@@ -61,6 +61,7 @@ markdown_extensions:
 
 hooks:
   - hooks/obsidian_images.py
+  - hooks/api_anchors.py
 
 plugins:
   - search
@@ -97,6 +98,7 @@ nav:
       - The Graph Editor: user-guide/graph-editor.md
       - Authoring Camera Types: user-guide/authoring-camera-types.md
       - Blueprint API: user-guide/blueprint-api.md
+      - Camera Auto-Director: user-guide/auto-director.md
       - Transitions & Blending: user-guide/transitions-and-blending.md
       - Camera Actions: user-guide/camera-actions.md
       - Camera Patches: user-guide/camera-patches.md
@@ -163,6 +165,7 @@ nav:
             - 'UComposableCameraComputePositionBetweenActorsNode': reference/api/nodes/UComposableCameraComputePositionBetweenActorsNode.md
             - 'UComposableCameraControlRotateNode': reference/api/nodes/UComposableCameraControlRotateNode.md
             - 'UComposableCameraCurveSampleNode': reference/api/nodes/UComposableCameraCurveSampleNode.md
+            - 'UComposableCameraDirectionalKickNode': reference/api/nodes/UComposableCameraDirectionalKickNode.md
             - 'UComposableCameraDirectionalMoveNode': reference/api/nodes/UComposableCameraDirectionalMoveNode.md
             - 'UComposableCameraDoubleToFloatNode': reference/api/nodes/UComposableCameraDoubleToFloatNode.md
             - 'UComposableCameraExposureNode': reference/api/nodes/UComposableCameraExposureNode.md
@@ -181,6 +184,7 @@ nav:
             - 'UComposableCameraMixingCameraNode': reference/api/nodes/UComposableCameraMixingCameraNode.md
             - 'UComposableCameraOcclusionFadeNode': reference/api/nodes/UComposableCameraOcclusionFadeNode.md
             - 'UComposableCameraOrthographicNode': reference/api/nodes/UComposableCameraOrthographicNode.md
+            - 'UComposableCameraPerlinNoiseNode': reference/api/nodes/UComposableCameraPerlinNoiseNode.md
             - 'UComposableCameraPivotDampingNode': reference/api/nodes/UComposableCameraPivotDampingNode.md
             - 'UComposableCameraPivotLookAheadNode': reference/api/nodes/UComposableCameraPivotLookAheadNode.md
             - 'UComposableCameraPivotOffsetNode': reference/api/nodes/UComposableCameraPivotOffsetNode.md
@@ -196,11 +200,13 @@ nav:
             - 'UComposableCameraSelectNode': reference/api/nodes/UComposableCameraSelectNode.md
             - 'UComposableCameraSetRotationNode': reference/api/nodes/UComposableCameraSetRotationNode.md
             - 'UComposableCameraSpiralNode': reference/api/nodes/UComposableCameraSpiralNode.md
+            - 'UComposableCameraSubGraphNode': reference/api/nodes/UComposableCameraSubGraphNode.md
             - 'UComposableCameraTwoPointMoveNode': reference/api/nodes/UComposableCameraTwoPointMoveNode.md
             - 'UComposableCameraVectorDamperNode': reference/api/nodes/UComposableCameraVectorDamperNode.md
             - 'UComposableCameraVectorMathNode': reference/api/nodes/UComposableCameraVectorMathNode.md
             - 'UComposableCameraViewTargetProxyNode': reference/api/nodes/UComposableCameraViewTargetProxyNode.md
             - 'UComposableCameraVolumeConstraintNode': reference/api/nodes/UComposableCameraVolumeConstraintNode.md
+            - 'UComposableCameraWaveShakeNode': reference/api/nodes/UComposableCameraWaveShakeNode.md
           - 'Transitions':
             - 'UComposableCameraCompositionPreservingTransition': reference/api/transitions/UComposableCameraCompositionPreservingTransition.md
             - 'UComposableCameraCubicTransition': reference/api/transitions/UComposableCameraCubicTransition.md
@@ -236,6 +242,7 @@ nav:
             - 'UAsyncVectorCurveEvaluator': reference/api/async-actions/UAsyncVectorCurveEvaluator.md
           - 'Data Assets':
             - 'UComposableCameraActionTypeAsset': reference/api/data-assets/UComposableCameraActionTypeAsset.md
+            - 'UComposableCameraAutoDirectorDataAsset': reference/api/data-assets/UComposableCameraAutoDirectorDataAsset.md
             - 'UComposableCameraNodeModifierDataAsset': reference/api/data-assets/UComposableCameraNodeModifierDataAsset.md
             - 'UComposableCameraPatchTypeAsset': reference/api/data-assets/UComposableCameraPatchTypeAsset.md
             - 'UComposableCameraProjectSettings': reference/api/data-assets/UComposableCameraProjectSettings.md
@@ -248,8 +255,22 @@ nav:
             - 'IComposableCameraImpulseShapeInterface': reference/api/interfaces/IComposableCameraImpulseShapeInterface.md
           - 'Templates':
             - 'TCameraInterpolator': reference/api/templates/TCameraInterpolator.md
+            - 'TCameraInterpolatorState': reference/api/templates/TCameraInterpolatorState.md
+            - 'TComposableCameraNodeActorInput': reference/api/templates/TComposableCameraNodeActorInput.md
+            - 'TComposableCameraNodeDelegateInput': reference/api/templates/TComposableCameraNodeDelegateInput.md
+            - 'TComposableCameraNodeEnumInput': reference/api/templates/TComposableCameraNodeEnumInput.md
+            - 'TComposableCameraNodeEvaluator': reference/api/templates/TComposableCameraNodeEvaluator.md
+            - 'TComposableCameraNodeEvaluatorStorage': reference/api/templates/TComposableCameraNodeEvaluatorStorage.md
+            - 'TComposableCameraNodeInput': reference/api/templates/TComposableCameraNodeInput.md
+            - 'TComposableCameraNodeInterpolatorInput': reference/api/templates/TComposableCameraNodeInterpolatorInput.md
+            - 'TComposableCameraNodeObjectInput': reference/api/templates/TComposableCameraNodeObjectInput.md
+            - 'TComposableCameraNodeOutput': reference/api/templates/TComposableCameraNodeOutput.md
+            - 'TComposableCameraNodeStructInput': reference/api/templates/TComposableCameraNodeStructInput.md
+            - 'THasBaseStructure': reference/api/templates/THasBaseStructure.md
+            - 'THasStaticStruct': reference/api/templates/THasStaticStruct.md
             - 'TIIRInterpolator': reference/api/templates/TIIRInterpolator.md
             - 'TIIRInterpolatorTraits': reference/api/templates/TIIRInterpolatorTraits.md
+            - 'TNodePinScriptStructResolver': reference/api/templates/TNodePinScriptStructResolver.md
             - 'TParameterStructType': reference/api/templates/TParameterStructType.md
             - 'TSimpleSpringInterpolator': reference/api/templates/TSimpleSpringInterpolator.md
             - 'TSimpleSpringInterpolatorTraits': reference/api/templates/TSimpleSpringInterpolatorTraits.md
@@ -264,6 +285,7 @@ nav:
             - 'FComposableCameraActiveTraceFrame': reference/api/structs/FComposableCameraActiveTraceFrame.md
             - 'FComposableCameraAnchorSpec': reference/api/structs/FComposableCameraAnchorSpec.md
             - 'FComposableCameraAnchorTargetWeight': reference/api/structs/FComposableCameraAnchorTargetWeight.md
+            - 'FComposableCameraAutoDirectorRule': reference/api/structs/FComposableCameraAutoDirectorRule.md
             - 'FComposableCameraBuildMessage': reference/api/structs/FComposableCameraBuildMessage.md
             - 'FComposableCameraCompiledBoolInput': reference/api/structs/FComposableCameraCompiledBoolInput.md
             - 'FComposableCameraCompiledDoubleInput': reference/api/structs/FComposableCameraCompiledDoubleInput.md
@@ -277,6 +299,8 @@ nav:
             - 'FComposableCameraCompiledPinCopyOp': reference/api/structs/FComposableCameraCompiledPinCopyOp.md
             - 'FComposableCameraCompiledResetOp': reference/api/structs/FComposableCameraCompiledResetOp.md
             - 'FComposableCameraCompiledVariableRead': reference/api/structs/FComposableCameraCompiledVariableRead.md
+            - 'FComposableCameraCompiledVectorInput': reference/api/structs/FComposableCameraCompiledVectorInput.md
+            - 'FComposableCameraCompositionFramingNodeEvaluator': reference/api/structs/FComposableCameraCompositionFramingNodeEvaluator.md
             - 'FComposableCameraContextEntry': reference/api/structs/FComposableCameraContextEntry.md
             - 'FComposableCameraContextSnapshot': reference/api/structs/FComposableCameraContextSnapshot.md
             - 'FComposableCameraContextStackSnapshot': reference/api/structs/FComposableCameraContextStackSnapshot.md
@@ -295,11 +319,13 @@ nav:
             - 'FComposableCameraExposedParameter': reference/api/structs/FComposableCameraExposedParameter.md
             - 'FComposableCameraExposedParameterValues': reference/api/structs/FComposableCameraExposedParameterValues.md
             - 'FComposableCameraHitResult': reference/api/structs/FComposableCameraHitResult.md
+            - 'FComposableCameraInertializedTransitionEvaluator': reference/api/structs/FComposableCameraInertializedTransitionEvaluator.md
             - 'FComposableCameraInstanceBinding': reference/api/structs/FComposableCameraInstanceBinding.md
             - 'FComposableCameraInstanceChannel': reference/api/structs/FComposableCameraInstanceChannel.md
             - 'FComposableCameraInstanceField': reference/api/structs/FComposableCameraInstanceField.md
             - 'FComposableCameraInstanceTime': reference/api/structs/FComposableCameraInstanceTime.md
             - 'FComposableCameraInternalVariable': reference/api/structs/FComposableCameraInternalVariable.md
+            - 'FComposableCameraInterpolatorParams': reference/api/structs/FComposableCameraInterpolatorParams.md
             - 'FComposableCameraLensViewConfig': reference/api/structs/FComposableCameraLensViewConfig.md
             - 'FComposableCameraLiveDebugDrawSink': reference/api/structs/FComposableCameraLiveDebugDrawSink.md
             - 'FComposableCameraLockOnAimPointState': reference/api/structs/FComposableCameraLockOnAimPointState.md
@@ -327,6 +353,10 @@ nav:
             - 'FComposableCameraModifierPropertyValue': reference/api/structs/FComposableCameraModifierPropertyValue.md
             - 'FComposableCameraModifierUpdateResult': reference/api/structs/FComposableCameraModifierUpdateResult.md
             - 'FComposableCameraNearestPointsOnRaysResult': reference/api/structs/FComposableCameraNearestPointsOnRaysResult.md
+            - 'FComposableCameraNodeEvaluator': reference/api/structs/FComposableCameraNodeEvaluator.md
+            - 'FComposableCameraNodeEvaluatorBuilder': reference/api/structs/FComposableCameraNodeEvaluatorBuilder.md
+            - 'FComposableCameraNodeEvaluatorSizeInfo': reference/api/structs/FComposableCameraNodeEvaluatorSizeInfo.md
+            - 'FComposableCameraNodePinBinder': reference/api/structs/FComposableCameraNodePinBinder.md
             - 'FComposableCameraNodePinBinding': reference/api/structs/FComposableCameraNodePinBinding.md
             - 'FComposableCameraNodePinBindingTable': reference/api/structs/FComposableCameraNodePinBindingTable.md
             - 'FComposableCameraNodePinDeclaration': reference/api/structs/FComposableCameraNodePinDeclaration.md
@@ -337,6 +367,7 @@ nav:
             - 'FComposableCameraParameterValue': reference/api/structs/FComposableCameraParameterValue.md
             - 'FComposableCameraPatchActivateParams': reference/api/structs/FComposableCameraPatchActivateParams.md
             - 'FComposableCameraPatchSnapshot': reference/api/structs/FComposableCameraPatchSnapshot.md
+            - 'FComposableCameraPerlinAxisConfig': reference/api/structs/FComposableCameraPerlinAxisConfig.md
             - 'FComposableCameraPersistentActivateParams': reference/api/structs/FComposableCameraPersistentActivateParams.md
             - 'FComposableCameraPinConnection': reference/api/structs/FComposableCameraPinConnection.md
             - 'FComposableCameraPinKey': reference/api/structs/FComposableCameraPinKey.md
@@ -350,14 +381,18 @@ nav:
             - 'FComposableCameraScreenSpaceRotationParams': reference/api/structs/FComposableCameraScreenSpaceRotationParams.md
             - 'FComposableCameraScreenSpaceTranslationParams': reference/api/structs/FComposableCameraScreenSpaceTranslationParams.md
             - 'FComposableCameraSequencerPatchOverlay': reference/api/structs/FComposableCameraSequencerPatchOverlay.md
+            - 'FComposableCameraShakeSourceConfig': reference/api/structs/FComposableCameraShakeSourceConfig.md
             - 'FComposableCameraShot': reference/api/structs/FComposableCameraShot.md
             - 'FComposableCameraShotTarget': reference/api/structs/FComposableCameraShotTarget.md
             - 'FComposableCameraShotTemplate': reference/api/structs/FComposableCameraShotTemplate.md
             - 'FComposableCameraShotZoneOverlay': reference/api/structs/FComposableCameraShotZoneOverlay.md
+            - 'FComposableCameraSnapshotLifetime': reference/api/structs/FComposableCameraSnapshotLifetime.md
             - 'FComposableCameraSystemModule': reference/api/structs/FComposableCameraSystemModule.md
             - 'FComposableCameraTargetInfo': reference/api/structs/FComposableCameraTargetInfo.md
             - 'FComposableCameraTracePose': reference/api/structs/FComposableCameraTracePose.md
+            - 'FComposableCameraTransitionEvaluator': reference/api/structs/FComposableCameraTransitionEvaluator.md
             - 'FComposableCameraTransitionInitParams': reference/api/structs/FComposableCameraTransitionInitParams.md
+            - 'FComposableCameraTransitionPairEvaluation': reference/api/structs/FComposableCameraTransitionPairEvaluation.md
             - 'FComposableCameraTransitionTableEntry': reference/api/structs/FComposableCameraTransitionTableEntry.md
             - 'FComposableCameraTreeNodeSnapshot': reference/api/structs/FComposableCameraTreeNodeSnapshot.md
             - 'FComposableCameraTypeAssetReference': reference/api/structs/FComposableCameraTypeAssetReference.md
@@ -366,15 +401,24 @@ nav:
             - 'FComposableCameraViewportDebug': reference/api/structs/FComposableCameraViewportDebug.md
             - 'FComposableCameraViewportDebugColors': reference/api/structs/FComposableCameraViewportDebugColors.md
             - 'FComposableCameraViewportDebugLegendEntry': reference/api/structs/FComposableCameraViewportDebugLegendEntry.md
+            - 'FComposableCameraWaveAxisConfig': reference/api/structs/FComposableCameraWaveAxisConfig.md
+            - 'FDeleter': reference/api/structs/FDeleter.md
+            - 'FGCMutex': reference/api/structs/FGCMutex.md
             - 'FGetActiveEditorViewport': reference/api/structs/FGetActiveEditorViewport.md
             - 'FGetEditorSequencerPlaybackDeltaTime': reference/api/structs/FGetEditorSequencerPlaybackDeltaTime.md
+            - 'FLegacyUObjectCameraNodeEvaluator': reference/api/structs/FLegacyUObjectCameraNodeEvaluator.md
+            - 'FLegacyUObjectTransitionEvaluator': reference/api/structs/FLegacyUObjectTransitionEvaluator.md
             - 'FModifierEntry': reference/api/structs/FModifierEntry.md
             - 'FMutationRequest': reference/api/structs/FMutationRequest.md
+            - 'FOctaveState': reference/api/structs/FOctaveState.md
             - 'FOpenShotEditor': reference/api/structs/FOpenShotEditor.md
+            - 'FPage': reference/api/structs/FPage.md
             - 'FPerCameraInterpState': reference/api/structs/FPerCameraInterpState.md
             - 'FPerCameraMoveState': reference/api/structs/FPerCameraMoveState.md
+            - 'FPerlinNoise1D': reference/api/structs/FPerlinNoise1D.md
             - 'FPlayerLayerState': reference/api/structs/FPlayerLayerState.md
             - 'FProfilePreloadState': reference/api/structs/FProfilePreloadState.md
+            - 'FReleasedOverrideSlot': reference/api/structs/FReleasedOverrideSlot.md
             - 'FResolvedVolume': reference/api/structs/FResolvedVolume.md
             - 'FSample': reference/api/structs/FSample.md
             - 'FShotAim': reference/api/structs/FShotAim.md
@@ -389,8 +433,14 @@ nav:
             - 'FSlotShape': reference/api/structs/FSlotShape.md
             - 'FSpatialNode': reference/api/structs/FSpatialNode.md
             - 'FTransitionDebugSnapshot': reference/api/structs/FTransitionDebugSnapshot.md
+            - 'FWaveOscillator1D': reference/api/structs/FWaveOscillator1D.md
           - 'Other UObjects':
             - 'UAsyncPlayCutsceneSequence': reference/api/uobjects-other/UAsyncPlayCutsceneSequence.md
+            - 'UComposableCameraAutoDirectorAirborneCondition': reference/api/uobjects-other/UComposableCameraAutoDirectorAirborneCondition.md
+            - 'UComposableCameraAutoDirectorComponent': reference/api/uobjects-other/UComposableCameraAutoDirectorComponent.md
+            - 'UComposableCameraAutoDirectorCompoundCondition': reference/api/uobjects-other/UComposableCameraAutoDirectorCompoundCondition.md
+            - 'UComposableCameraAutoDirectorConditionBase': reference/api/uobjects-other/UComposableCameraAutoDirectorConditionBase.md
+            - 'UComposableCameraAutoDirectorSpeedCondition': reference/api/uobjects-other/UComposableCameraAutoDirectorSpeedCondition.md
             - 'UComposableCameraCameraNodeBase': reference/api/uobjects-other/UComposableCameraCameraNodeBase.md
             - 'UComposableCameraComputeNodeBase': reference/api/uobjects-other/UComposableCameraComputeNodeBase.md
             - 'UComposableCameraImpulseShapeInterface': reference/api/uobjects-other/UComposableCameraImpulseShapeInterface.md
@@ -407,6 +457,7 @@ nav:
             - 'UComposableCameraPatchManager': reference/api/uobjects-other/UComposableCameraPatchManager.md
             - 'UComposableCameraRotationConstraints': reference/api/uobjects-other/UComposableCameraRotationConstraints.md
             - 'UComposableCameraScalarNodeBase': reference/api/uobjects-other/UComposableCameraScalarNodeBase.md
+            - 'UComposableCameraShakeSourceComponent': reference/api/uobjects-other/UComposableCameraShakeSourceComponent.md
             - 'UComposableCameraShotAsset': reference/api/uobjects-other/UComposableCameraShotAsset.md
             - 'UComposableCameraShotTemplateLibrary': reference/api/uobjects-other/UComposableCameraShotTemplateLibrary.md
             - 'UMovieSceneComposableCameraInstanceParameterTrack': reference/api/uobjects-other/UMovieSceneComposableCameraInstanceParameterTrack.md
@@ -425,12 +476,14 @@ nav:
             - 'ComposableCameras': reference/api/helpers/ComposableCameras.md
             - 'ComposableCameraSystem': reference/api/helpers/ComposableCameraSystem.md
             - 'ExposedBag': reference/api/helpers/ExposedBag.md
-            - 'Get______': reference/api/helpers/Get______.md
+            - 'THasBaseStructure specialization': reference/api/helpers/Get______.md
             - 'Macros': reference/api/helpers/Macros.md
             - 'Namespaces': reference/api/helpers/Namespaces.md
+            - 'Noise': reference/api/helpers/Noise.md
             - 'PatchEnvelope': reference/api/helpers/PatchEnvelope.md
             - 'Private': reference/api/helpers/Private.md
             - 'ShotSolver': reference/api/helpers/ShotSolver.md
+            - 'StaticStruct specializations': reference/api/helpers/StaticStruct______.md
             - 'Typedefs': reference/api/helpers/Typedefs.md
           - 'Enumerations':
             - 'Enumerations': reference/api/enumerations/Enumerations.md

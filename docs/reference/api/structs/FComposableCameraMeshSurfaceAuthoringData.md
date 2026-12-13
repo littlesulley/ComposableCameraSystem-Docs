@@ -9,7 +9,7 @@
 struct FComposableCameraMeshSurfaceAuthoringData
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:160
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:161
 
 Full-fidelity tool source. Future simplification must never overwrite it.
 
@@ -29,7 +29,7 @@ Full-fidelity tool source. Future simplification must never overwrite it.
 TArray< FVector3f > Vertices
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:165
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:166
 
 ---
 
@@ -39,7 +39,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 TArray< int32 > Indices
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:168
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:169
 
 ---
 
@@ -49,7 +49,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 TArray< FGuid > TriangleLayerIds
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:172
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:173
 
 Stable layer GUID per triangle.
 
@@ -57,12 +57,12 @@ Stable layer GUID per triangle.
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`Reset`](#reset-4) `inline` |  |
+| `void` | [`Reset`](#reset-5) `inline` |  |
 | `bool` | [`IsConsistent`](#isconsistent-1) `const` `inline` |  |
 
 ---
 
-#### Reset { #reset-4 }
+#### Reset { #reset-5 }
 
 `inline`
 
@@ -70,7 +70,7 @@ Stable layer GUID per triangle.
 inline void Reset()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:183
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:184
 
 ---
 
@@ -82,4 +82,4 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 inline bool IsConsistent() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:194
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:195

@@ -9,7 +9,7 @@
 struct TStructOpsTypeTraits< FComposableCameraPose >
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:234
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:243
 
 > **Inherits:** `TStructOpsTypeTraitsBase2< FComposableCameraPose >`
 
@@ -27,7 +27,7 @@ Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBa
 enum @344251025076134210275274126151041244125304002115
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:236
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:245
 
 | Value | Description |
 |-------|-------------|
@@ -43,7 +43,7 @@ Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBa
 struct TStructOpsTypeTraits< FComposableCameraParameterBlock >
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:633
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:658
 
 > **Inherits:** `TStructOpsTypeTraitsBase2< FComposableCameraParameterBlock >`
 
@@ -61,7 +61,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBl
 enum @032111321077156230343350223214202205304317013104
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:636
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:661
 
 | Value | Description |
 |-------|-------------|
@@ -78,7 +78,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBl
 struct TStructOpsTypeTraits< FComposableCameraParameterValue >
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:174
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:195
 
 > **Inherits:** `TStructOpsTypeTraitsBase2< FComposableCameraParameterValue >`
 
@@ -96,7 +96,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBl
 enum @325056303321347107216177202240361304252031247104
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:177
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:198
 
 | Value | Description |
 |-------|-------------|
@@ -112,7 +112,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBl
 struct TStructOpsTypeTraits< FComposableCameraMeshSurfaceEditorPreview >
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:240
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:241
 
 > **Inherits:** `TStructOpsTypeTraitsBase2< FComposableCameraMeshSurfaceEditorPreview >`
 
@@ -130,7 +130,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 enum @075070137104066210156251352325241147177372163036
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:243
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:244
 
 | Value | Description |
 |-------|-------------|

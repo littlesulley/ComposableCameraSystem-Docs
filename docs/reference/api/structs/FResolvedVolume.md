@@ -5,7 +5,7 @@
 struct FResolvedVolume
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:159
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:160
 
 Resolved volume packed for the debug draw + clamp logic. All fields populated in-tick; not persisted across ticks (node is otherwise stateless and scrubbable).
 
@@ -29,7 +29,7 @@ EComposableCameraVolumeShape Shape = EComposableCameraVolumeShape::Box
 
 Type: [`EComposableCameraVolumeShape`](../enumerations/Enumerations.md#ecomposablecameravolumeshape)
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:161
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:162
 
 ---
 
@@ -39,7 +39,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeCons
 FVector Center = FVector::ZeroVector
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:162
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:163
 
 ---
 
@@ -49,7 +49,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeCons
 FRotator Rotation = FRotator::ZeroRotator
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:163
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:164
 
 ---
 
@@ -59,7 +59,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeCons
 FVector BoxExtents = FVector::ZeroVector
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:164
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:165
 
 ---
 
@@ -69,7 +69,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeCons
 float SphereRadius = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:165
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:166
 
 ## FResolvedVolume { #fresolvedvolume }
 
@@ -77,7 +77,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeCons
 struct FResolvedVolume
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:159
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:160
 
 Resolved volume packed for the debug draw + clamp logic. All fields populated in-tick; not persisted across ticks (node is otherwise stateless and scrubbable).
 
@@ -101,7 +101,7 @@ EComposableCameraVolumeShape Shape = EComposableCameraVolumeShape::Box
 
 Type: [`EComposableCameraVolumeShape`](../enumerations/Enumerations.md#ecomposablecameravolumeshape)
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:161
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:162
 
 ---
 
@@ -111,7 +111,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeCons
 FVector Center = FVector::ZeroVector
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:162
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:163
 
 ---
 
@@ -121,7 +121,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeCons
 FRotator Rotation = FRotator::ZeroRotator
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:163
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:164
 
 ---
 
@@ -131,7 +131,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeCons
 FVector BoxExtents = FVector::ZeroVector
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:164
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:165
 
 ---
 
@@ -141,4 +141,4 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeCons
 float SphereRadius = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:165
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraVolumeConstraintNode.h:166

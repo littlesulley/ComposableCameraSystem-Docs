@@ -6,23 +6,21 @@
 ```
 
 ```cpp
-template<typename T, typename = void>
+template<typename T>
 struct TParameterStructType
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:20
-
-TBaseStructure also covers native engine structs without StaticStruct().
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:33
 
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `UScriptStruct *` | [`Get`](#get-3) `static` `inline` |  |
+| `UScriptStruct *` | [`Get`](#get-11) `static` `inline` |  |
 
 ---
 
-#### Get { #get-3 }
+#### Get { #get-11 }
 
 `static` `inline`
 
@@ -30,4 +28,4 @@ TBaseStructure also covers native engine structs without StaticStruct().
 static inline UScriptStruct * Get()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:22
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:35

@@ -27,6 +27,7 @@ Patch-incompatible nodes are reported during asset validation through each node'
 | [`DefaultExitDuration`](#defaultexitduration) | `variable` | Declared here |
 | [`DefaultEaseType`](#defaulteasetype) | `variable` | Declared here |
 | [`DefaultLayerIndex`](#defaultlayerindex) | `variable` | Declared here |
+| [`DefaultSingleInstancePolicy`](#defaultsingleinstancepolicy) | `variable` | Declared here |
 | [`DefaultExpirationType`](#defaultexpirationtype) | `variable` | Declared here |
 | [`DefaultDuration`](#defaultduration) | `variable` | Declared here |
 | [`RemainCondition`](#remaincondition) | `variable` | Declared here |
@@ -60,6 +61,7 @@ Patch-incompatible nodes are reported during asset validation through each node'
 | [`BuildRuntimeDataLayout`](UComposableCameraTypeAsset.md#buildruntimedatalayout) | `function` | Inherited from [`UComposableCameraTypeAsset`](UComposableCameraTypeAsset.md#ucomposablecameratypeasset) |
 | [`ApplyParameterInputs`](UComposableCameraTypeAsset.md#applyparameterinputs) | `function` | Inherited from [`UComposableCameraTypeAsset`](UComposableCameraTypeAsset.md#ucomposablecameratypeasset) |
 | [`ApplyDelegateBindings`](UComposableCameraTypeAsset.md#applydelegatebindings) | `function` | Inherited from [`UComposableCameraTypeAsset`](UComposableCameraTypeAsset.md#ucomposablecameratypeasset) |
+| [`ApplyDelegateBindingsToEvaluator`](UComposableCameraTypeAsset.md#applydelegatebindingstoevaluator) | `function` | Inherited from [`UComposableCameraTypeAsset`](UComposableCameraTypeAsset.md#ucomposablecameratypeasset) |
 | [`GetPrimaryAssetId`](UComposableCameraTypeAsset.md#getprimaryassetid) | `function` | Inherited from [`UComposableCameraTypeAsset`](UComposableCameraTypeAsset.md#ucomposablecameratypeasset) |
 | [`AddReferencedObjects`](UComposableCameraTypeAsset.md#addreferencedobjects-2) | `function` | Inherited from [`UComposableCameraTypeAsset`](UComposableCameraTypeAsset.md#ucomposablecameratypeasset) |
 | [`EvaluationRevision`](UComposableCameraTypeAsset.md#evaluationrevision) | `variable` | Inherited from [`UComposableCameraTypeAsset`](UComposableCameraTypeAsset.md#ucomposablecameratypeasset) |
@@ -99,7 +101,8 @@ Patch-incompatible nodes are reported during asset validation through each node'
 | `function` | [`GetExposedParameterDefaultValue`](UComposableCameraTypeAsset.md#getexposedparameterdefaultvalue) `const` | Resolve the effective default value for an exposed parameter. |
 | `function` | [`BuildRuntimeDataLayout`](UComposableCameraTypeAsset.md#buildruntimedatalayout) `const` | Build a RuntimeDataBlock layout from this type asset's pin declarations, connections, exposed parameters, and internal variables. |
 | `function` | [`ApplyParameterInputs`](UComposableCameraTypeAsset.md#applyparameterinputs) `const` | Refresh supplied exposed inputs on an existing evaluator. Internal variables and omitted exposed variables retain their runtime state. |
-| `function` | [`ApplyDelegateBindings`](UComposableCameraTypeAsset.md#applydelegatebindings) `const` | Apply delegate bindings from the parameter block to the camera's node UPROPERTYs. |
+| `function` | [`ApplyDelegateBindings`](UComposableCameraTypeAsset.md#applydelegatebindings) `const` | Apply delegate bindings from the parameter block to DataBlock::DelegateBindings and any legacy UObject nodes. |
+| `function` | [`ApplyDelegateBindingsToEvaluator`](UComposableCameraTypeAsset.md#applydelegatebindingstoevaluator) `const` |  |
 | `function` | [`GetPrimaryAssetId`](UComposableCameraTypeAsset.md#getprimaryassetid) `virtual` `const` `override` |  |
 | `function` | [`AddReferencedObjects`](UComposableCameraTypeAsset.md#addreferencedobjects-2) `static` |  |
 | `variable` | [`EvaluationRevision`](UComposableCameraTypeAsset.md#evaluationrevision)  |  |
@@ -112,12 +115,13 @@ Patch-incompatible nodes are reported during asset validation through each node'
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `float` | [`DefaultEnterDuration`](#defaultenterduration)  | Default fade-in duration. Used when AddPatch's EnterDuration sentinel (== 0) is supplied. |
-| `float` | [`DefaultExitDuration`](#defaultexitduration)  | Default fade-out duration. Used when AddPatch's ExitDuration sentinel (== 0) is supplied. |
+| `float` | [`DefaultEnterDuration`](#defaultenterduration)  | Fade-in duration used unless `bOverrideEnterDuration` is set. An explicit zero enters immediately. |
+| `float` | [`DefaultExitDuration`](#defaultexitduration)  | Fade-out duration used unless `bOverrideExitDuration` is set. An explicit zero cuts immediately. |
 | [`EComposableCameraPatchEase`](../enumerations/Enumerations.md#ecomposablecamerapatchease) | [`DefaultEaseType`](#defaulteasetype)  | Easing curve applied symmetrically to BOTH the enter and the exit ramp. Asset-only. See [EComposableCameraPatchEase](../enumerations/Enumerations.md#ecomposablecamerapatchease) doc comment for the rationale (no natural sentinel for an enum). |
 | `int32` | [`DefaultLayerIndex`](#defaultlayerindex)  | Default composition order. Lower runs earlier (matches GameplayCameras' StackOrder). Per-AddPatch override available via [FComposableCameraPatchActivateParams::bOverrideLayerIndex](../structs/FComposableCameraPatchActivateParams.md#boverridelayerindex) |
-| `uint8` | [`DefaultExpirationType`](#defaultexpirationtype)  | Default expiration channels. Bitmask of [EComposableCameraPatchExpirationType](../enumerations/Enumerations.md#ecomposablecamerapatchexpirationtype). Per-AddPatch override always wins when non-zero (no sentinel. Bitmask of 0 from the caller is treated as "use asset default"). |
-| `float` | [`DefaultDuration`](#defaultduration)  | Default duration in seconds for the Duration expiration channel. Used when AddPatch's Duration sentinel (== 0) is supplied AND the Duration channel is enabled. |
+| [`EComposableCameraPatchSingleInstancePolicy`](../enumerations/Enumerations.md#ecomposablecamerapatchsingleinstancepolicy) | [`DefaultSingleInstancePolicy`](#defaultsingleinstancepolicy)  | Default concurrency policy when multiple activations of this Patch asset overlap on the same PatchManager. |
+| `uint8` | [`DefaultExpirationType`](#defaultexpirationtype)  | Default expiration channels. Bitmask of [EComposableCameraPatchExpirationType](../enumerations/Enumerations.md#ecomposablecamerapatchexpirationtype). When `bOverrideExpirationType` is set, the supplied mask replaces the default even if it is zero. |
+| `float` | [`DefaultDuration`](#defaultduration)  | Active time in seconds unless `bOverrideDuration` is set. With the Duration channel enabled, `AddPatch` requires a finite, positive value. |
 | TObjectPtr< [`UComposableCameraPatchConditionBase`](../uobjects-other/UComposableCameraPatchConditionBase.md#ucomposablecamerapatchconditionbase) > | [`RemainCondition`](#remaincondition)  | Optional instanced Blueprint/C++ condition evaluated each Active frame when the Condition expiration channel is enabled. |
 
 ---
@@ -130,7 +134,7 @@ float DefaultEnterDuration = 0.25f
 
 Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraPatchTypeAsset.h:54
 
-Default fade-in duration. Used when AddPatch's EnterDuration sentinel (== 0) is supplied.
+Fade-in duration used unless `bOverrideEnterDuration` is set. An explicit zero enters immediately.
 
 ---
 
@@ -142,7 +146,7 @@ float DefaultExitDuration = 0.25f
 
 Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraPatchTypeAsset.h:58
 
-Default fade-out duration. Used when AddPatch's ExitDuration sentinel (== 0) is supplied.
+Fade-out duration used unless `bOverrideExitDuration` is set. An explicit zero cuts immediately.
 
 ---
 
@@ -174,15 +178,29 @@ Default composition order. Lower runs earlier (matches GameplayCameras' StackOrd
 
 ---
 
+#### DefaultSingleInstancePolicy { #defaultsingleinstancepolicy }
+
+```cpp
+EComposableCameraPatchSingleInstancePolicy DefaultSingleInstancePolicy = EComposableCameraPatchSingleInstancePolicy::AllowMultiple
+```
+
+Type: [`EComposableCameraPatchSingleInstancePolicy`](../enumerations/Enumerations.md#ecomposablecamerapatchsingleinstancepolicy)
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraPatchTypeAsset.h:74
+
+Default concurrency policy when multiple activations of this Patch asset overlap on the same PatchManager.
+
+---
+
 #### DefaultExpirationType { #defaultexpirationtype }
 
 ```cpp
 uint8 DefaultExpirationType = static_cast<uint8>(EComposableCameraPatchExpirationType::Duration)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraPatchTypeAsset.h:77
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraPatchTypeAsset.h:81
 
-Default expiration channels. Bitmask of [EComposableCameraPatchExpirationType](../enumerations/Enumerations.md#ecomposablecamerapatchexpirationtype). Per-AddPatch override always wins when non-zero (no sentinel. Bitmask of 0 from the caller is treated as "use asset default").
+Default expiration channels. Bitmask of [EComposableCameraPatchExpirationType](../enumerations/Enumerations.md#ecomposablecamerapatchexpirationtype). When `bOverrideExpirationType` is set, the supplied mask replaces the default even if it is zero.
 
 ---
 
@@ -192,9 +210,9 @@ Default expiration channels. Bitmask of [EComposableCameraPatchExpirationType](.
 float DefaultDuration = 1.0f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraPatchTypeAsset.h:83
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraPatchTypeAsset.h:87
 
-Default duration in seconds for the Duration expiration channel. Used when AddPatch's Duration sentinel (== 0) is supplied AND the Duration channel is enabled.
+Active time in seconds unless `bOverrideDuration` is set. With the Duration channel enabled, `AddPatch` requires a finite, positive value.
 
 ---
 
@@ -206,7 +224,7 @@ TObjectPtr< UComposableCameraPatchConditionBase > RemainCondition
 
 Type: TObjectPtr< [`UComposableCameraPatchConditionBase`](../uobjects-other/UComposableCameraPatchConditionBase.md#ucomposablecamerapatchconditionbase) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraPatchTypeAsset.h:87
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraPatchTypeAsset.h:91
 
 Optional instanced Blueprint/C++ condition evaluated each Active frame when the Condition expiration channel is enabled.
 
@@ -214,7 +232,7 @@ Optional instanced Blueprint/C++ condition evaluated each Active frame when the 
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `bool` | [`CanRemain`](#canremain)  | Condition expiration hook. Override in a Blueprint subclass to decide per-frame whether the Patch may remain active. Called ONLY when the Patch is in Active phase AND the Condition bit of ExpirationType is enabled. Otherwise it is not consulted. Returning false flips the Patch to Exiting via the standard envelope ramp (same path as Duration expiration and manual ExpirePatch). |
+| `bool` | [`CanRemain`](#canremain)  | Fallback for the Condition channel when the active Patch has no valid `RemainCondition` instance. Returning false starts the exit fade. |
 | `bool` | [`CanRemain_Implementation`](#canremain_implementation) `virtual` `inline` |  |
 
 ---
@@ -225,14 +243,14 @@ Optional instanced Blueprint/C++ condition evaluated each Active frame when the 
 bool CanRemain(float DeltaTime, const FComposableCameraPose & UpstreamPose)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraPatchTypeAsset.h:106
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraPatchTypeAsset.h:110
 
-Condition expiration hook. Override in a Blueprint subclass to decide per-frame whether the Patch may remain active. Called ONLY when the Patch is in Active phase AND the Condition bit of ExpirationType is enabled. Otherwise it is not consulted. Returning false flips the Patch to Exiting via the standard envelope ramp (same path as Duration expiration and manual ExpirePatch).
+Fallback for the Condition channel when the active Patch has no valid `RemainCondition` instance. Returning false starts the exit fade.
 
 Signature mirrors [UComposableCameraActionBase::CanExecute](../actions/UComposableCameraActionBase.md#canexecute) (PatchSystemProposal Section 16.10). Same param shape, same BlueprintNativeEvent idiom. UpstreamPose is the pose this Patch would act on (output of the tree evaluation and all lower-layer Patches this frame); inspect it to write conditions like "stop
 when the player is looking below the horizon" or "stop when FOV drops below 30 deg".
 
-Default implementation returns true (Patch stays). Override in BP to add real gating.
+The default implementation returns true. Assign a [condition object](../uobjects-other/UComposableCameraPatchConditionBase.md) to keep condition state separate for each activation.
 
 ---
 
@@ -244,4 +262,4 @@ Default implementation returns true (Patch stays). Override in BP to add real ga
 virtual inline bool CanRemain_Implementation(float DeltaTime, const FComposableCameraPose & UpstreamPose)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraPatchTypeAsset.h:107
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraPatchTypeAsset.h:111

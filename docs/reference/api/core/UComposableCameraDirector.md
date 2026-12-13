@@ -9,7 +9,7 @@
 class UComposableCameraDirector
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:20
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:21
 
 > **Inherits:** `UObject`
 
@@ -19,10 +19,13 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:
 |--------|------|-------------|
 |  | [`UComposableCameraDirector`](#ucomposablecameradirector-1)  |  |
 | [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ActivateNewCamera`](#activatenewcamera)  | Create and activate a camera. Returns this request's new camera only while it remains this tree's target; failure or a superseding callback returns nullptr. |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ActivateNewCameraWithTransitionEvaluator`](#activatenewcamerawithtransitionevaluator)  |  |
 | [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ActivateNewCameraWithReferenceSource`](#activatenewcamerawithreferencesource)  |  |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ActivateNewCameraWithReferenceSourceAndEvaluator`](#activatenewcamerawithreferencesourceandevaluator)  |  |
 | [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ActivateNewCameraFromTypeAsset`](#activatenewcamerafromtypeasset)  |  |
 | [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ActivateNewCameraFromTypeAssetWithReferenceSource`](#activatenewcamerafromtypeassetwithreferencesource)  |  |
 | [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ResumeCurrentCameraWithReferenceSource`](#resumecurrentcamerawithreferencesource)  |  |
+| [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ResumeCurrentCameraWithReferenceSourceEvaluator`](#resumecurrentcamerawithreferencesourceevaluator)  |  |
 | [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) * | [`ReactivateCurrentCamera`](#reactivatecurrentcamera)  | Recreate the current camera; returns the new instance only if it remains the tree's target. |
 | [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`Evaluate`](#evaluate) `nodiscard` |  |
 | `void` | [`EvaluateInto`](#evaluateinto)  |  |
@@ -45,7 +48,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:
 UComposableCameraDirector(const FObjectInitializer & ObjectInitializer)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:25
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:26
 
 ---
 
@@ -55,9 +58,19 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:
 UComposableCameraInstance * ActivateNewCamera(AComposableCameraPlayerCameraManager * PlayerCameraManager, TSubclassOf< AComposableCameraCameraBase > CameraClass, UComposableCameraTransitionBase * TransitionInstance, const FComposableCameraActivateParams & ActivationParams, FOnCameraFinishConstructed OnPreBeginplayEvent)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:31
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:32
 
 Create and activate a camera. Returns this request's new camera only while it remains this tree's target; failure or a superseding callback returns nullptr.
+
+---
+
+#### ActivateNewCameraWithTransitionEvaluator { #activatenewcamerawithtransitionevaluator }
+
+```cpp
+UComposableCameraInstance * ActivateNewCameraWithTransitionEvaluator(AComposableCameraPlayerCameraManager * PlayerCameraManager, TSubclassOf< AComposableCameraCameraBase > CameraClass, TSharedPtr< FComposableCameraTransitionEvaluator > TransitionEvaluator, const FComposableCameraActivateParams & ActivationParams, FOnCameraFinishConstructed OnPreBeginplayEvent)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:39
 
 ---
 
@@ -67,7 +80,17 @@ Create and activate a camera. Returns this request's new camera only while it re
 UComposableCameraInstance * ActivateNewCameraWithReferenceSource(AComposableCameraPlayerCameraManager * PlayerCameraManager, TSubclassOf< AComposableCameraCameraBase > CameraClass, UComposableCameraTransitionBase * TransitionInstance, const FComposableCameraActivateParams & ActivationParams, FOnCameraFinishConstructed OnPreBeginplayEvent, UComposableCameraDirector * SourceDirector)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:38
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:46
+
+---
+
+#### ActivateNewCameraWithReferenceSourceAndEvaluator { #activatenewcamerawithreferencesourceandevaluator }
+
+```cpp
+UComposableCameraInstance * ActivateNewCameraWithReferenceSourceAndEvaluator(AComposableCameraPlayerCameraManager * PlayerCameraManager, TSubclassOf< AComposableCameraCameraBase > CameraClass, TSharedPtr< FComposableCameraTransitionEvaluator > TransitionEvaluator, const FComposableCameraActivateParams & ActivationParams, FOnCameraFinishConstructed OnPreBeginplayEvent, UComposableCameraDirector * SourceDirector)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:54
 
 ---
 
@@ -77,7 +100,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:
 UComposableCameraInstance * ActivateNewCameraFromTypeAsset(AComposableCameraPlayerCameraManager * PlayerCameraManager, UComposableCameraTypeAsset * TypeAsset, const FComposableCameraParameterBlock & Parameters, UComposableCameraTransitionBase * TransitionInstance, const FComposableCameraActivateParams & ActivationParams)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:46
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:62
 
 ---
 
@@ -87,7 +110,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:
 UComposableCameraInstance * ActivateNewCameraFromTypeAssetWithReferenceSource(AComposableCameraPlayerCameraManager * PlayerCameraManager, UComposableCameraTypeAsset * TypeAsset, const FComposableCameraParameterBlock & Parameters, UComposableCameraTransitionBase * TransitionInstance, const FComposableCameraActivateParams & ActivationParams, UComposableCameraDirector * SourceDirector)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:53
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:69
 
 ---
 
@@ -97,7 +120,17 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:
 UComposableCameraInstance * ResumeCurrentCameraWithReferenceSource(UComposableCameraTransitionBase * TransitionInstance, UComposableCameraDirector * SourceDirector, bool bFreezeSourceCamera = false)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:61
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:77
+
+---
+
+#### ResumeCurrentCameraWithReferenceSourceEvaluator { #resumecurrentcamerawithreferencesourceevaluator }
+
+```cpp
+UComposableCameraInstance * ResumeCurrentCameraWithReferenceSourceEvaluator(TSharedPtr< FComposableCameraTransitionEvaluator > TransitionEvaluator, UComposableCameraDirector * SourceDirector, bool bFreezeSourceCamera = false)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:82
 
 ---
 
@@ -107,7 +140,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:
 UComposableCameraInstance * ReactivateCurrentCamera(AComposableCameraPlayerCameraManager * PlayerCameraManager, UComposableCameraTransitionBase * Transition, const FOnCameraFinishConstructed & LegacyOnPreBeginplayEvent = FOnCameraFinishConstructed())
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:67
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:88
 
 Recreate the current camera; returns the new instance only if it remains the tree's target.
 
@@ -121,7 +154,7 @@ Recreate the current camera; returns the new instance only if it remains the tre
 [[nodiscard]] FComposableCameraPose Evaluate(float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:72
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:93
 
 ---
 
@@ -131,7 +164,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:
 void EvaluateInto(float DeltaTime, FComposableCameraPose & OutPose)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:73
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:94
 
 ---
 
@@ -143,7 +176,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:
 inline UComposableCameraInstance * GetRunningCamera() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:76
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:97
 
 Get the currently running (target) camera in this Director's evaluation tree.
 
@@ -157,7 +190,7 @@ Get the currently running (target) camera in this Director's evaluation tree.
 inline UComposableCameraEvaluationTree * GetEvaluationTree() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:82
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:103
 
 Read-only access to the director's evaluation tree. Intended for debug tooling (viewport debug transition walker, snapshot builders, tests). Returns the raw pointer. Do not cache it across activations, since the tree is torn down with the director.
 
@@ -171,7 +204,7 @@ Read-only access to the director's evaluation tree. Intended for debug tooling (
 inline UComposableCameraPatchManager * GetPatchManager() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:86
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:107
 
 Access to this director's PatchManager. Owns active camera patches and applies them after the evaluation tree.
 
@@ -185,7 +218,7 @@ Access to this director's PatchManager. Owns active camera patches and applies t
 inline const FComposableCameraPose & GetLastEvaluatedPose() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:89
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:110
 
 Get the last evaluated (blended) pose from this Director.
 
@@ -199,7 +232,7 @@ Get the last evaluated (blended) pose from this Director.
 inline const FComposableCameraPose & GetPreviousEvaluatedPose() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:92
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:113
 
 Get the previous frame's evaluated (blended) pose from this Director.
 
@@ -213,7 +246,7 @@ Get the previous frame's evaluated (blended) pose from this Director.
 inline uint8 GetValidPoseHistoryCount() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:95
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:116
 
 Number of evaluated frames stored in pose history (0, 1, or 2).
 
@@ -227,7 +260,7 @@ Number of evaluated frames stored in pose history (0, 1, or 2).
 void ResolveTransitionSourcePoses(FComposableCameraPose & OutCurrentPose, FComposableCameraPose & OutPreviousPose) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:98
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:119
 
 Resolve current & previous source poses safely even on Frame 0/1 before 2 ticks have run.
 
@@ -239,7 +272,7 @@ Resolve current & previous source poses safely even on Frame 0/1 before 2 ticks 
 void DestroyAllCameras(bool bDestroyPatches = true)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:101
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:122
 
 Destroy all cameras in this Director's evaluation tree. Called when a context is popped.
 
@@ -251,7 +284,7 @@ Destroy all cameras in this Director's evaluation tree. Called when a context is
 void DestroyAllPatches()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:104
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:125
 
 Tear down active patches on this Director after any retired pop snapshot finishes.
 
@@ -265,7 +298,7 @@ Tear down active patches on this Director after any retired pop snapshot finishe
 void BuildDebugSnapshot(FComposableCameraContextSnapshot & OutSnapshot) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:111
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:132
 
 Populate the context snapshot's director-owned fields: RunningCameraDisplay, LastPose, and the flattened TreeNodes (via the evaluation tree). The ContextName / active / base / pending-destroy flags are populated by the caller ([UComposableCameraContextStack::BuildDebugSnapshot](UComposableCameraContextStack.md#builddebugsnapshot-1)) since only the stack knows its own structure.
 
@@ -285,7 +318,7 @@ Populate the context snapshot's director-owned fields: RunningCameraDisplay, Las
 static void AddReferencedObjects(UObject * InThis, FReferenceCollector & Collector)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:118
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:139
 
 Walk UObject references inside the non-UPROPERTY cached poses `LastEvaluatedPose` / `PreviousEvaluatedPose`. Both poses' embedded `FPostProcessSettings` carries TObjectPtr references to materials / textures / WeightedBlendables that would otherwise be GC-blind here (the poses are not reflected fields on this UObject).
 
@@ -310,7 +343,7 @@ TObjectPtr< UComposableCameraEvaluationTree > EvaluationTree { nullptr }
 
 Type: TObjectPtr< [`UComposableCameraEvaluationTree`](UComposableCameraEvaluationTree.md#ucomposablecameraevaluationtree) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:122
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:143
 
 ---
 
@@ -322,7 +355,7 @@ TObjectPtr< UComposableCameraInstance > RunningCamera { nullptr }
 
 Type: TObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:125
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:146
 
 ---
 
@@ -334,7 +367,7 @@ TObjectPtr< UComposableCameraPatchManager > PatchManager
 
 Type: TObjectPtr< [`UComposableCameraPatchManager`](../uobjects-other/UComposableCameraPatchManager.md#ucomposablecamerapatchmanager) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:128
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:149
 
 ---
 
@@ -346,7 +379,7 @@ FComposableCameraPose LastEvaluatedPose
 
 Type: [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:130
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:151
 
 ---
 
@@ -358,7 +391,7 @@ FComposableCameraPose PreviousEvaluatedPose
 
 Type: [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:131
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:152
 
 ---
 
@@ -368,4 +401,4 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:
 uint8 ValidPoseHistoryCount { 0 }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:132
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraDirector.h:153

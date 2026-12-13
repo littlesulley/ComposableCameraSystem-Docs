@@ -9,7 +9,7 @@
 struct FComposableCameraMeshGroundQueryParams
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:251
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:252
 
 Matches saved Layer geometry to a ground hit supplied by business code. Does not trace the scene.
 
@@ -29,7 +29,7 @@ Matches saved Layer geometry to a ground hit supplied by business code. Does not
 double SurfaceTolerance = 5.0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:257
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:258
 
 Maximum absolute world-Z separation between GroundHit.ImpactPoint and each Layer's exact triangle hit, in cm. Zero requires an exact height match.
 
@@ -41,7 +41,7 @@ Maximum absolute world-Z separation between GroundHit.ImpactPoint and each Layer
 double ExitSurfaceTolerance = 0.0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:261
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:262
 
 Optional wider world-Z retention tolerance for already-active Layers during UpdateMeshLayers, preventing stair/grate step flicker. Values <= SurfaceTolerance use SurfaceTolerance.
 
@@ -53,6 +53,6 @@ Optional wider world-Z retention tolerance for already-active Layers during Upda
 double XYHysteresisMargin = 0.0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:265
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:266
 
 Optional horizontal XY retention margin (in cm) for already-active Layers during UpdateMeshLayers, preventing polygon-edge boundary flicker. Zero disables XY hysteresis.

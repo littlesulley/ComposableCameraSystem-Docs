@@ -9,7 +9,7 @@
 struct FComposableCameraCompiledExecStep
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:288
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:432
 
 Single pre-compiled step in either the per-frame camera chain or BeginPlay compute chain.
 
@@ -34,7 +34,7 @@ EComposableCameraCompiledStepKind Kind = EComposableCameraCompiledStepKind::Came
 
 Type: [`EComposableCameraCompiledStepKind`](../enumerations/Enumerations.md#ecomposablecameracompiledstepkind)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:290
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:434
 
 ---
 
@@ -44,7 +44,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 int32 NodeIndex = INDEX_NONE
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:291
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:435
 
 ---
 
@@ -54,7 +54,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 int32 SourceOffset = INDEX_NONE
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:292
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:436
 
 ---
 
@@ -64,7 +64,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 int32 TargetOffset = INDEX_NONE
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:293
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:437
 
 ---
 
@@ -74,7 +74,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 int32 ByteSize = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:294
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:438
 
 ---
 
@@ -84,4 +84,4 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 int32 MathPayloadIndex = INDEX_NONE
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:295
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:439

@@ -20,7 +20,7 @@ The node has a fixed set of always-visible pins:
 | **Context Name** | `FName` | Which context to activate into; dropdown sourced from **Project Settings → ComposableCameraSystem → Context Names**. Leave `None` to activate in the current top context. If the named context isn't yet on the stack, activation **auto-pushes** it — there is no separate "Push Camera Context" function. |
 | **Transition Override** | `UComposableCameraTransitionDataAsset*` | Optional — wins over every other transition tier |
 | **Activation Params** | `FComposableCameraActivateParams` | Struct covering pose preservation, transient-ness, lifetime |
-| **Return Value** | `AComposableCameraCameraBase*` | The activated camera actor |
+| **Return Value** | `UComposableCameraInstance*` | The running camera instance, or null if activation failed |
 
 Below those, the node generates **dynamic pins** based on the selected Camera Type Asset.
 
@@ -37,9 +37,9 @@ Opted-in pins can be removed at any time via right-click on the pin → **Remove
 ![[assets/images/Pasted image 20260416223815.png]]
 ### Pin value resolution at activation
 
-For each dynamic pin, the K2 node's compiled output reads the pin's current value (connected wire or unconnected default), writes it into the `FComposableCameraParameterBlock`, and passes the block to the runtime. The runtime then walks `ExposedParameters` → `InternalVariables` → `ExposedVariables` in order and applies each value to the right slot.
+The node writes supplied values to a typed `FComposableCameraParameterBlock`. An omitted optional input keeps its authored default. Variables start from their typed `InitialValueBag` unless overridden. For a DataTable activation the row supplies the intermediate defaults.
 
-For a missing value, the runtime uses the asset's `DefaultValueString` for a parameter or `InitialValueString` for a variable.
+To edit one member of a struct, use **Split Struct Pin**. The compiler keeps connected children and edited child defaults. Exposed names have room for 1,007 TCHARs after the K2 prefix. A long name can fit on the root pin but leave too little room for a member suffix. Pass the whole struct or shorten the exposed name, refresh the Blueprint and reconnect any orphaned children.
 
 ### Auto-refresh when the asset changes
 
@@ -55,7 +55,7 @@ Each DataTable row is a `FComposableCameraParameterTableRow` carrying:
 - `ContextName` — which context to push into (or `NAME_None` for the current top).
 - `TransitionOverride` — optional `UComposableCameraTransitionDataAsset`.
 - `ActivationParams` — pose preservation, transient flag, lifetime.
-- `ParameterValues` — a `TMap<FName, FString>` of serialized values covering both exposed parameters and exposed variables, using each field's own default (`DefaultValueString` / `InitialValueString`) as the row-omission fallback.
+- `Parameters` (**Exposed Parameters**) — typed overrides in `FComposableCameraExposedParameterValues::PropertyBag`. Omitted fields keep the Camera Type Asset defaults.
 ![[assets/images/Pasted image 20260416225348.png]]
 The K2 node takes a DataTable and a row name (both driven by specialized pin widgets — the DataTable picker filters to row structs of type `FComposableCameraParameterTableRow`, and the row-name pin refreshes live as you edit the selected DataTable). At compile, it calls through to `ActivateComposableCameraFromDataTable` on the library.
 
@@ -67,7 +67,7 @@ The DataTable K2 node supports the same **opt-in override pin** model as the reg
 
 - **Required exposed parameters** (`bRequired == true` on the type asset) are always present as pins on the node — just like the regular activation node.
 - **Non-required parameters and exposed variables** are hidden by default. Opt in per-name via the node's right-click context menu → **Add Override Pin → {name}**. Each opted-in pin appears under an *Overrides* advanced-pin section.
-- **Override values take precedence over row values.** If you connect a value to an override pin, that value replaces the row's string-map entry for that parameter entirely. If you don't override a parameter, the row's authored value is used as-is.
+- **Override values take precedence over row values.** If you connect a value to an override pin, it replaces the corresponding row value. An untouched required pin keeps the row value.
 - **Opted-in pins can be removed** at any time via right-click on the pin → **Remove Override Pin**. Required pins don't offer that option.
 
 This is useful when a DataTable defines the base camera preset (camera type, context, transition, default parameters) but one particular call site needs a tweak — for example, a specific trigger that activates the same cinematic row but with a different `FocusActor` or a tighter `FieldOfView`. Rather than duplicating the row, add an override pin for just that parameter.
@@ -76,12 +76,27 @@ This is useful when a DataTable defines the base camera preset (camera type, con
 
 If you edit the underlying type asset (add a new exposed parameter, flip one to required, rename an entry) while the Blueprint that references it is open, the DataTable K2 node reconstructs itself live — just like the regular activation node. Override names that no longer exist on the asset are automatically cleaned up. You can also manually trigger this via right-click → **Clean Up Orphan Overrides**.
 
+## Automatic camera selection
+
+Use the [Camera Auto-Director](auto-director.md) on a Pawn or PlayerController to select a Camera Type Asset or a DataTable row each frame. Drive it with **Set Camera State Tag Active** and listen for **On Active Rule Changed**.
+
+## Camera Patch nodes
+
+Choose a Patch Type Asset to expose typed inputs on these nodes.
+
+| Blueprint node | Use it for | Result |
+|---|---|---|
+| **Add Camera Patch** | One effect in the active or named context | A patch handle |
+| [**Request Camera Patch This Frame**](camera-patches.md#continuous-patches) | A continuous effect requested each frame. Clear **Global Patch** to target a context. | The effect starts to fade when requests stop. No handle is returned. |
+| [**Add World Camera Patch (Spatial Shake)**](camera-patches.md#world-shakes) | A spatial event affecting nearby local players across contexts | Count of affected players, excluding ignored requests |
+
+For a reusable emitter, add a **Composable Camera Shake Source** component to an actor and call **Start Camera Shake**, **Start Camera Patch Shake** or **Stop All Camera Shakes**.
+
 ## Blueprint function library
 
 `UComposableCameraBlueprintLibrary` collects the rest of the runtime API. All functions are `static` with a `WorldContextObject` parameter — callable from anywhere you have a world context (Actor, Component, GameMode, etc.).
 
-!!! note "Activation uses Player Index; everything else uses the PCM pointer"
-    The activation K2 node takes a `Player Index` and resolves the PCM internally. The functions below instead take a resolved `AComposableCameraPlayerCameraManager*`. Fetch it once via `GetComposableCameraPlayerCameraManager(WorldContextObject, PlayerIndex)` and cache it on your gameplay object — cheaper than resolving the PCM per call, and explicit about which player you're driving.
+Check the player input on each node. **Activate Camera** and **Add Camera Patch** take a player index. Context, action and modifier calls can take a resolved player camera manager (PCM).
 
 ### Resolving the PCM
 ![[assets/images/Pasted image 20260416225500.png]]
@@ -124,10 +139,10 @@ Modifiers target a node class — see [Concepts → Modifiers](concepts/modifier
 | Function | Signature | Purpose |
 |---|---|---|
 | `AddAction` | `(WorldContextObject, PCM, ActionClass, bOnlyForCurrentCamera = false) → UComposableCameraActionBase*` | Creates an action from a class. Enable `bOnlyForCurrentCamera` to keep it bound to the current camera. |
-| `ExpireAction` | `(WorldContextObject, PCM, ActionClass)` | Requests manual expiration for the first matching action of that class. |
+| `ExpireAction` | `(WorldContextObject, PCM, ActionClass)` | Requests expiration for all actions of that class and its subclasses. |
 | `RemoveActionInstance` | `(Action)` | Removes the specific instance returned by an add node. |
 
-Built-in actions include `MoveToAction`, `RotateToAction`, and `ResetPitchAction`. Each call creates a separate instance. Keep the return value for **Remove Action Instance**. If the action uses `Manual` expiration, you can also call **Expire Action** on the returned object.
+Built-in actions include `MoveToAction`, `RotateToAction`, and `ResetPitchAction`. Each call creates a separate instance. An incoming action with `bExclusiveByClass` requests expiration of existing matches. Keep the return value for **Remove Action Instance**. If the action uses `Manual` expiration, you can also call **Expire Action** on the returned object.
 
 ### Asset-backed actions and modifiers
 
@@ -178,7 +193,7 @@ On Cutscene Finished
 ```
 On Sprint Started
   └─> Get Composable Camera Player Camera Manager (Index 0) ─┐
-  └─> Add Modifier (PCM: ↑, Modifier Asset: DA_SprintFOVModifier)
+  └─> Add Camera Modifier (PCM: ↑, Modifier Asset: DA_SprintFOVModifier)
 
 On Sprint Ended
   └─> Get Composable Camera Player Camera Manager (Index 0) ─┐
@@ -200,6 +215,4 @@ AComposableCameraPlayerCameraManager* PCM =
 UComposableCameraBlueprintLibrary::AddModifier(this, PCM, MyModifier);
 ```
 
-For gameplay activation the recommended entry point is the K2 node, not the library (the parameter block would have to be assembled by hand otherwise). The PCM also exposes `CreateNewCamera` / `ActivateNewCamera` as C++-only entry points for internal subsystems like the `MixingCameraNode` that need to spawn auxiliary cameras — these bypass the type asset layer and are **not** recommended for gameplay code.
-
-Most gameplay code should never reach below the library — the type-asset pipeline is the supported surface.
+From C++, use `ActivateNewCameraFromTypeAsset` on the PCM with a parameter block. Both the Blueprint and C++ paths return a [camera instance](../reference/api/uobjects-other/UComposableCameraInstance.md). The instance owns an evaluator that runs the compiled graph. Mixing and Sub-Graph nodes evaluate their children internally.

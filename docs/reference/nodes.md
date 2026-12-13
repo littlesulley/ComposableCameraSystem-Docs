@@ -289,7 +289,7 @@ Constrains the camera position to stay inside a single Box or Sphere volume. Whe
 
 ### `ImpulseResolutionNode`
 
-Resolves impulse forces applied via volumes — the "camera got pushed by an explosion" channel. Listens for impulse events registered on trigger volumes in the level and integrates them into the pose with configurable damping.
+Samples overlapping impulse shapes with a 10 cm sphere query and includes explicitly registered shapes. The [Impulse System](../user-guide/impulse-system.md) integrates their forces into a damped positional offset.
 
 ---
 
@@ -395,13 +395,39 @@ Play mode is implicitly **Once** — the curves clamp at `NormalizedTime = 1` af
 
 ---
 
+## Noise & Shake
+
+These nodes add position, rotation and FOV offsets in a Camera Type or [Camera Patch](../user-guide/camera-patches.md#procedural-shakes). Their offset and normalized intensity outputs can drive later nodes. Put them after the graph has established the base pose.
+
+| Node | Choose it for | Key controls |
+|---|---|---|
+| [Perlin Noise Shake](api/nodes/UComposableCameraPerlinNoiseNode.md) | Irregular motion such as handheld sway | Layer one to four octaves. Adjust amplitude and frequency without resetting phase. |
+| [Wave Oscillator Shake](api/nodes/UComposableCameraWaveShakeNode.md) | A repeating pulse | Choose Sine, Triangle, Sawtooth or Square and offset the phase per axis. |
+| [Directional Kick Shake](api/nodes/UComposableCameraDirectionalKickNode.md) | A single impact that settles | Use `ImpulseWhip` to build from rest or `InstantDisplacement` to start displaced. Tune spring frequency and damping. |
+
 ## Composition
+
+### `SubGraphNode`
+
+[Sub-Graph (Camera Prefab)](api/nodes/UComposableCameraSubGraphNode.md) feeds the incoming pose through a reusable Camera Type or Patch graph. Assign `SubGraphAsset` and wire the child's exposed parameters and variables. Exposed variables written by a child Set node also appear as outputs. Shared children are allowed. Cycles and paths deeper than eight levels are rejected, including references through Mixing Camera. See [Reuse a sub-graph](../user-guide/authoring-camera-types.md#reuse-a-sub-graph).
+
+### CompositionFramingNode
+
+Runs the Composition Solver each tick to turn an authored `FComposableCameraShot` into a camera pose, including position, rotation, FOV, focus, and aperture.
+
+Configure `Shot` in Details or use a [Sequencer Camera Instance](sequencer-camera-instances.md) in composition mode. The instance supplies the Shot and subject bindings, and Camera Cuts select the output.
+
+When the solver succeeds, the node owns the camera pose: Position, Rotation, FieldOfView, Aperture, and FocusDistance are written from the Shot. `PhysicalCameraBlendWeight` is forced to 1.0. If the primary solve fails because an anchor or target cannot resolve, the node preserves the upstream pose so runtime playback does not snap to an invalid default.
+
+Use the [Shot-Based Keyframing in Sequencer](../tutorials/shot-based-keyframing.md) tutorial for the authoring workflow.
+
+- **Palette category:** `Framing`
+- **Header:** `Nodes/ComposableCameraCompositionFramingNode.h`
+- **C++ reference:** [`UComposableCameraCompositionFramingNode`](api/nodes/UComposableCameraCompositionFramingNode.md)
 
 ### `MixingCameraNode`
 
-Mixes the output of multiple child cameras into one pose. The child cameras are themselves full composable cameras (auxiliary, spawned via the PCM's C++-only `CreateNewCamera` / `ActivateNewCamera` entry points). Use for custom multi-subject cameras (framing two players, boss-and-hero cameras) where each subject needs its own evaluation tree.
-
-Mixing weights and the blend function are authored as node parameters.
+[Mixing Camera](api/nodes/UComposableCameraMixingCameraNode.md) evaluates several child cameras and combines their poses. Add a definition to `Cameras` for each candidate and supply one weight per camera through `OnReceiveMixingCameraWeights`. Choose position, rotation or both. The default `MatrixInterp` rotation method handles opposing views and changes in the dominant weight. Each child keeps its own evaluator state.
 
 ### `BlueprintCameraNode`
 
@@ -419,7 +445,7 @@ Compute nodes run once at camera activation on the BeginPlay chain. Most publish
 
 ### `ComputeDistanceToActorNode`
 
-Measures the distance and direction between two actors at activation time. Use to scale boom-arm length, set initial FOV, or derive blend weights from actor proximity at the moment the camera spawns.
+Measures the distance and direction between two actors at activation time. Use to scale boom-arm length, set initial FOV, or derive blend weights from actor proximity when the camera activates.
 
 **Inputs:** `ActorA`, `ActorB` (Actor).
 **Outputs:** `Distance` (Float), `Direction` (Vector3D).
@@ -463,93 +489,19 @@ Math nodes run on the **Start chain**. Put the math node before any node that re
 
 `Math: Float To Double` and `Math: Double To Float` make precision changes explicit. Connect them whenever a float pin feeds a double pin or the reverse: mixed-precision wires are build-validation errors. Double-to-float saturates finite values to the float range and outputs zero for non-finite input.
 
-### UComposableCameraCompareNode
+### Conditions and selection
 
-!!! note "Auto-drafted from header — please review"
-    Generated from class doc comment. Expand with usage notes, pin descriptions, and an example.
+Use [Compare](api/nodes/UComposableCameraCompareNode.md) to compare `A` and `B`. `NearlyEqual` and `NotEqual` use `Tolerance`. [Is Valid Actor](api/nodes/UComposableCameraIsValidActorNode.md) checks that the Actor input still resolves. [Boolean Logic](api/nodes/UComposableCameraBooleanLogicNode.md) combines booleans with AND, OR, XOR or NOT.
 
-Compares two scalar values each frame (`Greater`, `GreaterOrEqual`, `Less`, `LessOrEqual`, `NearlyEqual`, `NotEqual`) and outputs a `Bool` for conditional branching (e.g. `Select` nodes).
+For example, AND the result of a distance comparison with **Is Valid Actor**, feed that into **Select**, and connect its float result to a later FOV node. The camera can return to its default FOV when the subject disappears.
 
-**Display name:** `Math: Compare`  
-**Header:** `Nodes/ComposableCameraMathNodes.h`  
-**C++ reference:** [`UComposableCameraCompareNode`](api/nodes/UComposableCameraCompareNode.md)
+### Vector operations
 
-### UComposableCameraBooleanLogicNode
+Use [Break Vector](api/nodes/UComposableCameraBreakVectorNode.md) to get X, Y and Z, clamp Z, then [Make Vector](api/nodes/UComposableCameraMakeVectorNode.md) to reconstruct a height-limited offset. [Vector](api/nodes/UComposableCameraVectorMathNode.md) adds, subtracts or multiplies vectors component by component. **Scale** multiplies A by Scalar. **Lerp** uses Scalar clamped to [0, 1] to blend A toward B.
 
-!!! note "Auto-drafted from header — please review"
-    Generated from class doc comment. Expand with usage notes, pin descriptions, and an example.
+### Dampers
 
-Evaluates boolean logic (`AND` / `OR` / `XOR` / `NOT`) on per-frame boolean pins.
-
-**Display name:** `Math: Boolean Logic`  
-**Header:** `Nodes/ComposableCameraMathNodes.h`  
-**C++ reference:** [`UComposableCameraBooleanLogicNode`](api/nodes/UComposableCameraBooleanLogicNode.md)
-
-### UComposableCameraIsValidActorNode
-
-!!! note "Auto-drafted from header — please review"
-    Generated from class doc comment. Expand with usage notes, pin descriptions, and an example.
-
-Outputs `true` when the supplied `Actor` input pin resolves to a live, non-destroyed actor.
-
-**Display name:** `Math: Is Valid Actor`  
-**Header:** `Nodes/ComposableCameraMathNodes.h`  
-**C++ reference:** [`UComposableCameraIsValidActorNode`](api/nodes/UComposableCameraIsValidActorNode.md)
-
-### UComposableCameraVectorMathNode
-
-!!! note "Auto-drafted from header — please review"
-    Generated from class doc comment. Expand with usage notes, pin descriptions, and an example.
-
-Per-frame 3D vector arithmetic and interpolation (`Add`, `Subtract`, `Multiply`, `Scale`, `Lerp`). Does not change camera pose directly.
-
-**Display name:** `Math: Vector`  
-**Header:** `Nodes/ComposableCameraMathNodes.h`  
-**C++ reference:** [`UComposableCameraVectorMathNode`](api/nodes/UComposableCameraVectorMathNode.md)
-
-### UComposableCameraScalarDamperNode
-
-!!! note "Auto-drafted from header — please review"
-    Generated from class doc comment. Expand with usage notes, pin descriptions, and an example.
-
-Stateful frame-rate independent exponential smoothing operator for scalar signals.
-
-**Display name:** `Math: Scalar Damper`  
-**Header:** `Nodes/ComposableCameraMathNodes.h`  
-**C++ reference:** [`UComposableCameraScalarDamperNode`](api/nodes/UComposableCameraScalarDamperNode.md)
-
-### UComposableCameraVectorDamperNode
-
-!!! note "Auto-drafted from header — please review"
-    Generated from class doc comment. Expand with usage notes, pin descriptions, and an example.
-
-Stateful frame-rate independent exponential smoothing operator for 3D vector signals.
-
-**Display name:** `Math: Vector Damper`  
-**Header:** `Nodes/ComposableCameraMathNodes.h`  
-**C++ reference:** [`UComposableCameraVectorDamperNode`](api/nodes/UComposableCameraVectorDamperNode.md)
-
-### UComposableCameraMakeVectorNode
-
-!!! note "Auto-drafted from header — please review"
-    Generated from class doc comment. Expand with usage notes, pin descriptions, and an example.
-
-Assembles a 3D `Vector` from `X`, `Y`, and `Z` scalar inputs each frame.
-
-**Display name:** `Math: Make Vector`  
-**Header:** `Nodes/ComposableCameraMathNodes.h`  
-**C++ reference:** [`UComposableCameraMakeVectorNode`](api/nodes/UComposableCameraMakeVectorNode.md)
-
-### UComposableCameraBreakVectorNode
-
-!!! note "Auto-drafted from header — please review"
-    Generated from class doc comment. Expand with usage notes, pin descriptions, and an example.
-
-Splits a 3D `Vector` into `X`, `Y`, and `Z` scalar outputs each frame.
-
-**Display name:** `Math: Break Vector`  
-**Header:** `Nodes/ComposableCameraMathNodes.h`  
-**C++ reference:** [`UComposableCameraBreakVectorNode`](api/nodes/UComposableCameraBreakVectorNode.md)
+[Scalar Damper](api/nodes/UComposableCameraScalarDamperNode.md) and [Vector Damper](api/nodes/UComposableCameraVectorDamperNode.md) initialize from the first input and smooth subsequent changes. Connect **Value**, choose a positive **Speed**, then feed **Result** into the downstream pin. Higher speed follows the input more closely. Try smoothing the selected FOV or the reconstructed offset above.
 
 ---
 
@@ -557,7 +509,7 @@ Splits a 3D `Vector` into `X`, `Y`, and `Z` scalar outputs each frame.
 
 ### `UComposableCameraCameraNodeBase`
 
-Abstract. The base every camera node derives from. Exposes:
+The base defines the graph interface. Built-in C++ nodes build native evaluators from shared templates. Custom UObject nodes can use these callbacks through the runtime adapter.
 
 - `Initialize()` (non-virtual wrapper) → `OnInitialize_Implementation()`. Called once after pin resolution and subobject pin application, before the first tick.
 - `TickNode()` (non-virtual wrapper) → `OnTickNode_Implementation(DeltaTime, CurrentPose, OutPose)`. Called every frame on the camera chain.
@@ -574,19 +526,3 @@ Abstract. The base every compute node derives from. Overrides one method:
 ---
 
 *See also:* the auto-generated [API Reference](api/index.md) for per-class property tables; [Extending → Custom Nodes](../extending/custom-nodes.md) for writing your own; [User Guide → Graph Editor](../user-guide/graph-editor.md) for the authoring surface.
-
----
-
-### CompositionFramingNode
-
-Runs the Composition Solver each tick to turn an authored `FComposableCameraShot` into a camera pose, including position, rotation, FOV, focus, and aperture.
-
-The node has **no pins**. A regular TypeAsset can expose the node's `Shot` in the Details panel, but the common Sequencer workflow uses `AComposableCameraLevelSequenceShotActor` plus a Composable Camera Shot Track. Each active Shot Section pushes its inline or asset-backed Shot into the node before the camera ticks; overlapping sections can run two solver passes and blend them through the incoming section's `EnterTransition`.
-
-When the solver succeeds, the node owns the camera pose: Position, Rotation, FieldOfView, Aperture, and FocusDistance are written from the Shot. `PhysicalCameraBlendWeight` is forced to 1.0. If the primary solve fails because an anchor or target cannot resolve, the node preserves the upstream pose so runtime playback does not snap to an invalid default.
-
-Use the [Shot-Based Keyframing in Sequencer](../tutorials/shot-based-keyframing.md) tutorial for the authoring workflow.
-
-- **Palette category:** `Framing`
-- **Header:** `Nodes/ComposableCameraCompositionFramingNode.h`
-- **C++ reference:** [`UComposableCameraCompositionFramingNode`](api/nodes/UComposableCameraCompositionFramingNode.md)

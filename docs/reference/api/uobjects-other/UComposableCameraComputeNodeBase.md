@@ -38,8 +38,8 @@ Compute nodes are NOT camera nodes in the per-frame-evaluated sense. They run ex
 ### Lifecycle { #classUComposableCameraComputeNodeBase_1autotoc_md8 }
 
 1. Camera activation fires AComposableCameraCameraBase::InitializeNodes.
-1. Each compute node has OnInitialize_Implementation invoked via the inherited [Initialize()](UComposableCameraCameraNodeBase.md#initialize-4) path (same machinery camera nodes use). This is where one-time setup, ref caching, and exposed-parameter reads belong.
-1. AActor::BeginPlay fires, which calls AComposableCameraCameraBase::BeginPlayCamera(), which walks the ComputeNodes array in order and calls [ExecuteBeginPlay()](#executebeginplay) on each.
+1. Each compute node has OnInitialize_Implementation invoked via the inherited [Initialize()](UComposableCameraCameraNodeBase.md#initialize-5) path (same machinery camera nodes use). This is where one-time setup, ref caching, and exposed-parameter reads belong.
+1. AActor::BeginPlay fires, which calls AComposableCameraCameraBase::BeginPlayCamera(), which walks the ComputeNodes array in order and calls [ExecuteBeginPlay()](#executebeginplay-1) on each.
 1. First TickCamera then runs with whatever internal variables / output pins the compute chain published, or with any CameraPose initialized by an explicit pose-initializer compute node.
 
 Compute nodes must NOT register for OnPreTick / OnPostTick and must NOT override OnTickNode_Implementation. They are not per-frame nodes. The camera's InitializeNodes loop intentionally skips tick-delegate wiring for compute nodes for exactly this reason.
@@ -49,39 +49,54 @@ Compute nodes must NOT register for OnPreTick / OnPostTick and must NOT override
 | Name | Kind | Owner |
 |------|------|-------|
 | [`UComposableCameraComputeNodeBase`](#ucomposablecameracomputenodebase-1) | `function` | Declared here |
-| [`ExecuteBeginPlay`](#executebeginplay) | `function` | Declared here |
-| [`GetLevelSequenceCompatibility_Implementation`](#getlevelsequencecompatibility_implementation-1) | `function` | Declared here |
+| [`ExecuteBeginPlay`](#executebeginplay-1) | `function` | Declared here |
+| [`GetLevelSequenceCompatibility_Implementation`](#getlevelsequencecompatibility_implementation-2) | `function` | Declared here |
+| [`FLegacyUObjectCameraNodeEvaluator`](UComposableCameraCameraNodeBase.md#flegacyuobjectcameranodeevaluator) | `friend` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`PaletteCategory`](UComposableCameraCameraNodeBase.md#palettecategory) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`DebugPoseBeforeTick`](UComposableCameraCameraNodeBase.md#debugposebeforetick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`DebugPoseAfterTick`](UComposableCameraCameraNodeBase.md#debugposeaftertick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`bDebugWasTickedThisFrame`](UComposableCameraCameraNodeBase.md#bdebugwastickedthisframe) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`bIsMuted`](UComposableCameraCameraNodeBase.md#bismuted) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`DebugPoseBeforeTick`](UComposableCameraCameraNodeBase.md#debugposebeforetick-1) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`DebugPoseAfterTick`](UComposableCameraCameraNodeBase.md#debugposeaftertick-1) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`bDebugWasTickedThisFrame`](UComposableCameraCameraNodeBase.md#bdebugwastickedthisframe-1) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`PostInitProperties`](UComposableCameraCameraNodeBase.md#postinitproperties) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`GetWorld`](UComposableCameraCameraNodeBase.md#getworld-2) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`Initialize`](UComposableCameraCameraNodeBase.md#initialize-4) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetWorld`](UComposableCameraCameraNodeBase.md#getworld-3) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`UsesBlueprintNodeEvaluator`](UComposableCameraCameraNodeBase.md#usesblueprintnodeevaluator) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`HasNativeNodeEvaluator`](UComposableCameraCameraNodeBase.md#hasnativenodeevaluator) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetNodeEvaluatorSizeInfo`](UComposableCameraCameraNodeBase.md#getnodeevaluatorsizeinfo) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`BuildNodeEvaluator`](UComposableCameraCameraNodeBase.md#buildnodeevaluator) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`Initialize`](UComposableCameraCameraNodeBase.md#initialize-5) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`InitializeForEvaluator`](UComposableCameraCameraNodeBase.md#initializeforevaluator) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`TickNode`](UComposableCameraCameraNodeBase.md#ticknode) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`WantsPreTick`](UComposableCameraCameraNodeBase.md#wantspretick) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`WantsPostTick`](UComposableCameraCameraNodeBase.md#wantsposttick) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`OnEvaluationStopped`](UComposableCameraCameraNodeBase.md#onevaluationstopped) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`OnTeardown`](UComposableCameraCameraNodeBase.md#onteardown) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`OnEvaluationStopped`](UComposableCameraCameraNodeBase.md#onevaluationstopped-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`OnTeardown`](UComposableCameraCameraNodeBase.md#onteardown-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetOwningCameraTag`](UComposableCameraCameraNodeBase.md#getowningcameratag) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`GetOwningCameraTags`](UComposableCameraCameraNodeBase.md#getowningcameratags) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`GetOwningCamera`](UComposableCameraCameraNodeBase.md#getowningcamera) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`GetEvaluatedCameraPose`](UComposableCameraCameraNodeBase.md#getevaluatedcamerapose) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`SetEvaluatedCameraPosePosition`](UComposableCameraCameraNodeBase.md#setevaluatedcameraposeposition) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`SetEvaluatedInitialRotation`](UComposableCameraCameraNodeBase.md#setevaluatedinitialrotation) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`SetLastTickFramingFailed`](UComposableCameraCameraNodeBase.md#setlasttickframingfailed) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`GetEvaluationContextOwner`](UComposableCameraCameraNodeBase.md#getevaluationcontextowner) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`GetLensViewConfig`](UComposableCameraCameraNodeBase.md#getlensviewconfig) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`SetLensViewConfig`](UComposableCameraCameraNodeBase.md#setlensviewconfig) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`GetOwningPlayerCameraManager`](UComposableCameraCameraNodeBase.md#getowningplayercameramanager-2) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetOwningCameraTags`](UComposableCameraCameraNodeBase.md#getowningcameratags-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetOwningCamera`](UComposableCameraCameraNodeBase.md#getowningcamera-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetEvaluatedCameraPose`](UComposableCameraCameraNodeBase.md#getevaluatedcamerapose-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`SetEvaluatedCameraPosePosition`](UComposableCameraCameraNodeBase.md#setevaluatedcameraposeposition-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`SetEvaluatedInitialRotation`](UComposableCameraCameraNodeBase.md#setevaluatedinitialrotation-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`SetLastTickFramingFailed`](UComposableCameraCameraNodeBase.md#setlasttickframingfailed-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetEvaluationContextOwner`](UComposableCameraCameraNodeBase.md#getevaluationcontextowner-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetLensViewConfig`](UComposableCameraCameraNodeBase.md#getlensviewconfig-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`SetLensViewConfig`](UComposableCameraCameraNodeBase.md#setlensviewconfig-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetOwningPlayerCameraManager`](UComposableCameraCameraNodeBase.md#getowningplayercameramanager-3) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetLevelSequenceCompatibility`](UComposableCameraCameraNodeBase.md#getlevelsequencecompatibility) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`GetLevelSequenceCompatibility_Implementation`](UComposableCameraCameraNodeBase.md#getlevelsequencecompatibility_implementation) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetLevelSequenceCompatibility_Implementation`](UComposableCameraCameraNodeBase.md#getlevelsequencecompatibility_implementation-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetPatchCompatibility`](UComposableCameraCameraNodeBase.md#getpatchcompatibility) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`GetPatchCompatibility_Implementation`](UComposableCameraCameraNodeBase.md#getpatchcompatibility_implementation) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetPatchCompatibility_Implementation`](UComposableCameraCameraNodeBase.md#getpatchcompatibility_implementation-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetPinDeclarations`](UComposableCameraCameraNodeBase.md#getpindeclarations) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`GetPinDeclarations_Implementation`](UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetPinDeclarations_Implementation`](UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-15) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`SetRuntimeDataBlock`](UComposableCameraCameraNodeBase.md#setruntimedatablock) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetRuntimeDataBlock`](UComposableCameraCameraNodeBase.md#getruntimedatablock) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetRuntimeNodeIndex`](UComposableCameraCameraNodeBase.md#getruntimenodeindex-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`GetOwningEvaluator`](UComposableCameraCameraNodeBase.md#getowningevaluator-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ClearCompiledPinSlices`](UComposableCameraCameraNodeBase.md#clearcompiledpinslices) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`HasCompiledPinSlices`](UComposableCameraCameraNodeBase.md#hascompiledpinslices) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`BindContextForModifierScratch`](UComposableCameraCameraNodeBase.md#bindcontextformodifierscratch) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ClearEvaluatorContext`](UComposableCameraCameraNodeBase.md#clearevaluatorcontext) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ClearContextForModifierScratch`](UComposableCameraCameraNodeBase.md#clearcontextformodifierscratch) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`RevalidateInPlaceModifierOverrides`](UComposableCameraCameraNodeBase.md#revalidateinplacemodifieroverrides) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GatherAllPinDeclarations`](UComposableCameraCameraNodeBase.md#gatherallpindeclarations) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ResolveAllInputPins`](UComposableCameraCameraNodeBase.md#resolveallinputpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ApplyCustomModifierWithPinOwnership`](UComposableCameraCameraNodeBase.md#applycustommodifierwithpinownership) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -93,7 +108,7 @@ Compute nodes must NOT register for OnPreTick / OnPostTick and must NOT override
 | [`FindInputPinForModifierProperty`](UComposableCameraCameraNodeBase.md#findinputpinformodifierproperty) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`TryCopyUnderlyingInputPinToProperty`](UComposableCameraCameraNodeBase.md#trycopyunderlyinginputpintoproperty) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`SupportsInPlaceModifierProperty`](UComposableCameraCameraNodeBase.md#supportsinplacemodifierproperty) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`NotifyModifierPropertyChanged`](UComposableCameraCameraNodeBase.md#notifymodifierpropertychanged) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`NotifyModifierPropertyChanged`](UComposableCameraCameraNodeBase.md#notifymodifierpropertychanged-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetOrBuildPinBindings`](UComposableCameraCameraNodeBase.md#getorbuildpinbindings) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`SetCompiledPinSlices`](UComposableCameraCameraNodeBase.md#setcompiledpinslices) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`GetInputPinValue`](UComposableCameraCameraNodeBase.md#getinputpinvalue) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -133,40 +148,51 @@ Compute nodes must NOT register for OnPreTick / OnPostTick and must NOT override
 | [`SetInternalVariableName`](UComposableCameraCameraNodeBase.md#setinternalvariablename) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`SetInternalVariableEnum`](UComposableCameraCameraNodeBase.md#setinternalvariableenum) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`DECLARE_FUNCTION`](UComposableCameraCameraNodeBase.md#declare_function-3) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`OnPreTick`](UComposableCameraCameraNodeBase.md#onpretick) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`OnPostTick`](UComposableCameraCameraNodeBase.md#onposttick) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`OnPreTick`](UComposableCameraCameraNodeBase.md#onpretick-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`OnPostTick`](UComposableCameraCameraNodeBase.md#onposttick-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`DrawNodeDebug`](UComposableCameraCameraNodeBase.md#drawnodedebug-4) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`DrawNodeDebug2D`](UComposableCameraCameraNodeBase.md#drawnodedebug2d) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`AddReferencedObjects`](UComposableCameraCameraNodeBase.md#addreferencedobjects-7) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ComputeStructChainLayoutHash`](UComposableCameraCameraNodeBase.md#computestructchainlayouthash) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`ComputeClassChainLayoutHash`](UComposableCameraCameraNodeBase.md#computeclasschainlayouthash) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`OwningCamera`](UComposableCameraCameraNodeBase.md#owningcamera) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`OwningEvaluator`](UComposableCameraCameraNodeBase.md#owningevaluator) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`OwningEvaluator`](UComposableCameraCameraNodeBase.md#owningevaluator-1) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`OwningPlayerCameraManager`](UComposableCameraCameraNodeBase.md#owningplayercameramanager) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`RuntimeDataBlock`](UComposableCameraCameraNodeBase.md#runtimedatablock) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`RuntimeNodeIndex`](UComposableCameraCameraNodeBase.md#runtimenodeindex) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`RuntimeNodeIndex`](UComposableCameraCameraNodeBase.md#runtimenodeindex-2) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ShouldAutoResolveInputPins`](UComposableCameraCameraNodeBase.md#shouldautoresolveinputpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`OnModifierPropertyChanged`](UComposableCameraCameraNodeBase.md#onmodifierpropertychanged) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`OnInitialize`](UComposableCameraCameraNodeBase.md#oninitialize) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`OnModifierPropertyChanged`](UComposableCameraCameraNodeBase.md#onmodifierpropertychanged-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`EnsureStandaloneNodeEvaluator`](UComposableCameraCameraNodeBase.md#ensurestandalonenodeevaluator) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`OnInitialize`](UComposableCameraCameraNodeBase.md#oninitialize-1) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`OnInitialize_Implementation`](UComposableCameraCameraNodeBase.md#oninitialize_implementation-5) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`OnFirstTickNode`](UComposableCameraCameraNodeBase.md#onfirstticknode) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`OnFirstTickNode_Implementation`](UComposableCameraCameraNodeBase.md#onfirstticknode_implementation) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`OnTickNode`](UComposableCameraCameraNodeBase.md#onticknode) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`OnTickNode_Implementation`](UComposableCameraCameraNodeBase.md#onticknode_implementation-13) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
-| [`bHasHadFirstTick`](UComposableCameraCameraNodeBase.md#bhashadfirsttick) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`OnTickNode_Implementation`](UComposableCameraCameraNodeBase.md#onticknode_implementation-15) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`bHasHadFirstTick`](UComposableCameraCameraNodeBase.md#bhashadfirsttick-1) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`bHasInitializedLegacyUObject`](UComposableCameraCameraNodeBase.md#bhasinitializedlegacyuobject) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`bHasBlueprintInitOverride`](UComposableCameraCameraNodeBase.md#bhasblueprintinitoverride) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasBlueprintFirstTickOverride`](UComposableCameraCameraNodeBase.md#bhasblueprintfirsttickoverride) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasBlueprintTickOverride`](UComposableCameraCameraNodeBase.md#bhasblueprinttickoverride) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`StandaloneEvaluatorStorage`](UComposableCameraCameraNodeBase.md#standaloneevaluatorstorage) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`StandaloneNodeEvaluator`](UComposableCameraCameraNodeBase.md#standalonenodeevaluator) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ModifierOverrideFieldOffsets`](UComposableCameraCameraNodeBase.md#modifieroverridefieldoffsets) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`InPlaceModifierPinOverrides`](UComposableCameraCameraNodeBase.md#inplacemodifierpinoverrides) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`CachedActiveSubobjectPinBindings`](UComposableCameraCameraNodeBase.md#cachedactivesubobjectpinbindings) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`CompiledPinLayoutOwner`](UComposableCameraCameraNodeBase.md#compiledpinlayoutowner) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`CompiledPinCopyOps`](UComposableCameraCameraNodeBase.md#compiledpincopyops) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`CompiledOutputPins`](UComposableCameraCameraNodeBase.md#compiledoutputpins) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bHasCompiledPinSlices`](UComposableCameraCameraNodeBase.md#bhascompiledpinslices) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`CachedNativePinBindings`](UComposableCameraCameraNodeBase.md#cachednativepinbindings) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`CacheBlueprintDispatchFlags`](UComposableCameraCameraNodeBase.md#cacheblueprintdispatchflags) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`AutoDeclareBlueprintPropertyPins`](UComposableCameraCameraNodeBase.md#autodeclareblueprintpropertypins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`AutoDeclareSubobjectPins`](UComposableCameraCameraNodeBase.md#autodeclaresubobjectpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`DeclareSubobjectPins`](UComposableCameraCameraNodeBase.md#declaresubobjectpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`AutoApplySubobjectPinValues`](UComposableCameraCameraNodeBase.md#autoapplysubobjectpinvalues) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ApplySubobjectPinValues`](UComposableCameraCameraNodeBase.md#applysubobjectpinvalues) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ApplySubobjectPinValuesAndCache`](UComposableCameraCameraNodeBase.md#applysubobjectpinvaluesandcache) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ResolveCachedSubobjectPins`](UComposableCameraCameraNodeBase.md#resolvecachedsubobjectpins) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
+| [`StepBPEnumThunkInput`](UComposableCameraCameraNodeBase.md#stepbpenumthunkinput) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`ReadBPEnumPropertyAsInt64`](UComposableCameraCameraNodeBase.md#readbpenumpropertyasint64) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`WriteEnumInt64ToBPProperty`](UComposableCameraCameraNodeBase.md#writeenumint64tobpproperty) | `function` | Inherited from [`UComposableCameraCameraNodeBase`](UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 
@@ -174,49 +200,64 @@ Compute nodes must NOT register for OnPreTick / OnPostTick and must NOT override
 
 | Kind | Name | Description |
 |------|------|-------------|
+| `friend` | [`FLegacyUObjectCameraNodeEvaluator`](UComposableCameraCameraNodeBase.md#flegacyuobjectcameranodeevaluator)  |  |
 | `variable` | [`PaletteCategory`](UComposableCameraCameraNodeBase.md#palettecategory)  | Palette category in the camera-editor "Add Node" context menu. The schema reads this off the CDO and nests it under the existing "Camera Nodes" / "Compute Nodes" root via UE's "\|"-separated category path, so a value of "Rotation" surfaces as Camera Nodes->Rotation. C++ nodes set this in their constructor; Blueprint nodes (subclasses of [UComposableCameraBlueprintCameraNode](../nodes/UComposableCameraBlueprintCameraNode.md#ucomposablecamerablueprintcameranode)) set it in Class Defaults. Default "Misc" is intentional. Unset nodes still appear, but they cluster in one bucket so the author notices and assigns a real category. Stored as FName for POD comparison and pool reuse; mapped to FText at palette-build time via FText::FromName. |
-| `variable` | [`DebugPoseBeforeTick`](UComposableCameraCameraNodeBase.md#debugposebeforetick)  | Snapshot of the camera pose captured immediately before and after this node's TickNode completed. Written by TickNode's debug wrapper; read by the runtime debug panel / dump commands and the editor's debug ticker. Zero-cost in shipping builds (compiled out). |
-| `variable` | [`DebugPoseAfterTick`](UComposableCameraCameraNodeBase.md#debugposeaftertick)  |  |
-| `variable` | [`bDebugWasTickedThisFrame`](UComposableCameraCameraNodeBase.md#bdebugwastickedthisframe)  | Set to true each frame this node is ticked, cleared at the start of TickCamera so debug surfaces can distinguish active vs. skipped nodes. |
+| `variable` | [`bIsMuted`](UComposableCameraCameraNodeBase.md#bismuted)  | When true, this node is bypassed (muted) during evaluation; upstream pose passes through unchanged. |
+| `variable` | [`DebugPoseBeforeTick`](UComposableCameraCameraNodeBase.md#debugposebeforetick-1)  | Snapshot of the camera pose captured immediately before and after this node's TickNode completed. Written by TickNode's debug wrapper; read by the runtime debug panel / dump commands and the editor's debug ticker. Zero-cost in shipping builds (compiled out). |
+| `variable` | [`DebugPoseAfterTick`](UComposableCameraCameraNodeBase.md#debugposeaftertick-1)  |  |
+| `variable` | [`bDebugWasTickedThisFrame`](UComposableCameraCameraNodeBase.md#bdebugwastickedthisframe-1)  | Set to true each frame this node is ticked, cleared at the start of TickCamera so debug surfaces can distinguish active vs. skipped nodes. |
 | `function` | [`PostInitProperties`](UComposableCameraCameraNodeBase.md#postinitproperties) `virtual` `override` |  |
-| `function` | [`GetWorld`](UComposableCameraCameraNodeBase.md#getworld-2) `virtual` `const` `override` |  |
-| `function` | [`Initialize`](UComposableCameraCameraNodeBase.md#initialize-4)  |  |
+| `function` | [`GetWorld`](UComposableCameraCameraNodeBase.md#getworld-3) `virtual` `const` `override` |  |
+| `function` | [`UsesBlueprintNodeEvaluator`](UComposableCameraCameraNodeBase.md#usesblueprintnodeevaluator) `const` `inline` | True when this node instance is a Blueprint subclass overriding lifecycle hooks and therefore requires [FLegacyUObjectCameraNodeEvaluator](../structs/FLegacyUObjectCameraNodeEvaluator.md#flegacyuobjectcameranodeevaluator-1). |
+| `function` | [`HasNativeNodeEvaluator`](UComposableCameraCameraNodeBase.md#hasnativenodeevaluator) `virtual` `const` `inline` | Overridden to true on native C++ node classes migrated to [FComposableCameraNodeEvaluator](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator). |
+| `function` | [`GetNodeEvaluatorSizeInfo`](UComposableCameraCameraNodeBase.md#getnodeevaluatorsizeinfo) `virtual` `const` | Byte size and alignment required to construct this node's [FComposableCameraNodeEvaluator](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) in Arena storage. |
+| `function` | [`BuildNodeEvaluator`](UComposableCameraCameraNodeBase.md#buildnodeevaluator) `virtual` `const` | Construct this node's runtime evaluator inside Builder.Storage (zero UObject duplication for native C++ nodes). |
+| `function` | [`Initialize`](UComposableCameraCameraNodeBase.md#initialize-5)  |  |
 | `function` | [`InitializeForEvaluator`](UComposableCameraCameraNodeBase.md#initializeforevaluator)  |  |
 | `function` | [`TickNode`](UComposableCameraCameraNodeBase.md#ticknode)  |  |
 | `function` | [`WantsPreTick`](UComposableCameraCameraNodeBase.md#wantspretick) `virtual` `const` `inline` | Capability flags gating per-camera OnPreTick / OnPostTick multicast binding. Override to return true on C++ nodes that implement OnPreTick / OnPostTick. |
 | `function` | [`WantsPostTick`](UComposableCameraCameraNodeBase.md#wantsposttick) `virtual` `const` `inline` |  |
-| `function` | [`OnEvaluationStopped`](UComposableCameraCameraNodeBase.md#onevaluationstopped) `virtual` `inline` | Release reversible world effects when this camera stops evaluating or ends play. Must be idempotent; resuming evaluation reuses node state. |
-| `function` | [`OnTeardown`](UComposableCameraCameraNodeBase.md#onteardown) `virtual` `inline` | Permanent teardown hook invoked when the owning camera actor ends play or is destroyed outside garbage collection. Destroy node-owned helper actors here, NEVER inside UObject::BeginDestroy(). |
+| `function` | [`OnEvaluationStopped`](UComposableCameraCameraNodeBase.md#onevaluationstopped-1) `virtual` | Release reversible world effects when this camera stops evaluating or ends play. Must be idempotent; resuming evaluation reuses node state. |
+| `function` | [`OnTeardown`](UComposableCameraCameraNodeBase.md#onteardown-1) `virtual` | Permanent teardown hook for the node when its evaluator is released. Destroy node-owned helper actors during teardown outside garbage collection. |
 | `function` | [`GetOwningCameraTag`](UComposableCameraCameraNodeBase.md#getowningcameratag) `const` |  |
-| `function` | [`GetOwningCameraTags`](UComposableCameraCameraNodeBase.md#getowningcameratags) `const` |  |
-| `function` | [`GetOwningCamera`](UComposableCameraCameraNodeBase.md#getowningcamera) `const` `inline` |  |
-| `function` | [`GetEvaluatedCameraPose`](UComposableCameraCameraNodeBase.md#getevaluatedcamerapose) `const` | Unified pose, framing, owner, and lens-config accessors backed by [FComposableCameraEvaluator](../structs/FComposableCameraEvaluator.md#fcomposablecameraevaluator). |
-| `function` | [`SetEvaluatedCameraPosePosition`](UComposableCameraCameraNodeBase.md#setevaluatedcameraposeposition)  |  |
-| `function` | [`SetEvaluatedInitialRotation`](UComposableCameraCameraNodeBase.md#setevaluatedinitialrotation)  |  |
-| `function` | [`SetLastTickFramingFailed`](UComposableCameraCameraNodeBase.md#setlasttickframingfailed)  |  |
-| `function` | [`GetEvaluationContextOwner`](UComposableCameraCameraNodeBase.md#getevaluationcontextowner) `const` |  |
-| `function` | [`GetLensViewConfig`](UComposableCameraCameraNodeBase.md#getlensviewconfig) `const` |  |
-| `function` | [`SetLensViewConfig`](UComposableCameraCameraNodeBase.md#setlensviewconfig)  |  |
-| `function` | [`GetOwningPlayerCameraManager`](UComposableCameraCameraNodeBase.md#getowningplayercameramanager-2) `const` `inline` |  |
+| `function` | [`GetOwningCameraTags`](UComposableCameraCameraNodeBase.md#getowningcameratags-1) `const` |  |
+| `function` | [`GetOwningCamera`](UComposableCameraCameraNodeBase.md#getowningcamera-1) `const` `inline` |  |
+| `function` | [`GetEvaluatedCameraPose`](UComposableCameraCameraNodeBase.md#getevaluatedcamerapose-1) `const` | Unified pose, framing, owner, and lens-config accessors backed by [FComposableCameraEvaluator](../structs/FComposableCameraEvaluator.md#fcomposablecameraevaluator). |
+| `function` | [`SetEvaluatedCameraPosePosition`](UComposableCameraCameraNodeBase.md#setevaluatedcameraposeposition-1)  |  |
+| `function` | [`SetEvaluatedInitialRotation`](UComposableCameraCameraNodeBase.md#setevaluatedinitialrotation-1)  |  |
+| `function` | [`SetLastTickFramingFailed`](UComposableCameraCameraNodeBase.md#setlasttickframingfailed-1)  |  |
+| `function` | [`GetEvaluationContextOwner`](UComposableCameraCameraNodeBase.md#getevaluationcontextowner-1) `const` |  |
+| `function` | [`GetLensViewConfig`](UComposableCameraCameraNodeBase.md#getlensviewconfig-1) `const` |  |
+| `function` | [`SetLensViewConfig`](UComposableCameraCameraNodeBase.md#setlensviewconfig-1)  |  |
+| `function` | [`GetOwningPlayerCameraManager`](UComposableCameraCameraNodeBase.md#getowningplayercameramanager-3) `const` `inline` |  |
 | `function` | [`GetLevelSequenceCompatibility`](UComposableCameraCameraNodeBase.md#getlevelsequencecompatibility) `const` | Declare how this node behaves when evaluated without a PCM (Level Sequence path). Default: Compatible. Override on nodes that need the viewport / player controller / HUD, or that spawn new cameras through the PCM. See the enum comment. |
-| `function` | [`GetLevelSequenceCompatibility_Implementation`](UComposableCameraCameraNodeBase.md#getlevelsequencecompatibility_implementation) `virtual` `const` `inline` |  |
+| `function` | [`GetLevelSequenceCompatibility_Implementation`](UComposableCameraCameraNodeBase.md#getlevelsequencecompatibility_implementation-1) `virtual` `const` `inline` |  |
 | `function` | [`GetPatchCompatibility`](UComposableCameraCameraNodeBase.md#getpatchcompatibility) `const` | Declare how this node behaves when placed in a Camera Patch graph (PatchSystemProposal Section 11). Default: Compatible. Override on nodes that synthesize pose from scratch (Incompatible) or have surprising semantics when reading from an upstream pose (CompatibleWithCaveat). |
-| `function` | [`GetPatchCompatibility_Implementation`](UComposableCameraCameraNodeBase.md#getpatchcompatibility_implementation) `virtual` `const` `inline` |  |
+| `function` | [`GetPatchCompatibility_Implementation`](UComposableCameraCameraNodeBase.md#getpatchcompatibility_implementation-1) `virtual` `const` `inline` |  |
 | `function` | [`GetPinDeclarations`](UComposableCameraCameraNodeBase.md#getpindeclarations) `const` | Declare this node's input and output data pins. Override in subclasses to define pins. The editor reads these to generate visual pins, and the runtime uses them to allocate the RuntimeDataBlock. |
-| `function` | [`GetPinDeclarations_Implementation`](UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-13) `virtual` `const` `inline` |  |
+| `function` | [`GetPinDeclarations_Implementation`](UComposableCameraCameraNodeBase.md#getpindeclarations_implementation-15) `virtual` `const` `inline` |  |
 | `function` | [`SetRuntimeDataBlock`](UComposableCameraCameraNodeBase.md#setruntimedatablock) `inline` | Set the runtime data block for this node. Called during camera instantiation from type assets. |
+| `function` | [`GetRuntimeDataBlock`](UComposableCameraCameraNodeBase.md#getruntimedatablock) `const` `inline` |  |
+| `function` | [`GetRuntimeNodeIndex`](UComposableCameraCameraNodeBase.md#getruntimenodeindex-1) `const` `inline` |  |
+| `function` | [`GetOwningEvaluator`](UComposableCameraCameraNodeBase.md#getowningevaluator-1) `const` `inline` |  |
+| `function` | [`ClearCompiledPinSlices`](UComposableCameraCameraNodeBase.md#clearcompiledpinslices) `inline` |  |
+| `function` | [`HasCompiledPinSlices`](UComposableCameraCameraNodeBase.md#hascompiledpinslices) `const` `inline` |  |
+| `function` | [`BindContextForModifierScratch`](UComposableCameraCameraNodeBase.md#bindcontextformodifierscratch) `inline` | Bind evaluator/camera/PCM/DataBlock context onto a transient scratch node without running [OnInitialize()](UComposableCameraCameraNodeBase.md#oninitialize-1). |
+| `function` | [`ClearEvaluatorContext`](UComposableCameraCameraNodeBase.md#clearevaluatorcontext) `inline` | A retained Blueprint node can outlive the evaluator and its runtime data block. |
+| `function` | [`ClearContextForModifierScratch`](UComposableCameraCameraNodeBase.md#clearcontextformodifierscratch) `inline` |  |
+| `function` | [`RevalidateInPlaceModifierOverrides`](UComposableCameraCameraNodeBase.md#revalidateinplacemodifieroverrides)  | Re-resolve cached raw FProperty* entries in InPlaceModifierPinOverrides after a class layout change. |
 | `function` | [`GatherAllPinDeclarations`](UComposableCameraCameraNodeBase.md#gatherallpindeclarations) `const` | Gather ALL pin declarations: calls [GetPinDeclarations()](UComposableCameraCameraNodeBase.md#getpindeclarations) (the virtual chain), then auto-appends pins for every Instanced subobject UPROPERTY on this node. |
 | `function` | [`ResolveAllInputPins`](UComposableCameraCameraNodeBase.md#resolveallinputpins)  | Re-resolve every declared top-level input pin into its matching UPROPERTY field on this node. Called automatically by [TickNode()](UComposableCameraCameraNodeBase.md#ticknode) before [OnTickNode()](UComposableCameraCameraNodeBase.md#onticknode) when [ShouldAutoResolveInputPins()](UComposableCameraCameraNodeBase.md#shouldautoresolveinputpins) returns true. |
 | `function` | [`ApplyCustomModifierWithPinOwnership`](UComposableCameraCameraNodeBase.md#applycustommodifierwithpinownership)  | Run a one-shot Custom Modifier after initialization and retain only the non-wired pin-backed properties it actually changes. Wired inputs may still be waiting for BeginPlay compute output and stay live. Called at camera activation, never from the evaluation hot path. |
 | `function` | [`RegisterModifierOverrideFieldOffset`](UComposableCameraCameraNodeBase.md#registermodifieroverridefieldoffset)  | Marks one top-level property as a PCM modifier override. Matching input pins no longer write this field during initialization or tick, so the modifier remains higher priority than authored wires and parameters. Called only while a camera is constructed / reactivated. |
 | `function` | [`HasModifierOverrideFieldOffset`](UComposableCameraCameraNodeBase.md#hasmodifieroverridefieldoffset) `const` | Returns true when a PCM modifier already owns this field for this camera instance. |
-| `function` | [`ClearModifierOverrideFieldOffsets`](UComposableCameraCameraNodeBase.md#clearmodifieroverridefieldoffsets) `inline` | Clear one-shot modifier ownership records when resetting node properties back to template defaults. |
+| `function` | [`ClearModifierOverrideFieldOffsets`](UComposableCameraCameraNodeBase.md#clearmodifieroverridefieldoffsets) `inline` | Clear one-shot and in-place modifier ownership records when resetting node properties back to template defaults. |
 | `function` | [`RegisterInPlaceModifierOverride`](UComposableCameraCameraNodeBase.md#registerinplacemodifieroverride)  | Register a modifier override with both property and pin identity. In-place values and changed one-shot Custom fields use the same lookup so explicit GetInputPinValue calls honor their ownership. |
 | `function` | [`UnregisterInPlaceModifierOverride`](UComposableCameraCameraNodeBase.md#unregisterinplacemodifieroverride)  | Release an in-place override so the live lower pin layer is visible again. |
 | `function` | [`FindInputPinForModifierProperty`](UComposableCameraCameraNodeBase.md#findinputpinformodifierproperty) `const` | Event-time lookup used while a Modifier binding plan is built. Returns the exact top-level input pin whose name matches Property. |
 | `function` | [`TryCopyUnderlyingInputPinToProperty`](UComposableCameraCameraNodeBase.md#trycopyunderlyinginputpintoproperty) `const` | Copy the lower RuntimeDataBlock value into Property on Destination. Modifier state uses this for discrete values and live exit targets. |
 | `function` | [`SupportsInPlaceModifierProperty`](UComposableCameraCameraNodeBase.md#supportsinplacemodifierproperty) `virtual` `const` `inline` | Non-pin properties are rejected by default. A node can opt a specific live-read or reconfigurable property into in-place Modifier ownership. Called only when building a binding plan, never per frame. |
-| `function` | [`NotifyModifierPropertyChanged`](UComposableCameraCameraNodeBase.md#notifymodifierpropertychanged) `inline` | Notify a node after an in-place value write. Default: live-read property, no cache work. |
+| `function` | [`NotifyModifierPropertyChanged`](UComposableCameraCameraNodeBase.md#notifymodifierpropertychanged-1) `inline` | Notify a node after an in-place value write. Default: live-read property, no cache work. |
 | `function` | [`GetOrBuildPinBindings`](UComposableCameraCameraNodeBase.md#getorbuildpinbindings) `const` | Get or lazily build the pin binding table for this node's concrete UClass. Editor lookups validate every class's field-layout serial in the inheritance chain. The returned owner keeps a table alive across cache replacement; it does not keep reflected fields alive across Blueprint compilation. Consumers must finish before recompiling. UObject evaluation/compilation remains game-thread-only. |
 | `function` | [`SetCompiledPinSlices`](UComposableCameraCameraNodeBase.md#setcompiledpinslices)  |  |
 | `function` | [`GetInputPinValue`](UComposableCameraCameraNodeBase.md#getinputpinvalue) `const` | Read PIE trial -> Modifier -> wired -> exposed -> default. |
@@ -256,40 +297,51 @@ Compute nodes must NOT register for OnPreTick / OnPostTick and must NOT override
 | `function` | [`SetInternalVariableName`](UComposableCameraCameraNodeBase.md#setinternalvariablename)  |  |
 | `function` | [`SetInternalVariableEnum`](UComposableCameraCameraNodeBase.md#setinternalvariableenum)  | Write a wildcard enum value to an internal variable. Normalizes to int64 via the caller's FEnumProperty/FByteProperty and stores in the data block slot. The same representation every other enum consumer reads. |
 | `function` | [`DECLARE_FUNCTION`](UComposableCameraCameraNodeBase.md#declare_function-3) `inline` |  |
-| `function` | [`OnPreTick`](UComposableCameraCameraNodeBase.md#onpretick) `virtual` |  |
-| `function` | [`OnPostTick`](UComposableCameraCameraNodeBase.md#onposttick) `virtual` |  |
+| `function` | [`OnPreTick`](UComposableCameraCameraNodeBase.md#onpretick-1) `virtual` |  |
+| `function` | [`OnPostTick`](UComposableCameraCameraNodeBase.md#onposttick-1) `virtual` |  |
 | `function` | [`DrawNodeDebug`](UComposableCameraCameraNodeBase.md#drawnodedebug-4) `virtual` `const` `inline` | Called each frame when the `CCS.Debug.Viewport` CVar is enabled, for every node on the currently running camera. Override to draw world-space debug gizmos via [`FComposableCameraDebugDrawSink`](../structs/FComposableCameraDebugDrawSink.md#fcomposablecameradebugdrawsink) that visualise this node's runtime state. E.g. a pivot sphere for PivotOffsetNode, a look-at line for LookAtNode, the collision trace for CollisionPushNode, a sampled spline path for SplineNode. |
 | `function` | [`DrawNodeDebug2D`](UComposableCameraCameraNodeBase.md#drawnodedebug2d) `virtual` `const` `inline` | 2D counterpart to DrawNodeDebug. Fires from a separate UDebugDrawService hook on the "Game" channel. Which means it runs during PIE-possessed play (and standalone), NOT during F8 eject (editor viewport doesn't route through the game channel). That lines up with what 2D overlays are good for: screen-space debug that the player-eye perspective answers and an external view cannot (safe-zone rectangles, projected pivot markers, HUD-space gizmos). |
+| `function` | [`AddReferencedObjects`](UComposableCameraCameraNodeBase.md#addreferencedobjects-7) `static` |  |
+| `function` | [`ComputeStructChainLayoutHash`](UComposableCameraCameraNodeBase.md#computestructchainlayouthash) `static` | Layout hash across a UStruct/UClass inheritance chain (pointer + FieldPathSerialNumber in editor builds). |
+| `function` | [`ComputeClassChainLayoutHash`](UComposableCameraCameraNodeBase.md#computeclasschainlayouthash) `static` |  |
 | `variable` | [`OwningCamera`](UComposableCameraCameraNodeBase.md#owningcamera)  |  |
-| `variable` | [`OwningEvaluator`](UComposableCameraCameraNodeBase.md#owningevaluator)  | Non-Actor evaluator owning this node when running outside [AComposableCameraCameraBase](../actors/AComposableCameraCameraBase.md#acomposablecameracamerabase). |
+| `variable` | [`OwningEvaluator`](UComposableCameraCameraNodeBase.md#owningevaluator-1)  | Non-Actor evaluator owning this node when running outside [AComposableCameraCameraBase](../actors/AComposableCameraCameraBase.md#acomposablecameracamerabase). |
 | `variable` | [`OwningPlayerCameraManager`](UComposableCameraCameraNodeBase.md#owningplayercameramanager)  |  |
 | `variable` | [`RuntimeDataBlock`](UComposableCameraCameraNodeBase.md#runtimedatablock)  | Runtime data block for the pin system. Set when running from a camera type asset. |
-| `variable` | [`RuntimeNodeIndex`](UComposableCameraCameraNodeBase.md#runtimenodeindex)  | This node's index in the camera type asset's NodeTemplates array. |
+| `variable` | [`RuntimeNodeIndex`](UComposableCameraCameraNodeBase.md#runtimenodeindex-2)  | This node's index in the camera type asset's NodeTemplates array. |
 | `function` | [`ShouldAutoResolveInputPins`](UComposableCameraCameraNodeBase.md#shouldautoresolveinputpins) `virtual` `const` `inline` | Opt-out hook for the auto-resolve-before-tick behavior. Override and return false on nodes that manage their own pin reads (e.g. nodes whose UPROPERTYs must survive across frames or are written by external actors mid-tick). |
-| `function` | [`OnModifierPropertyChanged`](UComposableCameraCameraNodeBase.md#onmodifierpropertychanged) `virtual` `inline` | Override when a supported Modifier property owns derived runtime caches. |
-| `function` | [`OnInitialize`](UComposableCameraCameraNodeBase.md#oninitialize)  | Per-activation one-shot initialization. Called exactly once per camera activation, after OwningCamera / OwningPlayerCameraManager / RuntimeDataBlock have all been wired. This is the hook for caching refs, instantiating internal objects, reading exposed parameters, and seeding any per-activation state the node needs before the first Tick. |
+| `function` | [`OnModifierPropertyChanged`](UComposableCameraCameraNodeBase.md#onmodifierpropertychanged-1) `virtual` `inline` | Override when a supported Modifier property owns derived runtime caches. |
+| `function` | [`EnsureStandaloneNodeEvaluator`](UComposableCameraCameraNodeBase.md#ensurestandalonenodeevaluator)  |  |
+| `function` | [`OnInitialize`](UComposableCameraCameraNodeBase.md#oninitialize-1)  | Per-activation one-shot initialization. Called exactly once per camera activation, after OwningCamera / OwningPlayerCameraManager / RuntimeDataBlock have all been wired. This is the hook for caching refs, instantiating internal objects, reading exposed parameters, and seeding any per-activation state the node needs before the first Tick. |
 | `function` | [`OnInitialize_Implementation`](UComposableCameraCameraNodeBase.md#oninitialize_implementation-5) `virtual` `inline` |  |
 | `function` | [`OnFirstTickNode`](UComposableCameraCameraNodeBase.md#onfirstticknode)  | Called exactly once on the first TickNode after activation, immediately after [ResolveAllInputPins()](UComposableCameraCameraNodeBase.md#resolveallinputpins) and immediately before [OnTickNode()](UComposableCameraCameraNodeBase.md#onticknode). |
 | `function` | [`OnFirstTickNode_Implementation`](UComposableCameraCameraNodeBase.md#onfirstticknode_implementation) `virtual` `inline` |  |
 | `function` | [`OnTickNode`](UComposableCameraCameraNodeBase.md#onticknode)  | Main node logic implemented here. This node can read/write pin values and/or CameraPose. |
-| `function` | [`OnTickNode_Implementation`](UComposableCameraCameraNodeBase.md#onticknode_implementation-13) `virtual` `inline` |  |
-| `variable` | [`bHasHadFirstTick`](UComposableCameraCameraNodeBase.md#bhashadfirsttick)  | Set to true after the first TickNode call. Cleared by [Initialize()](UComposableCameraCameraNodeBase.md#initialize-4) so re-activation re-triggers OnFirstTickNode on the new first frame. |
-| `variable` | [`bHasBlueprintFirstTickOverride`](UComposableCameraCameraNodeBase.md#bhasblueprintfirsttickoverride)  | Cached once at construction/init so native C++ nodes call _Implementation directly via vtable instead of UHT's per-frame FindFunctionChecked + ProcessEvent. |
+| `function` | [`OnTickNode_Implementation`](UComposableCameraCameraNodeBase.md#onticknode_implementation-15) `virtual` `inline` |  |
+| `variable` | [`bHasHadFirstTick`](UComposableCameraCameraNodeBase.md#bhashadfirsttick-1)  | Set to true after the first TickNode call. Cleared by [Initialize()](UComposableCameraCameraNodeBase.md#initialize-5) so re-activation re-triggers OnFirstTickNode on the new first frame. |
+| `variable` | [`bHasInitializedLegacyUObject`](UComposableCameraCameraNodeBase.md#bhasinitializedlegacyuobject)  | True after [OnInitialize()](UComposableCameraCameraNodeBase.md#oninitialize-1) ran for the legacy UObject tick path. Ensures native nodes falling back to the legacy path (due to legacy UObject overrides) always run [OnInitialize()](UComposableCameraCameraNodeBase.md#oninitialize-1) before their first [OnTickNode()](UComposableCameraCameraNodeBase.md#onticknode). |
+| `variable` | [`bHasBlueprintInitOverride`](UComposableCameraCameraNodeBase.md#bhasblueprintinitoverride)  | Cached once at construction/init so native C++ nodes call _Implementation directly via vtable instead of UHT's per-frame FindFunctionChecked + ProcessEvent. |
+| `variable` | [`bHasBlueprintFirstTickOverride`](UComposableCameraCameraNodeBase.md#bhasblueprintfirsttickoverride)  |  |
 | `variable` | [`bHasBlueprintTickOverride`](UComposableCameraCameraNodeBase.md#bhasblueprinttickoverride)  |  |
+| `variable` | [`StandaloneEvaluatorStorage`](UComposableCameraCameraNodeBase.md#standaloneevaluatorstorage)  | Lazy standalone evaluator allocated ONLY when unit-test / legacy C++ code calls [TickNode()](UComposableCameraCameraNodeBase.md#ticknode) directly on a standalone UObject outside [FComposableCameraEvaluator](../structs/FComposableCameraEvaluator.md#fcomposablecameraevaluator). Null on all TypeAsset templates. |
+| `variable` | [`StandaloneNodeEvaluator`](UComposableCameraCameraNodeBase.md#standalonenodeevaluator)  |  |
 | `variable` | [`ModifierOverrideFieldOffsets`](UComposableCameraCameraNodeBase.md#modifieroverridefieldoffsets)  | Field offsets protected from per-frame pin auto-resolution by the active PCM modifier. Inline storage covers normal modifier sizes without a heap allocation; populated only during camera construction. |
 | `variable` | [`InPlaceModifierPinOverrides`](UComposableCameraCameraNodeBase.md#inplacemodifierpinoverrides)  | Explicit pin reader cache shared by in-place and one-shot Custom modifiers. |
 | `variable` | [`CachedActiveSubobjectPinBindings`](UComposableCameraCameraNodeBase.md#cachedactivesubobjectpinbindings)  |  |
+| `variable` | [`CompiledPinLayoutOwner`](UComposableCameraCameraNodeBase.md#compiledpinlayoutowner)  | Strong lifetime anchor for CompiledPinCopyOps / CompiledOutputPins views so they can never dangle if OwningEvaluator drops CompiledLayout. |
 | `variable` | [`CompiledPinCopyOps`](UComposableCameraCameraNodeBase.md#compiledpincopyops)  |  |
 | `variable` | [`CompiledOutputPins`](UComposableCameraCameraNodeBase.md#compiledoutputpins)  |  |
 | `variable` | [`bHasCompiledPinSlices`](UComposableCameraCameraNodeBase.md#bhascompiledpinslices)  |  |
 | `variable` | [`CachedNativePinBindings`](UComposableCameraCameraNodeBase.md#cachednativepinbindings)  |  |
 | `function` | [`CacheBlueprintDispatchFlags`](UComposableCameraCameraNodeBase.md#cacheblueprintdispatchflags)  |  |
-| `function` | [`AutoDeclareSubobjectPins`](UComposableCameraCameraNodeBase.md#autodeclaresubobjectpins) `const` | Auto-iterate all Instanced UPROPERTY fields and declare their child pins. |
+| `function` | [`AutoDeclareBlueprintPropertyPins`](UComposableCameraCameraNodeBase.md#autodeclareblueprintpropertypins) `const` | Auto-iterate all Instanced UPROPERTY fields and declare their child pins. |
+| `function` | [`AutoDeclareSubobjectPins`](UComposableCameraCameraNodeBase.md#autodeclaresubobjectpins) `const` |  |
 | `function` | [`DeclareSubobjectPins`](UComposableCameraCameraNodeBase.md#declaresubobjectpins) `const` |  |
 | `function` | [`AutoApplySubobjectPinValues`](UComposableCameraCameraNodeBase.md#autoapplysubobjectpinvalues)  | Auto-iterate all Instanced UPROPERTY fields and apply resolved pin values. |
 | `function` | [`ApplySubobjectPinValues`](UComposableCameraCameraNodeBase.md#applysubobjectpinvalues)  |  |
 | `function` | [`ApplySubobjectPinValuesAndCache`](UComposableCameraCameraNodeBase.md#applysubobjectpinvaluesandcache)  |  |
 | `function` | [`ResolveCachedSubobjectPins`](UComposableCameraCameraNodeBase.md#resolvecachedsubobjectpins)  |  |
+| `function` | [`StepBPEnumThunkInput`](UComposableCameraCameraNodeBase.md#stepbpenumthunkinput) `const` | Step the wildcard `Value` argument off `Stack` safely without ever passing `nullptr` to literal-constant Kismet VM opcodes (which write unconditionally to RESULT_PARAM). |
 | `function` | [`ReadBPEnumPropertyAsInt64`](UComposableCameraCameraNodeBase.md#readbpenumpropertyasint64) `const` | Shared helper used by all enum CustomThunks to normalize a Blueprint-side enum property (FEnumProperty or FByteProperty) into the data block's canonical int64 representation. Returns false if the property is not an enum-backed numeric type. |
 | `function` | [`WriteEnumInt64ToBPProperty`](UComposableCameraCameraNodeBase.md#writeenumint64tobpproperty) `const` | Inverse of ReadBPEnumPropertyAsInt64: narrow-cast a normalized int64 into the caller's enum property (FEnumProperty underlying numeric width, or FByteProperty uint8). No-op on unknown kinds. Non-const because DECLARE_FUNCTION inline thunks need a matching this-pointer. The write itself is into the caller's memory, not the node. |
 
@@ -298,8 +350,8 @@ Compute nodes must NOT register for OnPreTick / OnPostTick and must NOT override
 | Return | Name | Description |
 |--------|------|-------------|
 |  | [`UComposableCameraComputeNodeBase`](#ucomposablecameracomputenodebase-1) `inline` |  |
-| `void` | [`ExecuteBeginPlay`](#executebeginplay) `virtual` `inline` | Execute this compute node's one-shot work. |
-| [`EComposableCameraNodeLevelSequenceCompatibility`](../enumerations/Enumerations.md#ecomposablecameranodelevelsequencecompatibility) | [`GetLevelSequenceCompatibility_Implementation`](#getlevelsequencecompatibility_implementation-1) `virtual` `const` `inline` `override` |  |
+| `void` | [`ExecuteBeginPlay`](#executebeginplay-1) `virtual` `inline` | Execute this compute node's one-shot work. |
+| [`EComposableCameraNodeLevelSequenceCompatibility`](../enumerations/Enumerations.md#ecomposablecameranodelevelsequencecompatibility) | [`GetLevelSequenceCompatibility_Implementation`](#getlevelsequencecompatibility_implementation-2) `virtual` `const` `inline` `override` |  |
 
 ---
 
@@ -315,7 +367,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraComputeNod
 
 ---
 
-#### ExecuteBeginPlay { #executebeginplay }
+#### ExecuteBeginPlay { #executebeginplay-1 }
 
 `virtual` `inline`
 
@@ -327,7 +379,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraComputeNod
 
 Execute this compute node's one-shot work.
 
-Called from AComposableCameraCameraBase::BeginPlayCamera, after every node on the camera (both camera nodes and compute nodes) has already had [Initialize()](UComposableCameraCameraNodeBase.md#initialize-4) / [OnInitialize_Implementation()](UComposableCameraCameraNodeBase.md#oninitialize_implementation-5) run. By the time this fires, OwningCamera / OwningPlayerCameraManager / RuntimeDataBlock are all wired, so GetInputPinValue / SetOutputPinValue / Get/SetInternalVariable are all safe to use.
+Called from AComposableCameraCameraBase::BeginPlayCamera, after every node on the camera (both camera nodes and compute nodes) has already had [Initialize()](UComposableCameraCameraNodeBase.md#initialize-5) / [OnInitialize_Implementation()](UComposableCameraCameraNodeBase.md#oninitialize_implementation-5) run. By the time this fires, OwningCamera / OwningPlayerCameraManager / RuntimeDataBlock are all wired, so GetInputPinValue / SetOutputPinValue / Get/SetInternalVariable are all safe to use.
 
 The outgoing camera pose (the pose the previous camera was evaluating before this one became active) is available via OwningPlayerCameraManager->GetCurrentCameraPose(). This is the same value AActor::BeginPlay used to pass into BeginPlayCamera as a parameter before Step 4a removed that argument.
 
@@ -335,13 +387,13 @@ Plain virtual (not a BlueprintNativeEvent) for 4a. If Blueprint authoring of com
 
 ##### Reimplemented by
 
-- [`UComposableCameraBeginPlaySetRotationNode::ExecuteBeginPlay`](../nodes/UComposableCameraBeginPlaySetRotationNode.md#executebeginplay-1)
-- [`UComposableCameraComputeDistanceToActorNode::ExecuteBeginPlay`](../nodes/UComposableCameraComputeDistanceToActorNode.md#executebeginplay-2)
-- [`UComposableCameraComputePositionBetweenActorsNode::ExecuteBeginPlay`](../nodes/UComposableCameraComputePositionBetweenActorsNode.md#executebeginplay-3)
+- [`UComposableCameraBeginPlaySetRotationNode::ExecuteBeginPlay`](../nodes/UComposableCameraBeginPlaySetRotationNode.md#executebeginplay-2)
+- [`UComposableCameraComputeDistanceToActorNode::ExecuteBeginPlay`](../nodes/UComposableCameraComputeDistanceToActorNode.md#executebeginplay-3)
+- [`UComposableCameraComputePositionBetweenActorsNode::ExecuteBeginPlay`](../nodes/UComposableCameraComputePositionBetweenActorsNode.md#executebeginplay-4)
 
 ---
 
-#### GetLevelSequenceCompatibility_Implementation { #getlevelsequencecompatibility_implementation-1 }
+#### GetLevelSequenceCompatibility_Implementation { #getlevelsequencecompatibility_implementation-2 }
 
 `virtual` `const` `inline` `override`
 
@@ -349,8 +401,8 @@ Plain virtual (not a BlueprintNativeEvent) for 4a. If Blueprint authoring of com
 virtual inline EComposableCameraNodeLevelSequenceCompatibility GetLevelSequenceCompatibility_Implementation() const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraComputeNodeBase.h:117
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraComputeNodeBase.h:127
 
 ##### Reimplements
 
-- [`UComposableCameraCameraNodeBase::GetLevelSequenceCompatibility_Implementation`](UComposableCameraCameraNodeBase.md#getlevelsequencecompatibility_implementation)
+- [`UComposableCameraCameraNodeBase::GetLevelSequenceCompatibility_Implementation`](UComposableCameraCameraNodeBase.md#getlevelsequencecompatibility_implementation-1)

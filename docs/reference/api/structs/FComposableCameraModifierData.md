@@ -55,7 +55,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierMan
 #### UpdateEffectiveModifiers { #updateeffectivemodifiers }
 
 ```cpp
-FComposableCameraModifierUpdateResult UpdateEffectiveModifiers(FComposableCameraEvaluator & Evaluator)
+FComposableCameraModifierUpdateResult UpdateEffectiveModifiers(FComposableCameraEvaluator & Evaluator, bool bCommitToEvaluator = true)
 ```
 
 Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:59
@@ -65,10 +65,10 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierMan
 #### UpdateEffectiveModifiers { #updateeffectivemodifiers-1 }
 
 ```cpp
-FComposableCameraModifierUpdateResult UpdateEffectiveModifiers(UComposableCameraInstance * Camera)
+FComposableCameraModifierUpdateResult UpdateEffectiveModifiers(UComposableCameraInstance * Camera, bool bCommitToEvaluator = true)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:61
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:62
 
 ---
 
@@ -80,7 +80,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierMan
 inline ComposableCameraModifier::T_EffectiveModifier & GetEffectiveModifiers()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:65
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:67
 
 ## FComposableCameraModifierData { #fcomposablecameramodifierdata }
 
@@ -138,7 +138,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierMan
 #### UpdateEffectiveModifiers { #updateeffectivemodifiers }
 
 ```cpp
-FComposableCameraModifierUpdateResult UpdateEffectiveModifiers(FComposableCameraEvaluator & Evaluator)
+FComposableCameraModifierUpdateResult UpdateEffectiveModifiers(FComposableCameraEvaluator & Evaluator, bool bCommitToEvaluator = true)
 ```
 
 Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:59
@@ -148,10 +148,10 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierMan
 #### UpdateEffectiveModifiers { #updateeffectivemodifiers-1 }
 
 ```cpp
-FComposableCameraModifierUpdateResult UpdateEffectiveModifiers(UComposableCameraInstance * Camera)
+FComposableCameraModifierUpdateResult UpdateEffectiveModifiers(UComposableCameraInstance * Camera, bool bCommitToEvaluator = true)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:61
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:62
 
 ---
 
@@ -163,4 +163,4 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierMan
 inline ComposableCameraModifier::T_EffectiveModifier & GetEffectiveModifiers()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:65
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:67

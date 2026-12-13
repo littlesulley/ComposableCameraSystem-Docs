@@ -20,10 +20,10 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 | TObjectPtr< [`UComposableCameraMeshProfile`](../uobjects-other/UComposableCameraMeshProfile.md#ucomposablecamerameshprofile) > | [`Profile`](#profile-2)  |  |
 | `TEnumAsByte< ECollisionChannel >` | [`TraceChannel`](#tracechannel)  | Channel used to pick and project this Layer's authoring surface. Existing geometry is not reprojected on change. |
 | `FLinearColor` | [`DebugColor`](#debugcolor)  |  |
-| `bool` | [`bEnabled`](#benabled-1)  |  |
-| `int32` | [`Priority`](#priority)  | Explicit layer priority. Higher priority wins before list row order across overlapping layers and sublevels. |
+| `bool` | [`bEnabled`](#benabled-4)  |  |
+| `int32` | [`Priority`](#priority-1)  | Explicit layer priority. Higher priority wins before list row order across overlapping layers and sublevels. |
 | `bool` | [`bTraceComplex`](#btracecomplex)  | When true (default), authoring projections trace complex mesh triangles. Disable for stairs/grates where runtime floor hits use simple collision ramps. |
-| [`FComposableCameraExposedParameterValues`](FComposableCameraExposedParameterValues.md#fcomposablecameraexposedparametervalues) | [`ParameterOverrides`](#parameteroverrides)  | Optional per-layer parameter overrides layered on top of Profile's parameters (supports level AActor* references). |
+| [`FComposableCameraExposedParameterValues`](FComposableCameraExposedParameterValues.md#fcomposablecameraexposedparametervalues) | [`ParameterOverrides`](#parameteroverrides-2)  | Optional per-layer parameter overrides layered on top of Profile's parameters (supports level AActor* references). |
 
 ---
 
@@ -83,7 +83,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 
 ---
 
-#### bEnabled { #benabled-1 }
+#### bEnabled { #benabled-4 }
 
 ```cpp
 bool bEnabled = true
@@ -93,7 +93,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 
 ---
 
-#### Priority { #priority }
+#### Priority { #priority-1 }
 
 ```cpp
 int32 Priority = 0
@@ -117,7 +117,7 @@ When true (default), authoring projections trace complex mesh triangles. Disable
 
 ---
 
-#### ParameterOverrides { #parameteroverrides }
+#### ParameterOverrides { #parameteroverrides-2 }
 
 ```cpp
 FComposableCameraExposedParameterValues ParameterOverrides

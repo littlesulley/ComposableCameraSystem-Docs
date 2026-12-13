@@ -18,7 +18,7 @@ Cooked compact record for a Variable Get -> Node Input Pin connection so editor-
 | Return | Name | Description |
 |--------|------|-------------|
 | `FName` | [`VariableName`](#variablename-4)  |  |
-| `int32` | [`RuntimeNodeIndex`](#runtimenodeindex-1)  |  |
+| `int32` | [`RuntimeNodeIndex`](#runtimenodeindex-4)  |  |
 | `FName` | [`TargetPinName`](#targetpinname-2)  |  |
 
 ---
@@ -33,7 +33,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 
 ---
 
-#### RuntimeNodeIndex { #runtimenodeindex-1 }
+#### RuntimeNodeIndex { #runtimenodeindex-4 }
 
 ```cpp
 int32 RuntimeNodeIndex = INDEX_NONE

@@ -13,14 +13,14 @@ Both fields are `Config, EditAnywhere, BlueprintReadOnly`. Edit them in Project 
 
 ## `TransitionTable` — the project-wide routing layer
 
-The table is **tier 2** in the [five-tier resolution chain](../user-guide/transitions-and-blending.md#five-tier-resolution-chain-in-practice). The camera manager checks caller overrides first, then looks for a matching `(SourceTypeAsset, TargetTypeAsset)` pair in the table before falling back to the target camera's defaults. You can leave the table unset. If assigned, the soft reference loads it on first use.
+The table is **tier 2** in the [five-tier resolution chain](../user-guide/transitions-and-blending.md#five-tier-resolution-chain-in-practice). The PCM loads the configured table and its presets at initialization. A caller override wins first. Otherwise the highest-scoring matching rule wins, followed by the source's exit, the target's enter, then a cut. Use the [Routing Matrix](../user-guide/transitions-and-blending.md#authoring-the-transition-table) to inspect exact, tag and wildcard rules.
 
 !!! note "One table per project"
     Only one transition table is consulted, and it's the one named here. If you need per-feature or per-map tables, you'll need to swap the asset out and back through a custom mechanism — the plugin does not support multiple simultaneously-active tables.
 
 ## `ContextNames` — declaring what can be pushed
 
-The [Context Stack](../user-guide/concepts/context-stack.md) accepts only the `FName` values listed here.
+The [Context Stack](../user-guide/concepts/context-stack.md) uses these names for regular contexts. Systems such as the [Auto-Director](../user-guide/auto-director.md) can also allocate temporary contexts.
 
 ```
 ContextNames:

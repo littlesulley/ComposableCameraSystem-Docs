@@ -19,7 +19,7 @@ The runtime module declares the hook and exposes a guarded execute helper; the e
 Parameters:
 
 * `Shot` : pointer to the Shot data the editor should bind to. Must remain valid for as long as the host UObject is alive (the editor stores a raw pointer + a TWeakObjectPtr to the host for liveness checks).
-* `HostObject`: the UObject that OWNS `Shot` (e.g. the [`UComposableCameraCompositionFramingNode`](../nodes/UComposableCameraCompositionFramingNode.md#ucomposablecameracompositionframingnode) whose UPROPERTY is the Shot, or the future LS Shot Section). Used by the editor for transaction context, MarkPackageDirty, and liveness invalidation when the host is GC'd.
+* `HostObject`: the UObject that OWNS `Shot` (e.g. the [`UComposableCameraCompositionFramingNode`](../nodes/UComposableCameraCompositionFramingNode.md#ucomposablecameracompositionframingnode) whose UPROPERTY is the Shot). Used by the editor for transaction context, MarkPackageDirty, and liveness invalidation when the host is GC'd.
 
 ---
 
@@ -117,7 +117,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncVectorCurveEva
 DECLARE_DYNAMIC_DELEGATE_OneParam(FOnCameraFinishConstructed, UComposableCameraInstance *, Camera)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:294
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:303
 
 Called when the camera instance finishes constructed, before BeginPlayCamera is called.
 
@@ -261,7 +261,7 @@ Returns the alignment requirement of a given pin type.
 DECLARE_MULTICAST_DELEGATE(FOnTransitionFinishes)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:14
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:17
 
 ---
 
@@ -272,3 +272,13 @@ DECLARE_DYNAMIC_DELEGATE_RetVal(TArray< float >, FOnReceiveMixingCameraWeights)
 ```
 
 Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCameraNode.h:13
+
+---
+
+### DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams { #declare_dynamic_multicast_delegate_threeparams }
+
+```cpp
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnComposableCameraAutoDirectorRuleChanged, FName, PreviousRuleName, FName, NewRuleName, int32, NewRuleIndex)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraAutoDirectorComponent.h:19

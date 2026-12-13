@@ -50,7 +50,7 @@ Play a ULevelSequence as a CCS-managed cutscene using the **Play Cutscene Sequen
 
 ### [CCS Camera in Sequencer](level-sequence-authoring.md)
 
-Author a CCS camera *inside* Sequencer rather than bridging an existing LS into CCS. Bind an `AComposableCameraLevelSequenceActor` as a Spawnable, assign a TypeAsset, and keyframe its exposed parameters (distances, FOV, offsets) directly on the Sequencer timeline. The camera runs the full CCS node chain each frame — collision push, screen-space constraints, spring damping — and projects its pose through the CameraCut track as if it were a standard `CineCameraActor`.
+Drag a Camera Type Asset into Sequencer, bind the subject, and key a dolly move and FOV change on the Camera Instance. The managed output projects the graph's pose and optics through Camera Cuts.
 
 *Concepts covered:* `AComposableCameraLevelSequenceActor`, `FComposableCameraTypeAssetReference`, Sequencer Spawnable bindings, keyframeable parameter tracks, PCM-independent evaluation.
 
@@ -60,9 +60,9 @@ Author a CCS camera *inside* Sequencer rather than bridging an existing LS into 
 
 ### [Shot-Based Keyframing in Sequencer](shot-based-keyframing.md)
 
-Author cinematic framing as Shot data rather than direct camera transforms. Add a `AComposableCameraLevelSequenceShotActor`, drive it with a Composable Camera Shot Track, edit inline or asset-backed Shots, bind targets to Sequencer Spawnables, and blend overlapping Shot Sections with CCS transition assets.
+Compose a two-shot and a close-up, bind the subjects and switch between the outputs on the Camera Cuts track.
 
-*Concepts covered:* `AComposableCameraLevelSequenceShotActor`, `UMovieSceneComposableCameraShotTrack`, `FComposableCameraShot`, Placement/Aim/Lens/Focus layers, target binding overrides, inter-Shot overlap transitions, shot-zone debugging.
+*Concepts covered:* Camera Instances, Shot Editor drafts, Quick Frame, subject bindings, placement, aim, lens, focus and shot-zone debugging.
 
 *Prerequisites:* [Level Sequence Integration](level-sequence-camera.md) and [CCS Camera in Sequencer](level-sequence-authoring.md) completed.
 

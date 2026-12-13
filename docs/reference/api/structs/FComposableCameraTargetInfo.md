@@ -138,9 +138,37 @@ Independent of [`bUseBoneAsPivot`](#buseboneaspivot) / [`BoneName`](#bonename): 
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `bool` | [`ResolveWorldPoint`](#resolveworldpoint) `const` | Resolves to a single world-frame point following the path described in the struct comment. Returns false when Actor is null; OutPoint is left unchanged on failure so callers can pre-seed it. |
+| `AActor *` | [`ResolveActor`](#resolveactor) `const` | Resolves to a single world-frame point following the path described in the struct comment. Returns false when Actor is null; OutPoint is left unchanged on failure so callers can pre-seed it. |
+| `bool` | [`ResolveWorldPoint`](#resolveworldpoint) `const` |  |
 | `bool` | [`ResolvePivotTransform`](#resolvepivottransform) `const` | Resolve the unoffset actor/component/bone pivot frame, with unit scale. Shares ResolveWorldPoint's PIE, explicit-component and bone fallback rules. Returns false without changing OutTransform if the source cannot resolve. |
 | `bool` | [`ResolveBasisQuat`](#resolvebasisquat) `const` | Resolves the basis quaternion this target contributes to the Composition Solver's `ResolvePlacementBasis` step (when the Shot's `Placement.BasisFrame == InheritFromActor` and this target is referenced by `Placement.BasisActorIndex`). See `ComposableCameraShotSolver.h` for how the result enters the `LocalCameraDirection` rotation chain. |
+
+---
+
+#### ResolveActor { #resolveactor }
+
+`const`
+
+```cpp
+AActor * ResolveActor(OutPoint, OutUsedBone) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTargetInfo.h:186
+
+Resolves to a single world-frame point following the path described in the struct comment. Returns false when Actor is null; OutPoint is left unchanged on failure so callers can pre-seed it.
+
+Bone-path failure (bUseBoneAsPivot true but no SkeletalMeshComponent on Actor has the requested socket / bone) is silent: falls through to the actor path and still returns true. Same fallback the inline implementations had before consolidation.
+
+Composition Solver / Shot data callers typically pass nullptr (default). They treat Offset as always-applied regardless of which resolution path fired, which is the cleaner contract for forward-looking authored content. Resolve Actor with full PIE path & world-counterpart remapping (zero LoadSynchronous).
+
+##### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `OutPoint` |  | Resolved world-frame point. Left unchanged on failure (Actor null). |
+| `OutUsedBone` |  | Optional. When non-null, set to true iff the bone path resolved successfully (bUseBoneAsPivot was true AND BoneName was found on a SkelMesh). Set to false in every other case (no bone mode, fallback fired, or Actor null). Used by the migration call sites in FocusPullNode / OcclusionFadeNode to preserve the legacy "Z
+                    offset is applied only when the bone path did
+                    NOT resolve" semantic. See the call sites in those nodes for the exact pattern. |
 
 ---
 
@@ -152,22 +180,7 @@ Independent of [`bUseBoneAsPivot`](#buseboneaspivot) / [`BoneName`](#bonename): 
 bool ResolveWorldPoint(FVector & OutPoint, bool * OutUsedBone = nullptr) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTargetInfo.h:185
-
-Resolves to a single world-frame point following the path described in the struct comment. Returns false when Actor is null; OutPoint is left unchanged on failure so callers can pre-seed it.
-
-Bone-path failure (bUseBoneAsPivot true but no SkeletalMeshComponent on Actor has the requested socket / bone) is silent: falls through to the actor path and still returns true. Same fallback the inline implementations had before consolidation.
-
-Composition Solver / Shot data callers typically pass nullptr (default). They treat Offset as always-applied regardless of which resolution path fired, which is the cleaner contract for forward-looking authored content.
-
-##### Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `OutPoint` | `FVector &` | Resolved world-frame point. Left unchanged on failure (Actor null). |
-| `OutUsedBone` | `bool *` | Optional. When non-null, set to true iff the bone path resolved successfully (bUseBoneAsPivot was true AND BoneName was found on a SkelMesh). Set to false in every other case (no bone mode, fallback fired, or Actor null). Used by the migration call sites in FocusPullNode / OcclusionFadeNode to preserve the legacy "Z
-                    offset is applied only when the bone path did
-                    NOT resolve" semantic. See the call sites in those nodes for the exact pattern. |
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTargetInfo.h:188
 
 ---
 
@@ -179,7 +192,7 @@ Composition Solver / Shot data callers typically pass nullptr (default). They tr
 bool ResolvePivotTransform(FTransform & OutTransform, bool * OutUsedBone = nullptr) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTargetInfo.h:190
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTargetInfo.h:193
 
 Resolve the unoffset actor/component/bone pivot frame, with unit scale. Shares ResolveWorldPoint's PIE, explicit-component and bone fallback rules. Returns false without changing OutTransform if the source cannot resolve.
 
@@ -193,7 +206,7 @@ Resolve the unoffset actor/component/bone pivot frame, with unit scale. Shares R
 bool ResolveBasisQuat(FQuat & OutQuat) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTargetInfo.h:214
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTargetInfo.h:217
 
 Resolves the basis quaternion this target contributes to the Composition Solver's `ResolvePlacementBasis` step (when the Shot's `Placement.BasisFrame == InheritFromActor` and this target is referenced by `Placement.BasisActorIndex`). See `ComposableCameraShotSolver.h` for how the result enters the `LocalCameraDirection` rotation chain.
 

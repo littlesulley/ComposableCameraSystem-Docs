@@ -9,7 +9,7 @@
 struct FComposableCameraInstanceField
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:23
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:24
 
 Compiled against an evaluation copy. Never retain across a layout/array change.
 
@@ -31,7 +31,7 @@ Compiled against an evaluation copy. Never retain across a layout/array change.
 FName Path
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:25
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:26
 
 ---
 
@@ -41,7 +41,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 FProperty * Property = nullptr
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:26
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:27
 
 ---
 
@@ -51,7 +51,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 void * Value = nullptr
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:27
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:28
 
 ---
 
@@ -63,7 +63,7 @@ EComposableCameraInstanceFieldType Type = EComposableCameraInstanceFieldType::Nu
 
 Type: [`EComposableCameraInstanceFieldType`](../enumerations/Enumerations.md#ecomposablecamerainstancefieldtype)
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:28
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:29
 
 ---
 
@@ -73,7 +73,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 bool bRequiredActor = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:29
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:30
 
 ### Public Methods
 
@@ -93,7 +93,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 double ReadNumber() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:30
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:31
 
 ---
 
@@ -105,7 +105,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 void WriteNumber(double Number) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:31
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:32
 
 ---
 
@@ -117,4 +117,4 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 void WriteObject(UObject * Object) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:32
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:33

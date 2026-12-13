@@ -4,34 +4,22 @@ The Camera Type Asset editor uses Unreal's graph UI with CCS nodes and wiring ru
 
 ## Layout
 
-Opening a `UComposableCameraTypeAsset` lands you in a three-pane layout:
+The default layout places **Runtime Debug** on the left, **Node Graph** in the center, **Details** on the right and **Build Messages** below. Use **Window** to open [Runtime Previewer](authoring-camera-types.md#runtime-previewer) or press `Ctrl+F` to open **Find Results**.
 
-```mermaid
-flowchart TB
-    subgraph Top[" "]
-        direction LR
-        Graph["<b>Node Graph</b><br/><br/>Canvas — drag nodes here,<br/>wire exec pins, wire data pins"]
-        Details["<b>Details</b><br/><br/>Selected node's properties.<br/>When nothing is selected, shows<br/>the type asset — exposed parameters,<br/>internal variables, exposed variables,<br/>default transition."]
-    end
-    Build["<b>Build Messages</b><br/>Validation warnings / errors from the most recent build"]
-    Top --- Build
-    classDef pane fill:#f5f7fa,stroke:#4a69bb,stroke-width:1.5px;
-    classDef buildpane fill:#fff4e6,stroke:#d97706;
-    class Graph,Details pane;
-    class Build buildpane;
-    style Top fill:none,stroke:none
-```
+Click a node to see its properties in **Details**. Click the empty canvas to edit the asset's parameters, variables, tags and transitions.
 
-There is intentionally no separate **Parameters** tab. Exposed parameters, internal variables, and the default transition all live on the type asset, so they're editable directly in the Details panel whenever graph selection is empty. Clicking any node overwrites that view with the selected node's properties; clicking the empty canvas brings the asset view back.
 ![[assets/images/Pasted image 20260416222204.png]]
+
+The example shows the graph and asset Details in an earlier layout. The current toolbar also provides **Build** and [Live Edit](authoring-camera-types.md#tune-a-running-camera-with-live-edit).
+
 ## The two exec chains
 
 Every camera graph has **two** execution chains, each rooted at its own sentinel:
 
 - **Camera chain** — rooted at the main `Start` sentinel, terminating at `Output`. Runs every frame, producing the pose for this camera.
-- **BeginPlay compute chain** — rooted at the `BeginPlay Start` sentinel, with no terminator. Runs exactly once at camera activation and publishes results that camera-chain nodes consume each frame.
+- **BeginPlay compute chain** — starts at the amber `BeginPlay` node, with no terminator. Runs once at camera activation and publishes results that camera-chain nodes can consume each frame.
 
-The two sentinels are always present (they're spawned by `CreateDefaultNodesForGraph` and cannot be deleted). Camera nodes belong to the camera chain; compute nodes (subclasses of `UComposableCameraComputeNodeBase`) belong to the compute chain. The schema refuses exec wires that would cross between the two.
+Start, Output and BeginPlay stay on the graph. Use camera nodes on Start and compute nodes on BeginPlay. Exec wires cannot cross between the two chains.
 
 Variable Set nodes are the one exception — they classify themselves dynamically based on whichever exec chain they're wired into, and Variable Get nodes are pure data conduits without exec pins so they can be read from either chain.
 
@@ -39,7 +27,7 @@ Variable Set nodes are the one exception — they classify themselves dynamicall
 
 Each node on the canvas carries:
 
-- **Title bar** — the resolved display name (e.g. "Receive Pivot Actor") plus an enable/disable toggle. Hover for a one-line tooltip describing the node's purpose.
+- **Title bar** — the display name and a tooltip. Muted nodes appear dimmed with a **MUTED** badge.
 - **Exec pins** — white triangles on the top-left (in) and top-right (out). One per node, one line, no branches.
 - **Data pins** — coloured circles on the left (input) and right (output). One per pin declared by the node, coloured by type.
 - **Exposed pins** — input pins that have been exposed as camera parameters. They render with a muted grey connector, ignore hover highlights, and refuse wire connections. Right-click and pick **Unexpose Parameter** to turn them back into wireable pins.
@@ -74,8 +62,13 @@ Right-click on the canvas to open the context menu. Entries are grouped:
 - **Compute Nodes** — the BeginPlay chain counterparts. Built-ins include `ComputeDistanceToActorNode`, `ComputePositionBetweenActorsNode`, and `BeginPlaySetRotationNode`.
 - **Variables → Get → Internal / Exposed → {var}** — one entry per declared variable.
 - **Variables → Set → Internal / Exposed → {var}** — one entry per declared variable, with the additional exec pins Set nodes carry.
+- **Utilities** — comments and reroutes to organize the canvas.
+
 ![[assets/images/Pasted image 20260416222309.png]]
-If the context menu was opened by dragging off a pin, the menu filters to only nodes that can accept (or produce) a compatible wire, and auto-wires the new node to the dragged pin on placement.
+
+This earlier menu shows a variable named `ExposedPivotActor`. Your variable choices depend on the current asset. Drag a data pin onto empty canvas to filter the menu to compatible entries and wire the chosen node automatically.
+
+For a reusable section of the graph, choose **Camera Nodes → Composition → Sub-Graph (Camera Prefab)**. See [Reuse a sub-graph](authoring-camera-types.md#reuse-a-sub-graph) for a worked example.
 
 ## Wiring rules
 
@@ -85,10 +78,11 @@ The schema's `CanCreateConnection` enforces, in order:
 2. **Exec to exec, data to data.** No mixing.
 3. **One exec chain per node.** A camera-chain exec wire cannot connect to a compute-chain node.
 4. **One source per input pin.** Wiring a new output into an already-connected input breaks the old wire first.
-5. **Many consumers per output.** An output pin can fan out to any number of inputs.
-6. **Type compatibility.** Same pin category; structs must share `UScriptStruct`; object pins follow inheritance.
+5. **Many consumers per data output.** An exec output has only one successor.
+6. **Type compatibility.** Structs and enums require matching types. An object output can feed an input of the same class or a base class.
 7. **Exposed pins refuse wires.** An input pin that's exposed as a camera parameter cannot be wired until you unexpose it.
 8. **Variable-to-variable wires are rejected.** Variable Get/Set nodes must connect to camera-node pins, not to each other.
+9. **No cycles.** Reroutes preserve the type and restrictions of the original wire, including the checks for loops and variable-to-variable connections.
 
 When a wire is rejected, the cursor shows a red circle and the reason appears in a tooltip.
 
@@ -96,50 +90,57 @@ When a wire is rejected, the cursor shows a red circle and the reason appears in
 
 The Details panel has two modes, toggled by graph selection:
 
-**Node selected.** Shows the node's `UPROPERTY` fields. For a node with `Instanced` subobjects (e.g. `CollisionPushNode`'s `PushInterpolator` and `PullInterpolator`), the subobject's class picker is shown but individual child properties are hidden — those flow through the subobject pin system instead. See the [Concepts → Subobject Pins](concepts/overview.md) note for why.
+**Node selected.** Edit the node's properties. Use **As Pin** on a supported property to wire it in the graph. This also works for nested fields such as an interpolator's speed. For a Blueprint camera node, mark supported member variables **Instance Editable** and compile the Blueprint to refresh the pins in open graphs.
 
 **Nothing selected.** Shows the type asset itself:
 
-- **Exposed Parameters** — the list of currently-exposed pins. The array is `EditFixedSize` (no Add/Remove buttons) because the only legal way to add an entry is to expose a pin in the graph. You can edit the per-entry `DisplayName`, `Category`, `Tooltip`, and `bRequired` directly here.
+- **Exposed Parameters** — expose or unexpose inputs in the graph. Edit each entry's display name, tooltip and required flag here.
 - **Internal Variables** — the array of internal variables. Add, rename, retype, or delete entries inline. Typed value editing uses a widget matching each variable's type (checkboxes for Bool, numeric spinners for Float/Double, multi-component editors for vectors, a structure view for USTRUCT types). Renaming or retyping propagates to every Get/Set node referencing the variable via the variable's stable `FGuid`.
 - **Exposed Variables** — same as internal variables, but callers can override the initial value at activation.
-- **Default Transition** — the `EnterTransition` (instanced `UComposableCameraTransitionBase*`) used when this camera type is activated without a caller-supplied override.
+- **Transition** — [enter and exit defaults](authoring-camera-types.md#setting-the-default-transition) for this camera type.
+
+## Promote a pin to a variable
+
+Right-click a supported data pin and choose **Promote to Internal Variable** for locally owned state or **Promote to Exposed Variable** for a caller-supplied initial value.
+
+- On an input, the editor creates a matching **Get** and wires it to the input, replacing the previous source. Promoting an exposed input removes its parameter binding.
+- On an output, the editor wires the value into a new **Set**. Connect the Set's exec pins on the appropriate chain so the write actually runs.
+
+To change only the lookup key of an already exposed parameter, use [Rename Exposed Parameter...](authoring-camera-types.md#exposing-parameters) on the pin.
+
+## Find and bypass nodes
+
+Press `Ctrl+F` to open **Find Results**. Search the current graph for a node, pin, override, parameter, variable, comment or reroute. The search matches all words regardless of case. Click a match with a graph location or press Enter to jump there. Try `muted` to locate bypassed nodes or `error` to investigate a failed build.
+
+Select a camera or compute node and press `D` to toggle **Mute / Bypass Node**. Its wires and parameter bindings stay intact. A muted camera node passes the incoming pose through unchanged. Check downstream nodes that depend on its data outputs because the muted node no longer computes them. This setting is saved with the asset. To test a temporary change during PIE, use [Live Edit](authoring-camera-types.md#tune-a-running-camera-with-live-edit).
 
 ## Keyboard and mouse
 
 - **Select** — click a node. `Ctrl+A` selects all.
 - **Move** — left-click drag.
-- **Delete** — `Delete` key, or right-click → Delete. Start/Output sentinels refuse deletion. All removals are undoable via `Ctrl+Z`.
+- **Delete** — `Delete` key, or right-click → Delete. Start, BeginPlay and Output cannot be removed.
 - **Wire** — click an output pin, drag onto an input pin. Drop on empty canvas to open the filtered context menu.
 - **Break wire** — `Alt+click` the target end of a wire, or right-click the pin → Break All Pin Links.
-- **Duplicate** — `Ctrl+D`, or right-click → Duplicate. Wires are not preserved across duplication.
+- **Duplicate** — `Ctrl+D` copies the selection, including connections between selected nodes.
+- **Comment** — press `C` to group the selection in a comment box.
+- **Reroute** — double-click a wire to insert a knot. Use `Alt+left-click` on the knot to remove it.
+- **Layout** — `Q` straightens connections. `Shift+W/A/S/D` aligns the selection to the top, left, bottom or right.
 - **Expose / Unexpose pin** — right-click an input pin → Expose as Camera Parameter / Unexpose Parameter.
 
-Every mutation (node add/delete, wire add/break, detail-panel edit) is wrapped in an `FScopedTransaction`, so `Ctrl+Z` and `Ctrl+Shift+Z` cover the full editing surface.
+Use `Ctrl+Z` and `Ctrl+Shift+Z` to undo and redo graph edits.
 
 ### Canvas order and unwired graphs
 
 Exec wires are the authoritative order when the camera chain is wired from `Start` to `Output`. In that mode, the graph follows the wire path, and any camera node left outside the chain is reported as a build warning.
 
-When a camera type or patch has no camera-chain exec wires, the runtime falls back to ticking camera nodes in their serialized `NodeTemplates` order. The editor now derives that order from canvas position: top-to-bottom first, then left-to-right, with creation index only as a tie-breaker. For small patch graphs, this means dragging a node above another node changes the fallback tick order without having to delete and recreate nodes.
+Moving nodes on the canvas leaves their execution order unchanged. If a camera or patch has no authored chain, the runtime uses the saved execution order when present, then falls back to the stored node order. Wire the Start chain explicitly when order matters.
 
 ## Build pane
 
-Saving the asset (`Ctrl+S`) runs the Build pass. Results appear in the **Build Messages** tab at the bottom. Errors block nothing (the asset still saves), but they indicate configuration that will fail at runtime:
+Click **Build** to validate the graph, compile the runtime layout and refresh **Build Messages**. Check for duplicate names, missing required inputs, recursive sub-graph references and nodes outside a wired chain. Click a node-specific diagnostic to focus that node.
 
-- Required exposed parameters with no `DisplayName` set.
-- Internal / exposed variables with no `InitialValueString` that will default-construct.
-- Data pins whose wire has been invalidated (e.g. a node was deleted after the wire was drawn).
-- Compute nodes with no incoming exec wire (will never run at BeginPlay).
-- Camera nodes outside a non-empty camera exec chain. Fully unwired camera chains are allowed and use the canvas-order fallback described above.
+## What gets saved
 
-Click a build message to select its node in the graph.
+The asset stores the editor graph, including comments, reroutes and node positions. Stable IDs keep nodes paired with their templates across edits and reopening. Older assets without a saved graph rebuild it from their stored data.
 
-## Round-trip: why the graph is the source of truth
-
-The type asset stores two kinds of data:
-
-- **Durable fields** — `NodeTemplates`, `ExposedParameters`, `InternalVariables`, `ExposedVariables`, `PinConnections`, `FullExecChain`, layout metadata. These are serialized with the asset and are what the runtime reads at activation.
-- **The EdGraph** — `Transient`, rebuilt every time the editor opens the asset. It is a pure derived view.
-
-`SyncToTypeAsset` copies graph edits into the serialized fields. When you reopen the asset, `RebuildFromTypeAsset` recreates the graph from those fields. State outside those fields lasts only for the editing session.
+Cooking strips the editor graph. Runtime evaluation uses the compiled node templates, connections, parameter bindings and execution chains. Reroutes add no runtime steps.

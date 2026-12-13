@@ -17,7 +17,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 |--------|------|-------------|
 | TObjectPtr< [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) > | [`CameraTypeAsset`](#cameratypeasset)  |  |
 | TSubclassOf< [`AComposableCameraCameraBase`](../actors/AComposableCameraCameraBase.md#acomposablecameracamerabase) > | [`CameraClass`](#cameraclass)  |  |
-| [`FComposableCameraPersistentActivateParams`](FComposableCameraPersistentActivateParams.md#fcomposablecamerapersistentactivateparams) | [`ActivationParams`](#activationparams-2)  |  |
+| [`FComposableCameraPersistentActivateParams`](FComposableCameraPersistentActivateParams.md#fcomposablecamerapersistentactivateparams) | [`ActivationParams`](#activationparams-4)  |  |
 
 ---
 
@@ -45,7 +45,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraMixingCame
 
 ---
 
-#### ActivationParams { #activationparams-2 }
+#### ActivationParams { #activationparams-4 }
 
 ```cpp
 FComposableCameraPersistentActivateParams ActivationParams

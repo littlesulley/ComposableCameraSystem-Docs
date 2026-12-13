@@ -15,14 +15,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraShotA
 
 Reusable Shot data asset. A `UDataAsset` wrapping one [`FComposableCameraShot`](../structs/FComposableCameraShot.md#fcomposablecamerashot).
 
-`UMovieSceneComposableCameraShotSection` supports two storage modes:
-
-* **Inline**: Shot value-typed inside the Section. One-off framing for a specific moment in a sequence.
-* **AssetReference**: Section soft-refs a [`UComposableCameraShotAsset`](#ucomposablecamerashotasset). Editing the asset propagates to every Section referencing it. Suitable for "close-up A", "two-shot wide", reusable framing presets.
-
-This class is the AssetReference target. It carries no behavior of its own. It is a data envelope. The Shot Editor opens it from Sequencer selection or directly from the Content Browser via `UAssetDefinition_ComposableCameraShotAsset::OpenAssets`.
-
-The shot asset is **not** related to [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) / [`UComposableCameraPatchTypeAsset`](../data-assets/UComposableCameraPatchTypeAsset.md#ucomposablecamerapatchtypeasset); those carry node graphs and are run by the camera evaluation pipeline. ShotAsset just stores a [`FComposableCameraShot`](../structs/FComposableCameraShot.md#fcomposablecamerashot) struct that the Shot Track's evaluator pushes into the runtime [`UComposableCameraCompositionFramingNode::Shot`](../nodes/UComposableCameraCompositionFramingNode.md#shot-3) UPROPERTY at the playhead.
+Open a preset from the Content Browser to edit its composition in the Shot Editor. Creating a [Camera Instance](../../sequencer-camera-instances.md) from a Shot copies its framing into the track and records the source preset. The instance binds its subjects in Sequencer. Local changes leave the original preset intact.
 
 ### Public Attributes
 

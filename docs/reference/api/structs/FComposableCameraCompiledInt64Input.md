@@ -9,24 +9,24 @@
 struct FComposableCameraCompiledInt64Input
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:107
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:111
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `int32` | [`DataOffset`](#dataoffset-2)  |  |
+| `int32` | [`DataOffset`](#dataoffset-8)  |  |
 | `int64` | [`Constant`](#constant-1)  |  |
 
 ---
 
-#### DataOffset { #dataoffset-2 }
+#### DataOffset { #dataoffset-8 }
 
 ```cpp
 int32 DataOffset = INDEX_NONE
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:109
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:113
 
 ---
 
@@ -36,7 +36,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 int64 Constant = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:110
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:114
 
 ### Public Methods
 
@@ -54,4 +54,4 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 inline int64 Read(const uint8 * StorageData, int32 StorageSize) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:112
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:116

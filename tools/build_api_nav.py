@@ -6,6 +6,13 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 API = REPO / "docs" / "reference" / "api"
 
+# Doxygen can report the trailing expression of a void_t specialization
+# as its name. Keep existing URLs but give the helper pages readable labels.
+HELPER_TITLES = {
+    "Get______": "THasBaseStructure specialization",
+    "StaticStruct______": "StaticStruct specializations",
+}
+
 CAT_ORDER = [
     ("core",           "Core Runtime"),
     ("actors",         "Actors"),
@@ -40,7 +47,7 @@ for cat, heading in CAT_ORDER:
         continue
     lines.append(f"{indent}- '{heading}':")
     for f in files:
-        title = f.stem
+        title = HELPER_TITLES.get(f.stem, f.stem) if cat == "helpers" else f.stem
         rel = f"reference/api/{cat}/{f.name}"
         lines.append(f"{indent}  - '{title}': {rel}")
 

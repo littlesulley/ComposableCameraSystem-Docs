@@ -39,7 +39,7 @@ Compiled out in shipping builds. Both Install/Uninstall and the accessor are `#i
 virtual void Serialize(const TCHAR * V, ELogVerbosity::Type Verbosity, const FName & Category) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:86
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:89
 
 ---
 
@@ -51,7 +51,7 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture
 virtual inline bool CanBeUsedOnAnyThread() const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:87
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:90
 
 ---
 
@@ -63,7 +63,7 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture
 virtual inline bool CanBeUsedOnMultipleThreads() const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:88
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:91
 
 ### Public Static Attributes
 
@@ -81,7 +81,7 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture
 int32 MaxCapturedEntries = 16
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:83
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:86
 
 Max entries the ring buffer keeps. Older entries overflow off the front. Exposed so the panel's height pass can reserve rows up front.
 
@@ -92,6 +92,7 @@ Max entries the ring buffer keeps. Older entries overflow off the front. Exposed
 | `void` | [`Install`](#install) `static` | Register with `GLog`. Idempotent. Calling twice is a no-op. |
 | `void` | [`Uninstall`](#uninstall) `static` | Unregister from `GLog` and clear the ring buffer. Idempotent. |
 | `void` | [`GetRecentEntries`](#getrecententries) `static` | Copy the current ring-buffer contents into `OutEntries`, oldest first. Safe to call from any thread; blocks briefly on the ring-buffer critical section but never for more than a few s. |
+| `void` | [`Clear`](#clear) `static` | Clear captured warning/error entries from the ring buffer. |
 
 ---
 
@@ -135,12 +136,27 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture
 
 Copy the current ring-buffer contents into `OutEntries`, oldest first. Safe to call from any thread; blocks briefly on the ring-buffer critical section but never for more than a few s.
 
+---
+
+#### Clear { #clear }
+
+`static`
+
+```cpp
+static void Clear()
+```
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:82
+
+Clear captured warning/error entries from the ring buffer.
+
 ### Private Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
 | TArray< [`FComposableCameraLogEntry`](FComposableCameraLogEntry.md#fcomposablecameralogentry) > | [`RingBuffer`](#ringbuffer)  |  |
 | `FCriticalSection` | [`BufferCS`](#buffercs)  |  |
+| `FDelegateHandle` | [`PostWorldInitHandle`](#postworldinithandle)  |  |
 | `bool` | [`bInstalled`](#binstalled)  |  |
 
 ---
@@ -153,7 +169,7 @@ TArray< FComposableCameraLogEntry > RingBuffer
 
 Type: TArray< [`FComposableCameraLogEntry`](FComposableCameraLogEntry.md#fcomposablecameralogentry) >
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:98
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:101
 
 ---
 
@@ -163,7 +179,17 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture
 FCriticalSection BufferCS
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:99
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:102
+
+---
+
+#### PostWorldInitHandle { #postworldinithandle }
+
+```cpp
+FDelegateHandle PostWorldInitHandle
+```
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:103
 
 ---
 
@@ -173,7 +199,7 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture
 bool bInstalled = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:100
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:104
 
 ### Private Static Methods
 
@@ -191,6 +217,6 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture
 static FComposableCameraLogCapture & Get()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:96
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraLogCapture.h:99
 
 Returns the shared singleton instance. Keyed off static local so the first call installs and lifetime ends with module shutdown. Not exposed publicly: everything users want goes through the static Install / Uninstall / GetRecentEntries surface above.

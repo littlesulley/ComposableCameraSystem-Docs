@@ -2,21 +2,19 @@
 
 Choose a tool based on what you need to inspect, from a live camera pose to a frame in a recorded session.
 
-| Tool                                                      | How to activate                                 | Best for                                                                             |
-| --------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------ |
-| [`showdebug camera`](../reference/debugging/showdebug.md) | Console: `showdebug camera`                     | Quick pose check; color-coded HUD that fires everywhere `DisplayDebug` runs          |
-| [Debug Panel](#debug-panel-ccsdebugpanel)                 | Console: `CCS.Debug.Panel 1`                    | Always-on live readout — sparklines, tree glyph rendering, inline warnings           |
-| [Viewport Debug](#viewport-debug-ccsdebugviewport)        | Console: `CCS.Debug.Viewport 1`                 | 3D in-world gizmos — frustum, per-node overlays visible during F8 eject              |
-| [Rewind Debugger](#rewind-debugger)                       | Unreal Rewind Debugger recording/playback       | Historical camera pose and CCS gizmo playback while scrubbing a recorded PIE session |
-| [Dump Commands](#dump-commands-ccsdump)                   | Console: `CCS.Dump.Stack` / `.Tree` / `.Camera` | One-shot text snapshots to Output Log + clipboard; ideal for bug reports and diffing |
-| [Runtime Previewer](#runtime-previewer)                   | Camera Type Asset Editor: **Window -> Runtime Previewer** | Live PIE pawn/camera relationship in a docked editor viewport |
-| [Runtime Graph Inspector](#runtime-graph-inspector)       | Camera Type Asset Editor: **Window -> Runtime Debug** or hover graph nodes during PIE | Per-node runtime values, output pins, and pose-after-node directly in the editor graph |
+| Tool | How to activate | Best for |
+|---|---|---|
+| [ShowDebug](../reference/debugging/showdebug.md) | `showdebug camera` | Quick pose and camera check |
+| [Debug Panel](#debug-panel-ccsdebugpanel) | `CCS.Debug.Panel 1` | Live pose, blend tree, node outputs and modifier ownership |
+| [Viewport Debug](#viewport-debug-ccsdebugviewport) | `CCS.Debug.Viewport 1` | Frustum, trajectory and node gizmos after F8 eject |
+| [Rewind Debugger](#rewind-debugger) | Record PIE, then scrub **Composable Camera** | Compare the computed camera with the rendered view on a specific frame |
+| [Dump Commands](#dump-commands-ccsdump) | `CCS.Dump.All` | Copy a diagnostic snapshot to the clipboard and Output Log |
+| [Runtime Previewer](#runtime-previewer) | Camera Type Asset editor → **Window → Runtime Previewer** | Inspect the camera relative to the pawn |
+| [Runtime Graph Inspector](#runtime-graph-inspector) | Camera Type Asset editor → **Window → Runtime Debug** | Inspect node values and the pose after a node |
 
-![[assets/images/Pasted image 20260423100456.png]]
+In the Level Editor, open **Tools → Composable Camera System → Composable Camera System Edit Window → Debugging**. Search by name or help text, enable **Camera HUD**, or select a dump command and click **Run**. Switches affect all PIE worlds in this editor process. If multiple worlds are available, the world picker selects the target for runtime inspection commands. Check **Output Log** for the result.
 
-All runtime debug surfaces read from the same runtime state — snapshots produced by `BuildDebugSnapshot` on the context stack, director, and evaluation tree. They stay in lockstep automatically.
-
-None of this costs anything in Shipping builds. The Debug Panel, Viewport Debug, Rewind trace writers, Dump Commands, and editor-only Runtime Previewer are all gated away from Shipping builds. `showdebug camera` routes through `DisplayDebug`, which Unreal strips in Shipping by default.
+The HUD, viewport debug tools and dump commands are available in non-Shipping builds. Runtime Previewer, graph inspection and Rewind recording require the editor.
 
 ## Runtime Previewer
 
@@ -30,7 +28,7 @@ Mouse input inside the Runtime Previewer controls only the tab's observer viewpo
 
 The Camera Type Asset editor can inspect a live runtime instance of the asset while PIE is running. Use the editor toolbar's **Debug** picker to bind a runtime camera, then open **Window -> Runtime Debug** or hover a node in the graph.
 
-The graph overlay marks active and idle nodes, shows the pose captured immediately after each node tick, and exposes current runtime parameter values. Output pins are read from the running camera's runtime data block. Parameters that are owned by an active modifier show the modifier-applied value, because modifier overrides intentionally outrank graph wires and exposed parameters.
+The graph overlay marks active and idle camera nodes, shows the pose captured immediately after each node tick, and exposes current runtime parameter values. Compute nodes have separate indices and do not get these per-frame camera snapshots. Check a variable's Get or Set node for its runtime value. An active modifier can override a wired or exposed value.
 
 The Runtime Debug panel focuses the selected live node and can be opened from the node hover card. Pinned cards stay open after the cursor leaves the node, so you can compare node values while scrubbing or changing gameplay state.
 
@@ -41,52 +39,43 @@ CCS.Debug.Panel 1      ← enable
 CCS.Debug.Panel 0      ← disable
 ```
 
-Toggle the Debug Panel during PIE to watch the pose and evaluation tree as you switch cameras or contexts.
+Open the HUD during PIE and switch cameras. Read the cards from the top left down. On a short viewport the cards can flow into a second column. If a **Page 1/2** badge appears, enter `CCS.Debug.Panel.Page 1` for the second page and `CCS.Debug.Panel.Page 0` to return.
 
-![[assets/images/Pasted image 20260423100516.png]]
+- Check **Pos**, **Rot**, **FOV** or **Ortho**, and the optional **Lens** row for the final pose.
+- In **Context Stack & Blend Tree**, follow the `from` and `to` branches of a `BLEND`. The curve shows how weight changes during the transition. If an Auto-Director is running, check the `AutoDir` row for the active rule, pending candidate and tags.
+- In **Running Camera · Nodes**, follow execution order, including variable writes. Check output values, camera tags, parameters and variables. Run `CCS.Dump.Camera` to see input sources and pose changes per node.
+- In **Modifiers · By Target Node**, find the property and the asset that owns it. A `PARTIAL` modifier can still drive some properties while another asset wins the others.
+- In **Actions · Patches · Logs**, check when actions fire, how far patches have blended and whether a recent warning explains an unexpected result. Patch rows are on by default. Use `CCS.Debug.Panel.Patches 0` to hide them.
 
-The panel is organized into core camera-state regions followed by the systems currently affecting the camera.
+The modifier and overlay cards disappear when empty. See the [panel reference](../reference/debugging/debug-panel.md) for all switches and status labels.
 
-**Current Pose** - the PCM's final output this frame: world position, rotation, FOV, and aspect ratio. Below the numbers, a pose-history sparkline covers the last two seconds of frames. Context-switch moments appear as vertical lines wherever the active context changed. In editor builds, hovering over the sparkline shows a tooltip with the exact values at that history point.
+### Catch a one-frame pop
 
-**Context Stack & Evaluation Tree** - a live tree rendering of the entire context stack. Each director's evaluation tree is expanded inline using box-drawing glyphs. Tree nodes are labeled by kind (`[Leaf]`, `[RefLeaf]`, `[Transition]`) with the camera or transition class name. For in-progress transitions, the row also shows a percentage and elapsed/total seconds, plus a small blend-weight sparkline with 25 samples so you can see whether the curve is linear, eased, or something more complex. The dominant leaf is visually distinguished. Reference leaves inline their referenced subtree in a dimmer color, so you can see both sides of a cross-context blend without switching screens.
+1. Run `CCS.Debug.Panel.PoseHistory 1` to open the independent **Pose History** card on the right. It plots position and rotation for up to 120 frames. Vertical lines mark context changes.
+2. Reproduce the pop, then run `CCS.Debug.Panel.PoseHistory.Freeze 1` to stop recording samples while gameplay continues.
+3. Release the cursor with **Shift+F1** in PIE. Hover over a spike to read the six axes, time relative to the latest sample, FOV and context. To inspect the same movement in 3D, enable viewport debug and the trail below.
+4. Resume capture with `CCS.Debug.Panel.PoseHistory.Freeze 0`. Hide the card with `CCS.Debug.Panel.PoseHistory 0`. Turning off the main HUD leaves this card alone.
 
-**Running Camera** - the active context's running camera in full: class name, camera tag, transient lifetime if applicable, every node in execution order with its resolved output-pin values, every exposed parameter's runtime value, every internal variable's value, and a data-block memory summary (bytes, pin count, parameter count, variable count). This is the richest single-screen view of what a camera is actually computing this frame.
-
-**Camera Actions** - structured cards for active camera actions. Each card shows the execution phase (`PRE CAMERA`, `PRE NODE`, `POST NODE`, or `POST CAMERA`), action class, current-camera versus persistent scope, node target when applicable, and expiration state. Missing node targets are highlighted without changing action execution.
-
-**Modifiers** - structured target-node groups for the active modifier manager. Rows show registered candidates, tag-query scope, priority, apply mode, Enter / Replace / Exit blend source, and selection status. `ACTIVE`, `PARTIAL`, `UNSUPPORTED`, `SHADOWED`, `FILTERED`, `NO NODE`, and `DESTROYED` explain why a modifier is running, partially winning, skipped, or losing priority directly in the panel.
-
-**Patches** - optional with `CCS.Debug.Panel.Patches 1`. Patch cards combine Blueprint-library patches and Sequencer patch overlays, then show lifecycle phase, source, layer, alpha, timing bars, and expiration channels.
-
-**Warnings** - any `Warning` or `Error` emitted by `LogComposableCameraSystem` or `LogComposableCameraSystemEditor` appears here in amber or red, with an elapsed-time label ("2s ago") and a repeat badge when the same message fires multiple times. This surfaces silent runtime errors that would otherwise require an open Output Log window to notice. The ring buffer holds the 16 most recent distinct entries; older entries are evicted from the front.
-
-Toggle `CCS.Debug.Panel.PoseHistory` to see position and rotation over time. Look for abrupt changes when diagnosing a pop or jitter.
-
-![[assets/images/Pasted image 20260423100926.png]]
-
-Freeze the history with `CCS.Debug.Panel.PoseHistory.Freeze`. Press F8 or Shift+F1 to free the cursor, then hover over the graph to read the pose, FOV, and context at that point.
-
-![[assets/images/Pasted image 20260423101130.png]]
 ## Viewport Debug (`CCS.Debug.Viewport`)
 
 ```
 CCS.Debug.Viewport 1                      ← master switch
 CCS.Debug.Viewport 0                      ← off
 CCS.Debug.Viewport.AlwaysShow 1           ← force frustum even while possessing
-CCS.Debug.Viewport.Nodes.All 1           ← enable all node gizmos at once
-CCS.Debug.Viewport.Transitions.All 1     ← enable all transition gizmos at once
+CCS.Debug.Viewport.Trail 1                ← draw recent camera positions
+CCS.Debug.Viewport.Nodes.All 1            ← enable all node gizmos
+CCS.Debug.Viewport.Transitions.All 1      ← enable all transition gizmos
 ```
 
-![[assets/images/Pasted image 20260423100715.png]]
+Press **F8** to eject in PIE and look back at the camera. The frustum normally appears while ejected or simulating in the editor. Use `AlwaysShow` if you are still possessing the pawn and watching from a second viewport.
 
-The Viewport Debug draws into the world's line batcher via an `FTSTicker` delegate rather than `UDebugDrawService`. This matters: `UDebugDrawService`'s `"Game"` hook does not fire from the editor viewport during F8 eject, which is typically when 3D camera debug is most useful. The line batcher's output is rendered by every viewport that draws that world, so the gizmos appear both in the game viewport during possessed play and in the editor viewport during F8 eject or Simulate mode.
-
-The master switch (`CCS.Debug.Viewport 1`) enables **frustum drawing**. The frustum auto-hides while you are possessing the camera, because the near-plane frustum occludes the scene from the camera's own viewpoint. It only fires when `bIsSimulatingInEditor` is true, i.e. during F8 eject or Simulate mode. `CCS.Debug.Viewport.AlwaysShow 1` overrides this — useful in multi-viewport setups where a secondary viewport shows the camera from outside while you possess it.
+The trail uses the same 120 samples as Pose History. Brighter segments are newer, yellow lines indicate facing direction, and amber spheres mark changes of context. Freezing Pose History also freezes the trail.
 
 ![[assets/images/Pasted image 20260423100734.png]]
 
-Per-node gizmos are controlled individually:
+*The colored markers on the right show the camera and its targets. This older capture predates the Slate cards and trajectory trail.*
+
+Try these individual node switches.
 
 | CVar | Node | What it draws |
 |---|---|---|
@@ -104,19 +93,19 @@ Per-transition gizmos are controlled separately:
 |---|---|---|
 | `CCS.Debug.Viewport.Transitions.CompositionPreserving 1` | `CompositionPreservingTransition` | Standard source/target/progress markers plus a line from the source endpoint to the tracked subject |
 
-Each per-node CVar defaults to 0 so a camera with multiple active nodes doesn't turn into an unreadable tangle. Enable them one at a time to isolate the node you're investigating. `CCS.Debug.Viewport.Nodes.All 1` enables all node gizmos that are relevant to the current running camera — a good first overview without legend rows for node types that are not in that camera.
+The legend lists enabled gizmos for the current camera and active transitions. To isolate a single gizmo, turn off the corresponding `Nodes.All` or `Transitions.All` switch first. Otherwise the group switch keeps it visible even if its individual switch is off.
 
-When the Debug Panel legend is visible, its node rows are filtered against the current running camera's node classes and its transition rows are filtered against active transitions in the current evaluation tree. `CCS.Debug.Viewport.Nodes.All 1` and `CCS.Debug.Viewport.Transitions.All 1` therefore mean "show all relevant rows for this frame," not "show every color in the global debug palette."
-
-All gizmos use `SDPG_Foreground` depth priority and translucent-wireframe spheres, so they render in front of scene geometry and remain readable even when the camera is embedded inside a character mesh.
-
-If you are writing a [custom node](../extending/custom-nodes.md) and want to add your own gizmo, override `DrawNodeDebug(FComposableCameraDebugDrawSink&, bool)` on your node class (guarded `#if !UE_BUILD_SHIPPING`), declare a static `TAutoConsoleVariable<int32>` under `CCS.Debug.Viewport.<YourNodeName>`, early-out on it, and emit primitives through the draw sink. See the Viewport Debug header for the full recipe.
+See [Viewport Debug](../reference/debugging/debug-panel.md#viewport-debug-fcomposablecameraviewportdebug) for the full list of gizmos and how to add one to a custom evaluator.
 
 ## Rewind Debugger
 
 In editor builds, CCS integrates with Unreal's Rewind Debugger so recorded PIE sessions can replay camera debug state while you scrub time. Start a Rewind recording, exercise a gameplay or Level Sequence CCS camera, stop recording, then select the controlled character or relevant actor in Rewind Debugger.
 
 ![[assets/images/Pasted image 20260618232630.png]]
+
+*Recorded pivot and collision gizmos above the Rewind timeline. This earlier recording predates the context bars and blend curves.*
+
+Select the **Composable Camera** track. Colored segments identify the context and camera type. A badge such as `[S2]` means a stack depth of two. Scrub across the overlaid blend-weight curve and inspect **Composable Camera Frame State**. Compare **CCS Pose** with **Rendered View**. If only the rendered view is wrong, check the source and projection status, especially for a failed framing solve or missing output component.
 
 During recording, the editor extension enables the `ComposableCameraSystemChannel` trace channel. CCS writes an active-camera frame for the rendered camera pose and a CCS evaluation frame for the camera type asset, context name, internal CCS pose, and captured node/transition primitives. Gameplay cameras emit from the player camera manager path; Level Sequence cameras emit from the `UComposableCameraLevelSequenceComponent` path.
 
@@ -128,27 +117,15 @@ Use Rewind Debugger when a camera pop, bad transition marker, or Sequencer proje
 
 Dump commands write a plain-text snapshot to the clipboard and the Output Log (`LogComposableCameraSystem`, `Display`). Paste the result into a bug report or compare two snapshots in a diff tool.
 
-### `CCS.Dump.Stack`
+| Command | When to use it |
+|---|---|
+| `CCS.Dump.All` | Capture the world, view target, final pose, stack, running camera, patches, effective modifiers and actions together. |
+| `CCS.Dump.Stack` | Inspect the Auto-Director summary when present, live contexts, their cameras, trees and patches, plus pending contexts. |
+| `CCS.Dump.Tree` | Focus on the active director's camera, last pose, evaluation tree and patches. |
+| `CCS.Dump.Camera` | Trace a camera's wired inputs, exposed values, per-node pose changes and outputs. |
+| `CCS.Dump.Patches` | Check layer, phase, alpha and expiration across the active director, global patches and Sequencer. |
 
-Dumps the full context stack: live depth, each context's name, its running camera name, its last evaluated pose (position, rotation, FOV), and the flattened evaluation tree. Pending-destroy contexts appear at the end, labelled `[pending]`. This is the same information the Debug Panel's "Context Stack & Evaluation Tree" region shows, formatted as indented plain text.
-
-### `CCS.Dump.Tree`
-
-Dumps the **active context's** evaluation tree only — the running camera, the last pose, and each flattened tree node with its transition progress and elapsed/total time. Useful when only the active context matters and the full-stack output from `CCS.Dump.Stack` would add noise.
-
-### `CCS.Dump.Camera [tag]`
-
-Without an argument, dumps the **active context's running camera** in full: class name, camera tag, pose, transient lifetime if applicable, every node in execution order with each output pin's resolved runtime value, every exposed parameter and internal variable with its value, and a data-block memory summary (bytes, pin count, parameter count, variable count).
-
-With a tag argument, scans every live context's running camera for a case-insensitive match on `CameraTag` and dumps the first match:
-
-```
-CCS.Dump.Camera Gameplay.ThirdPerson.Follow
-```
-
-This lets you dump a suspended source camera that is currently the source side of a blend — you can ask for it by tag without making it the active context's running camera first.
-
-Both forms copy the result to the clipboard. Paste directly into a bug report or a diff tool.
+For example, `CCS.Dump.Camera Gameplay.ThirdPerson.Follow` finds the first live context whose running camera has that exact tag, ignoring case. This includes suspended contexts. If a source camera only survives as a leaf of a blend, use `CCS.Dump.Tree` or `CCS.Dump.Stack`.
 
 ## Choosing the right tool
 
@@ -159,4 +136,4 @@ For a camera that jumps, start with **Debug Panel** to check for a transition, t
 - [ShowDebug reference](../reference/debugging/showdebug.md) — full section-by-section breakdown of the `showdebug camera` overlay
 - [Debug Panel & Dump Commands reference](../reference/debugging/debug-panel.md) — complete CVar table, output format details, and build-gating notes
 - [Profiling & Performance](profiling.md) — using these tools alongside Unreal Insights for timing analysis
-- [Custom Nodes → Adding a gizmo](../extending/custom-nodes.md) — how to implement `DrawNodeDebug` on a new node class
+- [Adding a gizmo to a new node](../reference/debugging/debug-panel.md#adding-a-gizmo-to-a-new-node) — live and recorded debug drawing

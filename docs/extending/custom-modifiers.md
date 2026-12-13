@@ -50,7 +50,7 @@ blends from the old pose to the new pose. Use `OverrideEnterTransition` and
 `OverrideExitTransition` when this modifier should use a different camera-pose
 blend than the camera type's normal transition chain.
 
-`ModifyExistingInstance` keeps the same camera and node instances alive. The
+`ModifyExistingInstance` keeps the same camera instance and evaluator state alive. The
 runtime state writes checked Node Type properties into the live node and can
 blend supported values through `UComposableCameraModifierTransitionBase`. Use
 `OverrideEnterValueTransition`, `OverrideReplaceValueTransition`, and

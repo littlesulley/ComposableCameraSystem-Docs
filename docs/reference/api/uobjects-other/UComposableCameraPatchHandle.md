@@ -26,8 +26,9 @@ GC lifetime caveat: the handle UObject itself has only a weak back-reference fro
 | Return | Name | Description |
 |--------|------|-------------|
 | `void` | [`BindInstance`](#bindinstance)  | Internal binding. Set by PatchManager::AddPatch immediately after handle construction. |
+| `bool` | [`WasRequestIgnored`](#wasrequestignored) `const` `inline` | IgnoreIfActive returns an observer handle. Automatic cleanup belongs to the original caller. |
 | [`UComposableCameraPatchInstance`](UComposableCameraPatchInstance.md#ucomposablecamerapatchinstance) * | [`GetInstance`](#getinstance) `const` |  |
-| `bool` | [`IsActive`](#isactive) `const` |  |
+| `bool` | [`IsActive`](#isactive-1) `const` |  |
 | [`EComposableCameraPatchPhase`](../enumerations/Enumerations.md#ecomposablecamerapatchphase) | [`GetPhase`](#getphase) `const` |  |
 | `float` | [`GetAlpha`](#getalpha) `const` |  |
 | `float` | [`GetElapsedTime`](#getelapsedtime-1) `const` |  |
@@ -37,12 +38,26 @@ GC lifetime caveat: the handle UObject itself has only a weak back-reference fro
 #### BindInstance { #bindinstance }
 
 ```cpp
-void BindInstance(UComposableCameraPatchInstance * InInstance)
+void BindInstance(UComposableCameraPatchInstance * InInstance, bool bInRequestIgnored = false)
 ```
 
 Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHandle.h:37
 
 Internal binding. Set by PatchManager::AddPatch immediately after handle construction.
+
+---
+
+#### WasRequestIgnored { #wasrequestignored }
+
+`const` `inline`
+
+```cpp
+inline bool WasRequestIgnored() const
+```
+
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHandle.h:40
+
+IgnoreIfActive returns an observer handle. Automatic cleanup belongs to the original caller.
 
 ---
 
@@ -54,11 +69,11 @@ Internal binding. Set by PatchManager::AddPatch immediately after handle constru
 UComposableCameraPatchInstance * GetInstance() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHandle.h:39
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHandle.h:42
 
 ---
 
-#### IsActive { #isactive }
+#### IsActive { #isactive-1 }
 
 `const`
 
@@ -66,7 +81,7 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHan
 bool IsActive() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHandle.h:41
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHandle.h:44
 
 ---
 
@@ -78,7 +93,7 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHan
 EComposableCameraPatchPhase GetPhase() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHandle.h:43
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHandle.h:46
 
 ---
 
@@ -90,7 +105,7 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHan
 float GetAlpha() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHandle.h:44
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHandle.h:47
 
 ---
 
@@ -102,13 +117,24 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHan
 float GetElapsedTime() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHandle.h:45
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHandle.h:48
 
 ### Private Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
+| `bool` | [`bRequestIgnored`](#brequestignored)  |  |
 | TWeakObjectPtr< [`UComposableCameraPatchInstance`](UComposableCameraPatchInstance.md#ucomposablecamerapatchinstance) > | [`Instance`](#instance)  |  |
+
+---
+
+#### bRequestIgnored { #brequestignored }
+
+```cpp
+bool bRequestIgnored = false
+```
+
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHandle.h:51
 
 ---
 
@@ -120,4 +146,4 @@ TWeakObjectPtr< UComposableCameraPatchInstance > Instance
 
 Type: TWeakObjectPtr< [`UComposableCameraPatchInstance`](UComposableCameraPatchInstance.md#ucomposablecamerapatchinstance) >
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHandle.h:49
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchHandle.h:54

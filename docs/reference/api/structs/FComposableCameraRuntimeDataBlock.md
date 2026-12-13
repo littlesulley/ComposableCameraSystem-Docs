@@ -34,6 +34,13 @@ Each slot is aligned to the type's natural alignment. The per-instance default s
 | TMap< [`FComposableCameraPinKey`](FComposableCameraPinKey.md#fcomposablecamerapinkey), int32 > | [`InputPinSourceOffsets`](#inputpinsourceoffsets)  | Connection table: for each input pin, the offset of its source data. Key = (TargetNodeIndex, TargetPinName), Value = offset in Storage where the source output pin wrote its data. |
 | TMap< [`FComposableCameraPinKey`](FComposableCameraPinKey.md#fcomposablecamerapinkey), int32 > | [`ExposedInputPinOffsets`](#exposedinputpinoffsets)  | Exposure table: for each exposed input pin, the offset of the parameter slot. Key = (TargetNodeIndex, TargetPinName), Value = offset of the exposed parameter in Storage. |
 | TMap< [`FComposableCameraPinKey`](FComposableCameraPinKey.md#fcomposablecamerapinkey), int32 > | [`DefaultValueOffsets`](#defaultvalueoffsets)  | Per-instance default-value table: for each input pin that has an authored [FComposableCameraPinOverride::DefaultValueOverride](FComposableCameraPinOverride.md#defaultvalueoverride) (see Nodes/ComposableCameraNodePinTypes.h), the offset of the slot holding the pre-parsed typed bytes. Key = (TargetNodeIndex, PinName), Value = offset in Storage. |
+| TMap< [`FComposableCameraPinKey`](FComposableCameraPinKey.md#fcomposablecamerapinkey), int32 > | [`ModifierOverrideOffsets`](#modifieroverrideoffsets)  | Event-time PCM Modifier override slots (`ReactivateCamera` and `ModifyExistingInstance`) for native non-UObject [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) instances. Ranked above wired connections, exposed parameters, and per-instance defaults. |
+| TArray< [`FReleasedOverrideSlot`](FReleasedOverrideSlot.md#freleasedoverrideslot) > | [`FreeOverrideSlots`](#freeoverrideslots)  |  |
+| TMap< [`FComposableCameraPinKey`](FComposableCameraPinKey.md#fcomposablecamerapinkey), FScriptDelegate > | [`DelegateBindings`](#delegatebindings)  | Bound FScriptDelegates for exposed Delegate parameters across Camera and Compute nodes. |
+| `TArray< uint8 >` | [`ResetSeedStorage`](#resetseedstorage)  | Per-instance reset seeds populated ONLY when the TypeAsset declares one or more `bResetEveryFrame == true` internal/exposed variables. Merging caller-supplied initial values for `bResetEveryFrame` exposed variables here once at activation / parameter-update time allows per-frame resets to run as pure byte/ref copies without touching persistent (`bResetEveryFrame == false`) exposed variables or animated Sequencer parameters. |
+| `TArray< FInstancedStruct >` | [`ResetSeedStructSlots`](#resetseedstructslots)  |  |
+| `TMap< int32, TObjectPtr< AActor > >` | [`ResetSeedActorRefs`](#resetseedactorrefs)  |  |
+| `TMap< int32, TObjectPtr< UObject > >` | [`ResetSeedObjectRefs`](#resetseedobjectrefs)  |  |
 | `TSet< int32 >` | [`InvalidSetVariableExecEntries`](#invalidsetvariableexecentries)  | Indices into the type asset's `FullExecChain` whose `SetVariable` entries failed type validation at activation time and must be skipped by the runtime SetVariable handler. |
 | `TSet< int32 >` | [`InvalidSetVariableComputeExecEntries`](#invalidsetvariablecomputeexecentries)  | Same as [`InvalidSetVariableExecEntries`](#invalidsetvariableexecentries), but for the type asset's `ComputeFullExecChain`. The parallel exec chain that runs at `ExecuteBeginPlay` time over compute nodes. |
 | `int32` | [`TotalSize`](#totalsize)  | Total allocated size. |
@@ -189,13 +196,95 @@ Pins without an authored override are simply absent from this map; their default
 
 ---
 
+#### ModifierOverrideOffsets { #modifieroverrideoffsets }
+
+```cpp
+TMap< FComposableCameraPinKey, int32 > ModifierOverrideOffsets
+```
+
+Type: TMap< [`FComposableCameraPinKey`](FComposableCameraPinKey.md#fcomposablecamerapinkey), int32 >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:249
+
+Event-time PCM Modifier override slots (`ReactivateCamera` and `ModifyExistingInstance`) for native non-UObject [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) instances. Ranked above wired connections, exposed parameters, and per-instance defaults.
+
+---
+
+#### FreeOverrideSlots { #freeoverrideslots }
+
+```cpp
+TArray< FReleasedOverrideSlot > FreeOverrideSlots
+```
+
+Type: TArray< [`FReleasedOverrideSlot`](FReleasedOverrideSlot.md#freleasedoverrideslot) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:268
+
+---
+
+#### DelegateBindings { #delegatebindings }
+
+```cpp
+TMap< FComposableCameraPinKey, FScriptDelegate > DelegateBindings
+```
+
+Type: TMap< [`FComposableCameraPinKey`](FComposableCameraPinKey.md#fcomposablecamerapinkey), FScriptDelegate >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:271
+
+Bound FScriptDelegates for exposed Delegate parameters across Camera and Compute nodes.
+
+---
+
+#### ResetSeedStorage { #resetseedstorage }
+
+```cpp
+TArray< uint8 > ResetSeedStorage
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:281
+
+Per-instance reset seeds populated ONLY when the TypeAsset declares one or more `bResetEveryFrame == true` internal/exposed variables. Merging caller-supplied initial values for `bResetEveryFrame` exposed variables here once at activation / parameter-update time allows per-frame resets to run as pure byte/ref copies without touching persistent (`bResetEveryFrame == false`) exposed variables or animated Sequencer parameters.
+
+---
+
+#### ResetSeedStructSlots { #resetseedstructslots }
+
+```cpp
+TArray< FInstancedStruct > ResetSeedStructSlots
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:282
+
+---
+
+#### ResetSeedActorRefs { #resetseedactorrefs }
+
+```cpp
+TMap< int32, TObjectPtr< AActor > > ResetSeedActorRefs
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:283
+
+---
+
+#### ResetSeedObjectRefs { #resetseedobjectrefs }
+
+```cpp
+TMap< int32, TObjectPtr< UObject > > ResetSeedObjectRefs
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:284
+
+---
+
 #### InvalidSetVariableExecEntries { #invalidsetvariableexecentries }
 
 ```cpp
 TSet< int32 > InvalidSetVariableExecEntries
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:263
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:305
 
 Indices into the type asset's `FullExecChain` whose `SetVariable` entries failed type validation at activation time and must be skipped by the runtime SetVariable handler.
 
@@ -211,7 +300,7 @@ Entries land in this set during `BuildRuntimeDataLayout` Phase 2's validation pa
 TSet< int32 > InvalidSetVariableComputeExecEntries
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:268
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:310
 
 Same as [`InvalidSetVariableExecEntries`](#invalidsetvariableexecentries), but for the type asset's `ComputeFullExecChain`. The parallel exec chain that runs at `ExecuteBeginPlay` time over compute nodes.
 
@@ -223,7 +312,7 @@ Same as [`InvalidSetVariableExecEntries`](#invalidsetvariableexecentries), but f
 int32 TotalSize = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:271
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:313
 
 Total allocated size.
 
@@ -235,7 +324,7 @@ Total allocated size.
 int32 CompiledBindingMapCount = INDEX_NONE
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:276
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:318
 
 Snapshot of (InputPinSourceOffsets.Num() + ExposedInputPinOffsets.Num() + DefaultValueOffsets.Num()) captured when instantiated from [FComposableCameraCompiledLayout](FComposableCameraCompiledLayout.md#fcomposablecameracompiledlayout). Used in WITH_EDITOR to detect when a test manually mutates offset maps after instantiation so ResolveAllInputPins falls back cleanly.
 
@@ -253,6 +342,9 @@ Snapshot of (InputPinSourceOffsets.Num() + ExposedInputPinOffsets.Num() + Defaul
 | `void` | [`WriteOutputPin`](#writeoutputpin) `inline` | Write a value for a specific output pin. See [`ReadOutputPin`](#readoutputpin). |
 | `bool` | [`TryResolveInputPin`](#tryresolveinputpin) `const` `inline` | Resolve an input pin's value. Checks in order: |
 | `bool` | [`ResolveInputPinOffset`](#resolveinputpinoffset) `const` `inline` | Resolve an input pin to its source slot offset using the same three-tier priority as TryResolveInputPin (wired -> exposed ->per-instance default), but without copying the value out &ndash; useful for non-templated paths (auto-resolve Struct case, struct subobject pin dispatch) that need to decide between byte storage and FInstancedStruct slot at runtime. Returns true and writes OutOffset when a slot is found. |
+| `bool` | [`ResolveEffectiveInputPinOffset`](#resolveeffectiveinputpinoffset) `const` `inline` | Resolve an input pin's effective runtime slot offset across ALL five layers: LiveEdit (WITH_EDITOR) > ModifierOverride > Wired > Exposed > DefaultValueOverride. |
+| `int32` | [`GetOrAllocateOverrideSlot`](#getorallocateoverrideslot)  | Event-time helper: find or dynamically allocate an override slot in `OverrideMap` ([`ModifierOverrideOffsets`](#modifieroverrideoffsets) or `LiveEditOverrideOffsets`) for `(Key, PinType, StructType)`. Safe while evaluation is paused between ticks because `TNodeInput` stores integer offsets, never raw pointers into [`Storage`](#storage). |
+| `void` | [`ReleaseOverrideSlot`](#releaseoverrideslot)  | Event-time helper: remove Key from OverrideMap, immediately clear any strong GC references / non-POD struct storage and zero POD bytes, and recycle the slot in FreeOverrideSlots for future [GetOrAllocateOverrideSlot()](#getorallocateoverrideslot) calls of the same shape. |
 | `T` | [`ReadInternalVariable`](#readinternalvariable) `const` `inline` | Read an internal variable by name. |
 | `void` | [`WriteInternalVariable`](#writeinternalvariable) `inline` | Write an internal variable by name. See [`ReadInternalVariable`](#readinternalvariable). |
 | `bool` | [`HasInternalVariable`](#hasinternalvariable) `const` `inline` | Check if a specific internal variable exists. |
@@ -263,7 +355,9 @@ Snapshot of (InputPinSourceOffsets.Num() + ExposedInputPinOffsets.Num() + Defaul
 | `void` | [`RegisterReferenceSlot`](#registerreferenceslot)  |  |
 | `void` | [`RefreshReferenceSlot`](#refreshreferenceslot)  | Export current canonical references to byte snapshots. Never import stale bytes. |
 | `void` | [`RefreshAllReferenceSlots`](#refreshallreferenceslots)  |  |
-| `void` | [`AddReferencedObjects`](#addreferencedobjects-11)  |  |
+| `bool` | [`CopySlotFrom`](#copyslotfrom)  | Shape-validated zero-allocation slot transfer from SourceBlock[SourceOffset] into this[DestOffset] (POD, StructSlot, ActorRef, ObjectRef). |
+| `bool` | [`CopySlotFromIncludingResetSeed`](#copyslotfromincludingresetseed)  | CopySlotFrom + mirror into ResetSeed* tables so PerFrameVariableResetOps preserves live parent-driven bResetEveryFrame values. |
+| `void` | [`AddReferencedObjects`](#addreferencedobjects-15)  |  |
 | `bool` | [`IsValid`](#isvalid) `const` `inline` | Check if storage has been allocated. |
 
 ---
@@ -318,7 +412,7 @@ Reserve a fresh struct slot pre-initialized for StructType, returning the synthe
 inline bool HasUnmodifiedCompiledBindings() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:278
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:320
 
 ---
 
@@ -330,7 +424,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeData
 template<typename T> inline T ReadValue(int32 Offset) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:306
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:348
 
 Read a typed value from the storage at the given byte offset. POD path: memcpy out of Storage. Non-POD struct path (T is a USTRUCT and Offset >= StructSlotsOffsetBase): CopyScriptStruct out of the typed slot in StructSlots.
 
@@ -346,7 +440,7 @@ UObject-derived pointer T (e.g. `UCurveFloat*`, `AActor*`, `UComposableCameraTyp
 template<typename T> inline void WriteValue(int32 Offset, const T & Value)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:433
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:475
 
 Write a typed value to the storage at the given byte offset. POD path: memcpy into Storage. Non-POD struct path: CopyScriptStruct into the existing struct slot's owned memory &ndash; no allocation unless an embedded FString grows beyond its existing capacity (see TechDoc.md Section 7.2 alloc characteristic).
 
@@ -360,7 +454,7 @@ Write a typed value to the storage at the given byte offset. POD path: memcpy in
 template<typename T> inline T ReadOutputPin(int32 NodeIndex, FName PinName) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:520
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:562
 
 Read a value for a specific output pin.
 
@@ -376,7 +470,7 @@ Real `if`-with-return on the lookup miss -`check()` strips in Shipping, so a typ
 template<typename T> inline void WriteOutputPin(int32 NodeIndex, FName PinName, const T & Value)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:533
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:575
 
 Write a value for a specific output pin. See [`ReadOutputPin`](#readoutputpin).
 
@@ -390,7 +484,7 @@ Write a value for a specific output pin. See [`ReadOutputPin`](#readoutputpin).
 template<typename T> inline bool TryResolveInputPin(int32 NodeIndex, FName PinName, T & OutValue) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:557
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:599
 
 Resolve an input pin's value. Checks in order:
 
@@ -409,9 +503,47 @@ Resolve an input pin's value. Checks in order:
 inline bool ResolveInputPinOffset(int32 NodeIndex, FName PinName, int32 & OutOffset) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:591
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:633
 
 Resolve an input pin to its source slot offset using the same three-tier priority as TryResolveInputPin (wired -> exposed ->per-instance default), but without copying the value out &ndash; useful for non-templated paths (auto-resolve Struct case, struct subobject pin dispatch) that need to decide between byte storage and FInstancedStruct slot at runtime. Returns true and writes OutOffset when a slot is found.
+
+---
+
+#### ResolveEffectiveInputPinOffset { #resolveeffectiveinputpinoffset }
+
+`const` `inline`
+
+```cpp
+inline bool ResolveEffectiveInputPinOffset(int32 NodeIndex, FName PinName, int32 & OutOffset) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:658
+
+Resolve an input pin's effective runtime slot offset across ALL five layers: LiveEdit (WITH_EDITOR) > ModifierOverride > Wired > Exposed > DefaultValueOverride.
+
+---
+
+#### GetOrAllocateOverrideSlot { #getorallocateoverrideslot }
+
+```cpp
+int32 GetOrAllocateOverrideSlot(TMap< FComposableCameraPinKey, int32 > & OverrideMap, const FComposableCameraPinKey & Key, EComposableCameraPinType PinType, UScriptStruct * StructType)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:682
+
+Event-time helper: find or dynamically allocate an override slot in `OverrideMap` ([`ModifierOverrideOffsets`](#modifieroverrideoffsets) or `LiveEditOverrideOffsets`) for `(Key, PinType, StructType)`. Safe while evaluation is paused between ticks because `TNodeInput` stores integer offsets, never raw pointers into [`Storage`](#storage).
+
+---
+
+#### ReleaseOverrideSlot { #releaseoverrideslot }
+
+```cpp
+void ReleaseOverrideSlot(TMap< FComposableCameraPinKey, int32 > & OverrideMap, const FComposableCameraPinKey & Key)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:693
+
+Event-time helper: remove Key from OverrideMap, immediately clear any strong GC references / non-POD struct storage and zero POD bytes, and recycle the slot in FreeOverrideSlots for future [GetOrAllocateOverrideSlot()](#getorallocateoverrideslot) calls of the same shape.
 
 ---
 
@@ -423,7 +555,7 @@ Resolve an input pin to its source slot offset using the same three-tier priorit
 template<typename T> inline T ReadInternalVariable(FName VariableName) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:614
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:699
 
 Read an internal variable by name.
 
@@ -437,7 +569,7 @@ Read an internal variable by name.
 template<typename T> inline void WriteInternalVariable(FName VariableName, const T & Value)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:630
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:715
 
 Write an internal variable by name. See [`ReadInternalVariable`](#readinternalvariable).
 
@@ -451,7 +583,7 @@ Write an internal variable by name. See [`ReadInternalVariable`](#readinternalva
 inline bool HasInternalVariable(FName VariableName) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:641
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:726
 
 Check if a specific internal variable exists.
 
@@ -465,7 +597,7 @@ Check if a specific internal variable exists.
 inline const FInstancedStruct * TryGetStructSlot(int32 Offset, const UScriptStruct * ExpectedStruct = nullptr) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:665
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:750
 
 Direct access to the FInstancedStruct backing a non-POD struct slot. Used by auto-resolve / subobject-pin code paths whose dispatch happens on a runtime [EComposableCameraPinType](../enumerations/Enumerations.md#ecomposablecamerapintype) value (not a compile-time T) &ndash; the templated ReadValue<T> path is preferred when T is known.
 
@@ -483,7 +615,7 @@ The `*Checked` variants below now also harden against bad offsets in every build
 inline FInstancedStruct * TryGetStructSlotMutable(int32 Offset, const UScriptStruct * ExpectedStruct = nullptr)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:688
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:773
 
 ---
 
@@ -495,7 +627,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeData
 inline const FInstancedStruct & GetStructSlotChecked(int32 Offset) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:711
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:796
 
 ---
 
@@ -507,7 +639,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeData
 inline FInstancedStruct & GetStructSlotMutableChecked(int32 Offset)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:730
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:815
 
 ---
 
@@ -517,7 +649,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeData
 void RegisterReferenceSlot(EComposableCameraPinType PinType, int32 Offset)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:744
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:829
 
 ---
 
@@ -527,7 +659,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeData
 void RefreshReferenceSlot(int32 Offset)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:746
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:831
 
 Export current canonical references to byte snapshots. Never import stale bytes.
 
@@ -539,17 +671,41 @@ Export current canonical references to byte snapshots. Never import stale bytes.
 void RefreshAllReferenceSlots()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:747
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:832
 
 ---
 
-#### AddReferencedObjects { #addreferencedobjects-11 }
+#### CopySlotFrom { #copyslotfrom }
+
+```cpp
+bool CopySlotFrom(const FComposableCameraRuntimeDataBlock & SourceBlock, int32 SourceOffset, int32 DestOffset)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:834
+
+Shape-validated zero-allocation slot transfer from SourceBlock[SourceOffset] into this[DestOffset] (POD, StructSlot, ActorRef, ObjectRef).
+
+---
+
+#### CopySlotFromIncludingResetSeed { #copyslotfromincludingresetseed }
+
+```cpp
+bool CopySlotFromIncludingResetSeed(const FComposableCameraRuntimeDataBlock & SourceBlock, int32 SourceOffset, int32 DestOffset)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:836
+
+CopySlotFrom + mirror into ResetSeed* tables so PerFrameVariableResetOps preserves live parent-driven bResetEveryFrame values.
+
+---
+
+#### AddReferencedObjects { #addreferencedobjects-15 }
 
 ```cpp
 void AddReferencedObjects(FReferenceCollector & Collector)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:748
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:837
 
 ---
 
@@ -561,7 +717,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeData
 inline bool IsValid() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:759
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraRuntimeDataBlock.h:873
 
 Check if storage has been allocated.
 

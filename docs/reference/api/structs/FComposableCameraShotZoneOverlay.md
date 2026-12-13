@@ -25,18 +25,18 @@ Rendering pathway: `UDebugDrawService::Register("Game" / "Editor", ...)` . Same 
 
 All cost is guarded `#if !UE_BUILD_SHIPPING`. Overlays are an authoring / debugging affordance, not a runtime feature.
 
-Lifecycle: module-owned. [`FComposableCameraSystemModule::StartupModule`](FComposableCameraSystemModule.md#startupmodule) calls [`Initialize`](#initialize-5); `ShutdownModule` calls [`Shutdown`](#shutdown-2).
+Lifecycle: module-owned. [`FComposableCameraSystemModule::StartupModule`](FComposableCameraSystemModule.md#startupmodule) calls [`Initialize`](#initialize-6); `ShutdownModule` calls [`Shutdown`](#shutdown-2).
 
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`Initialize`](#initialize-5) `static` | Register the dual-channel debug-draw delegates. Idempotent. |
+| `void` | [`Initialize`](#initialize-6) `static` | Register the dual-channel debug-draw delegates. Idempotent. |
 | `void` | [`Shutdown`](#shutdown-2) `static` | Unregister the delegates. Idempotent. |
 
 ---
 
-#### Initialize { #initialize-5 }
+#### Initialize { #initialize-6 }
 
 `static`
 

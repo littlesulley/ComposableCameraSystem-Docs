@@ -9,7 +9,7 @@
 struct FTransitionDebugSnapshot
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:182
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:203
 
 Per-frame pose snapshot captured for debug visualization.
 
@@ -31,7 +31,7 @@ Deliberately narrower than [`FComposableCameraPose`](FComposableCameraPose.md#fc
 FVector Position { FVector::ZeroVector }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:184
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:205
 
 ---
 
@@ -41,7 +41,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTran
 FRotator Rotation { FRotator::ZeroRotator }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:185
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:206
 
 ---
 
@@ -51,7 +51,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTran
 float FOVDegrees { 90.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:186
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:207
 
 ## FTransitionDebugSnapshot { #ftransitiondebugsnapshot }
 
@@ -63,7 +63,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTran
 struct FTransitionDebugSnapshot
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:182
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:203
 
 Per-frame pose snapshot captured for debug visualization.
 
@@ -85,7 +85,7 @@ Deliberately narrower than [`FComposableCameraPose`](FComposableCameraPose.md#fc
 FVector Position { FVector::ZeroVector }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:184
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:205
 
 ---
 
@@ -95,7 +95,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTran
 FRotator Rotation { FRotator::ZeroRotator }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:185
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:206
 
 ---
 
@@ -105,4 +105,4 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTran
 float FOVDegrees { 90.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:186
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:207

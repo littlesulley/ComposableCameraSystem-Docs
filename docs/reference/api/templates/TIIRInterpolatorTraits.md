@@ -72,6 +72,36 @@ static inline FRotator InterpTo(const FRotator & CurrentValue, const FRotator & 
 
 Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIRInterpolator.h:33
 
+## TIIRInterpolatorTraits< FVector2D > { #tiirinterpolatortraitsfvector2d }
+
+```cpp
+#include <ComposableCameraInterpolatorState.h>
+```
+
+```cpp
+struct TIIRInterpolatorTraits< FVector2D >
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:24
+
+### Public Static Methods
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `FVector2D` | [`InterpTo`](#interpto-2) `static` `inline` |  |
+
+---
+
+#### InterpTo { #interpto-2 }
+
+`static` `inline`
+
+```cpp
+static inline FVector2D InterpTo(const FVector2D & CurrentValue, const FVector2D & TargetValue, float DeltaTime, double Speed)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:26
+
 ## TIIRInterpolatorTraits< FVector3d > { #tiirinterpolatortraitsfvector3d }
 
 ```cpp
@@ -88,11 +118,11 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraIIR
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `FVector3d` | [`InterpTo`](#interpto-2) `static` `inline` |  |
+| `FVector3d` | [`InterpTo`](#interpto-3) `static` `inline` |  |
 
 ---
 
-#### InterpTo { #interpto-2 }
+#### InterpTo { #interpto-3 }
 
 `static` `inline`
 

@@ -10,6 +10,12 @@ For a Blueprint node, choose **Blueprint Camera Node** (`ComposableCameraBluepri
 
 ![[assets/images/Pasted image 20260426202816.png]]
 
+## Choose where state lives
+
+The graph stores shared node definitions. The callback example below works for custom UObject nodes through `FLegacyUObjectCameraNodeEvaluator`. Blueprint nodes use this path too. Use `GetWorld()`, `GetEvaluationContextOwner()` and `GetEvaluatedCameraPose()` for runtime context. `GetOwningCamera()` can be null in gameplay, patches, Sequencer and nested graphs. Release external resources in `OnTeardown` and avoid retaining the node as a live context after teardown.
+
+Built-in C++ nodes use [FComposableCameraNodeEvaluator](../reference/api/structs/FComposableCameraNodeEvaluator.md). To provide the same native path, pair `COMPOSABLECAMERASYSTEM_DECLARE_CAMERA_NODE_EVALUATOR()` in the public class with `COMPOSABLECAMERASYSTEM_DEFINE_CAMERA_NODE_EVALUATOR(NodeClass, EvaluatorClass)` in its implementation. Follow `UComposableCameraCameraOffsetNode` for typed pin bindings. Keep per-camera state in the evaluator, implement `OnTick` and reset history in `OnReset`. Report retained UObjects with `NeedsAddReferencedObjects` and `OnAddReferencedObjects`.
+
 ## The two-method contract
 
 Override the `_Implementation` methods of these `BlueprintNativeEvent` hooks in C++. The base class calls them through `Initialize()` and `TickNode()`.
@@ -17,7 +23,7 @@ Override the `_Implementation` methods of these `BlueprintNativeEvent` hooks in 
 - `OnInitialize_Implementation()` — runs once after pin resolution and subobject pin value application, before the first tick. Read static configuration, preallocate buffers, cache references.
 - `OnTickNode_Implementation(float DeltaTime, const FComposableCameraPose& CurrentPose, FComposableCameraPose& OutPose)` — runs every frame on the camera chain. Reads `CurrentPose`, writes `OutPose`. **Must not allocate.**
 
-A third hook, `GetPinDeclarations_Implementation(TArray<FComposableCameraNodePinDeclaration>& OutPins)`, declares the node's pin schema. You only need to override this if your node has pins that aren't picked up automatically from `UPROPERTY` reflection (most don't).
+Declare custom C++ pins in `GetPinDeclarations_Implementation`. Match the property name and pin type so the runtime can bind the value.
 
 ## A minimal example
 
@@ -35,10 +41,12 @@ class MYPROJECT_API UMyOffsetNode : public UComposableCameraCameraNodeBase
     GENERATED_BODY()
 
 public:
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Offset")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "InputParameters")
     FVector Offset = FVector::ZeroVector;
 
 protected:
+    virtual void GetPinDeclarations_Implementation(
+        TArray<FComposableCameraNodePinDeclaration>& OutPins) const override;
     virtual void OnInitialize_Implementation() override;
     virtual void OnTickNode_Implementation(
         float DeltaTime,
@@ -50,6 +58,19 @@ protected:
 ```cpp
 // MyOffsetNode.cpp
 #include "MyOffsetNode.h"
+#include "Cameras/ComposableCameraCameraBase.h"
+
+void UMyOffsetNode::GetPinDeclarations_Implementation(
+    TArray<FComposableCameraNodePinDeclaration>& OutPins) const
+{
+    FComposableCameraNodePinDeclaration Pin;
+    Pin.PinName = TEXT("Offset");
+    Pin.DisplayName = FText::FromString(TEXT("Offset"));
+    Pin.Direction = EComposableCameraPinDirection::Input;
+    Pin.PinType = EComposableCameraPinType::Vector3D;
+    Pin.DefaultValueString = Offset.ToString();
+    OutPins.Add(Pin);
+}
 
 void UMyOffsetNode::OnInitialize_Implementation()
 {
@@ -62,7 +83,7 @@ void UMyOffsetNode::OnTickNode_Implementation(
     FComposableCameraPose& OutPose)
 {
     OutPose = CurrentPose;
-    OutPose.Location += Offset;
+    OutPose.Position += Offset;
 }
 ```
 
@@ -80,7 +101,7 @@ void UMyNode::GetPinDeclarations_Implementation(
 {
     FComposableCameraNodePinDeclaration Pin;
     Pin.PinName = TEXT("ResolvedPivot");
-    Pin.DisplayName = TEXT("Resolved Pivot");
+    Pin.DisplayName = FText::FromString(TEXT("Resolved Pivot"));
     Pin.Direction = EComposableCameraPinDirection::Output;
     Pin.PinType = EComposableCameraPinType::Vector3D;
     OutPins.Add(Pin);
@@ -90,7 +111,7 @@ void UMyNode::GetPinDeclarations_Implementation(
 At runtime, read inputs with `GetInputPinValue<T>(PinName)` and write outputs with `SetOutputPinValue<T>(PinName, Value)` — both are templated on the pin type.
 
 !!! warning "Pin name must match the `UPROPERTY` FName exactly"
-    For reflection-driven pins, the pin's name is the `UPROPERTY` field name verbatim, *including* the `b` prefix on `bool`s. Mismatches between pin declarations and property names cause the Details panel to double-render the row — the UPROPERTY entry plus a plain-text fallback. If you find yourself writing a pin declaration that shadows an existing `UPROPERTY`, delete the declaration.
+    For reflection-driven pins, the pin's name is the `UPROPERTY` field name verbatim, *including* the `b` prefix on `bool`s. Mismatches between pin declarations and property names cause the Details panel to double-render the row — the UPROPERTY entry plus a plain-text fallback. Keep one declaration per pin.
 
 ## Subobject pins — `Instanced` subobjects auto-expose their fields
 

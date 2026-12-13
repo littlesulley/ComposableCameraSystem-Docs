@@ -9,7 +9,7 @@
 struct FComposableCameraCompiledNodeSpan
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:48
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:50
 
 Contiguous slice indices into [FComposableCameraCompiledLayout](FComposableCameraCompiledLayout.md#fcomposablecameracompiledlayout)'s flat op arrays for one runtime node.
 
@@ -21,6 +21,7 @@ Contiguous slice indices into [FComposableCameraCompiledLayout](FComposableCamer
 | `int32` | [`PinCopyOpCount`](#pincopyopcount)  |  |
 | `int32` | [`OutputPinStart`](#outputpinstart)  |  |
 | `int32` | [`OutputPinCount`](#outputpincount)  |  |
+| `uint64` | [`CompiledClassChainLayoutHash`](#compiledclasschainlayouthash)  | Class-chain layout hash captured when this span's PinCopyOps were compiled. |
 
 ---
 
@@ -30,7 +31,7 @@ Contiguous slice indices into [FComposableCameraCompiledLayout](FComposableCamer
 int32 PinCopyOpStart = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:50
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:52
 
 ---
 
@@ -40,7 +41,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 int32 PinCopyOpCount = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:51
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:53
 
 ---
 
@@ -50,7 +51,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 int32 OutputPinStart = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:52
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:54
 
 ---
 
@@ -60,4 +61,16 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 int32 OutputPinCount = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:53
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:55
+
+---
+
+#### CompiledClassChainLayoutHash { #compiledclasschainlayouthash }
+
+```cpp
+uint64 CompiledClassChainLayoutHash = 0
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:57
+
+Class-chain layout hash captured when this span's PinCopyOps were compiled.

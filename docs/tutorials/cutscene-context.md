@@ -30,7 +30,7 @@ Context names must be declared up front — you cannot push a context whose name
 
 The camera follows a spline around the statue and keeps looking at it.
 
-Content Browser → right-click → **Composable Camera System → Camera Type Asset**. Name it `CT_StatueOrbit`.
+Content Browser → right-click → **Composable Camera System → Composable Camera Type**. Name it `CT_StatueOrbit`.
 
 In the graph editor:
 
@@ -100,7 +100,7 @@ Walk your character into the trigger. You should see:
 
 ![[assets/images/CutsceneContext.gif]]
 
-The in-game overlay (`showdebug camera`) or the Debug Panel's **Context Stack & Evaluation Tree** region (`CCS.Debug.Panel 1`) during the cutscene should show:
+The in-game overlay (`showdebug camera`) or the Debug Panel's **Context Stack & Blend Tree** region (`CCS.Debug.Panel 1`) during the cutscene should show:
 
 - Context Stack top: `Cutscene`
 - Full stack: `Gameplay, Cutscene`

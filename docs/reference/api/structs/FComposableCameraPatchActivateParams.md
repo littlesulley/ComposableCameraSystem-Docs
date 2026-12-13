@@ -9,34 +9,15 @@
 struct FComposableCameraPatchActivateParams
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:118
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:137
 
 Caller-provided activation parameters for AddPatch.
 
-Each "overridable" field is paired with a `bOverride*` bool tagged `InlineEditConditionToggle` and gated by `EditCondition` on the value field. The same idiom as `FPostProcessSettings::bOverride_*`.
+The `bOverride*` flags select which caller values replace the asset defaults. For example, `bOverrideEnterDuration = true` with `EnterDuration = 0` enters immediately. Clear the flag to use the asset's duration.
 
-Two surfaces, two distinct workflows:
+In Details, use the checkbox beside each value. On a Blueprint Make Struct node, use **Details → Pin Options → As pin**. The eye icon changes visibility without changing the override.
 
--Details panel (asset details, struct customization): the bool collapses into an inline checkbox next to the value field. Unchecked ->use asset default; checked ->caller value wins. Standard.
-
-* BP `Make FComposableCameraPatchActivateParams` node: UE's MakeStructHandler treats `InlineEditConditionToggle` bools as *implicit* override flags. The bool's runtime value is forced TRUE for every value pin whose `bShowPin` flag is true on the MakeStruct node, and FALSE for pins whose `bShowPin` is false. **Important UI subtlety**: `bShowPin` is controlled ONLY by the node's details-panel "Show Pin For -
-    checkboxes, not by the per-pin eye icon visible on the node body. The
-    eye icon toggles a different state (advanced/visual collapse) and does
-    NOT propagate to <tt>bShowPin</tt>, so clicking it leaves <tt>bOverride*=true</tt>
-    even though the pin appears collapsed. Authoring rule: <strong>to use asset
-    defaults for a field, uncheck "Show Pin For [FieldName]" in the
-    MakeStruct node's details panel</strong> (selecting the node shows the list).
-    (See <tt>K2Node_MakeStruct.cpp:117</tt> <tt>CanBeExposed</tt> returning false for
-    <tt>InlineEditConditionToggle</tt> properties, and <tt>MakeStructHandler.cpp:189</tt>
-    where <tt>KCST_Assignment</tt> of <tt>bool = true</tt> is injected only for properties
-    whose <tt>PropertyEntry.bShowPin</tt> is true.)
-
-The paired-bool design (over float-zero sentinels) is what lets a caller
-legitimately request a literal <tt>0</tt>. E.g. <tt>EnterDuration = 0</tt> for "no fade-in". Without having that confused with "fall back to asset".
-
-Fields without an asset-side default -[`bExpireOnCameraChange`](#bexpireoncamerachange-2) is the only one. Have no override toggle; the per-call value is always used.
-
-Exposed parameter / exposed variable values are passed separately as a [FComposableCameraParameterBlock](FComposableCameraParameterBlock.md#fcomposablecameraparameterblock) argument to AddPatch. Mirroring the shape of [FComposableCameraActivateParams](FComposableCameraActivateParams.md#fcomposablecameraactivateparams) + ActivateComposableCameraFromTypeAsset, and letting UK2Node_AddCameraPatch generate typed pins for each exposed name without having to set-fields-in-struct on this struct.
+[`bExpireOnCameraChange`](#bexpireoncamerachange-2) and [`Scale`](#scale-1) take their per-call values directly. Supply exposed parameters and variables separately through [FComposableCameraParameterBlock](FComposableCameraParameterBlock.md#fcomposablecameraparameterblock).
 
 ### Public Attributes
 
@@ -53,6 +34,11 @@ Exposed parameter / exposed variable values are passed separately as a [FComposa
 | `bool` | [`bExpireOnCameraChange`](#bexpireoncamerachange-2)  | If true, the Patch flips to Exiting when the owning Director's RunningCamera changes. Stacks additively with the ExpirationType channels. No asset-side default. Always uses this per-call value. |
 | `bool` | [`bOverrideLayerIndex`](#boverridelayerindex)  | When true, LayerIndex below overrides the asset's DefaultLayerIndex. |
 | `int32` | [`LayerIndex`](#layerindex-2)  | Composition order. Lower runs earlier (matches GameplayCameras' StackOrder). Only consulted when bOverrideLayerIndex is true; otherwise the asset's DefaultLayerIndex wins. |
+| `float` | [`Scale`](#scale-1)  | Nonnegative intensity multiplier. From 0 to 1, scales the envelope weight linearly. Above 1, preserves the current envelope weight and amplifies procedural shake amplitudes. |
+| `bool` | [`bOverrideSingleInstancePolicy`](#boverridesingleinstancepolicy)  | When true, SingleInstancePolicy overrides the asset's DefaultSingleInstancePolicy. |
+| [`EComposableCameraPatchSingleInstancePolicy`](../enumerations/Enumerations.md#ecomposablecamerapatchsingleinstancepolicy) | [`SingleInstancePolicy`](#singleinstancepolicy)  | Concurrency handling when an instance of the same PatchAsset is already active on the target PatchManager. |
+| `bool` | [`bOverridePlaySpace`](#boverrideplayspace)  | When true, UserPlaySpaceRotation overrides Noise/Kick node play-space with an explicit world orientation (e.g. Epicenter -> Camera). |
+| `FRotator` | [`UserPlaySpaceRotation`](#userplayspacerotation-3)  | World-space reference orientation applied to Noise/Kick nodes inside this Patch when bOverridePlaySpace is true. |
 
 ---
 
@@ -62,7 +48,7 @@ Exposed parameter / exposed variable values are passed separately as a [FComposa
 bool bOverrideEnterDuration = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:124
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:143
 
 When true, EnterDuration overrides the asset's DefaultEnterDuration.
 
@@ -74,7 +60,7 @@ When true, EnterDuration overrides the asset's DefaultEnterDuration.
 float EnterDuration = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:128
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:147
 
 ---
 
@@ -84,7 +70,7 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTyp
 bool bOverrideExitDuration = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:132
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:151
 
 When true, ExitDuration overrides the asset's DefaultExitDuration.
 
@@ -96,7 +82,7 @@ When true, ExitDuration overrides the asset's DefaultExitDuration.
 float ExitDuration = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:136
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:155
 
 ---
 
@@ -106,7 +92,7 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTyp
 bool bOverrideExpirationType = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:140
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:159
 
 When true, ExpirationType overrides the asset's DefaultExpirationType.
 
@@ -118,7 +104,7 @@ When true, ExpirationType overrides the asset's DefaultExpirationType.
 uint8 ExpirationType = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:144
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:163
 
 ---
 
@@ -128,7 +114,7 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTyp
 bool bOverrideDuration = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:150
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:169
 
 When true, Duration overrides the asset's DefaultDuration. Only consulted when the Duration channel is enabled (either via the per-call ExpirationType override or via the asset default).
 
@@ -140,7 +126,7 @@ When true, Duration overrides the asset's DefaultDuration. Only consulted when t
 float Duration = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:154
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:173
 
 ---
 
@@ -150,7 +136,7 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTyp
 bool bExpireOnCameraChange = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:160
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:179
 
 If true, the Patch flips to Exiting when the owning Director's RunningCamera changes. Stacks additively with the ExpirationType channels. No asset-side default. Always uses this per-call value.
 
@@ -162,7 +148,7 @@ If true, the Patch flips to Exiting when the owning Director's RunningCamera cha
 bool bOverrideLayerIndex = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:164
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:183
 
 When true, LayerIndex below overrides the asset's DefaultLayerIndex.
 
@@ -174,6 +160,68 @@ When true, LayerIndex below overrides the asset's DefaultLayerIndex.
 int32 LayerIndex = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:170
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:189
 
 Composition order. Lower runs earlier (matches GameplayCameras' StackOrder). Only consulted when bOverrideLayerIndex is true; otherwise the asset's DefaultLayerIndex wins.
+
+---
+
+#### Scale { #scale-1 }
+
+```cpp
+float Scale = 1.0f
+```
+
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:194
+
+Nonnegative intensity multiplier. From 0 to 1, scales the envelope weight linearly. Above 1, preserves the current envelope weight and amplifies procedural shake amplitudes.
+
+---
+
+#### bOverrideSingleInstancePolicy { #boverridesingleinstancepolicy }
+
+```cpp
+bool bOverrideSingleInstancePolicy = false
+```
+
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:198
+
+When true, SingleInstancePolicy overrides the asset's DefaultSingleInstancePolicy.
+
+---
+
+#### SingleInstancePolicy { #singleinstancepolicy }
+
+```cpp
+EComposableCameraPatchSingleInstancePolicy SingleInstancePolicy = EComposableCameraPatchSingleInstancePolicy::AllowMultiple
+```
+
+Type: [`EComposableCameraPatchSingleInstancePolicy`](../enumerations/Enumerations.md#ecomposablecamerapatchsingleinstancepolicy)
+
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:202
+
+Concurrency handling when an instance of the same PatchAsset is already active on the target PatchManager.
+
+---
+
+#### bOverridePlaySpace { #boverrideplayspace }
+
+```cpp
+bool bOverridePlaySpace = false
+```
+
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:206
+
+When true, UserPlaySpaceRotation overrides Noise/Kick node play-space with an explicit world orientation (e.g. Epicenter -> Camera).
+
+---
+
+#### UserPlaySpaceRotation { #userplayspacerotation-3 }
+
+```cpp
+FRotator UserPlaySpaceRotation = FRotator::ZeroRotator
+```
+
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchTypes.h:210
+
+World-space reference orientation applied to Noise/Kick nodes inside this Patch when bOverridePlaySpace is true.

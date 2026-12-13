@@ -68,15 +68,15 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`Reset`](#reset-3)  |  |
+| `void` | [`Reset`](#reset-4)  |  |
 | `bool` | [`IsConsistent`](#isconsistent) `const` |  |
 | `void` | [`RebuildSpatialIndex`](#rebuildspatialindex)  | Build disposable acceleration after geometry changes, never during query. |
 | `bool` | [`HasSpatialIndex`](#hasspatialindex) `const` |  |
-| `bool` | [`QueryLocalRayLayers`](#querylocalraylayers) `const` | Finds every enabled Layer on the first surface along a local-space ray. Results follow Layer array order (top row first). Optional OutTriangleTests counts exact predicates for pruning diagnostics. Optional OutLayerRayDistances reports each Layer's own nearest hit, aligned with OutLayerIndices. |
+| `bool` | [`QueryLocalRayLayers`](#querylocalraylayers) `const` | Finds every enabled Layer on the first surface along a local-space ray (or closest to PreferredRayDistance when >= 0). Results follow Layer array order (top row first). Optional OutTriangleTests counts exact predicates for pruning diagnostics. Optional OutLayerRayDistances reports each Layer's own chosen hit, aligned with OutLayerIndices. |
 
 ---
 
-#### Reset { #reset-3 }
+#### Reset { #reset-4 }
 
 ```cpp
 void Reset()
@@ -127,12 +127,12 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 `const`
 
 ```cpp
-bool QueryLocalRayLayers(const FVector & LocalOrigin, const FVector & LocalDirection, double MaxDistance, double SameSurfaceTolerance, TConstArrayView< FComposableCameraMeshLayerDefinition > Layers, TArray< int32, TInlineAllocator< 16 > > & OutLayerIndices, FVector & OutLocalSurfacePosition, double & OutRayDistance, int32 * OutTriangleTests = nullptr, TArray< double, TInlineAllocator< 16 > > * OutLayerRayDistances = nullptr) const
+bool QueryLocalRayLayers(const FVector & LocalOrigin, const FVector & LocalDirection, double MaxDistance, double SameSurfaceTolerance, TConstArrayView< FComposableCameraMeshLayerDefinition > Layers, TArray< int32, TInlineAllocator< 16 > > & OutLayerIndices, FVector & OutLocalSurfacePosition, double & OutRayDistance, int32 * OutTriangleTests = nullptr, TArray< double, TInlineAllocator< 16 > > * OutLayerRayDistances = nullptr, double PreferredRayDistance = -1.0) const
 ```
 
 Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:83
 
-Finds every enabled Layer on the first surface along a local-space ray. Results follow Layer array order (top row first). Optional OutTriangleTests counts exact predicates for pruning diagnostics. Optional OutLayerRayDistances reports each Layer's own nearest hit, aligned with OutLayerIndices.
+Finds every enabled Layer on the first surface along a local-space ray (or closest to PreferredRayDistance when >= 0). Results follow Layer array order (top row first). Optional OutTriangleTests counts exact predicates for pruning diagnostics. Optional OutLayerRayDistances reports each Layer's own chosen hit, aligned with OutLayerIndices.
 
 ### Private Attributes
 
@@ -152,7 +152,7 @@ Finds every enabled Layer on the first surface along a local-space ray. Results 
 TArray< FSpatialNode > SpatialNodes
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:109
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:110
 
 ---
 
@@ -162,7 +162,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 TArray< int32 > SpatialTriangleIndices
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:110
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:111
 
 ---
 
@@ -172,7 +172,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 int32 IndexedVertexCount = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:111
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:112
 
 ---
 
@@ -182,7 +182,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 int32 IndexedIndexCount = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:112
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:113
 
 ---
 
@@ -192,7 +192,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 int32 IndexedLayerIndexCount = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:113
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:114
 
 ### Private Methods
 
@@ -208,4 +208,4 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 int32 BuildSpatialNode(int32 FirstTriangle, int32 NumTriangles, TConstArrayView< FBox > TriangleBounds)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:105
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:106

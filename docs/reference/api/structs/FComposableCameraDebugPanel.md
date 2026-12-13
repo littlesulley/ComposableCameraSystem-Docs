@@ -9,33 +9,28 @@
 class FComposableCameraDebugPanel
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanel.h:34
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanel.h:28
 
-Runtime in-viewport debug panel for the Composable Camera System.
+Runtime in-viewport frosted-glass debug HUD for the Composable Camera System.
 
-Toggled via the `CCS.Debug.Panel 0|1` console variable. When enabled, paints a multi-region HUD overlay showing, from top to bottom:
+Toggled via `CCS.Debug.Panel 0|1` (and `CCS.Debug.Panel.PoseHistory 0|1` for the right-side pose-history sparklines). When enabled, mounts a lightweight hit-test-invisible `SLeafWidget` overlay onto each active `UGameViewportClient` and paints floating rounded frosted-glass islands directly in `OnPaint`:
 
-1. Current Pose . Position / rotation / FOV / aspect
-1. Context Stack & Evaluation Tree
-1. Running Camera . Class, tag, lifetime, nodes, parameters, variables
-1. Actions
-1. Modifiers . Target groups, winner state, scope, blend
-1. Patches . Lifecycle, source, progress, expiration
-1. Warnings . Recent captured logs, when present
-1. Legend . Active viewport gizmo colors, when present Regions are paged with `CCS.Debug.Panel.Page` when viewport height is insufficient. A single oversized region is clipped to the panel bounds.
+1. Current Pose — Tabular Pos / Rot / FOV / Aspect (+ Lens when active)
+1. Context Stack & BlendTree — Live context stack + binary evaluation tree with inline S-curves
+1. Running Camera · Nodes — Unified execution-order node list, pin outputs, and variables
+1. Active Overlays — Active Actions, Modifiers, Patches, and Warnings (auto-hidden when empty)
+1. Gizmo Legend — Active 3D viewport gizmo color swatches (when `CCS.Debug.Viewport` is on)
 
-Rendering goes through UDebugDrawService's "Game" channel with a static delegate registered at module startup. While disabled the draw function only performs a CVar read and early-outs, so there is no meaningful cost.
+Automatically flows overflow islands into a second column on short viewports, falling back to `CCS.Debug.Panel.Page` pagination on ultra-compact screens. Frosted background blur can be toggled independently via `CCS.Debug.Panel.Blur 0|1`.
 
-Data sources are the same public read-only accessors already used by [AComposableCameraPlayerCameraManager::DisplayDebug](../actors/AComposableCameraPlayerCameraManager.md#displaydebug) (showdebug camera). The existing showdebug path is preserved. This panel is additive.
-
-Lifecycle is module-owned: [FComposableCameraSystemModule::StartupModule](FComposableCameraSystemModule.md#startupmodule) calls [Initialize()](#initialize-1); ShutdownModule calls [Shutdown()](#shutdown).
+When disabled (`CCS.Debug.Panel 0` and `CCS.Debug.Panel.PoseHistory 0`), no Slate widgets remain mounted in the viewport overlay, incurring zero Prepass or Paint cost. Stripped completely in Shipping builds (`#if !UE_BUILD_SHIPPING`).
 
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`Initialize`](#initialize-1) `static` | Register the UDebugDrawService delegate. Idempotent. |
-| `void` | [`Shutdown`](#shutdown) `static` | Unregister the UDebugDrawService delegate. Idempotent. |
+| `void` | [`Initialize`](#initialize-1) `static` | Install the viewport overlay lifecycle hook. Idempotent. |
+| `void` | [`Shutdown`](#shutdown) `static` | Remove all mounted viewport overlays and unregister hooks. Idempotent. |
 
 ---
 
@@ -47,9 +42,9 @@ Lifecycle is module-owned: [FComposableCameraSystemModule::StartupModule](FCompo
 static void Initialize()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanel.h:38
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanel.h:32
 
-Register the UDebugDrawService delegate. Idempotent.
+Install the viewport overlay lifecycle hook. Idempotent.
 
 ---
 
@@ -61,6 +56,6 @@ Register the UDebugDrawService delegate. Idempotent.
 static void Shutdown()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanel.h:41
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanel.h:35
 
-Unregister the UDebugDrawService delegate. Idempotent.
+Remove all mounted viewport overlays and unregister hooks. Idempotent.

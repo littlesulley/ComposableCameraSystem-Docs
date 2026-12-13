@@ -13,6 +13,7 @@ Look up a node, transition, setting, or debug tool.
 - **[Mesh Camera Layers](../user-guide/mesh-camera-layers.md)** - Level-local layer painting and runtime profile application.
 - **[Camera Patch Catalog](patches.md)** - patch assets, overlays, expiration behavior, and Sequencer patch workflows.
 - **[Camera Presets](camera-presets.md)** - built-in Camera Type, Shot, and Transition preset assets shipped with the plugin.
+- **[Camera Auto-Director](../user-guide/auto-director.md)** - gameplay state rules, timing and subject binding.
 - **[Project Settings](project-settings.md)** - global ComposableCameraSystem project settings and defaults.
 - **[Sequencer Camera Instances](sequencer-camera-instances.md)** - Activation intervals, keyed inputs, and Shot templates.
 - **[Debugging](debugging/showdebug.md)** - `showdebug camera`, the Debug Panel, viewport gizmos, and dump commands.

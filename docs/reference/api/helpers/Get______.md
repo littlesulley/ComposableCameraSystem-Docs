@@ -1,5 +1,5 @@
 
-# Get())> > { #get-4 }
+# THasBaseStructure specialization { #get-8 }
 
 ```cpp
 #include <ComposableCameraParameterBlock.h>
@@ -7,25 +7,9 @@
 
 ```cpp
 template<typename T>
-struct Get())> >
+struct THasBaseStructure<T, std::void_t<decltype(TBaseStructure<T>::Get())>> : std::true_type {};
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:26
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:24
 
-### Public Static Methods
-
-| Return | Name | Description |
-|--------|------|-------------|
-| `UScriptStruct *` | [`Get`](#get-5) `static` `inline` |  |
-
----
-
-#### Get { #get-5 }
-
-`static` `inline`
-
-```cpp
-static inline UScriptStruct * Get()
-```
-
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraParameterBlock.h:28
+This specialization of [THasBaseStructure](../templates/THasBaseStructure.md) detects a usable `TBaseStructure<T>::Get()` expression.

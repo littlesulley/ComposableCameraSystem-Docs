@@ -9,7 +9,7 @@
 struct FComposableCameraLensViewConfig
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:36
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:37
 
 Lightweight lens / aspect-ratio configuration previously stored only on UCameraComponent. Allows pure Actor-less [FComposableCameraEvaluator](FComposableCameraEvaluator.md#fcomposablecameraevaluator) instances to run FOV, ScreenSpacePivot, ScreenSpaceConstraints, and ViewTargetProxy nodes identically to ACameraActor-backed cameras.
 
@@ -31,7 +31,7 @@ Lightweight lens / aspect-ratio configuration previously stored only on UCameraC
 float AspectRatio = 1.777778f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:38
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:39
 
 ---
 
@@ -41,7 +41,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 float PostProcessBlendWeight = 1.0f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:39
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:40
 
 ---
 
@@ -51,7 +51,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 bool bConstrainAspectRatio = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:40
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:41
 
 ---
 
@@ -61,7 +61,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 bool bOverrideAspectRatioAxisConstraint = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:41
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:42
 
 ---
 
@@ -71,4 +71,4 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 TEnumAsByte< EAspectRatioAxisConstraint > AspectRatioAxisConstraint = AspectRatio_MaintainYFOV
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:42
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:43

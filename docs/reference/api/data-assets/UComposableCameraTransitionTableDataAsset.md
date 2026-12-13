@@ -9,7 +9,7 @@
 class UComposableCameraTransitionTableDataAsset
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:102
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:140
 
 > **Inherits:** `UDataAsset`
 
@@ -37,7 +37,7 @@ Steps 3 and 4 are per-camera-type-asset fields; step 2 is what this table provid
 
 | Return | Name | Description |
 |--------|------|-------------|
-| TArray< [`FComposableCameraTransitionTableEntry`](../structs/FComposableCameraTransitionTableEntry.md#fcomposablecameratransitiontableentry) > | [`Entries`](#entries-1)  | The transition routing entries. Exact-match by (Source, Target) pair; first matching entry in declaration order wins. |
+| TArray< [`FComposableCameraTransitionTableEntry`](../structs/FComposableCameraTransitionTableEntry.md#fcomposablecameratransitiontableentry) > | [`Entries`](#entries-1)  | The transition routing entries. The highest combined endpoint score wins. Earlier entries break ties. |
 
 ---
 
@@ -49,20 +49,22 @@ TArray< FComposableCameraTransitionTableEntry > Entries
 
 Type: TArray< [`FComposableCameraTransitionTableEntry`](../structs/FComposableCameraTransitionTableEntry.md#fcomposablecameratransitiontableentry) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:111
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:149
 
-The transition routing entries. Exact-match by (Source, Target) pair; first matching entry in declaration order wins.
+The transition routing entries. The highest combined endpoint score wins. Earlier entries break ties.
 
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`PostLoad`](#postload-8) `virtual` `override` |  |
-| [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) * | [`FindTransition`](#findtransition) `const` | Look up the transition for an exact (Source, Target) pair. |
+| `void` | [`PostLoad`](#postload-9) `virtual` `override` |  |
+| [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) * | [`FindTransition`](#findtransition) `const` | Find the highest-scoring usable rule for the source and target. |
+| [`FComposableCameraTransitionPairEvaluation`](../structs/FComposableCameraTransitionPairEvaluation.md#fcomposablecameratransitionpairevaluation) | [`EvaluatePairDetailed`](#evaluatepairdetailed) `const` | Evaluate a (Source, Target) pair across all table entries plus Source.ExitTransition / Target.EnterTransition fallbacks, capturing equal-score shadowing conflicts and empty-transition warnings. |
+| `void` | [`PreloadPresets`](#preloadpresets)  | Preload and pin all soft TransitionPreset assets so runtime lookup never calls LoadSynchronous on hot paths. |
 
 ---
 
-#### PostLoad { #postload-8 }
+#### PostLoad { #postload-9 }
 
 `virtual` `override`
 
@@ -70,7 +72,7 @@ The transition routing entries. Exact-match by (Source, Target) pair; first matc
 virtual void PostLoad() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:118
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:156
 
 ---
 
@@ -82,9 +84,9 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTrans
 UComposableCameraTransitionBase * FindTransition(const UComposableCameraTypeAsset * Source, const UComposableCameraTypeAsset * Target) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:128
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:166
 
-Look up the transition for an exact (Source, Target) pair.
+Find the highest-scoring usable rule for the source and target.
 
 **Returns**
 
@@ -94,5 +96,69 @@ The matched transition, or nullptr if no entry matches.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `Source` | const [`UComposableCameraTypeAsset`](UComposableCameraTypeAsset.md#ucomposablecameratypeasset) * | The currently-active camera's type asset. Returns nullptr if null. |
-| `Target` | const [`UComposableCameraTypeAsset`](UComposableCameraTypeAsset.md#ucomposablecameratypeasset) * | The camera type asset being activated. Returns nullptr if null. |
+| `Source` | const [`UComposableCameraTypeAsset`](UComposableCameraTypeAsset.md#ucomposablecameratypeasset) * | The currently-active camera's type asset. A null endpoint can match an explicit wildcard. |
+| `Target` | const [`UComposableCameraTypeAsset`](UComposableCameraTypeAsset.md#ucomposablecameratypeasset) * | The camera type asset being activated. A null endpoint can match an explicit wildcard. |
+
+---
+
+#### EvaluatePairDetailed { #evaluatepairdetailed }
+
+`const`
+
+```cpp
+FComposableCameraTransitionPairEvaluation EvaluatePairDetailed(const UComposableCameraTypeAsset * Source, const UComposableCameraTypeAsset * Target) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:181
+
+Evaluate a (Source, Target) pair across all table entries plus Source.ExitTransition / Target.EnterTransition fallbacks, capturing equal-score shadowing conflicts and empty-transition warnings.
+
+---
+
+#### PreloadPresets { #preloadpresets }
+
+```cpp
+void PreloadPresets()
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:186
+
+Preload and pin all soft TransitionPreset assets so runtime lookup never calls LoadSynchronous on hot paths.
+
+### Public Static Methods
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `int32` | [`ScoreEntryForPair`](#scoreentryforpair) `static` | Compute the 2..8 specificity score (0 = non-match) of a single table entry for (Source -> Target). |
+
+---
+
+#### ScoreEntryForPair { #scoreentryforpair }
+
+`static`
+
+```cpp
+static int32 ScoreEntryForPair(const FComposableCameraTransitionTableEntry & Entry, const UComposableCameraTypeAsset * Source, const UComposableCameraTypeAsset * Target, bool * OutMatchedReverse = nullptr)
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:171
+
+Compute the 2..8 specificity score (0 = non-match) of a single table entry for (Source -> Target).
+
+### Private Attributes
+
+| Return | Name | Description |
+|--------|------|-------------|
+| TArray< TObjectPtr< [`UComposableCameraTransitionDataAsset`](UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) > > | [`PreloadedPresets`](#preloadedpresets)  |  |
+
+---
+
+#### PreloadedPresets { #preloadedpresets }
+
+```cpp
+TArray< TObjectPtr< UComposableCameraTransitionDataAsset > > PreloadedPresets
+```
+
+Type: TArray< TObjectPtr< [`UComposableCameraTransitionDataAsset`](UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) > >
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTransitionTableDataAsset.h:190

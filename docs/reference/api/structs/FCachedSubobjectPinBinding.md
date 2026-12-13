@@ -5,7 +5,7 @@
 struct FCachedSubobjectPinBinding
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:455
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:576
 
 ### Public Attributes
 
@@ -27,7 +27,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNode
 TWeakObjectPtr< UObject > Subobject
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:457
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:578
 
 ---
 
@@ -37,7 +37,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNode
 FProperty * Property = nullptr
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:458
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:579
 
 ---
 
@@ -47,7 +47,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNode
 int32 TopLevelPropertyOffset = INDEX_NONE
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:459
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:580
 
 ---
 
@@ -57,7 +57,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNode
 FName TopLevelPropertyName = NAME_None
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:460
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:581
 
 ---
 
@@ -67,7 +67,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNode
 FName PinName = NAME_None
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:461
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:582
 
 ---
 
@@ -79,7 +79,7 @@ EComposableCameraPinType PinType = EComposableCameraPinType::Float
 
 Type: [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype)
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:462
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:583
 
 ---
 
@@ -89,7 +89,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNode
 UScriptStruct * StructType = nullptr
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:463
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:584
 
 ## FCachedSubobjectPinBinding { #fcachedsubobjectpinbinding }
 
@@ -97,7 +97,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNode
 struct FCachedSubobjectPinBinding
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:455
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:576
 
 ### Public Attributes
 
@@ -119,7 +119,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNode
 TWeakObjectPtr< UObject > Subobject
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:457
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:578
 
 ---
 
@@ -129,7 +129,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNode
 FProperty * Property = nullptr
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:458
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:579
 
 ---
 
@@ -139,7 +139,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNode
 int32 TopLevelPropertyOffset = INDEX_NONE
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:459
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:580
 
 ---
 
@@ -149,7 +149,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNode
 FName TopLevelPropertyName = NAME_None
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:460
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:581
 
 ---
 
@@ -159,7 +159,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNode
 FName PinName = NAME_None
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:461
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:582
 
 ---
 
@@ -171,7 +171,7 @@ EComposableCameraPinType PinType = EComposableCameraPinType::Float
 
 Type: [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype)
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:462
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:583
 
 ---
 
@@ -181,4 +181,4 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNode
 UScriptStruct * StructType = nullptr
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:463
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:584

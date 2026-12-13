@@ -28,7 +28,7 @@ Data asset for node modifiers. Every entry is a fixed base wrapper selecting eit
 | TObjectPtr< [`UComposableCameraModifierTransitionBase`](../transitions/UComposableCameraModifierTransitionBase.md#ucomposablecameramodifiertransitionbase) > | [`OverrideExitValueTransition`](#overrideexitvaluetransition)  | Value transition for properties owned only by this previous in-place Modifier. Null means immediate. |
 | `FGameplayTagQuery` | [`CameraTagQuery`](#cameratagquery)  | Boolean gameplay-tag expression selecting cameras for this modifier group. Empty means all cameras. Supports nested ALL / ANY / NONE expressions. |
 | `FGameplayTagContainer` | [`CameraTags`](#cameratags-3)  | Legacy exact-match list. Migrated to an ANY query during PostLoad. |
-| `int32` | [`Priority`](#priority-2)  |  |
+| `int32` | [`Priority`](#priority-3)  |  |
 
 ---
 
@@ -149,7 +149,7 @@ Legacy exact-match list. Migrated to an ANY query during PostLoad.
 
 ---
 
-#### Priority { #priority-2 }
+#### Priority { #priority-3 }
 
 ```cpp
 int32 Priority { 0 }
@@ -162,7 +162,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraModif
 | Return | Name | Description |
 |--------|------|-------------|
 | `bool` | [`MatchesCameraTags`](#matchescameratags) `const` | Empty queries match every camera. |
-| `void` | [`PostLoad`](#postload-4) `virtual` `override` |  |
+| `void` | [`PostLoad`](#postload-5) `virtual` `override` |  |
 
 ---
 
@@ -180,7 +180,7 @@ Empty queries match every camera.
 
 ---
 
-#### PostLoad { #postload-4 }
+#### PostLoad { #postload-5 }
 
 `virtual` `override`
 

@@ -9,7 +9,7 @@
 class AComposableCameraCameraBase
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:304
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:313
 
 > **Inherits:** `ACameraActor`
 > **Subclassed by:** [`AComposableCameraGeneralThirdPersonCamera`](AComposableCameraGeneralThirdPersonCamera.md#acomposablecamerageneralthirdpersoncamera)
@@ -37,7 +37,7 @@ Runtime NEVER spawns [AComposableCameraCameraBase](#acomposablecameracamerabase)
 FGameplayTagContainer CameraTags
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:313
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:322
 
 ---
 
@@ -47,7 +47,7 @@ Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBa
 FGameplayTag CameraTag {}
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:317
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:326
 
 ---
 
@@ -59,7 +59,7 @@ TObjectPtr< UComposableCameraTransitionBase > EnterTransition
 
 Type: TObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) >
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:320
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:329
 
 ---
 
@@ -69,7 +69,7 @@ Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBa
 bool bDefaultPreserveCameraPose { true }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:323
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:332
 
 ---
 
@@ -81,7 +81,7 @@ TArray< TObjectPtr< UComposableCameraCameraNodeBase > > CameraNodes
 
 Type: TArray< TObjectPtr< [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) > >
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:326
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:335
 
 ---
 
@@ -93,7 +93,7 @@ TArray< TObjectPtr< UComposableCameraComputeNodeBase > > ComputeNodes
 
 Type: TArray< TObjectPtr< [`UComposableCameraComputeNodeBase`](../uobjects-other/UComposableCameraComputeNodeBase.md#ucomposablecameracomputenodebase) > >
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:329
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:338
 
 ### Public Methods
 
@@ -109,4 +109,4 @@ Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBa
 AComposableCameraCameraBase(const FObjectInitializer & ObjectInitializer)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:310
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:319

@@ -4,15 +4,15 @@ A Camera Patch runs a separate node graph on the current camera pose, then blend
 
 ## Per-frame evaluation flow
 
-The diagram below shows what happens inside one `Director::Evaluate` call — first without any Patches, then with two active Patches.
+The Director evaluates the camera tree and any Patches on its context. The Player Camera Manager (PCM) then applies global Patches to the resulting pose. Layer order is local to each manager. A global Patch at layer 0 runs after a context Patch at layer 10.
 
 ```mermaid
 flowchart TB
-    subgraph NoPatch["Normal camera (no Patches)"]
+    subgraph NoPatch["Camera without context Patches"]
         direction TB
         A1["Director::Evaluate"] --> B1["EvaluationTree\n(active camera node chain)"]
         B1 --> C1(["Base pose"])
-        C1 --> D1["Output → PCM\nUpdateViewTarget"]
+        C1 --> D1["PCM global Patches"]
         classDef ev   fill:#e8f7ee,stroke:#0e9f6e;
         classDef pose fill:#fffbea,stroke:#d97706;
         classDef out  fill:#eff6ff,stroke:#3b82f6;
@@ -21,7 +21,7 @@ flowchart TB
         class D1 out;
     end
 
-    subgraph WithPatch["Camera with two active Patches (layer 0 and layer 1)"]
+    subgraph WithPatch["Camera with two context Patches"]
         direction TB
         A2["Director::Evaluate"] --> B2["EvaluationTree\n(active camera node chain)"]
         B2 --> C2(["Base pose"])
@@ -32,7 +32,7 @@ flowchart TB
         C3 --> P1["Patch — layer 1\nnode graph ticks with Blended pose₀\nBlendBy α₁"]
         P1 --> C4(["Blended pose₁"])
 
-        C4 --> D2["Output → PCM\nUpdateViewTarget"]
+        C4 --> D2["PCM global Patches"]
 
         classDef ev    fill:#e8f7ee,stroke:#0e9f6e;
         classDef pose  fill:#fffbea,stroke:#d97706;
@@ -45,12 +45,7 @@ flowchart TB
     end
 ```
 
-Key points from the diagram:
-
-- The EvaluationTree runs **unconditionally** — Patches never replace it, only layer on top.
-- Each Patch receives the **previous layer's output** as its upstream pose, so Patches compose in a defined chain rather than a random pile.
-- **α** is the Patch's current envelope alpha (0 → 1 entering, 1 active, 1 → 0 exiting). A Patch at α = 0 contributes nothing; `BlendBy` makes this a no-op rather than a sudden switch.
-- The PatchManager runs the full loop (advance envelope → check expiration → tick evaluator → BlendBy → sweep expired) **inside** `Director::Evaluate`, just after the tree.
+Each Patch receives the previous layer's output as its upstream pose. The manager blends the graph result with weight `α × clamp(Scale, 0, 1)`, where α is the current envelope value. Above 1, `Scale` increases the amplitude of [procedural shakes](../camera-patches.md#procedural-shakes) while preserving the envelope.
 
 ## The four tools compared
 
@@ -60,13 +55,13 @@ Key points from the diagram:
 | **Runs its own node graph** | Yes | No | No | Yes |
 | **Has enter/exit envelope** | No | No | No | Yes |
 | **Layered by index (multiple at once)** | No | No | No | Yes |
-| **Works in Sequencer timeline** | No | No | No | Yes |
+| **Sequencer use** | Inside camera or Patch graphs | — | — | Dedicated track |
 
 Use an Action for an effect you can express in one callback. Use a Patch when the effect needs its own graph, such as a spring-damped offset that follows a pivot actor.
 
 ## Lifecycle
 
-Every Patch instance passes through four phases:
+A timed runtime Patch normally follows this sequence.
 
 ```mermaid
 flowchart LR
@@ -85,7 +80,7 @@ flowchart LR
     class EP term;
 ```
 
-The easing curve (`EComposableCameraPatchEase`: Linear, EaseIn, EaseOut, EaseInOut, Smooth) is applied symmetrically to both ramps. `EnterDuration ≤ 0` short-circuits directly to Active on the first frame — no invisible α = 0 frame is wasted.
+Both ramps use the asset's easing curve. Zero enter duration makes the effect active on the first application. Stopping during entry fades from the current alpha. A fresh [continuous request](../camera-patches.md#continuous-patches) during exit can resume the effect.
 
 ## Expiration channels
 
@@ -93,18 +88,15 @@ A Patch can expire through any combination of:
 
 - **Duration** — after a fixed number of seconds in the Active phase.
 - **Manual** — when `ExpirePatch(handle)` is called explicitly.
-- **Condition** — when the asset's `CanRemain()` override returns `false`.
+- **Condition** — when the instance's **Remain Condition** object returns `false` from `CanRemain()`. The asset provides the fallback if no object is assigned.
 - **OnCameraChange** — when the Director's running camera changes (per-call flag on `FComposableCameraPatchActivateParams`).
 
 The first enabled channel to fire starts the exit ramp.
 
-## Two surfaces
+## Choosing the scope
 
-Patches are designed to work from two independent surfaces:
-
-- **Blueprint / C++ runtime path** — `AddCameraPatch` on the active Director, driven by gameplay events. Suitable for dynamic, event-driven effects whose timing isn't known ahead of time.
-- **Sequencer timeline path** — a `UMovieSceneComposableCameraPatchTrack` on a Level Sequence, driving a `UComposableCameraLevelSequenceActor`. Suitable for authored cinematic overlays whose timing is locked to the timeline.
-
-The two surfaces are orthogonal: a gameplay Patch applies on the PCM Director's running camera, while a Sequencer Patch applies on the LS Actor's internal CineCamera. Both can be active simultaneously without interfering.
+- **Context** — use **Add Camera Patch** to target the active or a named context. A live source context can still contribute its Patches during a blend.
+- **Player** — use **Request Camera Patch This Frame** for a sustained global effect, or **Add World Camera Patch** to trigger a distance-attenuated effect for each nearby local player. Global Patches survive a context switch unless their expiration rules end them.
+- **Sequencer** — use a **Composable Camera Patch Track** section to apply an overlay to a bound Level Sequence actor's CineCamera. Its section range controls the lifetime independently of gameplay requests.
 
 For the full authoring guide, see [User Guide → Camera Patches](../camera-patches.md).

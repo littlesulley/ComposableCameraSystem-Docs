@@ -338,7 +338,7 @@ Ortho far clip plane (only honored when ProjectionMode = Orthographic).
 inline bool HasPostProcessSettings() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:173
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:178
 
 True when this pose carries post-process overrides.
 
@@ -352,7 +352,7 @@ True when this pose carries post-process overrides.
 inline const FPostProcessSettings * GetPostProcessSettings() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:176
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:181
 
 Read-only pointer to this pose's post-process settings, or nullptr when unset.
 
@@ -364,7 +364,7 @@ Read-only pointer to this pose's post-process settings, or nullptr when unset.
 FPostProcessSettings & EnsureMutablePostProcessSettings()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:179
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:184
 
 Acquire exclusive mutable post-process settings via the zero-alloc steady-state COW pool.
 
@@ -376,7 +376,7 @@ Acquire exclusive mutable post-process settings via the zero-alloc steady-state 
 void SetPostProcessSettings(const FPostProcessSettings & InSettings)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:182
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:187
 
 Copy external post-process settings into this pose's pooled payload.
 
@@ -390,7 +390,7 @@ Copy external post-process settings into this pose's pooled payload.
 inline void ClearPostProcessSettings()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:185
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:190
 
 Drop any post-process payload carried by this pose.
 
@@ -404,7 +404,7 @@ Drop any post-process payload carried by this pose.
 void AddStructReferencedObjects(class FReferenceCollector & Collector) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:188
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:197
 
 Surface UObject references inside PostProcessPayload (LUT textures, blendable materials) to GC.
 
@@ -418,7 +418,7 @@ Surface UObject references inside PostProcessPayload (LUT textures, blendable ma
 double GetEffectiveFieldOfView() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:199
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:208
 
 Resolve the effective horizontal FOV in degrees. Uses FocalLength + SensorWidth if FocalLength > 0, otherwise uses FieldOfView directly. Falls back to a reasonable default if both are unset.
 
@@ -430,7 +430,7 @@ Resolve the effective horizontal FOV in degrees. Uses FocalLength + SensorWidth 
 void SetFieldOfViewDegrees(double InFieldOfViewDegrees)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:205
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:214
 
 Set FOV in degrees, clearing the FocalLength sentinel so this pose is unambiguously in degrees mode. Nodes that produce an FOV in degrees (like FieldOfViewNode) should call this instead of assigning FieldOfView directly.
 
@@ -444,7 +444,7 @@ Set FOV in degrees, clearing the FocalLength sentinel so this pose is unambiguou
 bool ApplyPhysicalCameraSettings(FPostProcessSettings & InOutPostProcessSettings, bool bOverwriteSettings = false) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:218
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:227
 
 Apply physical-camera-derived settings (DoF, exposure) to a post-process settings block. DoF is gated by PhysicalCameraBlendWeight; exposure is gated by ExposureBlendWeight. The physical-exposure enable flag is preserved, not toggled here. When that flag is enabled upstream, Lens-driven f-stop changes follow UE's physical-camera semantics and may affect exposure.
 
@@ -467,7 +467,7 @@ true if any settings were written, false if the call was a no-op.
 void BlendBy(const FComposableCameraPose & Other, float OtherWeight)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:230
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:239
 
 Blend this pose toward Other by OtherWeight in [0, 1]. Blend rules (see struct comment for categories):
 
@@ -495,7 +495,7 @@ Blend this pose toward Other by OtherWeight in [0, 1]. Blend rules (see struct c
 static void StartupPostProcessPool()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:191
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:200
 
 Module lifecycle hooks for the reusable FPostProcessSettings payload pool.
 
@@ -509,13 +509,14 @@ Module lifecycle hooks for the reusable FPostProcessSettings payload pool.
 static void ShutdownPostProcessPool()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:192
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:201
 
 ### Private Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
 | `TSharedPtr< FPostProcessSettings >` | [`PostProcessPayload`](#postprocesspayload)  | Optional pooled Copy-on-Write post-process payload. Null when no node or proxy contributed post-process overrides, keeping sizeof(FComposableCameraPose) compact (~136 bytes vs ~2.5 KB) and making pose copies and blends zero-cost for the common non-PP case. |
+| `uint32` | [`PostProcessPayloadPoolGeneration`](#postprocesspayloadpoolgeneration)  | Generation token stamped by FPostProcessPayloadPool when PostProcessPayload was acquired from the active pool; 0 means unpooled (exclusive when IsUnique()). Prevents COW aliasing across pool Shutdown/Startup cycles. |
 
 ---
 
@@ -528,3 +529,15 @@ TSharedPtr< FPostProcessSettings > PostProcessPayload
 Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:167
 
 Optional pooled Copy-on-Write post-process payload. Null when no node or proxy contributed post-process overrides, keeping sizeof(FComposableCameraPose) compact (~136 bytes vs ~2.5 KB) and making pose copies and blends zero-cost for the common non-PP case.
+
+---
+
+#### PostProcessPayloadPoolGeneration { #postprocesspayloadpoolgeneration }
+
+```cpp
+uint32 PostProcessPayloadPoolGeneration = 0
+```
+
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:172
+
+Generation token stamped by FPostProcessPayloadPool when PostProcessPayload was acquired from the active pool; 0 means unpooled (exclusive when IsUnique()). Prevents COW aliasing across pool Shutdown/Startup cycles.

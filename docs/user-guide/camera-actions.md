@@ -74,6 +74,8 @@ Set **Only for Current Camera** to bind the action to the camera active when you
 
 In Blueprint, **Add Action** creates an action from a class. **Add Camera Action** starts from a [configured Action asset](blueprint-api.md#asset-backed-actions-and-modifiers). Pass the returned object to **Remove Action Instance** to stop that specific action. With `Manual` in its expiration mode, you can also call `ExpireAction()` on the object.
 
+By default several instances can coexist. Set **Exclusive By Class** on an incoming action to expire existing matches of its class, including subclasses. For example, use this to restart a pitch reset on the next input. **Expire Action** by class also targets all matches. Use the returned object when only one should stop.
+
 ## Shipped actions
 
 The plugin ships three concrete actions:

@@ -9,7 +9,7 @@
 struct FComposableCameraTransitionInitParams
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:21
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:24
 
 Parameters passed when a transition is initialized. Contains the source pose data needed for transitions to set up their internal state.
 
@@ -31,7 +31,7 @@ FComposableCameraPose CurrentSourcePose
 
 Type: [`FComposableCameraPose`](FComposableCameraPose.md#fcomposablecamerapose)
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:27
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:30
 
 Source pose at the moment the transition starts (the blended output the player was seeing).
 
@@ -45,7 +45,7 @@ FComposableCameraPose PreviousSourcePose
 
 Type: [`FComposableCameraPose`](FComposableCameraPose.md#fcomposablecamerapose)
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:31
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:34
 
 Previous frame's source pose (for velocity-based transitions like inertialization).
 
@@ -57,6 +57,6 @@ Previous frame's source pose (for velocity-based transitions like inertializatio
 float DeltaTime { 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:35
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraTransitionBase.h:38
 
 Delta time of the frame when the transition was created.

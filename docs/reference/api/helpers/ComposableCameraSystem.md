@@ -131,7 +131,7 @@ Apply Slerp to two vectors, no normalization is needed.
 inline std::pair< float, float > SolveCameraRotationForScreenTarget(float TanHalfHOR, float AspectRatio, const FVector & Direction, float ScreenX, float ScreenY, float FallbackYaw = 0.f)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:182
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:192
 
 Closed-form solver for (Pitch X, Yaw Y) rotation (Roll = 0) such that the world-space ray `Direction` (from camera origin) projects onto the normalized screen coords `(ScreenX, ScreenY)` in [-0.5, 0.5]. Returns { Pitch, Yaw } in degrees, UE convention (positive pitch = up, positive yaw = right). Replaces the iterative Newton solver formerly duplicated inside ScreenSpacePivotNode and ScreenSpaceConstraintsNode.
 
@@ -205,7 +205,7 @@ L < Zero-length Direction (pivot at camera position). Returns (0, 0); upstream c
 inline bool ProjectWorldPointToScreen(const FVector & WorldPoint, const FVector & CameraPos, const FRotator & CameraRot, float TanHalfHOR, float AspectRatio, FVector2D & OutScreenCoord)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:280
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:290
 
 Forward projection: a world point ->normalized screen coords [-0.5, 0.5], matching the convention used by SafeZoneCenter on ScreenSpacePivotNode and Placement.ScreenPosition / Aim.ScreenPosition on the Shot data structs.
 
@@ -240,7 +240,7 @@ True iff the point is in front of the camera (Px > 0).
 inline FVector4 FindEigenVectorByPowerIteration(const FMatrix & M, const FVector4 & V, const int Steps, const float Epsilon = UE_SMALL_NUMBER)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:305
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:315
 
 Power iteration to find dominant eigenvector of symmetric 4x4 quaternion covariance matrix.
 
@@ -254,7 +254,7 @@ Power iteration to find dominant eigenvector of symmetric 4x4 quaternion covaria
 inline std::pair< FRotator, FVector4 > MatrixInterpRotation(const TArray< FRotator > & Rotations, const TArray< float > & Weights, FVector4 InitialEigenVector = FVector4{ 0, 0, 0, 1})
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:381
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:408
 
 ---
 
@@ -266,7 +266,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:381
 inline FRotator CircularInterpRotation(const TArray< FRotator > & Rotations, const TArray< float > & Weights, float Epsilon)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:420
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:447
 
 ---
 
@@ -278,7 +278,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:420
 inline FRotator QuaternionInterpRotation(const TArray< FRotator > & Rotations, const TArray< float > & Weights)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:445
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:472
 
 ---
 
@@ -290,7 +290,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:445
 inline FRotator AngleInterpRotation(const TArray< FRotator > & Rotations, const TArray< float > & Weights)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:466
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:493
 
 ---
 
@@ -302,7 +302,7 @@ Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:466
 template<typename... Args> inline float GetClosestAngleDegree(float InAngle, Args... Angles) requires (std::is_floating_point_v<Args> && ...)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:510
+Defined in Source/ComposableCameraSystem/Public/Math/ComposableCameraMath.h:540
 
 ---
 

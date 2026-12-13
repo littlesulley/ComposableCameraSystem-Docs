@@ -6,6 +6,7 @@ Build cameras in Unreal Engine 5.6 and later by combining nodes for framing, mov
 
 - Install the plugin and build your first camera in [Getting Started](getting-started/index.md).
 - Learn the graph editor, Blueprint controls, and blending in the [User Guide](user-guide/index.md).
+- Switch views with the [Camera Auto-Director](user-guide/auto-director.md), layer [procedural shakes](user-guide/camera-patches.md#procedural-shakes), or [compose shots in Sequencer](reference/sequencer-camera-instances.md).
 - Follow a complete example in [Tutorials](tutorials/index.md).
 - Write your own nodes, transitions, modifiers, or actions with [Extending](extending/index.md).
 - Look up a node or API in the [Reference](reference/index.md), or check the [FAQ](faq/index.md) if you're stuck.

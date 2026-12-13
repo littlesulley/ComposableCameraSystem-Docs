@@ -2,6 +2,18 @@
 
 Reverse-chronological log of documentation updates.
 
+## 2026-12-13 — plugin [`867c7a4..c2b19b6`](https://github.com/littlesulley/ComposableCameraSystem/compare/867c7a443c2ed9bf0f7283aca0dcf8e06ffceb3f...c2b19b64478cf77821127695b02bb818246d200c)
+
+Four commits cover native evaluators and the Slate HUD, camera authoring features, runtime and editor fixes, and editor-only test isolation.
+
+- Added a [Camera Auto-Director guide](user-guide/auto-director.md) with a working rule layout. Expanded existing guides for sub-graphs, search and bypass, Live Edit, [transition routing](user-guide/transitions-and-blending.md#authoring-the-transition-table), mesh layers, the HUD and profiling.
+- Documented [procedural shakes](user-guide/camera-patches.md#procedural-shakes), continuous and spatial Patch requests, Blueprint pins and evaluator lifetimes. Replaced Math node drafts with examples.
+- Updated [Sequencer tutorials](tutorials/shot-based-keyframing.md) for Camera Instances, subject binding, draft protection and managed cuts. Removed obsolete Shot Track instructions and outdated screenshots.
+- Regenerated 333 C++ reference pages plus the index and navigation. Added 51 pages, updated 190 including the index and removed none. Preserved type anchors in the rendered reference.
+- **Follow-up.** Recheck the manually corrected API descriptions on regeneration until the source comments catch up, especially for Shot presets, Patches, graph parameter renaming, transitions, teardown and debug tree fields.
+
+---
+
 ## 2026-12-09 — plugin `10e885b..867c7a4`
 
 **Plugin commits** ([compare](https://github.com/littlesulley/ComposableCameraSystem/compare/10e885bad494488645ff010c052f9c20a87a2ebe...867c7a443c2ed9bf0f7283aca0dcf8e06ffceb3f))

@@ -20,12 +20,12 @@ Invisible, tool-owned Level data container. Users never place or edit it. Its tr
 | Return | Name | Description |
 |--------|------|-------------|
 |  | [`AComposableCameraMeshSurfaceStorageActor`](#acomposablecamerameshsurfacestorageactor-1)  |  |
-| `void` | [`PostLoad`](#postload-6) `virtual` `override` |  |
-| `void` | [`BeginPlay`](#beginplay-3) `virtual` `override` |  |
-| `void` | [`EndPlay`](#endplay-4) `virtual` `override` |  |
+| `void` | [`PostLoad`](#postload-7) `virtual` `override` |  |
+| `void` | [`BeginPlay`](#beginplay-5) `virtual` `override` |  |
+| `void` | [`EndPlay`](#endplay-6) `virtual` `override` |  |
 | const TArray< [`FComposableCameraMeshLayerDefinition`](../structs/FComposableCameraMeshLayerDefinition.md#fcomposablecamerameshlayerdefinition) > & | [`GetLayers`](#getlayers) `const` `inline` |  |
 | const [`FComposableCameraMeshSurfaceRuntimeData`](../structs/FComposableCameraMeshSurfaceRuntimeData.md#fcomposablecamerameshsurfaceruntimedata) & | [`GetRuntimeData`](#getruntimedata) `const` `inline` |  |
-| `bool` | [`QueryLayers`](#querylayers) `const` | Returns all enabled Layers covering the nearest floor surface. |
+| `bool` | [`QueryLayers`](#querylayers) `const` | Returns all enabled Layers covering the nearest floor surface (or closest to PreferredWorldDistance when >= 0). |
 
 ---
 
@@ -39,7 +39,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 
 ---
 
-#### PostLoad { #postload-6 }
+#### PostLoad { #postload-7 }
 
 `virtual` `override`
 
@@ -51,7 +51,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 
 ---
 
-#### BeginPlay { #beginplay-3 }
+#### BeginPlay { #beginplay-5 }
 
 `virtual` `override`
 
@@ -63,7 +63,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 
 ---
 
-#### EndPlay { #endplay-4 }
+#### EndPlay { #endplay-6 }
 
 `virtual` `override`
 
@@ -104,12 +104,12 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 `const`
 
 ```cpp
-bool QueryLayers(const FVector & WorldPosition, double MaxWorldDistance, double SameSurfaceTolerance, FComposableCameraMeshLayerQueryResults & OutResults) const
+bool QueryLayers(const FVector & WorldPosition, double MaxWorldDistance, double SameSurfaceTolerance, FComposableCameraMeshLayerQueryResults & OutResults, double PreferredWorldDistance = -1.0) const
 ```
 
 Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:30
 
-Returns all enabled Layers covering the nearest floor surface.
+Returns all enabled Layers covering the nearest floor surface (or closest to PreferredWorldDistance when >= 0).
 
 ### Private Attributes
 
@@ -128,7 +128,7 @@ TArray< FComposableCameraMeshLayerDefinition > LayerDefinitions
 
 Type: TArray< [`FComposableCameraMeshLayerDefinition`](../structs/FComposableCameraMeshLayerDefinition.md#fcomposablecamerameshlayerdefinition) >
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:61
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:63
 
 ---
 
@@ -140,7 +140,7 @@ FComposableCameraMeshSurfaceRuntimeData RuntimeData
 
 Type: [`FComposableCameraMeshSurfaceRuntimeData`](../structs/FComposableCameraMeshSurfaceRuntimeData.md#fcomposablecamerameshsurfaceruntimedata)
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:64
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:66
 
 ### Private Methods
 
@@ -156,4 +156,4 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 void RebuildQueryResources(bool bRebuildSpatialIndex = true)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:58
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceStorageActor.h:60

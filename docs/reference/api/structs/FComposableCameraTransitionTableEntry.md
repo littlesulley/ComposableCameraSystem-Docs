@@ -13,7 +13,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTrans
 
 One entry in the transition routing table.
 
-Supports exact (Source -> Target) pairs, optional bidirectional matching (Source <-> Target), explicit wildcard opt-ins (bMatchAnySource / bMatchAnyTarget), and reusable TransitionPreset data assets. Exact matches always take precedence over wildcard matches.
+Supports exact (Source -> Target) pairs, optional bidirectional matching (Source <-> Target), explicit wildcard opt-ins (bMatchAnySource / bMatchAnyTarget), and reusable TransitionPreset data assets. Both endpoints contribute to the [routing score](../../../user-guide/transitions-and-blending.md#how-the-matrix-picks-a-rule).
 
 ### Public Attributes
 
@@ -28,7 +28,7 @@ Supports exact (Source -> Target) pairs, optional bidirectional matching (Source
 | `bool` | [`bBidirectional`](#bbidirectional)  | When true, this entry also matches the reverse direction (Target -> Source). |
 | TObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) > | [`Transition`](#transition-1)  | Inline transition instance to use (takes priority over TransitionPreset when non-null). |
 | TSoftObjectPtr< [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) > | [`TransitionPreset`](#transitionpreset)  | Optional reusable transition preset asset used when inline Transition is null. |
-| `FString` | [`DisplayTitle`](#displaytitle)  | Computed display string for the array header (e.g. "ThirdPerson -> FirstPerson"). |
+| `FString` | [`DisplayTitle`](#displaytitle-1)  | Computed display string for the array header (e.g. "ThirdPerson -> FirstPerson"). |
 
 ---
 
@@ -148,7 +148,7 @@ Optional reusable transition preset asset used when inline Transition is null.
 
 ---
 
-#### DisplayTitle { #displaytitle }
+#### DisplayTitle { #displaytitle-1 }
 
 ```cpp
 FString DisplayTitle

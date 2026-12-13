@@ -21,7 +21,7 @@ Find the settings for each node in the [Node Catalog](../reference/nodes.md).
 
 ## 1. Create the type asset
 
-Content Browser → right-click → **Composable Camera System → Camera Type Asset**. Name it `CT_ThirdPersonFollow`. Double-click to open the graph editor.
+Content Browser → right-click → **Composable Camera System → Composable Camera Type**. Name it `CT_ThirdPersonFollow`. Double-click to open the graph editor.
 
 ![[assets/images/Pasted image 20260417092149.png]]
 

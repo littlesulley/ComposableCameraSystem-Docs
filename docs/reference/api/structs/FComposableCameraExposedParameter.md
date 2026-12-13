@@ -40,7 +40,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 
 Unique name of the parameter (used in K2Node pins, DataTable columns, and ParameterBlock keys).
 
-Read-only on purpose: this name is the lookup key for every consumer (K2 node UserOverrideNames, DataTable row Values map, ParameterBlock activation keys, the row editor's orphan detection, the K2 node's per-pin SetParameterBlockValue emission). Editing it from the Details panel would silently break all of those without any rename plumbing. To rename an exposed parameter, unexpose it from the graph and re-expose the underlying pin under a new name (or rename the underlying C++ pin declaration in code).
+This key is read-only in Details. To change it, right-click the exposed camera input in the graph and choose **Rename Exposed Parameter...**. Review Blueprint connections, DataTable overrides and other callers that reference the old name. For a label change alone, edit `DisplayName`. See [Exposing parameters](../../../user-guide/authoring-camera-types.md#exposing-parameters).
 
 ---
 

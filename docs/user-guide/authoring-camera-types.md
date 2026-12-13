@@ -1,14 +1,19 @@
 # Authoring Camera Types
 
-A **camera type asset** (`UComposableCameraTypeAsset`) holds the graph, exposed parameters, camera variables, and default transitions. At runtime, the plugin creates an `AComposableCameraCameraBase` and configures it from the asset.
+A **camera type asset** (`UComposableCameraTypeAsset`) holds the graph, exposed parameters, camera variables, and default transitions. At activation, a gameplay camera instance (`UComposableCameraInstance`) runs the graph with its own evaluator and runtime values.
 
 ## Creating the asset
 
-In the Content Browser, right-click → **Composable Camera System → Camera Type Asset** (or use **Add → Composable Camera System → Camera Type Asset**). Name it with a consistent prefix so assets are easy to find — the conventions in the shipped content use `CT_` for *Camera Type* (e.g. `CT_ThirdPersonFollow`, `CT_OrbitAim`, `CT_TopDown`).
+In the Content Browser, choose **Add → Composable Camera System → Composable Camera Type**. The tutorials use names such as `CT_ThirdPersonFollow`. The [shipped presets](../reference/camera-presets.md) include `Camera_BasicThirdPerson`.
+
 ![[assets/images/Pasted image 20260416222549.png]]
 
-Double-click the new asset to open the camera type editor. You'll see an empty graph with two sentinel nodes pre-placed: a **Start** node and an **Output** node. The Start node has no inputs; the Output node has a single exec input and represents the pose handed back to the director at the end of the frame. Every camera's per-frame execution chain begins at Start and ends at Output.
+Double-click the asset to open the camera type editor. Wire the per-frame chain from **Start** to **Output**. The amber **BeginPlay** below Start is for optional calculations that run once before the first tick. See [The two exec chains](graph-editor.md#the-two-exec-chains).
+
 ![[assets/images/Pasted image 20260416222625.png]]
+
+The screenshots show an earlier editor with a single **Camera Tag**. Use **Camera Tags** in the current asset Details panel.
+
 ## Placing nodes
 
 Right-click on the empty canvas to open the context menu. Under **Camera Nodes** you'll find every non-abstract `UComposableCameraCameraNodeBase` subclass the engine knows about — built-in nodes like `ReceivePivotActor`, `PivotOffset`, `CameraOffset`, `LookAt`, `FieldOfView`, plus any Blueprint-authored nodes in the project.
@@ -34,57 +39,74 @@ For pawn-centric gameplay cameras, actor inputs on nodes such as `ReceivePivotAc
 !!! tip "Exec order matters"
     Nodes run in strict exec-wire order. For example, a `LookAtNode` that runs before `CollisionPushNode` makes the camera face the target *before* being pushed by a wall; reversing the order makes the camera face the target *after* being pushed. Neither is wrong — they give different feels. If a node's behavior surprises you, the first thing to check is where it sits on the exec chain.
 
-!!! warning "Control Rotation node always places first"
-	 The Control Rotation should almost always be placed before any other position-altering nodes, e.g., the Pivot Damping node. 
+!!! tip "Orbit before damping"
+    For an orbit camera, put Control Rotate before Pivot Damping so damping uses the current frame's camera axes.
 
 ## Data pins vs exec pins
 
-Every node has two kinds of pins.
+Use exec pins for order and data pins for values.
 
 **Exec pins** (the white triangles at top-left and top-right) define the execution order. Each node has at most one exec-in and one exec-out, and the chain is strictly linear — no branching, no loops.
 
 **Data pins** (the coloured circles on the sides) are how nodes pass typed values to each other. An output data pin on one node can wire into an input data pin on another; the input reads whatever the source wrote this frame. Common patterns:
 
 - `ReceivePivotActorNode` has an output pin `PivotPosition` (Vector3D). Wire it into the `PivotPosition` input on `PivotOffsetNode`, and the offset node acts on the pivot the receive node just published.
-- `ControlRotateNode` has outputs like `Yaw` and `Pitch` (Float). Wire them into other nodes that need to know the current orbit rotation.
+- `ControlRotateNode` publishes `CameraRotationInput` (Vector2D), the yaw and pitch changes applied this frame.
 
 Data pins need compatible types. For Float and Double, insert a [Math conversion node](../reference/nodes.md#float-and-double-conversion). Struct pins must use the same USTRUCT, and Object pins follow inheritance rules. When a wire is rejected, hover for the reason.
 
 ## Exposing parameters
 
-Expose inputs that vary by activation. For example, exposing `FollowTarget` lets several characters reuse the same third-person rig.
+Expose inputs that vary by activation. For example, exposing **Pivot Actor** lets several characters reuse the same third-person rig.
 
-To expose an input pin:
-
-1. Right-click the pin.
+1. Right-click an input pin on a camera-chain node.
 2. Select **Expose as Camera Parameter**.
+
 ![[assets/images/Pasted image 20260416222938.png]]![[assets/images/Pasted image 20260416223028.png]]
-Three things happen:
 
-- Any existing wire to the pin is removed (exposing and wiring are mutually exclusive — a pin is either driven by a wire, exposed to callers, or left at its authored default).
-- A new entry appears in the type asset's **Exposed Parameters** list (visible in the Details panel when no node is selected).
-- The pin renders in grey with an `(Exposed)` suffix, marking it as no longer wireable.
+The editor removes any existing wire, marks the pin grey with an `(Exposed)` suffix and adds an entry under **Exposed Parameters** in the asset's Details panel. Use **Unexpose Parameter** to wire that input again.
+
 ![[assets/images/Pasted image 20260419210156.png]]
-The exposed parameter inherits its display name, tooltip, and `bRequired` flag from the C++ pin declaration on first exposure — from that point on, per-asset values are the source of truth. You can edit display name, tooltip, and required-ness in the Details panel without touching the underlying node.
-![[assets/images/Pasted image 20260416223311.png]]
-!!! warning "Parameter names are identity"
-    `ParameterName` is the lookup key every consumer uses: K2 node pins, DataTable rows, parameter blocks, the row editor's orphan detection. Renaming a parameter via the Details panel is deliberately forbidden — if you need a different name, unexpose the pin and re-expose under the new name. Every caller that referenced the old name will then surface as a broken pin or an orphan entry, which is exactly what you want (silent name drift is worse than a visible break).
 
-Exposed parameters are **one-shot inputs**: the caller's value is applied once at camera activation and persists unchanged for the camera's lifetime.
+The exposed parameter inherits its display name, tooltip and `bRequired` flag from the pin declaration on first exposure. You can edit all three in Details without changing the node.
+
+!!! warning "Renaming a parameter changes its lookup key"
+    For a label change, edit **Display Name** in Details. To change the key, right-click the exposed pin and choose **Rename Exposed Parameter...**. Check the resulting name because the editor adds a suffix to resolve collisions with variables or other parameters. Recheck Blueprint connections, DataTable overrides and any parent sub-graphs that used the old key.
+
+For a normal camera activation, callers supply exposed parameters once. A [sub-graph](#reuse-a-sub-graph) can also receive values from its parent on each tick.
 
 ## Camera-level variables
 
 Use variables to keep state across frames or share a value among nodes. Both kinds are available in the Details panel.
 
-- **Internal Variables** — the caller cannot touch them. Initial value comes from the `InitialValueString` you type in. Reset every frame by ticking `bResetEveryFrame`, or persist across frames by leaving it off.
-- **Exposed Variables** — the caller *may* override the initial value at activation, through the same parameter-block keyspace as exposed parameters. If the caller omits the value, `InitialValueString` is still the fallback.
+- **Internal Variables** start with the typed **Initial Value** in Details. Enable **Reset Every Frame** to restore the initial value each frame. Leave it off to carry state forward.
+- **Exposed Variables** additionally let callers override that initial value at activation. Parameters and variables share a namespace, so give each a unique name.
 
 Both read and write from the graph through dedicated **Get** and **Set** variable nodes. Right-click the canvas → **Variables → Get → Internal → {var}** (or Exposed / Set). Get nodes are pure data conduits — no exec pins; wire their output into a camera node's input. Set nodes have an exec pair — splice them into the Start→…→Output chain at the point where the write should happen, and wire a source value into the Set's input pin.
 
-The practical difference between "wire a pin" and "Set a variable" is **persistence**. A wired pin is evaluated fresh every frame and discarded; a variable persists until overwritten (or until the camera is destroyed). A damping node that wants to blend from "last frame's smoothed value" to "this frame's raw value" needs a variable — a wire can't carry frame-to-frame state.
+![[assets/images/Pasted image 20260416223311.png]]
+
+The yellow highlights pair an exposed variable with its Get node. The blue highlights pair an internal variable with its Set node.
+
+Use a wire when a downstream node needs a value computed earlier on the same chain. To read last frame's result, use a persistent variable and read it before the next Set.
 
 !!! tip "When to expose vs keep internal"
-    A variable should be **exposed** only if callers have a reason to seed different initial values on different activations. If a variable's initial value is a property of the camera type itself (e.g. an internal "smoothed yaw accumulator" that always starts at the character's yaw), keep it **internal** — exposing it pollutes the K2 node's parameter list for no benefit.
+    Keep local state internal. Expose a variable when a caller needs to supply its initial value or when a parent graph needs to read a child graph's result.
+
+## Reuse a sub-graph
+
+Use **Sub-Graph (Camera Prefab)** to share a stretch of a rig across camera types. The child receives the current pose, evaluates its own chain and passes the result to the next parent node. Each placement keeps its own runtime state.
+
+For example, to reuse a damped pivot in a follow camera and an aim camera, build it once.
+
+1. Create a Camera Type Asset for the child. Wire **Start → Receive Pivot Actor → Pivot Damping → Output** and connect the two **Pivot Position** data pins. Set **Pivot Actor Source** to **Explicit Actor** and expose **Pivot Actor** for the parent to supply.
+2. Right-click the damping node's **Pivot Position** output and choose **Promote to Exposed Variable**. Name the variable `DampedPivot` in Details. Insert the new **Set** node into the exec chain immediately after damping, before Output. Save the child.
+3. In each parent, add **Camera Nodes → Composition → Sub-Graph (Camera Prefab)** to the Start chain. Assign the child in **Sub Graph Asset**. Exposed parameters and variables appear as typed inputs. A variable written by a **Set** on either child chain also appears as an output.
+4. Supply the target, then wire the child's `DampedPivot` output to **Camera Offset → Pivot Position** downstream. Build the parent. Double-click the sub-graph node or choose **Open Sub-Graph Asset** to edit the child. Reopen the parent to refresh pins after changing the child's interface.
+
+Static defaults seed persistent child variables on initialization or reset. A wire from a per-frame source can overwrite that value each tick, so leave the input unwired when the child owns the running value.
+
+The node also accepts a Patch Type Asset. Child nodes still have to work in the parent's evaluation context, including any Patch or Sequencer restrictions. A child can appear in several places. Build rejects references back to an ancestor and nesting deeper than eight levels, including paths through Mixing Camera nodes.
 
 ## Typical compositions
 
@@ -113,10 +135,10 @@ For level-sequence-driven cinematics, use the [Play Cutscene Sequence](../tutori
 
 **Aim / zoom camera** (typically activated on a context push during ADS):
 ```
-ReceivePivotActor
+ControlRotateNode (slower input rate — use a modifier on top)
+  → ReceivePivotActor
   → PivotOffset (tighter shoulder)
   → CameraOffset (shorter boom)
-  → ControlRotateNode (slower input rate — use a modifier on top)
   → FieldOfView (zoomed)
 ```
 
@@ -124,18 +146,27 @@ The aim camera is typically pushed onto a `Aim` context (see [Context Stack](con
 
 ## Setting the default transition
 
-Open the type asset, select the empty canvas (so the Details panel shows the type asset itself), and find the **Transition** section. Populate `EnterTransition` with an instanced transition object — `InertializedTransition` is a good default for most gameplay cameras, with `TransitionDuration` around 0.3–0.6 seconds. See [Transitions & Blending](transitions-and-blending.md) for how this interacts with the rest of the resolution chain.
+Click the empty canvas and find **Transition** in Details. Set **Enter Transition** for blends into this camera and **Exit Transition** for blends away from it. If neither a caller override nor a transition table rule supplies the blend, the source's exit takes precedence over the target's enter. See [Transitions & Blending](transitions-and-blending.md).
 ![[assets/images/Pasted image 20260416223540.png]]
 ## Runtime Previewer
 
 When the asset is running in PIE, open **Window -> Runtime Previewer** from the Camera Type Asset editor to inspect the live pawn/camera relationship in a docked preview viewport. The tab uses the same toolbar **Debug** picker as graph debug overlays, so bind a matching runtime camera instance first.
 
-The previewer keeps the controlled pawn around the preview origin, mirrors skeletal pose when possible, and draws the runtime camera marker, frustum, movement arrow, FOV, context name, and active-camera state relative to that pawn. Dragging in the previewer only moves the editor observer camera; it does not move the PIE pawn or change the runtime camera result.
+The previewer keeps the controlled pawn near the origin and mirrors its skeletal pose when possible. It draws the runtime camera marker, frustum, movement arrow, FOV, context name and active-camera state relative to the pawn. Drag to move the observer camera independently of PIE. Click the magnifying glass (**Frame preview subject**) to recenter the view.
 
 ![[assets/images/Pasted image 20260603154513.png]]
 
+## Tune a running camera with Live Edit
+
+1. Start PIE, activate the camera and select it in **Debug**. Choose **Live Edit** on the asset toolbar.
+2. Select a node in the **Node Chain** to adjust its **Runtime Parameters**. The chain follows the wired Start path. Use **Open Asset** to change the wiring.
+3. Press `D` or click **Mute Node** to try bypassing a node without reactivating the camera. Unmuting resets its state, including any interpolation in progress.
+4. Choose **Reset Trial** to restore the current graph and modifier inputs. To keep edited defaults and mute states, choose **Apply to Asset**, then save the asset. Applying leaves the trial active. Reset it to check the saved result with the usual drivers.
+
+Apply or reset pending edits before changing cameras. If PIE ends first, the panel becomes read-only and pending defaults remain available to apply.
+
 ## Saving and building
 
-Press `Ctrl+S` to save and validate the graph. Check **Build Messages** for issues such as missing exec wires, incompatible data pins, and orphaned parameters. The asset still saves when validation reports errors, so fix them before using it at runtime.
+Click **Build** to validate the graph and inspect **Build Messages**. Click a node-specific message to focus the problem. Use `Ctrl+S` to save. Resolve errors before using the asset at runtime.
 
 Once the asset compiles cleanly, it's ready to be referenced from a K2 `Activate Camera` node, a DataTable row, or C++ — see [Blueprint API](blueprint-api.md) for the activation side.

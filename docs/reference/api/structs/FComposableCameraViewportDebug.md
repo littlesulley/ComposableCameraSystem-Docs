@@ -33,13 +33,13 @@ This is distinct from [`FComposableCameraDebugPanel`](FComposableCameraDebugPane
 
 All cost is guarded `#if !UE_BUILD_SHIPPING`. The ticker's body compiles to nothing in shipping builds.
 
-Lifecycle is module-owned: [FComposableCameraSystemModule::StartupModule](FComposableCameraSystemModule.md#startupmodule) calls [Initialize()](#initialize-3); ShutdownModule calls [Shutdown()](#shutdown-1).
+Lifecycle is module-owned: [FComposableCameraSystemModule::StartupModule](FComposableCameraSystemModule.md#startupmodule) calls [Initialize()](#initialize-4); ShutdownModule calls [Shutdown()](#shutdown-1).
 
 ### Public Static Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`Initialize`](#initialize-3) `static` | Register the FTSTicker delegate. Idempotent. |
+| `void` | [`Initialize`](#initialize-4) `static` | Register the FTSTicker delegate. Idempotent. |
 | `void` | [`Shutdown`](#shutdown-1) `static` | Unregister the FTSTicker delegate. Idempotent. |
 | `bool` | [`ShouldShowAllNodeGizmos`](#shouldshowallnodegizmos) `static` | True when `CCS.Debug.Viewport.Nodes.All` is non-zero. Every per-node gizmo (both 3D `DrawNodeDebug` and 2D `DrawNodeDebug2D` paths) should show regardless of its own per-node CVar. The two paths share this switch intentionally: each node's 2D / 3D pieces already share one per-node CVar, so batching them into one "All" toggle keeps the mental model consistent. |
 | `bool` | [`ShouldShowAllTransitionGizmos`](#shouldshowalltransitiongizmos) `static` | True when `CCS.Debug.Viewport.Transitions.All` is non-zero. Every per-transition gizmo draws regardless of its own CVar. Same OR semantics as ShouldShowAllNodeGizmos, with Rewind capture allowed to force all transition gizmos through its draw sink. |
@@ -49,7 +49,7 @@ Lifecycle is module-owned: [FComposableCameraSystemModule::StartupModule](FCompo
 
 ---
 
-#### Initialize { #initialize-3 }
+#### Initialize { #initialize-4 }
 
 `static`
 

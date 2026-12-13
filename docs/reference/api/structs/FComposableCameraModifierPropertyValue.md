@@ -9,11 +9,11 @@
 struct FComposableCameraModifierPropertyValue
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:55
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:57
 
 Compact per-property snapshot replacing whole-node DuplicateObject clones.
 
-Continuous and POD values (up to FTransform 96B) live inline in PodBytes with zero heap and zero UObject allocations; UObject and non-POD USTRUCT values use reflected ObjectValue / StructValue fields so GC tracks them automatically.
+Continuous and POD values (up to FTransform 96B) live inline in PodBytes with zero heap and zero UObject allocations; UObject, non-POD USTRUCT, and generic properties (containers, FString, FText, interfaces, soft refs via a transient Shell UObject) use reflected ObjectValue / StructValue fields so GC and FBlueprintCompileReinstancer track and destroy them safely.
 
 ### Public Attributes
 
@@ -22,7 +22,6 @@ Continuous and POD values (up to FTransform 96B) live inline in PodBytes with ze
 | `TArray< uint8, TInlineAllocator< 96 > >` | [`PodBytes`](#podbytes)  |  |
 | `FInstancedStruct` | [`StructValue`](#structvalue)  |  |
 | `TObjectPtr< UObject >` | [`ObjectValue`](#objectvalue)  |  |
-| `TSharedPtr< void >` | [`DynamicPropertyStorage`](#dynamicpropertystorage)  | Fallback for rare non-POD non-struct properties (e.g. FString / FText / TSoftObjectPtr). |
 | `bool` | [`bValid`](#bvalid)  |  |
 
 ---
@@ -33,7 +32,7 @@ Continuous and POD values (up to FTransform 96B) live inline in PodBytes with ze
 TArray< uint8, TInlineAllocator< 96 > > PodBytes
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:59
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:61
 
 ---
 
@@ -43,7 +42,7 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 FInstancedStruct StructValue
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:62
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:64
 
 ---
 
@@ -53,19 +52,7 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 TObjectPtr< UObject > ObjectValue
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:65
-
----
-
-#### DynamicPropertyStorage { #dynamicpropertystorage }
-
-```cpp
-TSharedPtr< void > DynamicPropertyStorage
-```
-
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:68
-
-Fallback for rare non-POD non-struct properties (e.g. FString / FText / TSoftObjectPtr).
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:67
 
 ---
 
@@ -75,17 +62,17 @@ Fallback for rare non-POD non-struct properties (e.g. FString / FText / TSoftObj
 bool bValid = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:70
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:69
 
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`Reset`](#reset-2) `inline` |  |
+| `void` | [`Reset`](#reset-3) `inline` |  |
 
 ---
 
-#### Reset { #reset-2 }
+#### Reset { #reset-3 }
 
 `inline`
 
@@ -93,4 +80,4 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 inline void Reset()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:72
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:71

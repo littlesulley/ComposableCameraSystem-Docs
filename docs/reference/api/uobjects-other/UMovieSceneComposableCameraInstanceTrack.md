@@ -64,7 +64,7 @@ Only this generated Cut may be maintained by the instance editor.
 |  | [`UMovieSceneComposableCameraInstanceTrack`](#umoviescenecomposablecamerainstancetrack-1)  |  |
 | `bool` | [`IsInMovieScene`](#isinmoviescene) `const` | Also accepts prototype root tracks, for non-destructive editor migration. |
 | `void` | [`EvaluateParameters`](#evaluateparameters) `const` |  |
-| `void` | [`PostLoad`](#postload-7) `virtual` `override` |  |
+| `void` | [`PostLoad`](#postload-8) `virtual` `override` |  |
 | `void` | [`AddSection`](#addsection-1) `virtual` `override` |  |
 | `bool` | [`SupportsType`](#supportstype-1) `virtual` `const` `override` |  |
 | `UMovieSceneSection *` | [`CreateNewSection`](#createnewsection-1) `virtual` `override` |  |
@@ -114,7 +114,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/MovieSceneComposableC
 
 ---
 
-#### PostLoad { #postload-7 }
+#### PostLoad { #postload-8 }
 
 `virtual` `override`
 

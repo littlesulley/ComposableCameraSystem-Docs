@@ -9,7 +9,7 @@
 struct FComposableCameraActivateParams
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:246
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:255
 
 Parameters when activating a new camera.
 
@@ -32,7 +32,7 @@ Parameters when activating a new camera.
 bool bPreserveCameraPose { true }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:268
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:277
 
 ---
 
@@ -42,7 +42,7 @@ Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBa
 FTransform InitialTransform
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:272
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:281
 
 ---
 
@@ -52,7 +52,7 @@ Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBa
 bool bUseInitialTransformRotation { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:276
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:285
 
 ---
 
@@ -62,7 +62,7 @@ Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBa
 bool bFreezeSourceCamera { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:282
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:291
 
 ---
 
@@ -72,7 +72,7 @@ Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBa
 bool bIsTransient = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:286
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:295
 
 ---
 
@@ -82,7 +82,7 @@ Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBa
 float LifeTime = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:290
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:299
 
 ### Public Methods
 
@@ -100,7 +100,7 @@ Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBa
 FComposableCameraActivateParams() = default
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:250
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:259
 
 Defaulted constructor.
 
@@ -114,7 +114,7 @@ Defaulted constructor.
 inline FComposableCameraActivateParams(const FTransform & InInitialTransform)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:251
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:260
 
 ---
 
@@ -126,4 +126,4 @@ Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBa
 inline FComposableCameraActivateParams(bool bInPreserveCameraPose, const FTransform & InInitialTransform, bool bInUseInitialTransformRotation, bool bInIsTransient, float InLifeTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:252
+Defined in Source/ComposableCameraSystem/Public/Cameras/ComposableCameraCameraBase.h:261

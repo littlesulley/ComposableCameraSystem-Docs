@@ -9,7 +9,7 @@
 class UComposableCameraInstanceData
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:50
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:51
 
 > **Inherits:** `UObject`
 
@@ -35,7 +35,7 @@ FComposableCameraTypeAssetReference Camera
 
 Type: [`FComposableCameraTypeAssetReference`](../structs/FComposableCameraTypeAssetReference.md#fcomposablecameratypeassetreference)
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:55
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:56
 
 ---
 
@@ -45,7 +45,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 bool bComposition = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:58
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:59
 
 ---
 
@@ -57,7 +57,7 @@ FComposableCameraShot Shot
 
 Type: [`FComposableCameraShot`](../structs/FComposableCameraShot.md#fcomposablecamerashot)
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:61
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:62
 
 ---
 
@@ -69,7 +69,7 @@ TArray< FComposableCameraInstanceBinding > Subjects
 
 Type: TArray< [`FComposableCameraInstanceBinding`](../structs/FComposableCameraInstanceBinding.md#fcomposablecamerainstancebinding) >
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:64
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:65
 
 ---
 
@@ -81,7 +81,7 @@ TObjectPtr< UComposableCameraShotAsset > SourcePreset
 
 Type: TObjectPtr< [`UComposableCameraShotAsset`](UComposableCameraShotAsset.md#ucomposablecamerashotasset) >
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:67
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:68
 
 ### Public Methods
 
@@ -98,7 +98,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 | `bool` | [`IsTypeInterfaceValid`](#istypeinterfacevalid) `const` `inline` |  |
 | `const FString &` | [`GetTypeInterfaceError`](#gettypeinterfaceerror) `const` `inline` |  |
 | `void` | [`GatherFields`](#gatherfields)  | Reflection/path compilation is an authoring/activation operation, never a frame operation. |
-| `void` | [`ApplyInputs`](#applyinputs) `const` | Reapply exposed inputs without rebuilding a temporary ParameterBlock each frame. |
+| `void` | [`ApplyInputs`](#applyinputs) `const` | Reapply exposed inputs without rebuilding a temporary ParameterBlock each frame. When bApplyPersistentVariables is false, !bResetEveryFrame exposed variables are only written if their bag value changed relative to InOutLastAppliedVariables. |
 | `void` | [`PostLoad`](#postload-2) `virtual` `override` |  |
 
 ---
@@ -109,7 +109,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 void InitializeFromType(UComposableCameraTypeAsset * Type)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:69
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:70
 
 ---
 
@@ -119,7 +119,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 void InitializeFromShot(const FComposableCameraShot & InShot, UComposableCameraShotAsset * Preset = nullptr)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:70
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:71
 
 ---
 
@@ -129,7 +129,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 void CopyConfiguration(const UComposableCameraInstanceData & Source)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:71
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:72
 
 ---
 
@@ -139,7 +139,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 void CopyForAuthoring(const UComposableCameraInstanceData & Source)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:73
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:74
 
 Authoring copy owns its built-in type; evaluation copies share the immutable type.
 
@@ -151,7 +151,7 @@ Authoring copy owns its built-in type; evaluation copies share the immutable typ
 void EnsureSubjectIdentities()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:74
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:75
 
 ---
 
@@ -161,7 +161,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 void RefreshSubjectSlots()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:75
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:76
 
 ---
 
@@ -171,7 +171,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 bool RefreshTypeInterface()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:77
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:78
 
 Activation/source-change operation. Additive changes seed real defaults; incompatible changes retain both old bags.
 
@@ -185,7 +185,7 @@ Activation/source-change operation. Additive changes seed real defaults; incompa
 bool IsTypeInterfaceCurrent() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:78
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:79
 
 ---
 
@@ -197,7 +197,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 inline bool IsTypeInterfaceValid() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:79
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:80
 
 ---
 
@@ -209,7 +209,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 inline const FString & GetTypeInterfaceError() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:80
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:81
 
 ---
 
@@ -219,7 +219,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 void GatherFields(TArray< FComposableCameraInstanceField > & OutFields)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:82
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:83
 
 Reflection/path compilation is an authoring/activation operation, never a frame operation.
 
@@ -230,12 +230,12 @@ Reflection/path compilation is an authoring/activation operation, never a frame 
 `const`
 
 ```cpp
-void ApplyInputs(FComposableCameraRuntimeDataBlock & Block) const
+void ApplyInputs(FComposableCameraRuntimeDataBlock & Block, bool bApplyPersistentVariables = true, FInstancedPropertyBag * InOutLastAppliedVariables = nullptr) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:84
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:87
 
-Reapply exposed inputs without rebuilding a temporary ParameterBlock each frame.
+Reapply exposed inputs without rebuilding a temporary ParameterBlock each frame. When bApplyPersistentVariables is false, !bResetEveryFrame exposed variables are only written if their bag value changed relative to InOutLastAppliedVariables.
 
 ---
 
@@ -247,7 +247,7 @@ Reapply exposed inputs without rebuilding a temporary ParameterBlock each frame.
 virtual void PostLoad() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:85
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:91
 
 ### Private Attributes
 
@@ -268,7 +268,7 @@ TObjectPtr< UComposableCameraTypeAsset > BuiltInType
 
 Type: TObjectPtr< [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) >
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:93
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:99
 
 Inline built-in type belongs to this instance; ordinary types remain external references.
 
@@ -282,7 +282,7 @@ TObjectPtr< UComposableCameraTypeAsset > ValidatedType
 
 Type: TObjectPtr< [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) >
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:95
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:101
 
 ---
 
@@ -292,7 +292,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 uint32 ValidatedRevision = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:96
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:102
 
 ---
 
@@ -302,4 +302,4 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 FString TypeInterfaceError
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:97
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:103

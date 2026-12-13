@@ -45,9 +45,9 @@ pose to the new camera pose. Node Type overrides are applied before node
 initialization, so the node starts its activation with the modified values.
 Custom Blueprint modifier callbacks keep the legacy post-initialize timing.
 
-`ModifyExistingInstance` keeps the same camera actor and node instances alive.
-The runtime state takes ownership of the checked node fields, writes target
-values into the live node, and optionally blends supported property types over
+`ModifyExistingInstance` keeps the same camera instance and evaluator state alive.
+The runtime state takes ownership of the checked node fields, applies overrides
+through the evaluator's runtime data and subobject bindings, and optionally blends supported property types over
 time. This is useful for gameplay tuning such as FOV, offsets, speeds, weights,
 and response curves where rebuilding the whole camera would be unnecessary.
 
@@ -58,7 +58,7 @@ changes immediately.
 
 ## Camera Tag Queries
 
-Camera types and spawned cameras carry `CameraTags`, an
+Camera types and running instances carry `CameraTags`, an
 `FGameplayTagContainer`. A modifier asset carries `CameraTagQuery`, a full
 gameplay tag query.
 

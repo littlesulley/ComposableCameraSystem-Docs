@@ -19,13 +19,13 @@ Instanced per-Patch runtime condition subobject evaluated by the Condition expir
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `UWorld *` | [`GetWorld`](#getworld-3) `virtual` `const` `override` |  |
+| `UWorld *` | [`GetWorld`](#getworld-4) `virtual` `const` `override` |  |
 | `bool` | [`CanRemain`](#canremain-1)  | Return true while the owning Patch may remain in the Active phase; returning false flips it to Exiting. |
 | `bool` | [`CanRemain_Implementation`](#canremain_implementation-1) `virtual` `inline` |  |
 
 ---
 
-#### GetWorld { #getworld-3 }
+#### GetWorld { #getworld-4 }
 
 `virtual` `const` `override`
 

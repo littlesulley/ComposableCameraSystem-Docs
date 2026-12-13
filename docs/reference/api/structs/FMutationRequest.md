@@ -5,7 +5,7 @@
 struct FMutationRequest
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:148
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:153
 
 ### Public Attributes
 
@@ -25,7 +25,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 EMutation Kind = EMutation::Clear
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:150
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:155
 
 ---
 
@@ -35,7 +35,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 TWeakObjectPtr< APlayerController > Player
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:151
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:156
 
 ---
 
@@ -45,7 +45,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 TWeakObjectPtr< AActor > Actor
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:152
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:157
 
 ---
 
@@ -55,7 +55,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 FHitResult GroundHit
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:153
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:158
 
 ---
 
@@ -67,7 +67,7 @@ FComposableCameraMeshGroundQueryParams QueryParams
 
 Type: [`FComposableCameraMeshGroundQueryParams`](FComposableCameraMeshGroundQueryParams.md#fcomposablecamerameshgroundqueryparams)
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:154
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:159
 
 ## FMutationRequest { #fmutationrequest }
 
@@ -75,7 +75,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 struct FMutationRequest
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:148
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:153
 
 ### Public Attributes
 
@@ -95,7 +95,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 EMutation Kind = EMutation::Clear
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:150
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:155
 
 ---
 
@@ -105,7 +105,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 TWeakObjectPtr< APlayerController > Player
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:151
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:156
 
 ---
 
@@ -115,7 +115,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 TWeakObjectPtr< AActor > Actor
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:152
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:157
 
 ---
 
@@ -125,7 +125,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 FHitResult GroundHit
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:153
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:158
 
 ---
 
@@ -137,4 +137,4 @@ FComposableCameraMeshGroundQueryParams QueryParams
 
 Type: [`FComposableCameraMeshGroundQueryParams`](FComposableCameraMeshGroundQueryParams.md#fcomposablecamerameshgroundqueryparams)
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:154
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:159

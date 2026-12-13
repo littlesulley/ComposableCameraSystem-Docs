@@ -47,11 +47,11 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSpr
 
 | Name | Description |
 |------|-------------|
-| [`IntermediateValueType`](#intermediatevaluetype-1)  |  |
+| [`IntermediateValueType`](#intermediatevaluetype-2)  |  |
 
 ---
 
-#### IntermediateValueType { #intermediatevaluetype-1 }
+#### IntermediateValueType { #intermediatevaluetype-2 }
 
 ```cpp
 using IntermediateValueType = ValueType
@@ -106,11 +106,11 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraSpr
 
 | Name | Description |
 |------|-------------|
-| [`IntermediateValueType`](#intermediatevaluetype-2)  |  |
+| [`IntermediateValueType`](#intermediatevaluetype-3)  |  |
 
 ---
 
-#### IntermediateValueType { #intermediatevaluetype-2 }
+#### IntermediateValueType { #intermediatevaluetype-3 }
 
 ```cpp
 using IntermediateValueType = FVector

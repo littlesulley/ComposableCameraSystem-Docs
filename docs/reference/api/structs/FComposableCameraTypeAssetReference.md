@@ -19,17 +19,17 @@ This is the struct a [UComposableCameraLevelSequenceComponent](../uobjects-other
 
 2) Designers editing the component in the Details panel need one field per exposed parameter (typed float / vector / actor picker / -, matching what the TypeAsset declared. FInstancedPropertyBag renders exactly that.
 
-{#structFComposableCameraTypeAssetReference_1autotoc_md4_1s1}
+{#structFComposableCameraTypeAssetReference_1autotoc_md3_1s1}
 
-### Parameters vs Variables { #structFComposableCameraTypeAssetReference_1autotoc_md4 }
+### Parameters vs Variables { #structFComposableCameraTypeAssetReference_1autotoc_md3 }
 The TypeAsset's ExposedParameters and ExposedVariables arrays are kept as separate bags intentionally. They correspond to visually-distinct categories in the Sequencer "Add Track" menu ("Camera Parameters" vs "Camera Variables") and eliminate any chance of name collision between a parameter and a variable that happen to share a name at the TypeAsset level.
 
-{#structFComposableCameraTypeAssetReference_1autotoc_md5_1s1}
+{#structFComposableCameraTypeAssetReference_1autotoc_md4_1s1}
 
-### Lifecycle { #structFComposableCameraTypeAssetReference_1autotoc_md5 }
+### Lifecycle { #structFComposableCameraTypeAssetReference_1autotoc_md4 }
 [RebuildBagsFromTypeAsset()](#rebuildbagsfromtypeasset) must be called whenever TypeAsset changes (the component calls it from PostEditChangeProperty). Values for properties whose name + type survive the rebuild are carried over; everything else is reset to the bag's default for that type.
 
-At camera activation time, [BuildParameterBlock()](#buildparameterblock-3) walks both bags and emits a [FComposableCameraParameterBlock](FComposableCameraParameterBlock.md#fcomposablecameraparameterblock) ready to hand to [UE::ComposableCameras::ConstructCameraFromTypeAsset](../helpers/ComposableCameras.md#constructcamerafromtypeasset).
+At camera activation time, [BuildParameterBlock()](#buildparameterblock-4) walks both bags and emits a [FComposableCameraParameterBlock](FComposableCameraParameterBlock.md#fcomposablecameraparameterblock) ready to hand to [UE::ComposableCameras::ConstructCameraFromTypeAsset](../helpers/ComposableCameras.md#constructcamerafromtypeasset).
 
 ### Public Attributes
 
@@ -87,7 +87,8 @@ InterpBagProperties" rationale as Parameters.
 | Return | Name | Description |
 |--------|------|-------------|
 | `void` | [`RebuildBagsFromTypeAsset`](#rebuildbagsfromtypeasset)  | Regenerate the Parameters and Variables bag layouts to match the current TypeAsset, preserving any existing values whose name + type survive. |
-| `void` | [`BuildParameterBlock`](#buildparameterblock-3) `const` | Read every current bag value into OutBlock so it can be passed to [UE::ComposableCameras::ConstructCameraFromTypeAsset](../helpers/ComposableCameras.md#constructcamerafromtypeasset). Uses [FComposableCameraParameterBlock](FComposableCameraParameterBlock.md#fcomposablecameraparameterblock)'s existing typed setters so the block is indistinguishable from one produced by the K2Node activation path. |
+| `void` | [`BuildParameterBlock`](#buildparameterblock-4) `const` | Read every current bag value into OutBlock so it can be passed to [UE::ComposableCameras::ConstructCameraFromTypeAsset](../helpers/ComposableCameras.md#constructcamerafromtypeasset). Uses [FComposableCameraParameterBlock](FComposableCameraParameterBlock.md#fcomposablecameraparameterblock)'s existing typed setters so the block is indistinguishable from one produced by the K2Node activation path. |
+| `void` | [`BuildParameterAndVariableBlocks`](#buildparameterandvariableblocks) `const` | Emit ExposedParameters and ExposedVariables into SEPARATE blocks. They are distinct slot namespaces on the runtime data block and may share a name; apply OutParameters with (bApplyExposedVariables=false) and OutVariables with (bApplyExposedParameters=false). With a snapshot, persistent (!bResetEveryFrame) variables are emitted only when their bag value changed; bResetEveryFrame variables are always emitted and never snapshotted. |
 
 ---
 
@@ -107,16 +108,32 @@ Called from UComposableCameraLevelSequenceComponent::PostEditChangeProperty when
 
 ---
 
-#### BuildParameterBlock { #buildparameterblock-3 }
+#### BuildParameterBlock { #buildparameterblock-4 }
 
 `const`
 
 ```cpp
-void BuildParameterBlock(FComposableCameraParameterBlock & OutBlock) const
+void BuildParameterBlock(FComposableCameraParameterBlock & OutBlock, FComposableCameraParameterBlock * InOutLastVariablesSnapshot = nullptr) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraTypeAssetReference.h:107
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraTypeAssetReference.h:112
 
 Read every current bag value into OutBlock so it can be passed to [UE::ComposableCameras::ConstructCameraFromTypeAsset](../helpers/ComposableCameras.md#constructcamerafromtypeasset). Uses [FComposableCameraParameterBlock](FComposableCameraParameterBlock.md#fcomposablecameraparameterblock)'s existing typed setters so the block is indistinguishable from one produced by the K2Node activation path.
 
+When InOutLastVariablesSnapshot is non-null, persistent (`!bResetEveryFrame`) exposed variables are emitted ONLY when their bag value differs from the snapshot, preserving runtime graph `SetVariable` mutations across ticks while still propagating Sequencer property-track animations on [`Variables`](#variables).
+
 Safe to call with a null TypeAsset. Writes nothing in that case.
+
+---
+
+#### BuildParameterAndVariableBlocks { #buildparameterandvariableblocks }
+
+`const`
+
+```cpp
+void BuildParameterAndVariableBlocks(FComposableCameraParameterBlock & OutParameters, FComposableCameraParameterBlock & OutVariables, FComposableCameraParameterBlock * InOutLastVariablesSnapshot = nullptr) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/LevelSequence/ComposableCameraTypeAssetReference.h:123
+
+Emit ExposedParameters and ExposedVariables into SEPARATE blocks. They are distinct slot namespaces on the runtime data block and may share a name; apply OutParameters with (bApplyExposedVariables=false) and OutVariables with (bApplyExposedParameters=false). With a snapshot, persistent (!bResetEveryFrame) variables are emitted only when their bag value changed; bResetEveryFrame variables are always emitted and never snapshotted.

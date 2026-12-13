@@ -52,7 +52,7 @@ All three default to `PostCameraTick` — they layer on top of whatever the node
 
 From Blueprint, use `Add Action` and `Expire Action` on `UComposableCameraBlueprintLibrary` (see [Blueprint API](../blueprint-api.md#actions)). From C++, call the same library or go through the PCM directly.
 
-Multiple instances of a class can be active together. Use **Remove Action Instance** with the object returned by the add node to stop just that instance.
+Multiple instances of a class can be active together unless the incoming action enables **Exclusive By Class**. Use **Remove Action Instance** with the object returned by the add node to stop just that instance.
 
 ## In summary
 

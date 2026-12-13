@@ -27,24 +27,34 @@ A dynamically deocclusive transition.
 | [`ResumeWaitingTime`](#resumewaitingtime) | `variable` | Declared here |
 | [`DeadPercentage`](#deadpercentage) | `variable` | Declared here |
 | [`ResumeSpeed`](#resumespeed) | `variable` | Declared here |
+| [`HasNativeTransitionEvaluator`](#hasnativetransitionevaluator-10) | `function` | Declared here |
+| [`BuildTransitionEvaluator`](#buildtransitionevaluator-10) | `function` | Declared here |
 | [`OnBeginPlay_Implementation`](#onbeginplay_implementation-3) | `function` | Declared here |
 | [`OnEvaluate_Implementation`](#onevaluate_implementation-10) | `function` | Declared here |
-| [`GetBlendWeightAt`](#getblendweightat-7) | `function` | Declared here |
-| [`DrawTransitionDebug`](#drawtransitiondebug-9) | `function` | Declared here |
+| [`GetBlendWeightAt`](#getblendweightat-10) | `function` | Declared here |
+| [`CopyRuntimeStateTo`](#copyruntimestateto-4) | `function` | Declared here |
+| [`DrawTransitionDebug`](#drawtransitiondebug-11) | `function` | Declared here |
 | [`PreviousOffset`](#previousoffset) | `variable` | Declared here |
 | [`ElapsedWaitingTime`](#elapsedwaitingtime) | `variable` | Declared here |
 | [`ActorsToIgnoreWeak`](#actorstoignoreweak-1) | `variable` | Declared here |
 | [`ResolvedActorsToIgnore`](#resolvedactorstoignore-1) | `variable` | Declared here |
+| [`FComposableCameraTransitionEvaluator`](UComposableCameraTransitionBase.md#fcomposablecameratransitionevaluator) | `friend` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`FLegacyUObjectTransitionEvaluator`](UComposableCameraTransitionBase.md#flegacyuobjecttransitionevaluator) | `friend` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`OnTransitionFinishesDelegate`](UComposableCameraTransitionBase.md#ontransitionfinishesdelegate) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`LastDebugSource`](UComposableCameraTransitionBase.md#lastdebugsource) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`LastDebugTarget`](UComposableCameraTransitionBase.md#lastdebugtarget) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`LastDebugBlended`](UComposableCameraTransitionBase.md#lastdebugblended) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`PostInitProperties`](UComposableCameraTransitionBase.md#postinitproperties-1) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`BeginDestroy`](UComposableCameraTransitionBase.md#begindestroy-3) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`HasNativeTransitionEvaluator`](UComposableCameraTransitionBase.md#hasnativetransitionevaluator-1) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`BuildTransitionEvaluator`](UComposableCameraTransitionBase.md#buildtransitionevaluator-1) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`Evaluate`](UComposableCameraTransitionBase.md#evaluate-6) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`TransitionEnabled`](UComposableCameraTransitionBase.md#transitionenabled) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`TransitionFinished`](UComposableCameraTransitionBase.md#transitionfinished) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`SetTransitionTime`](UComposableCameraTransitionBase.md#settransitiontime) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`ResetTransitionState`](UComposableCameraTransitionBase.md#resettransitionstate) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`CloneTransitionInstance`](UComposableCameraTransitionBase.md#clonetransitioninstance) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`CopyRuntimeStateTo`](UComposableCameraTransitionBase.md#copyruntimestateto) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`IsFinished`](UComposableCameraTransitionBase.md#isfinished-2) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`GetRemainingTime`](UComposableCameraTransitionBase.md#getremainingtime) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`GetTransitionTime`](UComposableCameraTransitionBase.md#gettransitiontime) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
@@ -52,6 +62,7 @@ A dynamically deocclusive transition.
 | [`GetBlendWeightAt`](UComposableCameraTransitionBase.md#getblendweightat-1) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`OnTransitionRetired`](UComposableCameraTransitionBase.md#ontransitionretired) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`DrawTransitionDebug`](UComposableCameraTransitionBase.md#drawtransitiondebug-1) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`AddReferencedObjects`](UComposableCameraTransitionBase.md#addreferencedobjects-9) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`TransitionTime`](UComposableCameraTransitionBase.md#transitiontime) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`RemainingTime`](UComposableCameraTransitionBase.md#remainingtime) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`bFinished`](UComposableCameraTransitionBase.md#bfinished) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
@@ -72,7 +83,7 @@ A dynamically deocclusive transition.
 | [`BlendRotationByLockedPath`](UComposableCameraTransitionBase.md#blendrotationbylockedpath) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`ApplyLiveRotationOffsetsToBaseRotation`](UComposableCameraTransitionBase.md#applyliverotationoffsetstobaserotation) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`GetInitialTargetRotation`](UComposableCameraTransitionBase.md#getinitialtargetrotation) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
-| [`GetOwningPlayerCameraManager`](UComposableCameraTransitionBase.md#getowningplayercameramanager-3) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`GetOwningPlayerCameraManager`](UComposableCameraTransitionBase.md#getowningplayercameramanager-4) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`OnBeginPlay`](UComposableCameraTransitionBase.md#onbeginplay) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`OnBeginPlay_Implementation`](UComposableCameraTransitionBase.md#onbeginplay_implementation) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`OnEvaluate`](UComposableCameraTransitionBase.md#onevaluate) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
@@ -82,6 +93,7 @@ A dynamically deocclusive transition.
 | [`bHasBlueprintBeginPlayOverride`](UComposableCameraTransitionBase.md#bhasblueprintbeginplayoverride) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`bHasBlueprintEvaluateOverride`](UComposableCameraTransitionBase.md#bhasblueprintevaluateoverride) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`bHasBlueprintFinishedOverride`](UComposableCameraTransitionBase.md#bhasblueprintfinishedoverride) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`StandaloneEvaluator`](UComposableCameraTransitionBase.md#standaloneevaluator) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`CacheBlueprintDispatchFlags`](UComposableCameraTransitionBase.md#cacheblueprintdispatchflags-1) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`InitializeLockedRotationPathState`](UComposableCameraTransitionBase.md#initializelockedrotationpathstate) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`UpdateLockedRotationPathState`](UComposableCameraTransitionBase.md#updatelockedrotationpathstate) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
@@ -90,23 +102,31 @@ A dynamically deocclusive transition.
 
 | Kind | Name | Description |
 |------|------|-------------|
+| `friend` | [`FComposableCameraTransitionEvaluator`](UComposableCameraTransitionBase.md#fcomposablecameratransitionevaluator)  |  |
+| `friend` | [`FLegacyUObjectTransitionEvaluator`](UComposableCameraTransitionBase.md#flegacyuobjecttransitionevaluator)  |  |
 | `variable` | [`OnTransitionFinishesDelegate`](UComposableCameraTransitionBase.md#ontransitionfinishesdelegate)  |  |
 | `variable` | [`LastDebugSource`](UComposableCameraTransitionBase.md#lastdebugsource)  |  |
 | `variable` | [`LastDebugTarget`](UComposableCameraTransitionBase.md#lastdebugtarget)  |  |
 | `variable` | [`LastDebugBlended`](UComposableCameraTransitionBase.md#lastdebugblended)  |  |
 | `function` | [`PostInitProperties`](UComposableCameraTransitionBase.md#postinitproperties-1) `virtual` `override` |  |
+| `function` | [`BeginDestroy`](UComposableCameraTransitionBase.md#begindestroy-3) `virtual` `override` |  |
+| `function` | [`HasNativeTransitionEvaluator`](UComposableCameraTransitionBase.md#hasnativetransitionevaluator-1) `virtual` `const` `inline` | True when this exact transition class executes via a zero-UObject native [FComposableCameraTransitionEvaluator](../structs/FComposableCameraTransitionEvaluator.md#fcomposablecameratransitionevaluator-1). |
+| `function` | [`BuildTransitionEvaluator`](UComposableCameraTransitionBase.md#buildtransitionevaluator-1) `virtual` `const` | Build a runtime transition evaluator from this authored definition (zero UObject allocation for all built-in C++ transitions). |
 | `function` | [`Evaluate`](UComposableCameraTransitionBase.md#evaluate-6)  | Evaluate the transition for this frame, blending between source and target poses. |
 | `function` | [`TransitionEnabled`](UComposableCameraTransitionBase.md#transitionenabled)  | Initialize the transition with source pose data. Called once before the first Evaluate. |
 | `function` | [`TransitionFinished`](UComposableCameraTransitionBase.md#transitionfinished)  | Mark the transition as finished. |
 | `function` | [`SetTransitionTime`](UComposableCameraTransitionBase.md#settransitiontime)  |  |
 | `function` | [`ResetTransitionState`](UComposableCameraTransitionBase.md#resettransitionstate)  |  |
+| `function` | [`CloneTransitionInstance`](UComposableCameraTransitionBase.md#clonetransitioninstance) `const` | Duplicate this transition instance and copy all non-UPROPERTY runtime state for COW tree splits. |
+| `function` | [`CopyRuntimeStateTo`](UComposableCameraTransitionBase.md#copyruntimestateto) `virtual` `const` |  |
 | `function` | [`IsFinished`](UComposableCameraTransitionBase.md#isfinished-2) `const` `inline` |  |
 | `function` | [`GetRemainingTime`](UComposableCameraTransitionBase.md#getremainingtime) `const` `inline` |  |
 | `function` | [`GetTransitionTime`](UComposableCameraTransitionBase.md#gettransitiontime) `const` `inline` |  |
 | `function` | [`GetPercentage`](UComposableCameraTransitionBase.md#getpercentage) `const` `inline` |  |
 | `function` | [`GetBlendWeightAt`](UComposableCameraTransitionBase.md#getblendweightat-1) `virtual` `const` `inline` | Evaluate the transition's timing curve at a given normalized progress in [0, 1]. Returns the blend weight this transition would apply at that progress. I.e. the shape of its Percentage-over-duration curve. |
-| `function` | [`OnTransitionRetired`](UComposableCameraTransitionBase.md#ontransitionretired) `virtual` `inline` | Deterministic teardown hook invoked when the evaluation tree releases the last inner-node reference to this transition outside garbage collection. |
+| `function` | [`OnTransitionRetired`](UComposableCameraTransitionBase.md#ontransitionretired) `virtual` | Deterministic teardown hook invoked when the evaluation tree releases the last inner-node reference to this transition outside garbage collection. |
 | `function` | [`DrawTransitionDebug`](UComposableCameraTransitionBase.md#drawtransitiondebug-1) `virtual` `const` `inline` | Per-transition world-space debug hook. |
+| `function` | [`AddReferencedObjects`](UComposableCameraTransitionBase.md#addreferencedobjects-9) `static` |  |
 | `variable` | [`TransitionTime`](UComposableCameraTransitionBase.md#transitiontime)  |  |
 | `variable` | [`RemainingTime`](UComposableCameraTransitionBase.md#remainingtime)  |  |
 | `variable` | [`bFinished`](UComposableCameraTransitionBase.md#bfinished)  |  |
@@ -127,7 +147,7 @@ A dynamically deocclusive transition.
 | `function` | [`BlendRotationByLockedPath`](UComposableCameraTransitionBase.md#blendrotationbylockedpath) `const` | Evaluate only the locked rotation path plus live endpoint offsets. |
 | `function` | [`ApplyLiveRotationOffsetsToBaseRotation`](UComposableCameraTransitionBase.md#applyliverotationoffsetstobaserotation) `const` | Apply live endpoint rotation offsets to a transition-specific base rotation. |
 | `function` | [`GetInitialTargetRotation`](UComposableCameraTransitionBase.md#getinitialtargetrotation) `const` `inline` |  |
-| `function` | [`GetOwningPlayerCameraManager`](UComposableCameraTransitionBase.md#getowningplayercameramanager-3) `const` `inline` |  |
+| `function` | [`GetOwningPlayerCameraManager`](UComposableCameraTransitionBase.md#getowningplayercameramanager-4) `const` `inline` |  |
 | `function` | [`OnBeginPlay`](UComposableCameraTransitionBase.md#onbeginplay)  | Begin Play event. Called on the first frame of the transition, before the first OnEvaluate. <br/> |
 | `function` | [`OnBeginPlay_Implementation`](UComposableCameraTransitionBase.md#onbeginplay_implementation) `virtual` `inline` |  |
 | `function` | [`OnEvaluate`](UComposableCameraTransitionBase.md#onevaluate)  | Event to customize the evaluation function for each tick. When calling this function, RemainingTime has already been decremented, and assured to not go below 0. <br/> |
@@ -137,6 +157,7 @@ A dynamically deocclusive transition.
 | `variable` | [`bHasBlueprintBeginPlayOverride`](UComposableCameraTransitionBase.md#bhasblueprintbeginplayoverride)  |  |
 | `variable` | [`bHasBlueprintEvaluateOverride`](UComposableCameraTransitionBase.md#bhasblueprintevaluateoverride)  |  |
 | `variable` | [`bHasBlueprintFinishedOverride`](UComposableCameraTransitionBase.md#bhasblueprintfinishedoverride)  |  |
+| `variable` | [`StandaloneEvaluator`](UComposableCameraTransitionBase.md#standaloneevaluator)  | Lazy zero-UObject evaluator used only when standalone code/tests invoke Transition->[Evaluate()](UComposableCameraTransitionBase.md#evaluate-6) directly on a built-in transition UObject. |
 | `function` | [`CacheBlueprintDispatchFlags`](UComposableCameraTransitionBase.md#cacheblueprintdispatchflags-1)  |  |
 | `function` | [`InitializeLockedRotationPathState`](UComposableCameraTransitionBase.md#initializelockedrotationpathstate)  |  |
 | `function` | [`UpdateLockedRotationPathState`](UComposableCameraTransitionBase.md#updatelockedrotationpathstate)  |  |
@@ -164,7 +185,7 @@ TObjectPtr< UComposableCameraTransitionBase > DrivingTransition { nullptr }
 
 Type: TObjectPtr< [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) >
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:78
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:85
 
 ---
 
@@ -176,7 +197,7 @@ TArray< FComposableCameraRayFeeler > Feelers
 
 Type: TArray< [`FComposableCameraRayFeeler`](../structs/FComposableCameraRayFeeler.md#fcomposablecamerarayfeeler) >
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:82
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:89
 
 ---
 
@@ -186,7 +207,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDyna
 TEnumAsByte< ETraceTypeQuery > TraceChannel
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:86
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:93
 
 ---
 
@@ -196,7 +217,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDyna
 TArray< TSoftClassPtr< AActor > > ActorTypesToIgnore
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:90
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:97
 
 ---
 
@@ -206,7 +227,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDyna
 float DeocclusionSpeed { 1.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:94
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:101
 
 ---
 
@@ -216,7 +237,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDyna
 float ResumeWaitingTime { 0.2f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:98
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:105
 
 ---
 
@@ -226,7 +247,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDyna
 float DeadPercentage { 0.8f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:102
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:109
 
 ---
 
@@ -236,16 +257,55 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDyna
 float ResumeSpeed { 4.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:106
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:113
 
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
+| `bool` | [`HasNativeTransitionEvaluator`](#hasnativetransitionevaluator-10) `virtual` `const` `inline` `override` | True when this exact transition class executes via a zero-UObject native [FComposableCameraTransitionEvaluator](../structs/FComposableCameraTransitionEvaluator.md#fcomposablecameratransitionevaluator-1). |
+| TSharedPtr< [`FComposableCameraTransitionEvaluator`](../structs/FComposableCameraTransitionEvaluator.md#fcomposablecameratransitionevaluator-1) > | [`BuildTransitionEvaluator`](#buildtransitionevaluator-10) `virtual` `const` `override` | Build a runtime transition evaluator from this authored definition (zero UObject allocation for all built-in C++ transitions). |
 | `void` | [`OnBeginPlay_Implementation`](#onbeginplay_implementation-3) `virtual` `override` |  |
 | [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`OnEvaluate_Implementation`](#onevaluate_implementation-10) `virtual` `override` |  |
-| `float` | [`GetBlendWeightAt`](#getblendweightat-7) `virtual` `const` `override` | Evaluate the transition's timing curve at a given normalized progress in [0, 1]. Returns the blend weight this transition would apply at that progress. I.e. the shape of its Percentage-over-duration curve. |
-| `void` | [`DrawTransitionDebug`](#drawtransitiondebug-9) `virtual` `const` `override` | Per-transition world-space debug hook. |
+| `float` | [`GetBlendWeightAt`](#getblendweightat-10) `virtual` `const` `override` | Evaluate the transition's timing curve at a given normalized progress in [0, 1]. Returns the blend weight this transition would apply at that progress. I.e. the shape of its Percentage-over-duration curve. |
+| `void` | [`CopyRuntimeStateTo`](#copyruntimestateto-4) `virtual` `const` `override` |  |
+| `void` | [`DrawTransitionDebug`](#drawtransitiondebug-11) `virtual` `const` `override` | Per-transition world-space debug hook. |
+
+---
+
+#### HasNativeTransitionEvaluator { #hasnativetransitionevaluator-10 }
+
+`virtual` `const` `inline` `override`
+
+```cpp
+virtual inline bool HasNativeTransitionEvaluator() const override
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:60
+
+True when this exact transition class executes via a zero-UObject native [FComposableCameraTransitionEvaluator](../structs/FComposableCameraTransitionEvaluator.md#fcomposablecameratransitionevaluator-1).
+
+##### Reimplements
+
+- [`UComposableCameraTransitionBase::HasNativeTransitionEvaluator`](UComposableCameraTransitionBase.md#hasnativetransitionevaluator-1)
+
+---
+
+#### BuildTransitionEvaluator { #buildtransitionevaluator-10 }
+
+`virtual` `const` `override`
+
+```cpp
+virtual TSharedPtr< FComposableCameraTransitionEvaluator > BuildTransitionEvaluator(UObject * ContextOwner = nullptr, AComposableCameraPlayerCameraManager * OwningPCM = nullptr, bool bCloneLegacyUObject = true) const override
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:61
+
+Build a runtime transition evaluator from this authored definition (zero UObject allocation for all built-in C++ transitions).
+
+##### Reimplements
+
+- [`UComposableCameraTransitionBase::BuildTransitionEvaluator`](UComposableCameraTransitionBase.md#buildtransitionevaluator-1)
 
 ---
 
@@ -257,7 +317,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDyna
 virtual void OnBeginPlay_Implementation(float DeltaTime, const FComposableCameraPose & CurrentSourcePose, const FComposableCameraPose & CurrentTargetPose) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:60
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:66
 
 ##### Reimplements
 
@@ -273,7 +333,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDyna
 virtual FComposableCameraPose OnEvaluate_Implementation(float DeltaTime, const FComposableCameraPose & CurrentSourcePose, const FComposableCameraPose & CurrentTargetPose) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:61
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:67
 
 ##### Reimplements
 
@@ -281,7 +341,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDyna
 
 ---
 
-#### GetBlendWeightAt { #getblendweightat-7 }
+#### GetBlendWeightAt { #getblendweightat-10 }
 
 `virtual` `const` `override`
 
@@ -289,7 +349,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDyna
 virtual float GetBlendWeightAt(float NormalizedTime) const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:66
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:72
 
 Evaluate the transition's timing curve at a given normalized progress in [0, 1]. Returns the blend weight this transition would apply at that progress. I.e. the shape of its Percentage-over-duration curve.
 
@@ -305,7 +365,23 @@ Concrete overrides should be pure math. No reads of [`RemainingTime`](UComposabl
 
 ---
 
-#### DrawTransitionDebug { #drawtransitiondebug-9 }
+#### CopyRuntimeStateTo { #copyruntimestateto-4 }
+
+`virtual` `const` `override`
+
+```cpp
+virtual void CopyRuntimeStateTo(UComposableCameraTransitionBase * Target) const override
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:73
+
+##### Reimplements
+
+- [`UComposableCameraTransitionBase::CopyRuntimeStateTo`](UComposableCameraTransitionBase.md#copyruntimestateto)
+
+---
+
+#### DrawTransitionDebug { #drawtransitiondebug-11 }
 
 `virtual` `const` `override`
 
@@ -313,7 +389,7 @@ Concrete overrides should be pure math. No reads of [`RemainingTime`](UComposabl
 virtual void DrawTransitionDebug(FComposableCameraDebugDrawSink & Draw, bool bViewerIsOutsideCamera) const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:72
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:79
 
 Per-transition world-space debug hook.
 
@@ -351,7 +427,7 @@ Compiled out in shipping builds.
 FVector PreviousOffset { FVector::ZeroVector }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:109
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:116
 
 ---
 
@@ -361,7 +437,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDyna
 float ElapsedWaitingTime { 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:110
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:117
 
 ---
 
@@ -371,7 +447,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDyna
 TArray< TWeakObjectPtr< AActor > > ActorsToIgnoreWeak
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:120
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:127
 
 ---
 
@@ -381,4 +457,4 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDyna
 TArray< AActor * > ResolvedActorsToIgnore
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:121
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraDynamicDeocclusionTransition.h:128

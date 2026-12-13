@@ -23,7 +23,8 @@ One node in an evaluation tree, flattened. Produced by [UComposableCameraEvaluat
 | `bool` | [`bDestroyed`](#bdestroyed)  | True if the underlying pointer was IsValid-false at snapshot time. |
 | `bool` | [`bIsDominantLeaf`](#bisdominantleaf)  | True for the single "dominant" leaf in this tree. The one that would remain if every transition collapsed immediately. Computed by walking root->Right ->Right ->... ->leaf. Leaves that are part of an active transition's source (Left) side will have this as false. |
 | `bool` | [`bIsLastSibling`](#bislastsibling)  | True if this node is the last child of its parent. For an InnerTransition parent, the Left (source) child has this false and the Right (target) child has this true. Trivially true for tree roots. Drives whether the connector glyph is drawn as ` (last) or ` (middle). |
-| `bool` | [`bIsTransient`](#bistransient-2)  | Bitmask where bit L is set iff the ancestor at depth L was the last child of its parent. Drives whether a continuation stem ` is drawn at column L for this line: stem present iff bit (L+1) is 0 (i.e. the ancestor at depth L+1 was NOT last, so its parent's subtree is still incomplete). |
+| `uint32` | [`AncestorLastFlagsBitmask`](#ancestorlastflagsbitmask) | Branch guides for the debug tree. |
+| `bool` | [`bIsTransient`](#bistransient-2) | Whether the leaf camera is transient. |
 | `float` | [`LifeElapsed`](#lifeelapsed)  | Lifetime elapsed in seconds (only meaningful when bIsTransient). |
 | `float` | [`LifeTotal`](#lifetotal)  | Total lifetime in seconds (only meaningful when bIsTransient). |
 | `float` | [`TransitionProgress`](#transitionprogress)  | Transition progress in [0..1]. -1 if transition is null. |
@@ -109,6 +110,18 @@ True if this node is the last child of its parent. For an InnerTransition parent
 
 ---
 
+#### AncestorLastFlagsBitmask { #ancestorlastflagsbitmask }
+
+```cpp
+uint32 AncestorLastFlagsBitmask = 0
+```
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:73
+
+Each set bit marks an ancestor that was the last child at its depth.
+
+---
+
 #### bIsTransient { #bistransient-2 }
 
 ```cpp
@@ -117,11 +130,7 @@ bool bIsTransient = false
 
 Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:77
 
-Bitmask where bit L is set iff the ancestor at depth L was the last child of its parent. Drives whether a continuation stem ` is drawn at column L for this line: stem present iff bit (L+1) is 0 (i.e. the ancestor at depth L+1 was NOT last, so its parent's subtree is still incomplete).
-
-A 32-bit mask caps tree depth at 32 for debug visualization, which is ~30 levels beyond anything a real camera composition produces. */ uint32 AncestorLastFlagsBitmask = 0;
-
--&mdash; Leaf-only fields (Kind == Leaf) -&mdash; /** True if the leaf's camera is marked transient.
+True if the leaf's camera is marked transient.
 
 ---
 

@@ -72,11 +72,11 @@ Typed runtime bindings. Edited through the generated parameter rows.
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`BuildParameterBlock`](#buildparameterblock-1) `const` |  |
+| `void` | [`BuildParameterBlock`](#buildparameterblock-2) `const` |  |
 
 ---
 
-#### BuildParameterBlock { #buildparameterblock-1 }
+#### BuildParameterBlock { #buildparameterblock-2 }
 
 `const`
 

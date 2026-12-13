@@ -54,7 +54,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierMan
 inline FComposableCameraModifierData & GetModifierData()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:71
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:73
 
 ---
 
@@ -66,7 +66,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierMan
 inline const FComposableCameraModifierData & GetModifierData() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:76
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:78
 
 Const overload for read-only access (debug tooling / inspectors). Returns the same struct by const reference - callers can iterate the ModifierData / EffectiveModifiers maps but cannot mutate them.
 
@@ -74,11 +74,11 @@ Const overload for read-only access (debug tooling / inspectors). Returns the sa
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`AddReferencedObjects`](#addreferencedobjects-9) `static` |  |
+| `void` | [`AddReferencedObjects`](#addreferencedobjects-12) `static` |  |
 
 ---
 
-#### AddReferencedObjects { #addreferencedobjects-9 }
+#### AddReferencedObjects { #addreferencedobjects-12 }
 
 `static`
 
@@ -105,7 +105,7 @@ FComposableCameraModifierData ModifierData
 
 Type: [`FComposableCameraModifierData`](../structs/FComposableCameraModifierData.md#fcomposablecameramodifierdata)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:79
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:81
 
 ---
 
@@ -115,4 +115,4 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierMan
 uint64 NextRegistrationOrder = 1
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:80
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraModifierManager.h:82

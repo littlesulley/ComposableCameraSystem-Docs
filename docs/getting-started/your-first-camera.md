@@ -9,7 +9,7 @@ Build a follow camera in a **Camera Type Asset**, then activate it from Blueprin
 
 In the Content Browser:
 
-1. Right-click an empty area → **Composable Camera → Camera Type Asset**.
+1. Right-click an empty area → **Composable Camera System → Composable Camera Type**.
 2. Name it `CT_ThirdPersonFollow`.
 3. Double-click the asset to open the **Graph Editor**.
 

@@ -10,7 +10,7 @@ template<typename DataType, typename ConcreteInertializerType>
 struct ComposableCameraInitializer
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:38
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:39
 
 ### Public Methods
 
@@ -31,7 +31,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 inline ComposableCameraInitializer()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:59
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:60
 
 ---
 
@@ -43,7 +43,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 inline ComposableCameraInitializer(const FComposableCameraPose & LastSourceCameraPose, const FComposableCameraPose & ThisSourceCameraPose, const FComposableCameraPose & ThisTargetCameraPose, float BlendTime, float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:62
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:63
 
 ---
 
@@ -55,7 +55,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 inline DataType Evaluate(float TimeStamp, DataType TargetData)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:71
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:72
 
 ---
 
@@ -67,7 +67,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 inline DataType Evaluate(float TimeStamp, DataType TargetData, float BlendPct, UCurveFloat * Curve, float CurveWeight, float CurveShape)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:76
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:77
 
 ### Private Attributes
 
@@ -83,7 +83,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 ConcreteInertializerType ConcreteInertializer
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:83
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:84
 
 ### Private Static Methods
 
@@ -101,4 +101,4 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraIner
 static inline std::pair< float, float > GetBlendCurveValue(float BlendPct, UCurveFloat * Curve, float CurveWeight, float CurveShape)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:85
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraInertializedTransition.h:86

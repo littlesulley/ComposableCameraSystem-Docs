@@ -20,6 +20,7 @@ Top-level context stack + tree snapshot consumed by the debug panel. Produced by
 | TArray< [`FComposableCameraContextSnapshot`](FComposableCameraContextSnapshot.md#fcomposablecameracontextsnapshot) > | [`Contexts`](#contexts)  | All contexts. Live entries first (LIFO, index 0 = base), then pending-destroy entries. The UI walks this as a single flat list. |
 | `int32` | [`LiveStackDepth`](#livestackdepth)  | Total number of live (non-pending-destroy) entries. |
 | `int32` | [`PendingDestroyCount`](#pendingdestroycount)  | Number of pending-destroy entries. |
+| `FString` | [`AutoDirectorSummary`](#autodirectorsummary)  | Compact single-line summary when a [UComposableCameraAutoDirectorComponent](../uobjects-other/UComposableCameraAutoDirectorComponent.md#ucomposablecameraautodirectorcomponent) is active on the local player/pawn (empty otherwise). |
 
 ---
 
@@ -58,3 +59,15 @@ int32 PendingDestroyCount = 0
 Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:234
 
 Number of pending-destroy entries.
+
+---
+
+#### AutoDirectorSummary { #autodirectorsummary }
+
+```cpp
+FString AutoDirectorSummary
+```
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:237
+
+Compact single-line summary when a [UComposableCameraAutoDirectorComponent](../uobjects-other/UComposableCameraAutoDirectorComponent.md#ucomposablecameraautodirectorcomponent) is active on the local player/pawn (empty otherwise).

@@ -8,16 +8,18 @@ Use a transition when you need a new blend curve or camera path between two pose
 
 ## The four-phase lifecycle
 
-Every transition moves through four phases. You only override the middle two.
+The example below uses UObject callbacks. The base `BuildTransitionEvaluator` wraps custom transitions in a legacy evaluator. Treat the authored transition as a shared definition. Keep mutable state on the runtime instance.
+
+For a native implementation, override `HasNativeTransitionEvaluator` and `BuildTransitionEvaluator`. Derive from [FComposableCameraTransitionEvaluator](../reference/api/structs/FComposableCameraTransitionEvaluator.md), write to the output pose, and implement `CloneEvaluator()` so a split tree can advance independently. Forward UObject references through `AddReferencedObjects` and release external resources in `OnTransitionRetired`.
 
 | Phase | Override? | Fires |
 |---|---|---|
 | `TransitionEnabled(InitParams)` | No — base handles it | Once, when the transition is first wired into the tree. Caches `InitParams` (source/previous source poses, delta time) for later. |
 | `OnBeginPlay_Implementation(DeltaTime, Source, Target)` | Yes | Once, on the first `Evaluate` frame. Use this to construct internal state derived from the source/target (polynomial coefficients, spline control points). |
-| `OnEvaluate_Implementation(DeltaTime, Source, Target)` | Yes — required | Every frame thereafter. Receives live source/target poses and `Percentage ∈ [0, 1]`. Returns the blended pose. |
+| `OnEvaluate_Implementation(DeltaTime, Source, Target)` | Yes — required | Runs after the time step while time remains. Returns the blended pose. |
 | `OnFinished` | Optional | Once, when `RemainingTime` drops to zero. Blueprint-implementable event — the C++ base handles the `bFinished` flag. |
 
-`Percentage`, `RemainingTime`, and `TransitionTime` are all maintained on the base class and accessible as `UPROPERTY`s / BP-pure accessors. You do not advance them yourself.
+The base subtracts `DeltaTime` from `RemainingTime` and returns the target when time runs out. Calculate normalized time from the remaining and total times. Set `Percentage` in your implementation to expose its progress.
 
 ## A minimal example
 
@@ -55,8 +57,9 @@ FComposableCameraPose UMyEaseTransition::OnEvaluate_Implementation(
     const FComposableCameraPose& CurrentSourcePose,
     const FComposableCameraPose& CurrentTargetPose)
 {
-    const float T = FMath::Pow(GetPercentage(), Exponent);
-    return BlendPosesByLockedRotationPath(CurrentSourcePose, CurrentTargetPose, T);
+    const float Time = 1.f - GetRemainingTime() / GetTransitionTime();
+    Percentage = FMath::Pow(FMath::Clamp(Time, 0.f, 1.f), Exponent);
+    return BlendPosesByLockedRotationPath(CurrentSourcePose, CurrentTargetPose, Percentage);
 }
 ```
 
@@ -88,20 +91,20 @@ void UMyInertializedTransition::OnBeginPlay_Implementation(
     const FComposableCameraPose& CurrentTargetPose)
 {
     const FVector InitialVelocity =
-        (InitParams.CurrentSourcePose.Location - InitParams.PreviousSourcePose.Location)
+        (InitParams.CurrentSourcePose.Position - InitParams.PreviousSourcePose.Position)
         / FMath::Max(InitParams.DeltaTime, KINDA_SMALL_NUMBER);
 
     // Build a 5th-order polynomial that matches source position + velocity at t=0
     // and target position with zero velocity/acceleration at t=1...
     ComputePolynomial(
-        CurrentSourcePose.Location,
+        CurrentSourcePose.Position,
         InitialVelocity,
-        CurrentTargetPose.Location,
+        CurrentTargetPose.Position,
         GetTransitionTime());
 }
 ```
 
-`OnEvaluate_Implementation` then reads the stored polynomial coefficients and evaluates them at `GetPercentage()`.
+`OnEvaluate_Implementation` then reads the stored polynomial coefficients and evaluates them at the elapsed time.
 
 ## Live source, live target
 
@@ -138,6 +141,7 @@ protected:
 
     virtual FComposableCameraPose OnEvaluate_Implementation(float Dt, const FComposableCameraPose& S, const FComposableCameraPose& T) override
     {
+        Percentage = FMath::Clamp(1.f - GetRemainingTime() / GetTransitionTime(), 0.f, 1.f);
         FComposableCameraPose Base = DrivingTransition
             ? DrivingTransition->Evaluate(Dt, S, T)
             : BlendPosesByLockedRotationPath(S, T, GetPercentage());
@@ -172,7 +176,7 @@ Test a transition with two synthetic poses and a fixed duration.
 2. Populate an `FComposableCameraTransitionInitParams` by hand.
 3. Call `TransitionEnabled(InitParams)` then `SetTransitionTime(1.0f)`.
 4. Construct synthetic source/target poses and drive `Evaluate(DeltaTime, Source, Target)` in a loop.
-5. Assert on the returned pose at specific `GetPercentage()` values (0, 0.25, 0.5, 0.75, 1.0).
+5. Check the returned pose at known elapsed times and verify the final target pose.
 
 ## Hot-path rule
 
@@ -192,7 +196,7 @@ There is no registration step — the class is discovered via reflection once it
 
 ## Worked example: bounce-and-settle transition
 
-This blend passes the target around 70% of the way through, then settles back. Test it with synthetic poses and assign it to a camera pair in the transition table.
+This blend moves past the target, then settles back. Test it with synthetic poses and assign it to a camera pair in the transition table.
 
 ### Pick the blend shape
 
@@ -201,13 +205,11 @@ A bounce-and-settle curve passes through the target, overshoots by some amount, 
 ```
 t ∈ [0, 1]
 base(t) = smoothstep(t)                         // monotonically increases to 1
-bounce(t) = k · (1 − t) · sin(π · t · freq)     // sine decaying with (1-t)
+bounce(t) = k · sin(π · t) · sin(π · t · freq / 2)
 shape(t) = base(t) + bounce(t)
 ```
 
-At `t=0`, both terms are 0. At `t=1`, `base=1` and `bounce=0`, so shape reaches exactly 1. In the middle, the sine term pushes `shape` above 1 briefly — the overshoot.
-
-This is a scalar blend weight. Pass it to `BlendPosesByLockedRotationPath` and the per-field blending (position, rotation, FOV, lens) is handled for us while preserving the base class's locked rotation-path behavior.
+The bounce vanishes at both endpoints. At `t = 0.9`, with `k = 0.3` and `freq = 1`, the weight is about 1.064. The standard pose blend clamps its weight to [0, 1]. Apply the extra travel to `Position` explicitly so the lens and rotation can settle normally.
 
 ### The class
 
@@ -231,7 +233,7 @@ public:
     UPROPERTY(EditAnywhere, meta = (ClampMin = "0.0", ClampMax = "1.0"))
     float OvershootAmount = 0.2f;
 
-    /** Oscillation frequency in half-cycles across [0, 1]. 1 overshoots once; 2 overshoots-and-undershoots. */
+    /** Frequency multiplier for the bounce. */
     UPROPERTY(EditAnywhere, meta = (ClampMin = "0.5", ClampMax = "4.0"))
     float BounceFrequency = 1.0f;
 
@@ -252,19 +254,22 @@ FComposableCameraPose UComposableCameraBounceTransition::OnEvaluate_Implementati
     const FComposableCameraPose& CurrentSourcePose,
     const FComposableCameraPose& CurrentTargetPose)
 {
-    const float t = GetPercentage();
+    const float t = FMath::Clamp(1.f - GetRemainingTime() / GetTransitionTime(), 0.f, 1.f);
+    Percentage = t;
     const float Base = t * t * (3.0f - 2.0f * t); // smoothstep
     const float Bounce = OvershootAmount
-        * (1.0f - t)
-        * FMath::Sin(PI * t * BounceFrequency);
+        * FMath::Sin(PI * t)
+        * FMath::Sin(0.5f * PI * t * BounceFrequency);
 
     const float Shape = Base + Bounce;
-    return BlendPosesByLockedRotationPath(
-        CurrentSourcePose, CurrentTargetPose, Shape);
+    FComposableCameraPose Result = BlendPosesByLockedRotationPath(
+        CurrentSourcePose, CurrentTargetPose, Base);
+    Result.Position = FMath::Lerp(CurrentSourcePose.Position, CurrentTargetPose.Position, Shape);
+    return Result;
 }
 ```
 
-Two notes: we don't override `OnBeginPlay_Implementation` because the curve is stateless — no cached per-instance state needed. And `GetPercentage()` from the base class already goes `0 → 1` over `TransitionDuration`; don't track progress yourself.
+This curve needs no cached data. The evaluator updates `RemainingTime` before calling the hook, so the example can derive `t` directly.
 
 ### Unit test (no PCM required)
 
@@ -283,29 +288,29 @@ bool FBounceTransitionTest::RunTest(const FString& Parameters)
     Transition->BounceFrequency = 1.0f;
 
     FComposableCameraTransitionInitParams Init;
-    Init.CurrentSourcePose.Location = FVector(0, 0, 0);
-    Init.PreviousSourcePose.Location = FVector(0, 0, 0);
+    Init.CurrentSourcePose.Position = FVector(0, 0, 0);
+    Init.PreviousSourcePose.Position = FVector(0, 0, 0);
     Init.DeltaTime = 1.0f / 60.0f;
 
     Transition->TransitionEnabled(Init);
     Transition->SetTransitionTime(1.0f);
 
-    FComposableCameraPose Source; Source.Location = FVector(0, 0, 0);
-    FComposableCameraPose Target; Target.Location = FVector(100, 0, 0);
+    FComposableCameraPose Source; Source.Position = FVector(0, 0, 0);
+    FComposableCameraPose Target; Target.Position = FVector(100, 0, 0);
 
     // Drive the blend manually at 60 fps for 1 second.
     FComposableCameraPose Last;
-    float MaxX = 0.f;
+    double MaxX = 0.0;
     for (int32 Frame = 0; Frame < 60; ++Frame)
     {
         Last = Transition->Evaluate(1.0f / 60.0f, Source, Target);
-        MaxX = FMath::Max(MaxX, Last.Location.X);
+        MaxX = FMath::Max(MaxX, Last.Position.X);
     }
 
     // The overshoot should push X past the target at some point.
     TestTrue(TEXT("overshoots target"), MaxX > 100.0f);
     // And by the end we should be exactly on the target.
-    TestEqual(TEXT("settles on target"), Last.Location.X, 100.0f, 0.5f);
+    TestEqual(TEXT("settles on target"), Last.Position.X, 100.0, 0.5);
     return true;
 }
 ```
@@ -314,19 +319,12 @@ Run it from **Session Frontend → Automation → ComposableCameraSystem.Transit
 
 ### Wire it into the transition table
 
-Authoring per-camera `EnterTransition` is fine for "whenever any source enters this camera, blend like so". For targeted `(Source, Target)` routing — "only when gameplay enters *this particular* cutscene, use the bounce" — use the transition table:
+1. Create **Composable Camera System → Camera Transition Table** and open the [Routing Matrix](../user-guide/transitions-and-blending.md#authoring-the-transition-table).
+2. Enable **Include All Project Camera Types**. Create a directed rule from `CT_ThirdPersonFollow` to `CT_StatueOrbit`.
+3. In **Rules & Details**, replace the default Smooth transition with **Bounce & Settle**. Set `OvershootAmount = 0.35` and `TransitionTime = 1.2`.
+4. Assign the table in **Project Settings → Plugins → Composable Camera System → Transition Table**. Confirm that the pair shows the bounce rule and check the reverse direction separately.
 
-1. Content Browser → right-click → **Composable Camera System → Transition Table Data Asset**. Name it `DT_TransitionTable`.
-2. Add a row:
-    - `SourceTypeAsset` = `CT_ThirdPersonFollow`
-    - `TargetTypeAsset` = `CT_StatueOrbit`
-    - `Transition` = new `UComposableCameraBounceTransition` instance, `OvershootAmount = 0.35`, `TransitionDuration = 1.2`.
-3. **Project Settings → ComposableCameraSystem → TransitionTable** → assign `DT_TransitionTable`.
-
-The follow-to-orbit pair uses the table's bounce transition (tier 2). Other sources can still use the orbit camera's `EnterTransition` (tier 4).
-
-!!! note "No wildcards in the table — by design"
-    The table does exact-match only on `(Source, Target)`. If you want "any source → this target", use the target's `EnterTransition` (tier 4). If you want "this source → any target", use the source's `ExitTransition` (tier 3). Wildcards would silently shadow those per-asset defaults.
+The exact pair scores 6. A tag query combined with an exact asset can raise the score. For wider routing use an explicit wildcard on one end. A matching table entry takes precedence over per-camera defaults.
 
 ### Polish tips
 

@@ -28,20 +28,29 @@ Spline transition.
 | [`ControlPoints`](#controlpoints) | `variable` | Declared here |
 | [`ArcAngle`](#arcangle) | `variable` | Declared here |
 | [`ArcRoll`](#arcroll) | `variable` | Declared here |
+| [`HasNativeTransitionEvaluator`](#hasnativetransitionevaluator-5) | `function` | Declared here |
+| [`BuildTransitionEvaluator`](#buildtransitionevaluator-5) | `function` | Declared here |
 | [`OnEvaluate_Implementation`](#onevaluate_implementation-5) | `function` | Declared here |
-| [`GetBlendWeightAt`](#getblendweightat-4) | `function` | Declared here |
-| [`DrawTransitionDebug`](#drawtransitiondebug-5) | `function` | Declared here |
+| [`GetBlendWeightAt`](#getblendweightat-5) | `function` | Declared here |
+| [`DrawTransitionDebug`](#drawtransitiondebug-6) | `function` | Declared here |
 | [`EvaluatePositionOnCurve`](#evaluatepositiononcurve) | `function` | Declared here |
+| [`FComposableCameraTransitionEvaluator`](UComposableCameraTransitionBase.md#fcomposablecameratransitionevaluator) | `friend` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`FLegacyUObjectTransitionEvaluator`](UComposableCameraTransitionBase.md#flegacyuobjecttransitionevaluator) | `friend` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`OnTransitionFinishesDelegate`](UComposableCameraTransitionBase.md#ontransitionfinishesdelegate) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`LastDebugSource`](UComposableCameraTransitionBase.md#lastdebugsource) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`LastDebugTarget`](UComposableCameraTransitionBase.md#lastdebugtarget) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`LastDebugBlended`](UComposableCameraTransitionBase.md#lastdebugblended) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`PostInitProperties`](UComposableCameraTransitionBase.md#postinitproperties-1) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`BeginDestroy`](UComposableCameraTransitionBase.md#begindestroy-3) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`HasNativeTransitionEvaluator`](UComposableCameraTransitionBase.md#hasnativetransitionevaluator-1) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`BuildTransitionEvaluator`](UComposableCameraTransitionBase.md#buildtransitionevaluator-1) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`Evaluate`](UComposableCameraTransitionBase.md#evaluate-6) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`TransitionEnabled`](UComposableCameraTransitionBase.md#transitionenabled) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`TransitionFinished`](UComposableCameraTransitionBase.md#transitionfinished) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`SetTransitionTime`](UComposableCameraTransitionBase.md#settransitiontime) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`ResetTransitionState`](UComposableCameraTransitionBase.md#resettransitionstate) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`CloneTransitionInstance`](UComposableCameraTransitionBase.md#clonetransitioninstance) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`CopyRuntimeStateTo`](UComposableCameraTransitionBase.md#copyruntimestateto) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`IsFinished`](UComposableCameraTransitionBase.md#isfinished-2) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`GetRemainingTime`](UComposableCameraTransitionBase.md#getremainingtime) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`GetTransitionTime`](UComposableCameraTransitionBase.md#gettransitiontime) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
@@ -49,6 +58,7 @@ Spline transition.
 | [`GetBlendWeightAt`](UComposableCameraTransitionBase.md#getblendweightat-1) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`OnTransitionRetired`](UComposableCameraTransitionBase.md#ontransitionretired) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`DrawTransitionDebug`](UComposableCameraTransitionBase.md#drawtransitiondebug-1) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`AddReferencedObjects`](UComposableCameraTransitionBase.md#addreferencedobjects-9) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`TransitionTime`](UComposableCameraTransitionBase.md#transitiontime) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`RemainingTime`](UComposableCameraTransitionBase.md#remainingtime) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`bFinished`](UComposableCameraTransitionBase.md#bfinished) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
@@ -69,7 +79,7 @@ Spline transition.
 | [`BlendRotationByLockedPath`](UComposableCameraTransitionBase.md#blendrotationbylockedpath) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`ApplyLiveRotationOffsetsToBaseRotation`](UComposableCameraTransitionBase.md#applyliverotationoffsetstobaserotation) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`GetInitialTargetRotation`](UComposableCameraTransitionBase.md#getinitialtargetrotation) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
-| [`GetOwningPlayerCameraManager`](UComposableCameraTransitionBase.md#getowningplayercameramanager-3) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`GetOwningPlayerCameraManager`](UComposableCameraTransitionBase.md#getowningplayercameramanager-4) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`OnBeginPlay`](UComposableCameraTransitionBase.md#onbeginplay) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`OnBeginPlay_Implementation`](UComposableCameraTransitionBase.md#onbeginplay_implementation) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`OnEvaluate`](UComposableCameraTransitionBase.md#onevaluate) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
@@ -79,6 +89,7 @@ Spline transition.
 | [`bHasBlueprintBeginPlayOverride`](UComposableCameraTransitionBase.md#bhasblueprintbeginplayoverride) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`bHasBlueprintEvaluateOverride`](UComposableCameraTransitionBase.md#bhasblueprintevaluateoverride) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`bHasBlueprintFinishedOverride`](UComposableCameraTransitionBase.md#bhasblueprintfinishedoverride) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
+| [`StandaloneEvaluator`](UComposableCameraTransitionBase.md#standaloneevaluator) | `variable` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`CacheBlueprintDispatchFlags`](UComposableCameraTransitionBase.md#cacheblueprintdispatchflags-1) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`InitializeLockedRotationPathState`](UComposableCameraTransitionBase.md#initializelockedrotationpathstate) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
 | [`UpdateLockedRotationPathState`](UComposableCameraTransitionBase.md#updatelockedrotationpathstate) | `function` | Inherited from [`UComposableCameraTransitionBase`](UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) |
@@ -87,23 +98,31 @@ Spline transition.
 
 | Kind | Name | Description |
 |------|------|-------------|
+| `friend` | [`FComposableCameraTransitionEvaluator`](UComposableCameraTransitionBase.md#fcomposablecameratransitionevaluator)  |  |
+| `friend` | [`FLegacyUObjectTransitionEvaluator`](UComposableCameraTransitionBase.md#flegacyuobjecttransitionevaluator)  |  |
 | `variable` | [`OnTransitionFinishesDelegate`](UComposableCameraTransitionBase.md#ontransitionfinishesdelegate)  |  |
 | `variable` | [`LastDebugSource`](UComposableCameraTransitionBase.md#lastdebugsource)  |  |
 | `variable` | [`LastDebugTarget`](UComposableCameraTransitionBase.md#lastdebugtarget)  |  |
 | `variable` | [`LastDebugBlended`](UComposableCameraTransitionBase.md#lastdebugblended)  |  |
 | `function` | [`PostInitProperties`](UComposableCameraTransitionBase.md#postinitproperties-1) `virtual` `override` |  |
+| `function` | [`BeginDestroy`](UComposableCameraTransitionBase.md#begindestroy-3) `virtual` `override` |  |
+| `function` | [`HasNativeTransitionEvaluator`](UComposableCameraTransitionBase.md#hasnativetransitionevaluator-1) `virtual` `const` `inline` | True when this exact transition class executes via a zero-UObject native [FComposableCameraTransitionEvaluator](../structs/FComposableCameraTransitionEvaluator.md#fcomposablecameratransitionevaluator-1). |
+| `function` | [`BuildTransitionEvaluator`](UComposableCameraTransitionBase.md#buildtransitionevaluator-1) `virtual` `const` | Build a runtime transition evaluator from this authored definition (zero UObject allocation for all built-in C++ transitions). |
 | `function` | [`Evaluate`](UComposableCameraTransitionBase.md#evaluate-6)  | Evaluate the transition for this frame, blending between source and target poses. |
 | `function` | [`TransitionEnabled`](UComposableCameraTransitionBase.md#transitionenabled)  | Initialize the transition with source pose data. Called once before the first Evaluate. |
 | `function` | [`TransitionFinished`](UComposableCameraTransitionBase.md#transitionfinished)  | Mark the transition as finished. |
 | `function` | [`SetTransitionTime`](UComposableCameraTransitionBase.md#settransitiontime)  |  |
 | `function` | [`ResetTransitionState`](UComposableCameraTransitionBase.md#resettransitionstate)  |  |
+| `function` | [`CloneTransitionInstance`](UComposableCameraTransitionBase.md#clonetransitioninstance) `const` | Duplicate this transition instance and copy all non-UPROPERTY runtime state for COW tree splits. |
+| `function` | [`CopyRuntimeStateTo`](UComposableCameraTransitionBase.md#copyruntimestateto) `virtual` `const` |  |
 | `function` | [`IsFinished`](UComposableCameraTransitionBase.md#isfinished-2) `const` `inline` |  |
 | `function` | [`GetRemainingTime`](UComposableCameraTransitionBase.md#getremainingtime) `const` `inline` |  |
 | `function` | [`GetTransitionTime`](UComposableCameraTransitionBase.md#gettransitiontime) `const` `inline` |  |
 | `function` | [`GetPercentage`](UComposableCameraTransitionBase.md#getpercentage) `const` `inline` |  |
 | `function` | [`GetBlendWeightAt`](UComposableCameraTransitionBase.md#getblendweightat-1) `virtual` `const` `inline` | Evaluate the transition's timing curve at a given normalized progress in [0, 1]. Returns the blend weight this transition would apply at that progress. I.e. the shape of its Percentage-over-duration curve. |
-| `function` | [`OnTransitionRetired`](UComposableCameraTransitionBase.md#ontransitionretired) `virtual` `inline` | Deterministic teardown hook invoked when the evaluation tree releases the last inner-node reference to this transition outside garbage collection. |
+| `function` | [`OnTransitionRetired`](UComposableCameraTransitionBase.md#ontransitionretired) `virtual` | Deterministic teardown hook invoked when the evaluation tree releases the last inner-node reference to this transition outside garbage collection. |
 | `function` | [`DrawTransitionDebug`](UComposableCameraTransitionBase.md#drawtransitiondebug-1) `virtual` `const` `inline` | Per-transition world-space debug hook. |
+| `function` | [`AddReferencedObjects`](UComposableCameraTransitionBase.md#addreferencedobjects-9) `static` |  |
 | `variable` | [`TransitionTime`](UComposableCameraTransitionBase.md#transitiontime)  |  |
 | `variable` | [`RemainingTime`](UComposableCameraTransitionBase.md#remainingtime)  |  |
 | `variable` | [`bFinished`](UComposableCameraTransitionBase.md#bfinished)  |  |
@@ -124,7 +143,7 @@ Spline transition.
 | `function` | [`BlendRotationByLockedPath`](UComposableCameraTransitionBase.md#blendrotationbylockedpath) `const` | Evaluate only the locked rotation path plus live endpoint offsets. |
 | `function` | [`ApplyLiveRotationOffsetsToBaseRotation`](UComposableCameraTransitionBase.md#applyliverotationoffsetstobaserotation) `const` | Apply live endpoint rotation offsets to a transition-specific base rotation. |
 | `function` | [`GetInitialTargetRotation`](UComposableCameraTransitionBase.md#getinitialtargetrotation) `const` `inline` |  |
-| `function` | [`GetOwningPlayerCameraManager`](UComposableCameraTransitionBase.md#getowningplayercameramanager-3) `const` `inline` |  |
+| `function` | [`GetOwningPlayerCameraManager`](UComposableCameraTransitionBase.md#getowningplayercameramanager-4) `const` `inline` |  |
 | `function` | [`OnBeginPlay`](UComposableCameraTransitionBase.md#onbeginplay)  | Begin Play event. Called on the first frame of the transition, before the first OnEvaluate. <br/> |
 | `function` | [`OnBeginPlay_Implementation`](UComposableCameraTransitionBase.md#onbeginplay_implementation) `virtual` `inline` |  |
 | `function` | [`OnEvaluate`](UComposableCameraTransitionBase.md#onevaluate)  | Event to customize the evaluation function for each tick. When calling this function, RemainingTime has already been decremented, and assured to not go below 0. <br/> |
@@ -134,6 +153,7 @@ Spline transition.
 | `variable` | [`bHasBlueprintBeginPlayOverride`](UComposableCameraTransitionBase.md#bhasblueprintbeginplayoverride)  |  |
 | `variable` | [`bHasBlueprintEvaluateOverride`](UComposableCameraTransitionBase.md#bhasblueprintevaluateoverride)  |  |
 | `variable` | [`bHasBlueprintFinishedOverride`](UComposableCameraTransitionBase.md#bhasblueprintfinishedoverride)  |  |
+| `variable` | [`StandaloneEvaluator`](UComposableCameraTransitionBase.md#standaloneevaluator)  | Lazy zero-UObject evaluator used only when standalone code/tests invoke Transition->[Evaluate()](UComposableCameraTransitionBase.md#evaluate-6) directly on a built-in transition UObject. |
 | `function` | [`CacheBlueprintDispatchFlags`](UComposableCameraTransitionBase.md#cacheblueprintdispatchflags-1)  |  |
 | `function` | [`InitializeLockedRotationPathState`](UComposableCameraTransitionBase.md#initializelockedrotationpathstate)  |  |
 | `function` | [`UpdateLockedRotationPathState`](UComposableCameraTransitionBase.md#updatelockedrotationpathstate)  |  |
@@ -162,7 +182,7 @@ EComposableCameraSplineTransitionType SplineType { EComposableCameraSplineTransi
 
 Type: [`EComposableCameraSplineTransitionType`](../enumerations/Enumerations.md#ecomposablecamerasplinetransitiontype)
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:48
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:54
 
 ---
 
@@ -174,7 +194,7 @@ EComposableCameraSplineTransitionEvaluationCurveType EvaluationCurveType { EComp
 
 Type: [`EComposableCameraSplineTransitionEvaluationCurveType`](../enumerations/Enumerations.md#ecomposablecamerasplinetransitionevaluationcurvetype)
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:52
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:58
 
 ---
 
@@ -184,7 +204,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSpli
 FVector StartTangent { 0.f, 100.f, 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:56
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:62
 
 ---
 
@@ -194,7 +214,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSpli
 FVector EndTangent { 0.f, 100.f, 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:60
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:66
 
 ---
 
@@ -204,7 +224,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSpli
 FVector StartControlPoint { 0.f, 100.f, 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:64
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:70
 
 ---
 
@@ -214,7 +234,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSpli
 FVector EndControlPoint { 0.f, 100.f, 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:68
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:74
 
 ---
 
@@ -224,7 +244,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSpli
 TArray< FVector > ControlPoints
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:72
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:78
 
 ---
 
@@ -234,7 +254,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSpli
 float ArcAngle { 180.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:76
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:82
 
 ---
 
@@ -244,15 +264,53 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSpli
 float ArcRoll { 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:80
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:86
 
 ### Public Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
+| `bool` | [`HasNativeTransitionEvaluator`](#hasnativetransitionevaluator-5) `virtual` `const` `inline` `override` | True when this exact transition class executes via a zero-UObject native [FComposableCameraTransitionEvaluator](../structs/FComposableCameraTransitionEvaluator.md#fcomposablecameratransitionevaluator-1). |
+| TSharedPtr< [`FComposableCameraTransitionEvaluator`](../structs/FComposableCameraTransitionEvaluator.md#fcomposablecameratransitionevaluator-1) > | [`BuildTransitionEvaluator`](#buildtransitionevaluator-5) `virtual` `const` `override` | Build a runtime transition evaluator from this authored definition (zero UObject allocation for all built-in C++ transitions). |
 | [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose) | [`OnEvaluate_Implementation`](#onevaluate_implementation-5) `virtual` `override` |  |
-| `float` | [`GetBlendWeightAt`](#getblendweightat-4) `virtual` `const` `override` | Evaluate the transition's timing curve at a given normalized progress in [0, 1]. Returns the blend weight this transition would apply at that progress. I.e. the shape of its Percentage-over-duration curve. |
-| `void` | [`DrawTransitionDebug`](#drawtransitiondebug-5) `virtual` `const` `override` | Per-transition world-space debug hook. |
+| `float` | [`GetBlendWeightAt`](#getblendweightat-5) `virtual` `const` `override` | Evaluate the transition's timing curve at a given normalized progress in [0, 1]. Returns the blend weight this transition would apply at that progress. I.e. the shape of its Percentage-over-duration curve. |
+| `void` | [`DrawTransitionDebug`](#drawtransitiondebug-6) `virtual` `const` `override` | Per-transition world-space debug hook. |
+
+---
+
+#### HasNativeTransitionEvaluator { #hasnativetransitionevaluator-5 }
+
+`virtual` `const` `inline` `override`
+
+```cpp
+virtual inline bool HasNativeTransitionEvaluator() const override
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:43
+
+True when this exact transition class executes via a zero-UObject native [FComposableCameraTransitionEvaluator](../structs/FComposableCameraTransitionEvaluator.md#fcomposablecameratransitionevaluator-1).
+
+##### Reimplements
+
+- [`UComposableCameraTransitionBase::HasNativeTransitionEvaluator`](UComposableCameraTransitionBase.md#hasnativetransitionevaluator-1)
+
+---
+
+#### BuildTransitionEvaluator { #buildtransitionevaluator-5 }
+
+`virtual` `const` `override`
+
+```cpp
+virtual TSharedPtr< FComposableCameraTransitionEvaluator > BuildTransitionEvaluator(UObject * ContextOwner = nullptr, AComposableCameraPlayerCameraManager * OwningPCM = nullptr, bool bCloneLegacyUObject = true) const override
+```
+
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:44
+
+Build a runtime transition evaluator from this authored definition (zero UObject allocation for all built-in C++ transitions).
+
+##### Reimplements
+
+- [`UComposableCameraTransitionBase::BuildTransitionEvaluator`](UComposableCameraTransitionBase.md#buildtransitionevaluator-1)
 
 ---
 
@@ -264,7 +322,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSpli
 virtual FComposableCameraPose OnEvaluate_Implementation(float DeltaTime, const FComposableCameraPose & CurrentSourcePose, const FComposableCameraPose & CurrentTargetPose) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:43
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:49
 
 ##### Reimplements
 
@@ -272,7 +330,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSpli
 
 ---
 
-#### GetBlendWeightAt { #getblendweightat-4 }
+#### GetBlendWeightAt { #getblendweightat-5 }
 
 `virtual` `const` `override`
 
@@ -280,7 +338,7 @@ Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSpli
 virtual float GetBlendWeightAt(float NormalizedTime) const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:87
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:93
 
 Evaluate the transition's timing curve at a given normalized progress in [0, 1]. Returns the blend weight this transition would apply at that progress. I.e. the shape of its Percentage-over-duration curve.
 
@@ -296,7 +354,7 @@ Concrete overrides should be pure math. No reads of [`RemainingTime`](UComposabl
 
 ---
 
-#### DrawTransitionDebug { #drawtransitiondebug-5 }
+#### DrawTransitionDebug { #drawtransitiondebug-6 }
 
 `virtual` `const` `override`
 
@@ -304,7 +362,7 @@ Concrete overrides should be pure math. No reads of [`RemainingTime`](UComposabl
 virtual void DrawTransitionDebug(FComposableCameraDebugDrawSink & Draw, bool bViewerIsOutsideCamera) const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:91
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:97
 
 Per-transition world-space debug hook.
 
@@ -341,4 +399,4 @@ Compiled out in shipping builds.
 FVector EvaluatePositionOnCurve(float t, const FVector & StartPos, const FVector & EndPos) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:95
+Defined in Source/ComposableCameraSystem/Public/Transitions/ComposableCameraSplineTransition.h:101

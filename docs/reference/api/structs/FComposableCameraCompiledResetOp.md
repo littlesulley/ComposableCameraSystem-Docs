@@ -9,7 +9,7 @@
 struct FComposableCameraCompiledResetOp
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:299
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:443
 
 Pre-compiled per-frame reset operation for [FComposableCameraInternalVariable](FComposableCameraInternalVariable.md#fcomposablecamerainternalvariable) with bResetEveryFrame == true.
 
@@ -31,7 +31,7 @@ Pre-compiled per-frame reset operation for [FComposableCameraInternalVariable](F
 FName VariableName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:301
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:445
 
 ---
 
@@ -41,7 +41,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 int32 Offset = INDEX_NONE
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:302
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:446
 
 ---
 
@@ -51,7 +51,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 int32 ByteSize = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:303
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:447
 
 ---
 
@@ -63,7 +63,7 @@ EComposableCameraPinType PinType = EComposableCameraPinType::Float
 
 Type: [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:304
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:448
 
 ---
 
@@ -73,4 +73,4 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 bool bIsExposedVariable = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:305
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLayout.h:449

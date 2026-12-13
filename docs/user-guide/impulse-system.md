@@ -1,4 +1,4 @@
-# Impulse System (In Progress)
+# Impulse System
 
 A level volume can push the camera while it overlaps. Place an `AComposableCameraImpulseSphere` or `AComposableCameraImpulseBox`, give it a force curve, and add `UComposableCameraImpulseResolutionNode` to the camera graph.
 
@@ -8,7 +8,7 @@ Typical uses:
 - **Explosive shockwaves** — a short-lived sphere spawned at the explosion origin with a strong, quickly-decaying force.
 - **Environmental hazards** — magnetic fields, gravity wells, supernatural "pushback" zones in boss arenas.
 
-The volumes register on collision overlap. The resolution node adds their forces each frame.
+The resolution node samples nearby shapes every frame. For a discrete event that affects local viewers according to their distance at trigger time, see [World shakes](camera-patches.md#world-shakes).
 
 ## Architecture
 
@@ -19,8 +19,9 @@ flowchart TB
         Sphere[AComposableCameraImpulseSphere]
         Box[AComposableCameraImpulseBox]
     end
-    Shapes --> Overlap["OnComponentBeginOverlap / EndOverlap"]
-    Overlap -->|"routes to node on overlapping camera"| Node["<b>UComposableCameraImpulseResolutionNode</b>"]
+    Shapes --> Overlap["10 cm sphere query at camera position"]
+    Overlap --> Node["<b>UComposableCameraImpulseResolutionNode</b>"]
+    Manual["Explicitly registered shapes"] --> Node
     Node -->|"per frame"| Result["accumulated force → velocity → camera offset"]
     classDef acc fill:#fff4e6,stroke:#d97706;
     classDef node fill:#e8f7ee,stroke:#0e9f6e;
@@ -28,13 +29,9 @@ flowchart TB
     class Node node;
 ```
 
-The three pieces cooperate like this:
-
-1. Each shape actor holds a primitive component (sphere or box) and implements `IComposableCameraImpulseShapeInterface`. The interface declares three virtuals: `GetForce(CameraPosition)`, `GetOrigin()`, and `GetSelf()`.
-2. The shape's primitive has `OnComponentBeginOverlap` / `OnComponentEndOverlap` delegates wired to the interface's default `BindToOnComponentBeginOverlap` / `EndOverlap` hooks. These hooks check whether the overlapping actor is a `AComposableCameraCameraBase`, find the camera's `UComposableCameraImpulseResolutionNode` (if any), and call `AddImpulseShape(this)` / `RemoveImpulseShape(this)` on it.
-3. The resolution node keeps a `TArray<TScriptInterface<IComposableCameraImpulseShapeInterface>>` of currently-overlapping shapes. Each frame it calls `GetForce(CameraPosition)` on each shape, sums the results, and feeds the total through a velocity interpolator and a damping term to produce a pose delta.
-
-The cameras **opt in** by including the resolution node. Cameras without it are invisible to the shape system — overlaps still fire, but `AddImpulseShape` is a no-op for them.
+1. Each shape actor has a queryable primitive and implements `IComposableCameraImpulseShapeInterface`.
+2. The node queries a sphere with a 10 cm radius at the incoming position plus its current impulse offset. It combines the results with explicitly registered shapes, counting each valid actor once.
+3. The node sums their `GetForce(CameraPosition)` results, integrates velocity, optionally interpolates it and applies a damped positional offset. This works without a camera actor or a collision component on the camera.
 
 ## The shapes
 
@@ -51,7 +48,7 @@ Add the sphere from **Place Actors** and tune it in Details. For custom force lo
 
 ### `AComposableCameraImpulseBox`
 
-An axis-aligned box impulse source with a configurable reference origin. This is the more flexible of the two — the `DistanceType` enum decides what "distance" means inside the box:
+The box uses its local axes, so rotating the actor changes the direction of its effect. `DistanceType` chooses the origin used to measure distance and force direction.
 
 | `DistanceType` | What "origin" means for force computation |
 |---|---|
@@ -72,7 +69,7 @@ Same `Placeable, NotBlueprintable` flags as the sphere. You resize the box via t
 
 ### `IComposableCameraImpulseShapeInterface` — writing your own shape
 
-The interface is the plugin's extension point. Implement it on an actor that also owns an overlap-capable primitive component, wire the primitive's begin/end overlap delegates to the interface's `BindTo…` hooks, and your shape participates in the system.
+Implement the interface on an actor and enable query collision on its primitive. The resolution node discovers the shape during its world query.
 
 The three required overrides:
 
@@ -86,7 +83,7 @@ virtual AActor* GetSelf() = 0;
 - `GetOrigin()` — return the reference origin in world space. Used for debug visualization and some interpolation heuristics.
 - `GetSelf()` — return `this`. Boilerplate because `IInterface` has no concept of the owning actor.
 
-The begin/end overlap hooks are already implemented as non-pure virtuals on the interface with the correct behavior — you don't need to override them unless you want to change how cameras are detected.
+In C++, `AddImpulseShape(Actor)` and `RemoveImpulseShape(Actor)` also let you manage explicit registrations. A registered actor can contribute outside its collision volume, so limit its force by distance if needed.
 
 ## The node — `UComposableCameraImpulseResolutionNode`
 
@@ -94,13 +91,10 @@ The node is what turns "currently overlapping a shape" into "camera moves". It r
 
 | Field | Type | Purpose |
 |---|---|---|
-| `VelocityDamping` | `float` (default 1.0) | Divisor applied to the accumulated force. Larger values mean a smaller positional response to the same force. |
+| `VelocityDamping` | `float` (default 1.0) | Exponential decay rate for both velocity and offset. Larger values bring the camera back faster. Zero disables decay. |
 | `Interpolator` | `UComposableCameraInterpolatorBase*` (instanced) | How the camera's velocity ramps toward the target. Typical choice: a spring-damper or IIR interpolator. |
 
 A camera gets an impulse node through the graph editor like any other node — drop it into the camera type asset and wire it into the evaluation chain. You usually put it **after** the pose-producing nodes (pivot, offset, look-at) and **before** final constraints (collision push, screen-space constraints), so the impulse offset is clamped by collision if the shape would otherwise push the camera through a wall.
-
-!!! note "One resolution node per camera"
-    The plugin only looks up a single `UComposableCameraImpulseResolutionNode` on the camera via `GetNodeByClass`. Adding two does not stack their effects — only one gets found and used. If you need two independent impulse paths, they must go through the same node.
 
 ## Putting it together — a worked example
 
@@ -108,21 +102,18 @@ A fan in a corridor pushes the camera sideways as the player walks through.
 
 1. **Place the box.** Drop `AComposableCameraImpulseBox` in the corridor. Size the `UBoxComponent` to cover the walkable volume. Set `DistanceType = XAxis` if the corridor runs along X. Set `ForceCurve` to `(0 → 500, 100 → 100)` — strongest near the axis, fading with distance.
 2. **Author the camera.** In your camera type asset, add `UComposableCameraImpulseResolutionNode` into the evaluation chain, between your pose nodes and any `CollisionPushNode`. Set `VelocityDamping = 1.0` (start neutral), pick a spring-damper `Interpolator` with a moderate stiffness.
-3. **Collision setup.** Make sure the camera actor's collision is set to overlap the impulse box's collision channel. Without an overlap event, `AddImpulseShape` is never called.
-4. **Test in PIE.** Walk the character through the corridor. The camera should drift sideways while inside and decay back to neutral on exit.
+3. **Collision setup.** Enable query collision on the box. Make sure the camera's path runs through the volume.
+4. **Test in PIE.** Walk through the corridor slightly off the box's center axis. The camera should drift away from the axis and ease back on exit.
 
-If the camera snaps, try lowering the interpolator stiffness. If it stays still, look for the resolution node in [`showdebug camera`](../reference/debugging/showdebug.md) or the [Debug Panel](../reference/debugging/debug-panel.md) (`CCS.Debug.Panel 1`). If it's present, check collision overlap. Otherwise, check the execution wiring.
+If the camera snaps, try lowering the interpolator stiffness. If it stays still, look for the resolution node in [`showdebug camera`](../reference/debugging/showdebug.md) or the [Debug Panel](../reference/debugging/debug-panel.md) (`CCS.Debug.Panel 1`). If it's present, check query collision and the force curve. Otherwise, check the execution wiring.
 
 ## Limits and sharp edges
 
-- **Collision must overlap.** The system is purely overlap-driven. If the camera actor and the impulse shape's primitive don't generate an overlap event, nothing happens. `AComposableCameraCameraBase` ships with a reasonable default collision setup, but project-specific changes can break it.
-- **One node class per camera.** `GetNodeByClass` finds the first match. Don't duplicate the resolution node.
-- **Force is world-space.** `GetForce` returns world-space vectors. If you want camera-relative pushes, the shape (not the node) is responsible for the transform.
-- **Transient cameras are fine.** Unlike modifiers, the impulse system has no transient-camera carve-out — a transient cinematic with an impulse node will respond to overlapping shapes.
+- **Volume boundaries.** The query sphere can touch a volume before the camera center enters it. Taper the force curve near the outer edge for a gradual onset.
+- **Force is world-space.** Return a world-space vector from `GetForce`. Transform camera-relative directions in the shape.
 
 ## See also
 
 - [`UComposableCameraImpulseResolutionNode`](../reference/api/nodes/UComposableCameraImpulseResolutionNode.md) — auto-generated field docs
 - [`AComposableCameraImpulseSphere`](../reference/api/actors/AComposableCameraImpulseSphere.md), [`AComposableCameraImpulseBox`](../reference/api/actors/AComposableCameraImpulseBox.md)
-- [`IComposableCameraImpulseShapeInterface`](../reference/api/uobjects-other/UComposableCameraImpulseShapeInterface.md)
--
+- [`IComposableCameraImpulseShapeInterface`](../reference/api/interfaces/IComposableCameraImpulseShapeInterface.md)

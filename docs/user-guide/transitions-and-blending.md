@@ -13,7 +13,7 @@ Choose based on what you want the player to see.
 | A smooth start-and-end blend without velocity awareness | `CubicTransition` or `SmoothTransition` | Cubic easing or Hermite smoothstep. Use when the source isn't moving or when velocity continuity doesn't matter (e.g. UI-triggered cuts). |
 | Custom easing exponent | `EaseTransition` | `EaseInOut` with a tunable exponent. Crank the exponent for snappier ends, dial it down for softer ones. |
 | An arc around a pivot instead of a straight blend | `CylindricalTransition` | Useful for orbital feels — pivot is derived from ray intersection of the two view frusta. |
-| A cinematic swoop along a rail | `PathGuidedTransition` | Three-phase: inertialized enter onto the rail → follow a `CameraRig_Rail` spline → inertialized exit to the target. Uses an intermediate camera on the rail. |
+| A cinematic swoop along a rail | `PathGuidedTransition` | Three-phase: inertialized enter onto the rail → follow a `CameraRig_Rail` spline → inertialized exit to the target. The evaluator samples the rail directly. |
 | A spline blend with configurable tangents | `SplineTransition` | Camera follows a computed spline (Hermite, Bezier, Catmull-Rom, Arc) with configurable evaluation curves. |
 | To keep a subject framed while another transition drives motion | `CompositionPreservingTransition` | Wraps a driving transition, keeps the subject's source-camera composition through the blend, and converges to the live target pose at completion. |
 | To preserve the target line-of-sight even when something blocks it | `DynamicDeocclusionTransition` | Wraps another transition and scales its blend weight down when the target is occluded, up when it's clear. |
@@ -34,7 +34,7 @@ A few rules of thumb:
 - **Cinematic exits**: 0.3–0.6s. Getting back to gameplay should feel decisive, not cinematic.
 - **Death cams / reaction shots**: 0.1–0.3s on both enter and exit. Short enough that the player doesn't lose input feel.
 
-For inertialized transitions, `TransitionDuration` is only a *minimum* — if the source has enough velocity that decelerating to target in the requested time would require implausible acceleration, the transition auto-extends the duration. Set `MaxAcceleration` on the transition to control that ceiling.
+An inertialized transition uses `TransitionTime` by default. Enable `bAutoTransitionTime` to compute duration from motion, distance and `MaxAcceleration`. With a positive acceleration limit this calculation starts at one second. Leave automatic timing off for a short, precisely timed switch.
 
 ## Where transitions come from
 
@@ -55,7 +55,7 @@ Think of the chain as a cascade of defaults, most-specific first:
 ```
 Caller override       specific to this exact activation call
    ↓ (not provided)
-Transition table      specific to this exact (source, target) pair
+Transition table      highest-scoring rule for this pair
    ↓ (no matching entry)
 Source ExitTransition  specific to this source camera
    ↓ (source didn't set one)
@@ -70,27 +70,29 @@ Set defaults on the assets first. Use the table when a particular pair needs its
 
 - **Always set `EnterTransition` on every type asset.** This is the most general catch-all and avoids accidental hard cuts.
 - **Set `ExitTransition` only when the camera needs a specific outgoing blend regardless of destination.** Typical users: cutscene cameras, puzzle cameras, UI overlays — cameras whose exit semantics are fixed.
-- **Use the transition table sparingly.** It's for genuinely pair-specific routing — e.g. "the transition between `CT_AimDownSights` and `CT_CinematicIntro` needs to be a long swoop because both are cinematic, but every other entry to `CT_CinematicIntro` should use its own `EnterTransition`." Avoid populating the table with what should really be per-camera defaults.
-- **Reach for the caller override for one-shot events.** "This particular story trigger needs a slower-than-usual pop back to gameplay, because the player is supposed to feel the shock." Ten such events belong as ten caller overrides. Dozens of them belong in the transition table.
-
-!!! note "No wildcards in the transition table"
-    The table deliberately does not support wildcards like `(AnyCamera, CutsceneA) → SpecialBlend`. Once wildcards exist, they silently shadow the per-camera `EnterTransition` / `ExitTransition` defaults — every author then has to remember whether a wildcard exists before setting their own defaults. Per-camera defaults (tiers 3 and 4) already cover the "always leave / enter this camera a certain way" intent without that footgun.
+- Use the table to share a blend across a group of cameras. Use a caller override for a single event.
 
 ## Authoring the transition table
 
-The transition table is a single `UComposableCameraTransitionTableDataAsset`. Create one via Content Browser → right-click → **Composable Camera System → Transition Table**.
-![[assets/images/Pasted image 20260416230439.png]]
-Open it. The Details panel shows a single `Entries` array. Each entry is a `(SourceTypeAsset, TargetTypeAsset, Transition)` triple:
+1. Create **Composable Camera System → Camera Transition Table** in the Content Browser. Assign it in **Project Settings → Plugins → Composable Camera System → Transition Table**.
+2. Open the table's **Routing Matrix**. Rows are outgoing cameras and columns are incoming cameras. Enable **Include All Project Camera Types** to find assets that the table does not yet reference. Filter by name if needed.
+3. Click an empty cell to add a directed rule with a 0.4 s Smooth transition. Clicking a winning rule selects it in **Rules & Details**. Right-click to create a new rule, toggle **Bidirectional**, or delete the winning rule. To specialize a broad match, right-click the concrete pair and create a rule there.
+4. Set the inline **Transition**, or clear it and assign a reusable **Transition Preset**. The inline object takes precedence. Check both directions in the matrix, then save the asset.
 
-- **SourceTypeAsset** (soft ref, required) — the camera being left.
-- **TargetTypeAsset** (soft ref, required) — the camera being entered.
-- **Transition** (instanced) — the transition object to use for that exact pair.
-![[assets/images/Pasted image 20260416230453.png]]
-Entries are exact-match — both source and target must match for the entry to fire. No wildcards, no globbing. First matching entry in declaration order wins, so if you add two entries for the same pair, only the first one is used.
+### How the matrix picks a rule
 
-After populating the table, wire it into **Project Settings → ComposableCameraSystem → TransitionTable**. The setting is a soft reference; the PCM loads the table on boot and uses it for every subsequent activation.
+Each end of a rule must match. For a tag query, the table reads **Camera Tags** on the Camera Type Asset. The [Auto-Director](auto-director.md) evaluates gameplay tags on the subject and controller separately.
 
-The table's editor runs a validation pass on save: null source or target emits an error (the entry is ignored at runtime), null transition emits a warning (the entry falls through to the next tier as if it weren't there). Inline warnings appear in the Details panel, not just in the Output Log.
+| Matching endpoint | Score |
+|---|---:|
+| Exact Camera Type Asset and a matching tag query | 4 |
+| Exact asset alone | 3 |
+| Matching tag query alone | 2 |
+| Explicit **Match Any Source** or **Match Any Target** (`* Any`) | 1 |
+
+Leaving an endpoint blank does not enable a wildcard. The table adds the two scores and uses the highest total with a usable transition. A bidirectional entry also tests the reverse pair. Earlier entries win ties.
+
+For example, **Follow → Sprint** scores 6 for two exact assets. **Any → Sprint** scores 4. A tag-only source and tag-only target also score 4, so their order matters if the exact rule is removed. Hover an amber warning to see equal-score rules hidden by the winner or matching entries with no transition. The matrix also shows fallbacks to source exit, target enter and hard cut. A caller override can still change the result at runtime.
 
 ## Transitions as standalone data assets
 
@@ -107,21 +109,21 @@ The K2 node's `Transition Override` pin accepts a `UComposableCameraTransitionDa
 Because transitions are pose-only and cannot see what's happening above them, several non-obvious patterns work "for free":
 
 - **Blending in the middle of another blend.** If you activate camera C while a blend from A to B is in progress, the tree's inner node for the A→B blend becomes the *source* of a new A→B→C blend. The new transition's left input is the live blended pose of A→B; it doesn't know or care.
-- **Blending across a context pop.** Popping from a cutscene context back to gameplay runs the chosen transition with the outgoing cutscene director evaluating live through a *reference leaf*. See [Concepts → Context Stack](concepts/context-stack.md) for the mechanics.
+- **Blending across a context pop.** Popping from a cutscene context back to gameplay runs the chosen transition with the outgoing camera tree captured in a *reference leaf*. See [Concepts → Context Stack](concepts/context-stack.md) for the mechanics.
 - **Pausing a camera mid-blend.** If the source camera's node evaluation is suspended (e.g. by gameplay logic), the transition wouldn't notice as long as it still receives a pose — which the source still emits even when paused.
 
-None of these patterns need special-case transition types. Any transition — linear, inertialized, spline, custom — works in any of them, because each only sees two poses and a blend percentage.
+None of these patterns need special-case transition types. Any transition — linear, inertialized, spline, custom — works in any of them, because each receives the source and target poses.
 
 ## Common pitfalls
 
 - **A transition that feels "kinked" at the start** usually means the source camera was mid-motion but the transition doesn't use `InitParams`. Switch to `InertializedTransition`, or author a custom transition that reads `PreviousSourcePose` and `CurrentSourcePose` from `FComposableCameraTransitionInitParams`.
-- **A transition that doesn't fire** — activation appears to hard-cut — means none of the five tiers resolved a transition. Check that *something* is set: the target's `EnterTransition` is the usual catch-all.
-- **The wrong transition fires.** Check for a caller override first, then look for duplicate entries for the exact camera pair. The first matching entry wins.
-- **A transition overshoots the target** — this is the inertialized transition's 5th-order polynomial responding to a large initial velocity in a short requested duration. Either raise `TransitionDuration`, or lower `MaxAcceleration` so the auto-extend kicks in and gives the blend more time.
+- **An unexpected cut.** Verify a source camera exists. An empty tree or retired live source cuts to the target even if a transition is configured.
+- **The wrong transition fires.** Check the caller override, then inspect the winning entry, score and warnings in the Routing Matrix.
+- **An inertialized transition overshoots.** Increase `TransitionTime` for a fixed blend or try automatic timing with a lower positive `MaxAcceleration`.
 
 ## Authoring your own transition
 
-If none of the shipped transitions cover your case, writing a new one is a small, self-contained task. Subclass `UComposableCameraTransitionBase`, override `OnBeginPlay`, `OnEvaluate`, and (if applicable) `OnFinished`. Your `OnEvaluate` receives two poses and a blend percentage, and returns a pose. The engine handles tree rewriting, collapse, cross-context fan-out, and GC.
+If none of the shipped transitions cover your case, writing a new one is a small, self-contained task. Subclass `UComposableCameraTransitionBase`, override `OnBeginPlay`, `OnEvaluate`, and (if applicable) `OnFinished`. Your `OnEvaluate` receives delta time and two poses, and returns a pose. The engine handles tree rewriting, collapse, cross-context fan-out, and GC.
 
 See [Extending → Custom Transitions](../extending/custom-transitions.md) for the full recipe, including the InitParams handling pattern for velocity-aware blends.
 

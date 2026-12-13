@@ -9,7 +9,7 @@
 struct FComposableCameraInstanceBinding
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:36
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:37
 
 ### Public Attributes
 
@@ -26,7 +26,7 @@ Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInsta
 FName Input
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:42
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:43
 
 Parameters.Subject, Variables.Target, or Shot.Targets.<subject GUID>.Target.Actor.
 
@@ -38,4 +38,4 @@ Parameters.Subject, Variables.Target, or Shot.Targets.<subject GUID>.Target.Acto
 FMovieSceneObjectBindingID Binding
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:45
+Defined in Source/ComposableCameraSystem/Public/MovieScene/ComposableCameraInstanceData.h:46

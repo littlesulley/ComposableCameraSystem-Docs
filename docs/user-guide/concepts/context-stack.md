@@ -6,9 +6,9 @@ A **context** is a named slot — typically something like `Gameplay`, `Cutscene
 
 ## Context names are configured, not free-form
 
-Context names are `FName`s and must be declared in **Project Settings → ComposableCameraSystem → Context Names**. The first entry in that list is the **base context** — typically `Gameplay` — and is initialized automatically before any actor's `BeginPlay`.
+Regular context names are `FName`s and must be declared in **Project Settings → ComposableCameraSystem → Context Names**. The first entry in that list is the **base context** — typically `Gameplay` — and is initialized automatically before any actor's `BeginPlay`.
 ![[assets/images/Pasted image 20260416170548.png]]
-Using a name that isn't in the list at runtime is an error. In Blueprint, the `Activate Camera` node and related helpers show a dropdown sourced from this list to prevent typos.
+Temporary contexts, including those allocated by the [Auto-Director](../auto-director.md), get their own runtime names. In Blueprint, the `Activate Camera` node and related helpers show a dropdown sourced from this list to prevent typos.
 ![[assets/images/Pasted image 20260416170621.png]]
 ## Push, pop, and "ensure"
 
@@ -23,7 +23,7 @@ Contexts are manipulated by the system, not by user code directly. When gameplay
 
 Popping works through `TerminateCurrentCamera`, `PopCameraContext(Name)`, or automatic pop (below). When the popped context is the current top, the PCM doesn't immediately throw it away — it sets up an **inter-context transition** first, described below.
 ![[assets/images/Pasted image 20260416170800.png]]
-The **base context is protected**: it cannot be popped. This guarantees there is always a camera to fall back to.
+The **base context is protected**: it cannot be popped. It can be empty. If no CCS camera is running, the manager uses Unreal's current view target.
 
 ## Transient cameras auto-pop
 
@@ -33,18 +33,9 @@ Transient cameras **always live in their own context**. The system refuses to sh
 
 ## Inter-context transitions: why the old context keeps evaluating
 
-When a cutscene pops back to gameplay, a **reference leaf** keeps the outgoing camera moving through the blend.
+When a cutscene pops, the stack captures its outgoing tree and source patch manager. The gameplay Director blends from a **reference leaf** containing this snapshot back to its preserved gameplay camera. A push uses the same mechanism in the other direction.
 
-1. The gameplay context's Director activates a new camera with `ActivateNewCameraWithReferenceSource`.
-2. Its Evaluation Tree gets a new inner node whose:
-    - **left child** is a reference leaf pointing at the cutscene's Director (which keeps evaluating live),
-    - **right child** is a leaf for the resumed gameplay camera,
-    - **transition** is the blend you requested.
-3. The cutscene's stack entry moves to a `PendingDestroyEntries` list — it stays alive, but not on the main stack.
-4. Each frame, the reference leaf calls the cutscene Director's `Evaluate()`, so the cutscene camera keeps animating as the player sees the blend.
-5. When the transition finishes, `CollapseFinishedTransitions` replaces the inner node with just the gameplay leaf, the reference leaf is discarded (it doesn't own any cameras, so there's nothing to clean up), and the cutscene entry in `PendingDestroyEntries` is destroyed via its `OnTransitionFinishesDelegate`.
-
-The consequence is that any transition type — `LinearTransition`, `InertializedTransition`, `SplineTransition`, custom ones — works identically across context boundaries and within a single context. Transitions never know whether their left input comes from a leaf or a reference leaf; they only see two poses.
+A live source continues to animate. With `bFreezeSourceCamera`, the reference can reuse a cached pose. If the source tree is empty or its live camera has retired, the system cuts to the target. The outgoing context's patches remain available until the last snapshot releases them, even if an earlier blend finishes during the return.
 
 ## When you actually interact with the stack
 

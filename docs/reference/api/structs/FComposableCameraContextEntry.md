@@ -9,7 +9,7 @@
 struct FComposableCameraContextEntry
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:24
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:25
 
 A single entry in the camera context stack. Each context owns its own Director (and thus its own EvaluationTree), representing an independent camera "mode" (e.g., gameplay, level sequence, UI).
 
@@ -32,7 +32,7 @@ TObjectPtr< UComposableCameraDirector > Director { nullptr }
 
 Type: TObjectPtr< [`UComposableCameraDirector`](../core/UComposableCameraDirector.md#ucomposablecameradirector) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:30
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:31
 
 The Director that manages cameras and transitions within this context.
 
@@ -44,7 +44,7 @@ The Director that manages cameras and transitions within this context.
 FName ContextName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:33
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:34
 
 Configured context name, or a collision-free internal temporary name.
 
@@ -56,7 +56,7 @@ Configured context name, or a collision-free internal temporary name.
 bool bIsBase { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:36
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:37
 
 True for the foundational context created first on the stack. Never poppable.
 
@@ -70,6 +70,6 @@ TWeakPtr< FComposableCameraEvaluationTreeNode > RetiredRoot
 
 Type: TWeakPtr< [`FComposableCameraEvaluationTreeNode`](FComposableCameraEvaluationTreeNode.md#fcomposablecameraevaluationtreenode) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:39
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraContextStack.h:40
 
 Non-owning retirement observation; active snapshots own the actual tree.

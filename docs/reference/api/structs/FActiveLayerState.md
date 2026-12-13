@@ -20,6 +20,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 | TWeakObjectPtr< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) > | [`ActionInstance`](#actioninstance)  |  |
 | TWeakObjectPtr< [`UComposableCameraPatchManager`](../uobjects-other/UComposableCameraPatchManager.md#ucomposablecamerapatchmanager) > | [`PatchManager`](#patchmanager-1)  |  |
 | TObjectPtr< [`UComposableCameraPatchHandle`](../uobjects-other/UComposableCameraPatchHandle.md#ucomposablecamerapatchhandle) > | [`PatchHandle`](#patchhandle)  | Manually GC-tracked by AddReferencedObjects; the Patch instance owns only a weak handle. |
+| `bool` | [`bPatchFinishedNaturally`](#bpatchfinishednaturally)  | Latched true only when a finite Patch finishes naturally (not via Director teardown DestroyAll). |
 
 ---
 
@@ -126,6 +127,18 @@ Type: TObjectPtr< [`UComposableCameraPatchHandle`](../uobjects-other/UComposable
 Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:98
 
 Manually GC-tracked by AddReferencedObjects; the Patch instance owns only a weak handle.
+
+---
+
+#### bPatchFinishedNaturally { #bpatchfinishednaturally }
+
+```cpp
+bool bPatchFinishedNaturally = false
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:100
+
+Latched true only when a finite Patch finishes naturally (not via Director teardown DestroyAll).
 
 ## FActiveLayerState { #factivelayerstate }
 
@@ -148,6 +161,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 | TWeakObjectPtr< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) > | [`ActionInstance`](#actioninstance)  |  |
 | TWeakObjectPtr< [`UComposableCameraPatchManager`](../uobjects-other/UComposableCameraPatchManager.md#ucomposablecamerapatchmanager) > | [`PatchManager`](#patchmanager-1)  |  |
 | TObjectPtr< [`UComposableCameraPatchHandle`](../uobjects-other/UComposableCameraPatchHandle.md#ucomposablecamerapatchhandle) > | [`PatchHandle`](#patchhandle)  | Manually GC-tracked by AddReferencedObjects; the Patch instance owns only a weak handle. |
+| `bool` | [`bPatchFinishedNaturally`](#bpatchfinishednaturally)  | Latched true only when a finite Patch finishes naturally (not via Director teardown DestroyAll). |
 
 ---
 
@@ -254,3 +268,15 @@ Type: TObjectPtr< [`UComposableCameraPatchHandle`](../uobjects-other/UComposable
 Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:98
 
 Manually GC-tracked by AddReferencedObjects; the Patch instance owns only a weak handle.
+
+---
+
+#### bPatchFinishedNaturally { #bpatchfinishednaturally }
+
+```cpp
+bool bPatchFinishedNaturally = false
+```
+
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshWorldSubsystem.h:100
+
+Latched true only when a finite Patch finishes naturally (not via Director teardown DestroyAll).

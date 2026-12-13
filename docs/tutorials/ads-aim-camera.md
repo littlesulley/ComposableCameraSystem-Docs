@@ -28,7 +28,7 @@ Context names must be declared up front — you cannot push a context whose name
 
 ## 2. Author the aim camera type asset
 
-Content Browser → right-click → **Composable Camera System → Camera Type Asset**. Name it `CT_AimDownSights`.
+Content Browser → right-click → **Composable Camera System → Composable Camera Type**. Name it `CT_AimDownSights`.
 
 ### The node chain
 
@@ -123,7 +123,7 @@ Enter PIE and hold aim.
 ![[assets/images/ADS.gif]]
 
 
-Open `showdebug camera` or check the Debug Panel's **Context Stack & Evaluation Tree** region (`CCS.Debug.Panel 1`). During ADS, the context stack should show:
+Open `showdebug camera` or check the Debug Panel's **Context Stack & Blend Tree** region (`CCS.Debug.Panel 1`). During ADS, the context stack should show:
 
 ```
 Context Stack (depth 2)

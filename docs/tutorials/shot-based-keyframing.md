@@ -8,17 +8,12 @@ A Shot tells the camera whom to frame, where to sit, where to aim, and how to
 set the lens and focus. Sequencer decides when the Shot is active. The
 Composition Solver updates the pose as the subjects move.
 
-![[assets/images/Pasted image 20260613232702.png]]
-
 Use Shots for close-ups, two-shots, or over-the-shoulder framing that should
 hold as subjects move or change between sequences.
 
 ## What we're building
 
-Create a wide two-shot and a close-up on one Composable Camera Shot Track.
-Both Shots solve during the overlap, and the incoming section's
-`EnterTransition` blends the poses. View the result through a standard
-Camera Cut targeting the Shot Actor.
+Create a wide two-shot, then cut to a close-up of one subject. Each shot has its own [Camera Instance](../reference/sequencer-camera-instances.md) and managed output. The Camera Cuts track selects the view. Older tutorials used a dedicated Shot Track and overlapping Shot Sections. Those controls have been retired.
 
 ## Prerequisites
 
@@ -27,63 +22,15 @@ Camera Cut targeting the Shot Actor.
 - Familiarity with [Level Sequence Integration](level-sequence-camera.md) and
   [CCS Camera in Sequencer](level-sequence-authoring.md).
 
-## 1. Add the Shot Actor
+## 1. Start a draft
 
-Open the Level Sequence and add **Composable Camera Level Sequence Shot
-Actor** as either a Spawnable or a Possessable.
+Open the editable Level Sequence, move to the first frame of the intended shot and choose **+ Track → New Camera Shot...**. Check the destination in **Sequence**. In **Create**, choose **Create Empty Shot**.
 
-![[assets/images/Pasted image 20260512143709.png]]
+## 2. Frame two subjects
 
-The Shot Actor creates its own camera type with a `CompositionFramingNode`.
-You can add Shot Sections as soon as the actor is in the sequence.
+Under **Edit → Subjects**, use **+ Add Subject** twice and pick the two actors, or use **Add Selected Actors**. Choose **Quick Frame...** and a two-shot. The command fits the framing and lens to the current subjects. Reorder the subjects to change roles. The Follow, Aim and Focus anchors follow the reordered entries.
 
-Set the Camera Cut section to the Shot Actor. The Shot Track supplies framing,
-and the Camera Cut selects the CineCamera that shows it.
-
-![[assets/images/Pasted image 20260512143820.png]]
-
-For Spawnable Shot Actors, run **Tools -> Composable Camera System -> Key
-Spawn Tracks From Camera Cuts** after editing Camera Cut timing. The command
-keys the actor's Spawn Track from the Camera Cut ranges, so the Shot Actor is
-alive only when the sequence cuts to it and its Level Sequence component is
-evaluating.
-
-![[assets/images/Pasted image 20260512143812.png]]
-
-The binding, Camera Cut, and Spawn track should now look like this.
-
-![[assets/images/Pasted image 20260512143845.png]]
-
-## 2. Add a Shot Track
-
-In Sequencer, click the **+ button** on the track to create a **Composable Camera Shot Track**. The track is binding-scoped, not root-level, so it only
-appears under `AComposableCameraLevelSequenceActor` and subclasses.
-
-![[assets/images/Pasted image 20260512144009.png]]
-
-Click the track's **+ Section** button to create an inline Shot Section at the
-playhead. Inline sections are best for one-off framing. If you want reusable
-framing presets, create a `UComposableCameraShotAsset` and drag it onto the
-Shot Actor binding; the new section uses `AssetReference` mode and points at
-that asset.
-
-![[assets/images/Pasted image 20260512144038.png]]
-
-## 3. Open the Shot Editor
-
-Right-click the Shot Section and choose **Edit Shot...**.
-
-The Shot Editor edits the active Shot source:
-
-| Section source | Edited object |
-| --- | --- |
-| `Inline` | the section's embedded `InlineShot` value |
-| `AssetReference` | the section's local `ShotOverrides` copy, seeded from the referenced `UComposableCameraShotAsset` |
-
-![[assets/images/Pasted image 20260512144114.png]]
-
-Picking a Shot Asset copies its data into the section. Edits in Sequencer
-stay in that local copy.
+## 3. Work in the Shot Editor
 
 The screenshot below shows the older Shot Editor with **Drag**, **Free**,
 **Lock**, and the **Quick** strip. The current editor calls the two working
@@ -94,7 +41,7 @@ modes **Compose** and **Inspect**.
 In the current editor, use **Compose** (`1`) to move framing handles and
 **Inspect** (`2`) to navigate the preview camera. Use **Edit** for common
 settings and **Advanced** for the full details. The **Shots** menu switches
-between Shot Sections in the active Level Sequence.
+between Camera Instances in the active Level Sequence.
 
 In the floating **Tools** menu, **HUD** shows diagnostics and **Guides**
 shows the framing overlays. In **Inspect**, **Reset** returns the preview
@@ -108,7 +55,7 @@ explains what needs attention.
 
 ## 4. Author targets
 
-Add one or more targets in the Shot's **Targets** array. Each target contains
+Review the two subjects you just added. In **Advanced**, these appear in the Shot's **Targets** array. Each target contains
 an Actor reference plus optional bone, offset, and bounds data.
 
 ![[assets/images/Pasted image 20260512144305.png]]
@@ -125,7 +72,7 @@ For reusable Shot Assets that are not bound to live Sequencer actors yet, set
 `Editor Preview Mesh` and `Editor Preview Transform` on each target. These
 editor-only fields drive the Shot Editor preview proxy and bone/socket picker
 when no Level Sequence binding or authored Actor resolves. Runtime evaluation
-and Sequencer playback ignore them; use Section target binding overrides for
+and Sequencer playback ignore them; use instance subject bindings for
 real playback actor identity.
 
 ![[assets/images/Pasted image 20260512144342.png]]
@@ -194,42 +141,21 @@ the CineCamera depth-of-field pipeline expects.
 
 ![[assets/images/Pasted image 20260512144629.png]]
 
-## 8. Bind targets for Sequencer
+## 8. Insert the wide shot
 
-If the Shot references actors that are not stable level actors, use the Shot
-Section's right-click menu:
+In **Sequence**, set the duration to three seconds. Check the playhead and click **Add at Playhead**. This replaces any Camera Cuts in that interval. You can also drag the button to the timeline. Confirm the new activation and its cut line up.
 
-**Bind Target Actors -> Target N -> Sequencer binding**
+Right-click the instance track and choose **Bind Subjects**. Verify that both subjects refer to their sequence bindings. Use **Open in Shot Editor** to return to this clip.
 
-![[assets/images/Pasted image 20260512144652.png]]
+## 9. Cut to a close-up
 
-The section resolves the actor from its own binding at playback time.
-Use this for Spawnables or to share the same Shot Asset across sequences
-with different subjects.
+Move to the first frame after the wide shot. From the wide clip's **Sequence** page choose **Duplicate At Playhead**. Open the copy, choose **Edit → Subjects → Quick Frame...** and select a close-up. Check the primary subject and adjust the Aim anchor. Verify that the cut now switches to the new output. Use **Set Camera Cut** if you need to restore coverage for the displayed range.
 
-## 9. Blend between Shots
-
-Create a second Shot Section on another row and make the two sections overlap
-in time. The overlap band is the transition window.
-
-![[assets/images/Pasted image 20260512144730.png]]
-
-On the incoming section, right-click and choose **Set Enter Transition**. Pick
-a `UComposableCameraTransitionDataAsset`.
-
-![[assets/images/Pasted image 20260512144742.png]]
-
-The overlap duration controls the transition duration. The transition asset's
-own `TransitionTime` is ignored in this path; the asset contributes the blend
-curve and pose blend behavior. A null `EnterTransition` is a hard cut.
-
-For the first section in a sequence, `EnterTransition` has no effect because
-there is no previous Shot to blend from.
+Each instance has its own framing. Overlapping activations alone do not create a blend. To animate a push-in within one shot, add a **Camera Parameters** track for the distance and key it on the same instance.
 
 ## 10. Preview and debug
 
-Scrub the sequence with the Camera Cut viewing the Shot Actor. The Shot Editor
-preview and the Sequencer viewport should agree on framing.
+Lock the viewport to Camera Cuts and scrub across the edit. Check that the wide shot follows both actors and that the close-up keeps its subject framed.
 
 Inside the Shot Editor, enable HUD from the viewport **Tools** control when you
 need to inspect the preview camera pose, aspect ratio, or focus readout. Enable
@@ -255,43 +181,14 @@ viewport debug master switch.
 
 The plugin's content folder `/Content/ComposableCameraSystem/CameraPresets/Preset_Shots` contains several two-person dialogue shots such as `CameraShot_OTS_Close_R` and `CameraShot_OTS_MediumClose_L`. Each type of shot has two versions, viewing from the left and right shoulder indicated by the postfix `_L` or `_R`.
 
-First, create two Shot Sections and make them overlap.
-
-![[assets/images/Pasted image 20260512145628.png]]
-
-Then, right click each, select **Source = Asset Reference** and **Shot Asset Ref = CameraShot_OTS_Close_R/CameraShot_OTS_Medium_L**. You can optionally override the parameters inside the asset.
-
-![[assets/images/Pasted image 20260512145704.png]]
-
-Next, right click each Shot Section and assign target actors to each binding.
-
-![[assets/images/Pasted image 20260512145859.png]]
-
-Right click the second shot and select a transition for it.
-
-![[assets/images/Pasted image 20260512145944.png]]
-
-Play the sequence to check the framing and the blend.
-
-![[assets/images/shotsection 1.gif]]
+Drag `CameraShot_OTS_Medium_L` onto the sequence at the playhead, bind both subjects, then insert `CameraShot_OTS_Close_R` at the next cut. Check the shoulder and focus target in each view. To try another framing while keeping the actors, apply a preset in **Presets**.
 
 ## Common pitfalls
 
-- **The Shot Track menu is missing.** Select the Shot Actor binding row. The
-  track is not a root-level track.
-- **The viewport stays at the default pose.** Make sure a Camera Cut section
-  targets the Shot Actor and overlaps the Shot Section.
-- **AssetReference edits do not update the source Shot Asset.** This is
-  expected. Asset-backed sections snapshot the asset into `ShotOverrides` so
-  Sequencer edits stay local to the section. Change the Shot Asset directly
-  when you want future sections to inherit new defaults.
-- **Spawnable targets resolve to null.** Bind them through **Bind Target
-  Actors** on the Shot Section.
-- **Overlap does not blend.** Set `EnterTransition` on the incoming section.
-  Without a transition asset, the overlap behaves as a hard cut.
-- **The camera jumps when a target leaves the frame.** Enable and tune dead
-  and soft zones, or use `AnchorAtScreen` for Placement when the screen
-  position itself is the invariant.
+- **The camera never appears.** Verify that the draft was inserted and the Camera Cut points at its managed output during the activation. Use **Repair Managed Output** if the output was deleted.
+- **The subject is missing.** Inspect **Bind Subjects** and confirm the selected Spawnable is active at the current frame. A preset's preview mesh only appears in the editor.
+- **The original asset did not change.** Shots are copied into instances. Save the new composition as a preset to reuse it.
+- **The camera jumps when a subject moves.** Tune the dead and soft zones or try `AnchorAtScreen` to hold a screen position.
 
 ## Where next
 

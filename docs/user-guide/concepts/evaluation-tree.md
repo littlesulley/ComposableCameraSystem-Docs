@@ -16,11 +16,11 @@ The last two are important because transitions use `(Last - Previous) / DeltaTim
 
 Each kind of tree node produces a pose.
 
-- **Leaf** — wraps one `AComposableCameraCameraBase`. Evaluating it ticks the camera (walking its ordered node list) and returns the camera's pose.
-- **Reference leaf** — wraps a `UComposableCameraDirector*` from *another* context. Evaluating it calls that other Director's `Evaluate()` and returns whatever pose comes back. Used only during inter-context transitions; see [Context Stack](context-stack.md#inter-context-transitions-why-the-old-context-keeps-evaluating).
-- **Inner node** — wraps a `UComposableCameraTransitionBase*` and owns two children (left = source, right = target). Evaluating it evaluates both children first, then asks the transition to blend the two resulting poses.
+- **Leaf** holds a `UComposableCameraInstance`. Its evaluator runs the compiled camera graph and returns a pose.
+- **Reference leaf** holds the captured root of another tree and its source patch manager. The captured branch can keep moving or supply a frozen pose during a [context switch](context-stack.md#inter-context-transitions-why-the-old-context-keeps-evaluating).
+- **Inner node** owns a transition evaluator. It blends the left child's source pose and the right child's target pose.
 
-A brand-new Director has a tree of just one leaf (the initial camera). That single leaf is also the running camera.
+A Director can start empty. The first camera becomes the running leaf. Snapshots can share branches, so a node reached by several paths evaluates at most once per frame.
 
 ## How the tree grows when you activate a camera
 
@@ -60,51 +60,34 @@ flowchart LR
     Before ~~~ After
 ```
 
-The entire old tree is destroyed and replaced with a single leaf for the new camera.
+The new camera becomes the root. A snapshot that still needs the old tree keeps it alive.
 
 **With a reference source** (the inter-context case):
 
 ```mermaid
 flowchart TB
     Inner(["Inner: Transition"])
-    Inner --> Ref["RefLeaf: OldDir"]
+    Inner --> Ref["RefLeaf: Captured root"]
     Inner --> B["Leaf: CamB"]
 ```
 
-The reference leaf supplies the popped Director's live pose. The right leaf supplies the resumed camera's pose. The transition blends those two inputs.
+The reference leaf supplies the outgoing context's pose. The right leaf supplies the resumed camera's pose. The transition blends those two inputs.
 
 ## The collapse rule — why trees stay small
 
-After evaluation each frame, the system calls `CollapseFinishedTransitions` on the root. The rule is:
-
-- **Inner node whose transition is finished** → destroy the left subtree's cameras, promote the right subtree, and fire `OnTransitionFinishesDelegate` (which e.g. tears down `PendingDestroyEntries` for the cross-context case). The inner node is replaced by its right child.
-- **Inner node whose transition is not yet finished** → recurse into the left subtree only. The right subtree is the target — it's the one "we're heading to" and it should remain stable. But the left might itself be a chain of inner nodes from rapid-fire activations, and any of *those* that have finished should collapse.
-- **Leaf or reference leaf** → nothing to do.
-
-Follow the rightmost path to find the running camera. Older blends may build up on the left during rapid switches, then collapse as they finish.
+After evaluation, `CollapseFinishedTransitions` promotes the target when a blend finishes or its live source disappears. It also checks nested branches and snapshots. An empty source cuts to the target. A frozen branch with a valid cached pose can still blend. When two snapshots share a branch, changing one can copy that branch so the other keeps its original state.
 
 ## Node-inside-camera evaluation
 
-A leaf's `Evaluate()` calls `Camera->TickCamera(DeltaTime)`, which walks the camera's node list:
+The Camera Type Asset supplies immutable templates and a compiled execution order. Each instance has its own runtime data block. For built-in C++ nodes the evaluator allocates node and interpolator state together in an arena. This keeps a damper's history independent across two instances of the same asset.
 
-```mermaid
-flowchart TB
-    Start(["<b>TickCamera</b>(DeltaTime)"])
-    Start --> Save["LastFrameCameraPose = CameraPose"]
-    Save --> Life{"Transient?"}
-    Life -- yes --> Dec["Decrement RemainingLifeTime"]
-    Life -- no  --> Pre
-    Dec --> Pre["Fire <b>OnPreTick</b> delegates"]
-    Pre --> Loop["For each node in execution order:<br/>Node.TickNode(Dt, CurrentPose, OutPose)<br/>CurrentPose = OutPose"]
-    Loop --> Post["Fire <b>OnPostTick</b> delegates"]
-    Post --> Out(["CameraPose = final pose · return"])
-```
-
-Nodes are sequential: each one reads the pose produced by the previous, applies its logic, and writes a modified pose. They also communicate through a typed pin system (`GetInputPinValue<T>` / `SetOutputPinValue<T>`) routed through the camera's flat `RuntimeDataBlock` — so one node can publish "the pivot position this frame" and a downstream node can read it, without either node knowing about the other's existence.
+1. At activation, bind typed inputs and outputs, initialize node state and run the BeginPlay chain.
+2. Each frame, reset variables marked for per-frame reset and run pre-tick callbacks. Walk the Start chain in order. Each node receives the previous pose, writes a new pose and can publish values for later steps.
+3. Run post-tick callbacks and return the pose. A [muted node](../graph-editor.md#find-and-bypass-nodes) skips evaluation.
 
 ## GC and ownership
 
-Tree nodes are held by `TSharedPtr`, but the UObjects inside them (cameras, transitions) are exposed to Unreal's garbage collector through the tree's `AddReferencedObjects` walker. Cameras that get orphaned when a transition finishes are explicitly `DestroyActor`ed — the tree does not rely on GC for timely cleanup of camera actors.
+Shared lifetime tokens keep a camera and source patches alive until the last snapshot releases them. The tree and evaluators report referenced UObjects to garbage collection. [Custom nodes](../../extending/custom-nodes.md) and [transitions](../../extending/custom-transitions.md) can use UObject callbacks through adapters or supply native evaluators.
 
 ## In summary
 

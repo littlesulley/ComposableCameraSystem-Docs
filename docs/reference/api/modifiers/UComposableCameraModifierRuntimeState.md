@@ -9,7 +9,7 @@
 class UComposableCameraModifierRuntimeState
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:161
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:178
 
 > **Inherits:** `UObject`
 
@@ -27,9 +27,12 @@ Selection stays in the PCM Modifier Manager. This object owns only per-camera ba
 | `void` | [`ReconcileModifiers`](#reconcilemodifiers)  |  |
 | `void` | [`BeginCameraTick`](#begincameratick)  |  |
 | `void` | [`ApplyForNode`](#applyfornode)  |  |
+| `void` | [`ApplyForNodeIndex`](#applyfornodeindex)  |  |
 | `void` | [`EndCameraTick`](#endcameratick)  |  |
 | `void` | [`ReapplyAfterNodeReset`](#reapplyafternodereset)  |  |
+| `void` | [`ReapplyAfterNodeReset`](#reapplyafternodereset-1)  |  |
 | `bool` | [`HasBindings`](#hasbindings) `const` |  |
+| `bool` | [`HasBindingsForNodeIndex`](#hasbindingsfornodeindex) `const` |  |
 | `void` | [`BuildDebugSnapshot`](#builddebugsnapshot-4) `const` | Read-only, on-demand view of live per-property bindings. |
 
 ---
@@ -40,7 +43,7 @@ Selection stays in the PCM Modifier Manager. This object owns only per-camera ba
 void ApplyInitialEffectiveModifiers(FComposableCameraEvaluator & Evaluator, const ComposableCameraModifier::T_EffectiveModifier & EffectiveModifiers)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:166
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:183
 
 ---
 
@@ -50,7 +53,7 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 void ReconcileEffectiveModifiersFromAssets(FComposableCameraEvaluator & Evaluator, const ComposableCameraModifier::T_EffectiveModifier & EffectiveModifiers)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:170
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:187
 
 ---
 
@@ -60,7 +63,7 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 void ReconcileModifiersFromAssets(FComposableCameraEvaluator & Evaluator, const ComposableCameraModifier::T_NodeModifier & EffectiveModifiers)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:175
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:192
 
 Legacy one-entry-per-node compatibility overload.
 
@@ -72,7 +75,7 @@ Legacy one-entry-per-node compatibility overload.
 void ReconcileModifiers(FComposableCameraEvaluator & Evaluator, const ComposableCameraModifier::T_NodeModifier & EffectiveModifiers, UComposableCameraModifierTransitionBase * TransitionOverride)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:179
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:196
 
 ---
 
@@ -82,7 +85,7 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 void BeginCameraTick(float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:184
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:201
 
 ---
 
@@ -92,7 +95,17 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 void ApplyForNode(UComposableCameraCameraNodeBase * Node)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:185
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:202
+
+---
+
+#### ApplyForNodeIndex { #applyfornodeindex }
+
+```cpp
+void ApplyForNodeIndex(FComposableCameraEvaluator & Evaluator, int32 RuntimeNodeIndex)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:203
 
 ---
 
@@ -102,17 +115,27 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 void EndCameraTick()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:186
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:204
 
 ---
 
 #### ReapplyAfterNodeReset { #reapplyafternodereset }
 
 ```cpp
+void ReapplyAfterNodeReset(FComposableCameraEvaluator & Evaluator)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:205
+
+---
+
+#### ReapplyAfterNodeReset { #reapplyafternodereset-1 }
+
+```cpp
 void ReapplyAfterNodeReset()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:187
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:206
 
 ---
 
@@ -124,7 +147,19 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 bool HasBindings() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:189
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:208
+
+---
+
+#### HasBindingsForNodeIndex { #hasbindingsfornodeindex }
+
+`const`
+
+```cpp
+bool HasBindingsForNodeIndex(int32 RuntimeNodeIndex) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:209
 
 ---
 
@@ -136,7 +171,7 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 void BuildDebugSnapshot(TArray< FComposableCameraModifierPropertyDebugSnapshot > & Out) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:192
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:212
 
 Read-only, on-demand view of live per-property bindings.
 
@@ -157,7 +192,7 @@ TArray< FComposableCameraModifierNodeState > NodeStates
 
 Type: TArray< [`FComposableCameraModifierNodeState`](../structs/FComposableCameraModifierNodeState.md#fcomposablecameramodifiernodestate) >
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:197
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:228
 
 ---
 
@@ -167,14 +202,16 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 bool bSuppressNotifications = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:199
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:230
 
 ### Private Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
+| `void` | [`RevalidateNodePropertyBindings`](#revalidatenodepropertybindings)  | Validate cached FProperty* / FieldOffset / snapshots against RefNode->GetClass() layout hash without resizing NodeState.Properties. |
 | `void` | [`ReconcileModifiersInternal`](#reconcilemodifiersinternal)  |  |
 | [`FComposableCameraModifierNodeState`](../structs/FComposableCameraModifierNodeState.md#fcomposablecameramodifiernodestate) * | [`FindNodeState`](#findnodestate)  |  |
+| [`FComposableCameraModifierNodeState`](../structs/FComposableCameraModifierNodeState.md#fcomposablecameramodifiernodestate) * | [`FindNodeStateByIndex`](#findnodestatebyindex)  |  |
 | `void` | [`ReconcileNode`](#reconcilenode)  |  |
 | [`FComposableCameraModifierPropertyState`](../structs/FComposableCameraModifierPropertyState.md#fcomposablecameramodifierpropertystate) * | [`AddPropertyBinding`](#addpropertybinding)  |  |
 | `void` | [`StartTransitionToModifier`](#starttransitiontomodifier)  |  |
@@ -185,13 +222,25 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 
 ---
 
+#### RevalidateNodePropertyBindings { #revalidatenodepropertybindings }
+
+```cpp
+void RevalidateNodePropertyBindings(FComposableCameraModifierNodeState & NodeState, const UComposableCameraCameraNodeBase * RefNode)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:233
+
+Validate cached FProperty* / FieldOffset / snapshots against RefNode->GetClass() layout hash without resizing NodeState.Properties.
+
+---
+
 #### ReconcileModifiersInternal { #reconcilemodifiersinternal }
 
 ```cpp
 void ReconcileModifiersInternal(FComposableCameraEvaluator & Evaluator, const ComposableCameraModifier::T_EffectiveModifier & EffectiveModifiers, UComposableCameraModifierTransitionBase * TransitionOverride, bool bResolveTransitionsFromAssets, bool bImmediate)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:201
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:237
 
 ---
 
@@ -201,7 +250,17 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 FComposableCameraModifierNodeState * FindNodeState(UComposableCameraCameraNodeBase * Node)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:208
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:244
+
+---
+
+#### FindNodeStateByIndex { #findnodestatebyindex }
+
+```cpp
+FComposableCameraModifierNodeState * FindNodeStateByIndex(int32 RuntimeNodeIndex)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:246
 
 ---
 
@@ -211,7 +270,7 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 void ReconcileNode(FComposableCameraModifierNodeState & NodeState, const ComposableCameraModifier::T_PropertyModifier * DesiredModifiers, UComposableCameraModifierTransitionBase * TransitionOverride, bool bResolveTransitionsFromAssets, bool bImmediate)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:211
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:249
 
 ---
 
@@ -221,7 +280,7 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 FComposableCameraModifierPropertyState * AddPropertyBinding(FComposableCameraModifierNodeState & NodeState, FName PropertyName, UComposableCameraCameraNodeBase * TargetTemplate, UComposableCameraModifierTransitionBase * Transition, bool bImmediate)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:218
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:256
 
 ---
 
@@ -231,7 +290,7 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 void StartTransitionToModifier(FComposableCameraModifierPropertyState & PropertyState, bool bHasCapturedSource, UComposableCameraCameraNodeBase * TargetTemplate, UComposableCameraModifierTransitionBase * Transition, bool bUseLiveLowerSource, bool bImmediate)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:225
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:263
 
 ---
 
@@ -241,7 +300,7 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 void StartExitTransition(FComposableCameraModifierPropertyState & PropertyState, UComposableCameraModifierTransitionBase * Transition, bool bImmediate)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:233
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:271
 
 ---
 
@@ -251,7 +310,7 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 void ApplyProperty(FComposableCameraModifierNodeState & NodeState, FComposableCameraModifierPropertyState & PropertyState)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:238
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:276
 
 ---
 
@@ -261,7 +320,7 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 void ReleaseProperty(FComposableCameraModifierNodeState & NodeState, FComposableCameraModifierPropertyState & PropertyState)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:242
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:280
 
 ---
 
@@ -271,4 +330,4 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 void PruneEmptyNodeStates()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:246
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:284

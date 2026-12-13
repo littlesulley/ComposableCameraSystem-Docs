@@ -14,6 +14,45 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraTrace.h:12
 
 ---
 
+### COMPOSABLECAMERASYSTEM_DECLARE_CAMERA_NODE_EVALUATOR { #composablecamerasystem_declare_camera_node_evaluator }
+
+```cpp
+#define COMPOSABLECAMERASYSTEM_DECLARE_CAMERA_NODE_EVALUATOR() virtual bool HasNativeNodeEvaluator() const override; \
+virtual FComposableCameraNodeEvaluatorSizeInfo GetNodeEvaluatorSizeInfo() const override; \
+virtual FComposableCameraNodeEvaluator* BuildNodeEvaluator(FComposableCameraNodeEvaluatorBuilder& Builder) const override;
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:1305
+
+Place inside a native [UComposableCameraCameraNodeBase](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) / [UComposableCameraComputeNodeBase](../uobjects-other/UComposableCameraComputeNodeBase.md#ucomposablecameracomputenodebase) subclass declaration (public section) and pair with COMPOSABLECAMERASYSTEM_DEFINE_CAMERA_NODE_EVALUATOR in its .cpp file so the concrete F*NodeEvaluator class can remain private to the translation unit.
+
+---
+
+### COMPOSABLECAMERASYSTEM_DEFINE_CAMERA_NODE_EVALUATOR { #composablecamerasystem_define_camera_node_evaluator }
+
+```cpp
+#define COMPOSABLECAMERASYSTEM_DEFINE_CAMERA_NODE_EVALUATOR(NodeClass, EvaluatorClass) bool NodeClass::HasNativeNodeEvaluator() const \
+{ \
+    return !UsesBlueprintNodeEvaluator() && GetClass() == NodeClass::StaticClass(); \
+} \
+FComposableCameraNodeEvaluatorSizeInfo NodeClass::GetNodeEvaluatorSizeInfo() const \
+{ \
+    return (UsesBlueprintNodeEvaluator() || GetClass() != NodeClass::StaticClass()) \
+        ? Super::GetNodeEvaluatorSizeInfo() \
+        : FComposableCameraNodeEvaluatorSizeInfo::For<EvaluatorClass>(); \
+} \
+FComposableCameraNodeEvaluator* NodeClass::BuildNodeEvaluator(FComposableCameraNodeEvaluatorBuilder& Builder) const \
+{ \
+    return (UsesBlueprintNodeEvaluator() || GetClass() != NodeClass::StaticClass()) \
+        ? Super::BuildNodeEvaluator(Builder) \
+        : Builder.Build<EvaluatorClass>(this); \
+}
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraCameraNodeBase.h:1310
+
+---
+
 ### COMPOSABLECAMERASYSTEM_DECLARE_CAMERA_INTERPOLATOR { #composablecamerasystem_declare_camera_interpolator }
 
 ```cpp

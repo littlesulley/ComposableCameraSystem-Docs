@@ -9,7 +9,7 @@
 struct FComposableCameraEvaluationTreeLeafNodeWrapper
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:53
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:56
 
 Leaf node wrapper: wraps a single running camera.
 
@@ -33,7 +33,7 @@ TObjectPtr< UComposableCameraInstance > RunningCamera { nullptr }
 
 Type: TObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:58
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:61
 
 ---
 
@@ -45,7 +45,7 @@ TSharedPtr< FComposableCameraEvaluationCameraLifetime > CameraLifetime
 
 Type: TSharedPtr< [`FComposableCameraEvaluationCameraLifetime`](FComposableCameraEvaluationCameraLifetime.md#fcomposablecameraevaluationcameralifetime) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:59
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:62
 
 ---
 
@@ -55,7 +55,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationT
 bool bFrozen { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:62
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:65
 
 When true, Evaluate returns the camera's cached pose without ticking it.
 
@@ -65,8 +65,8 @@ When true, Evaluate returns the camera's cached pose without ticking it.
 |--------|------|-------------|
 |  | [`FComposableCameraEvaluationTreeLeafNodeWrapper`](#fcomposablecameraevaluationtreeleafnodewrapper-1)  | Defaulted constructor. |
 |  | [`FComposableCameraEvaluationTreeLeafNodeWrapper`](#fcomposablecameraevaluationtreeleafnodewrapper-2) `explicit` |  |
-| [`FComposableCameraPose`](FComposableCameraPose.md#fcomposablecamerapose) | [`Evaluate`](#evaluate-11)  |  |
-| `void` | [`EvaluateInto`](#evaluateinto-4)  |  |
+| [`FComposableCameraPose`](FComposableCameraPose.md#fcomposablecamerapose) | [`Evaluate`](#evaluate-13)  |  |
+| `void` | [`EvaluateInto`](#evaluateinto-6)  |  |
 
 ---
 
@@ -76,7 +76,7 @@ When true, Evaluate returns the camera's cached pose without ticking it.
 FComposableCameraEvaluationTreeLeafNodeWrapper() = default
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:55
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:58
 
 Defaulted constructor.
 
@@ -90,24 +90,24 @@ Defaulted constructor.
 explicit FComposableCameraEvaluationTreeLeafNodeWrapper(UComposableCameraInstance * InCamera, bool bInFrozen = false)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:56
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:59
 
 ---
 
-#### Evaluate { #evaluate-11 }
+#### Evaluate { #evaluate-13 }
 
 ```cpp
 FComposableCameraPose Evaluate(float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:64
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:67
 
 ---
 
-#### EvaluateInto { #evaluateinto-4 }
+#### EvaluateInto { #evaluateinto-6 }
 
 ```cpp
 void EvaluateInto(float DeltaTime, FComposableCameraPose & OutPose)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:65
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:68

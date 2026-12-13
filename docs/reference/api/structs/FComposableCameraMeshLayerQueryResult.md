@@ -9,7 +9,7 @@
 struct FComposableCameraMeshLayerQueryResult
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:269
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:270
 
 ### Public Attributes
 
@@ -18,7 +18,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 | `FGuid` | [`LayerId`](#layerid-5)  |  |
 | `FName` | [`LayerName`](#layername-1)  |  |
 | `int32` | [`LayerOrder`](#layerorder)  | Zero-based order in the Mesh Camera Layers list. Lower draws above higher. |
-| `int32` | [`Priority`](#priority-1)  | Explicit layer priority copied from [FComposableCameraMeshLayerDefinition](FComposableCameraMeshLayerDefinition.md#fcomposablecamerameshlayerdefinition). Higher wins first. |
+| `int32` | [`Priority`](#priority-2)  | Explicit layer priority copied from [FComposableCameraMeshLayerDefinition](FComposableCameraMeshLayerDefinition.md#fcomposablecamerameshlayerdefinition). Higher wins first. |
 | TObjectPtr< [`UComposableCameraMeshProfile`](../uobjects-other/UComposableCameraMeshProfile.md#ucomposablecamerameshprofile) > | [`Profile`](#profile-3)  |  |
 | `FVector` | [`SurfacePosition`](#surfaceposition)  | This Layer's own saved triangle intersection at the supplied ground XY. Never replaced by GroundHit.ImpactPoint. |
 | `double` | [`VerticalDistance`](#verticaldistance)  | Absolute world-Z separation from GroundHit.ImpactPoint, in cm. Low-level storage ray queries report distance from their ray origin. |
@@ -32,7 +32,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 FGuid LayerId
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:274
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:275
 
 ---
 
@@ -42,7 +42,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 FName LayerName = NAME_None
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:277
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:278
 
 ---
 
@@ -52,19 +52,19 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 int32 LayerOrder = INDEX_NONE
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:281
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:282
 
 Zero-based order in the Mesh Camera Layers list. Lower draws above higher.
 
 ---
 
-#### Priority { #priority-1 }
+#### Priority { #priority-2 }
 
 ```cpp
 int32 Priority = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:285
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:286
 
 Explicit layer priority copied from [FComposableCameraMeshLayerDefinition](FComposableCameraMeshLayerDefinition.md#fcomposablecamerameshlayerdefinition). Higher wins first.
 
@@ -78,7 +78,7 @@ TObjectPtr< UComposableCameraMeshProfile > Profile
 
 Type: TObjectPtr< [`UComposableCameraMeshProfile`](../uobjects-other/UComposableCameraMeshProfile.md#ucomposablecamerameshprofile) >
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:288
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:289
 
 ---
 
@@ -88,7 +88,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshS
 FVector SurfacePosition = FVector::ZeroVector
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:292
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:293
 
 This Layer's own saved triangle intersection at the supplied ground XY. Never replaced by GroundHit.ImpactPoint.
 
@@ -100,7 +100,7 @@ This Layer's own saved triangle intersection at the supplied ground XY. Never re
 double VerticalDistance = 0.0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:296
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:297
 
 Absolute world-Z separation from GroundHit.ImpactPoint, in cm. Low-level storage ray queries report distance from their ray origin.
 
@@ -114,6 +114,6 @@ TObjectPtr< AComposableCameraMeshSurfaceStorageActor > StorageActor
 
 Type: TObjectPtr< [`AComposableCameraMeshSurfaceStorageActor`](../actors/AComposableCameraMeshSurfaceStorageActor.md#acomposablecamerameshsurfacestorageactor) >
 
-Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:300
+Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshSurfaceTypes.h:301
 
 Runtime identity. Layer GUIDs can repeat across instanced storage actors.

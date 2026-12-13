@@ -356,7 +356,8 @@ Cooked runtime projection of Get-variable wires lowered from VariableNodes at Bu
 | `FString` | [`GetExposedParameterDefaultValue`](#getexposedparameterdefaultvalue) `const` | Resolve the effective default value for an exposed parameter. |
 | [`FComposableCameraRuntimeDataBlock`](../structs/FComposableCameraRuntimeDataBlock.md#fcomposablecameraruntimedatablock) | [`BuildRuntimeDataLayout`](#buildruntimedatalayout) `const` | Build a RuntimeDataBlock layout from this type asset's pin declarations, connections, exposed parameters, and internal variables. |
 | `void` | [`ApplyParameterInputs`](#applyparameterinputs) `const` | Refresh supplied exposed inputs on an existing evaluator. Internal variables and omitted exposed variables retain their runtime state. |
-| `void` | [`ApplyDelegateBindings`](#applydelegatebindings) `const` | Apply delegate bindings from the parameter block to the camera's node UPROPERTYs. |
+| `void` | [`ApplyDelegateBindings`](#applydelegatebindings) `const` | Apply delegate bindings from the parameter block to DataBlock::DelegateBindings and any legacy UObject nodes. |
+| `void` | [`ApplyDelegateBindingsToEvaluator`](#applydelegatebindingstoevaluator) `const` |  |
 | `FPrimaryAssetId` | [`GetPrimaryAssetId`](#getprimaryassetid) `virtual` `const` `override` |  |
 
 ---
@@ -468,7 +469,7 @@ This computes all byte offsets and connection mappings. Called once per camera i
 `const`
 
 ```cpp
-void ApplyParameterInputs(FComposableCameraRuntimeDataBlock & DataBlock, const FComposableCameraParameterBlock & Parameters) const
+void ApplyParameterInputs(FComposableCameraRuntimeDataBlock & DataBlock, const FComposableCameraParameterBlock & Parameters, bool bApplyExposedVariables = true, bool bApplyExposedParameters = true) const
 ```
 
 Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:635
@@ -485,9 +486,21 @@ Refresh supplied exposed inputs on an existing evaluator. Internal variables and
 void ApplyDelegateBindings(TConstArrayView< TObjectPtr< UComposableCameraCameraNodeBase > > InCameraNodes, const FComposableCameraParameterBlock & Parameters) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:647
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:652
 
-Apply delegate bindings from the parameter block to the camera's node UPROPERTYs.
+Apply delegate bindings from the parameter block to DataBlock::DelegateBindings and any legacy UObject nodes.
+
+---
+
+#### ApplyDelegateBindingsToEvaluator { #applydelegatebindingstoevaluator }
+
+`const`
+
+```cpp
+void ApplyDelegateBindingsToEvaluator(FComposableCameraRuntimeDataBlock * DataBlock, TConstArrayView< TObjectPtr< UComposableCameraCameraNodeBase > > InCameraNodes, TConstArrayView< TObjectPtr< UComposableCameraComputeNodeBase > > InComputeNodes, TConstArrayView< int32 > InComputeNodeTemplateIndices, const FComposableCameraParameterBlock & Parameters, bool bWarnOnMissingRequired = true) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:656
 
 ---
 
@@ -499,7 +512,7 @@ Apply delegate bindings from the parameter block to the camera's node UPROPERTYs
 virtual FPrimaryAssetId GetPrimaryAssetId() const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:742
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:759
 
 ### Public Static Methods
 
@@ -534,7 +547,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 uint32 EvaluationRevision = 1
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:750
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:771
 
 ---
 
@@ -546,7 +559,7 @@ TSharedPtr< FComposableCameraCompiledLayout > CachedCompiledLayout
 
 Type: TSharedPtr< [`FComposableCameraCompiledLayout`](../structs/FComposableCameraCompiledLayout.md#fcomposablecameracompiledlayout) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:751
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:772
 
 ### Private Methods
 
@@ -563,10 +576,10 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 `const`
 
 ```cpp
-void ApplyParameterBlockInternal(FComposableCameraRuntimeDataBlock & DataBlock, const FComposableCameraParameterBlock & Parameters, bool bInitializeVariables, bool bWarnOnMissingRequired) const
+void ApplyParameterBlockInternal(FComposableCameraRuntimeDataBlock & DataBlock, const FComposableCameraParameterBlock & Parameters, bool bInitializeVariables, bool bWarnOnMissingRequired, bool bApplyExposedVariables = true, bool bApplyExposedParameters = true) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:639
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:642
 
 ---
 
@@ -578,7 +591,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 FComposableCameraRuntimeDataBlock BuildRuntimeDataLayoutUncached() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:744
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:761
 
 ---
 
@@ -590,4 +603,4 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 TSharedRef< FComposableCameraCompiledLayout > CompileRuntimeLayoutInternal() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:745
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:762

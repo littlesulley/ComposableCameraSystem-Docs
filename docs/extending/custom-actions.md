@@ -22,6 +22,7 @@ Each action declares when it runs relative to the camera tick via `ExecutionType
 | Value | When it runs |
 |---|---|
 | `PreCameraTick` | Before the camera's node chain evaluates |
+| `PreNodeTick` / `PostNodeTick` | Before or after a node matching `TargetNodeClass` exactly |
 | `PostCameraTick` | After the camera's node chain evaluates |
 
 Most actions use `PostCameraTick` — they layer on top of whatever the node chain produces. Use `PreCameraTick` when you want the node chain to correct after your action (e.g. the action sets a rough rotation, and the node chain's `LookAtNode` refines it).
@@ -46,7 +47,7 @@ Combine flags for "whichever comes first" behavior — `Duration | Condition` me
 - **Camera-scoped** (`true`) binds the action to the current camera. It can still run on that camera as it blends out.
 - **Persistent** (`false`) also binds the action to incoming cameras, so the effect follows a camera switch.
 
-Multiple instances of one class can run at once. Keep the returned instance if you need to remove that specific action.
+Multiple instances of one class can run at once unless the incoming action requests `bExclusiveByClass`. Keep the returned instance if you need to remove that specific action.
 
 ## C++ authoring
 
@@ -103,6 +104,7 @@ protected:
 ```cpp
 // LookAtTargetAction.cpp
 #include "Actions/LookAtTargetAction.h"
+#include "Cameras/ComposableCameraCameraBase.h"
 
 ULookAtTargetAction::ULookAtTargetAction()
 {
@@ -110,8 +112,8 @@ ULookAtTargetAction::ULookAtTargetAction()
     ExecutionType = EComposableCameraActionExecutionType::PostCameraTick;
 
     // Expire when either the timer runs out OR CanExecute returns false.
-    ExpirationType = EComposableCameraActionExpirationType::Duration
-                   | EComposableCameraActionExpirationType::Condition;
+    ExpirationType = static_cast<uint8>(EComposableCameraActionExpirationType::Duration
+                   | EComposableCameraActionExpirationType::Condition);
 
     // Default duration — callers can override before or after AddAction.
     Duration = 1.5f;
@@ -122,14 +124,14 @@ bool ULookAtTargetAction::CanExecute_Implementation(
     const FComposableCameraPose& CurrentPose)
 {
     const FVector ToTarget =
-        (TargetLocation - CurrentPose.Location).GetSafeNormal();
+        (TargetLocation - CurrentPose.Position).GetSafeNormal();
     const FVector Forward =
         CurrentPose.Rotation.Vector();
 
     const float AngleDeg =
         FMath::RadiansToDegrees(FMath::Acos(
             FMath::Clamp(FVector::DotProduct(Forward, ToTarget),
-                         -1.0f, 1.0f)));
+                         -1.0, 1.0)));
 
     // Keep running if we haven't reached the tolerance yet.
     return AngleDeg > AngleTolerance;
@@ -143,11 +145,10 @@ void ULookAtTargetAction::OnExecute_Implementation(
     OutPose = CurrentPose;
 
     const FRotator DesiredRotation =
-        (TargetLocation - CurrentPose.Location).Rotation();
+        (TargetLocation - CurrentPose.Position).Rotation();
 
-    const float MaxStep = RotationSpeed * DeltaTime;
     OutPose.Rotation = FMath::RInterpConstantTo(
-        CurrentPose.Rotation, DesiredRotation, DeltaTime, MaxStep);
+        CurrentPose.Rotation, DesiredRotation, DeltaTime, RotationSpeed);
 }
 ```
 
@@ -208,7 +209,7 @@ Camera Actions
     LookAtTargetAction (camera-scoped)
 ```
 
-Alternatively, enable `CCS.Debug.Panel 1` for an always-on overlay — the **Camera Actions** region shows the same list and updates live without toggling the command each session. Either way, when the action expires it disappears from the list.
+Enable `CCS.Debug.Panel 1` and watch **Actions · Patches · Logs**. The action disappears when it expires.
 
 ## Tuning tips
 

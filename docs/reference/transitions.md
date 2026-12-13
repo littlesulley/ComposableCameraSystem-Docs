@@ -4,10 +4,10 @@ Compare the built-in transitions by the path, timing, and motion you want. For s
 
 Every transition inherits from `UComposableCameraTransitionBase`, which provides:
 
-- `TransitionDuration` — total duration in seconds. Most transitions treat this as an exact duration; `InertializedTransition` can treat it as a minimum.
+- `TransitionTime` — configured duration in seconds. Inertialized blends can compute the time automatically.
 - `TransitionEnabled / OnBeginPlay / OnEvaluate / OnFinished` — the four-phase lifecycle. Subclasses typically override `OnBeginPlay` (to cache source-driven state) and `OnEvaluate` (to produce the blended pose).
 
-The `OnEvaluate` contract is the same across every subclass: receive live source and target poses plus a normalized `Percentage` in `[0, 1]`, return the blended pose.
+A custom UObject transition receives delta time and the live source and target poses in `OnEvaluate`. Compute the weight from timing or another driving transition and return the blended pose.
 
 Built-in transitions lock their rotation path on the first frame. Source and target poses keep updating live, and the blend weight fades in or out the rotation changes at each end. With `bLockToPivot` enabled, `CylindricalTransition` faces the derived pivot for the duration of the arc.
 
@@ -67,7 +67,7 @@ Carries the source camera's momentum into the blend. A fifth-order polynomial st
 
 | Field | Type | Default | Purpose |
 |---|---|---|---|
-| `bAutoTransitionTime` | `bool` | `false` | If true, the transition auto-computes its own duration from `MaxAcceleration` instead of using `TransitionDuration`. |
+| `bAutoTransitionTime` | `bool` | `false` | If true, the transition auto-computes its own duration from `MaxAcceleration` instead of using `TransitionTime`. |
 | `MaxAcceleration` | `float` | `100.0` | Acceleration cap (cm/s²) used when `bAutoTransitionTime` is on. Lower values produce longer, softer blends. |
 | `AdditiveCurve` | `UCurveFloat*` | `nullptr` | Optional normalized curve (`x∈[0,1]`, `y∈[0,1]`, `f(0)=1`, `f(1)=0`) added to the polynomial output. Lets you reshape the blend without abandoning the inertialized math. |
 | `AdditiveCurveWeight` | `float` | `0.5` | Overall contribution of the additive curve. |
@@ -99,7 +99,7 @@ The camera follows a spline from source to target. Shape the spline with tangent
 
 ## `PathGuidedTransition`
 
-Moves from the source onto a rail, follows it, then blends to the target. An intermediate camera rides the rail, with inertialized blends handling entry and exit.
+Moves from the source onto a rail, follows it, then blends to the target. The native evaluator samples the rail directly and uses inertialized blends on entry and exit.
 
 | Field | Type | Default | Purpose |
 |---|---|---|---|
@@ -107,10 +107,10 @@ Moves from the source onto a rail, follows it, then blends to the target. An int
 | `Type` | enum | `Inertialized` | `Inertialized` (two inertialized bridges) or `Auto` (auto-generated splines). `Auto` does not update the target pose each frame — don't use it if the target camera is moving. |
 | `RailActor` | `TSoftObjectPtr<ACameraRig_Rail>` | — | The `CameraRig_Rail` whose spline the camera follows in the middle phase. |
 | `GuideRange` | `FVector2D` | `(0.25, 0.75)` | Normalized percentages marking the start and end of the guide phase. The blend spends `[0, start]` entering the rail, `[start, end]` following it, `[end, 1]` exiting. |
-| `SplineMoveCurve` | `UCurveFloat*` | — | Optional normalized curve (`[0, 1] → [0, 1]`) controlling how fast the intermediate camera progresses along the rail. |
+| `SplineMoveCurve` | `UCurveFloat*` | — | Optional normalized curve (`[0, 1] → [0, 1]`) controlling how fast the viewpoint progresses along the rail. |
 
 - **Velocity-aware:** yes on enter and exit (via the inertialized bridges).
-- **Cost:** higher than other transitions — spawns an intermediate camera actor and duplicates the rail's spline component. Use for set pieces, not gameplay.
+- **Setup.** Make sure the rail is available when the blend starts. Resolving an unloaded rail can cause a synchronous load.
 - **Typical use:** cinematic swoops, lift-off shots, "camera leaves the player and flies to the vista" moments.
 
 ## `CompositionPreservingTransition`

@@ -9,7 +9,7 @@
 struct FComposableCameraModifierPropertyDebugSnapshot
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:83
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:81
 
 Owned, display-ready values. Built only when the runtime debug panel is visible.
 
@@ -19,9 +19,9 @@ Owned, display-ready values. Built only when the runtime debug panel is visible.
 |--------|------|-------------|
 | `FString` | [`NodeClassPath`](#nodeclasspath)  |  |
 | `FString` | [`NodeClassName`](#nodeclassname)  |  |
-| `FString` | [`PropertyName`](#propertyname-1)  |  |
+| `FString` | [`PropertyName`](#propertyname-2)  |  |
 | `FString` | [`OwnerName`](#ownername)  |  |
-| `FString` | [`CurrentValue`](#currentvalue)  |  |
+| `FString` | [`CurrentValue`](#currentvalue-1)  |  |
 | `FString` | [`TargetValue`](#targetvalue)  |  |
 | [`EComposableCameraModifierPropertyPhase`](../enumerations/Enumerations.md#ecomposablecameramodifierpropertyphase) | [`Phase`](#phase-3)  |  |
 | `float` | [`Progress`](#progress)  |  |
@@ -34,7 +34,7 @@ Owned, display-ready values. Built only when the runtime debug panel is visible.
 FString NodeClassPath
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:85
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:83
 
 ---
 
@@ -44,17 +44,17 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 FString NodeClassName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:86
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:84
 
 ---
 
-#### PropertyName { #propertyname-1 }
+#### PropertyName { #propertyname-2 }
 
 ```cpp
 FString PropertyName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:87
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:85
 
 ---
 
@@ -64,17 +64,17 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 FString OwnerName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:88
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:86
 
 ---
 
-#### CurrentValue { #currentvalue }
+#### CurrentValue { #currentvalue-1 }
 
 ```cpp
 FString CurrentValue
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:89
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:87
 
 ---
 
@@ -84,7 +84,7 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 FString TargetValue
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:90
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:88
 
 ---
 
@@ -97,7 +97,7 @@ EComposableCameraModifierPropertyPhase::Active
 
 Type: [`EComposableCameraModifierPropertyPhase`](../enumerations/Enumerations.md#ecomposablecameramodifierpropertyphase)
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:91
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:89
 
 ---
 
@@ -107,4 +107,4 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 float Progress = 1.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:93
+Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifierRuntimeState.h:91

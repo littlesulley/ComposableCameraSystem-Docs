@@ -28,7 +28,7 @@ Select a Camera Type Asset with exposed parameters or variables. Required parame
 
 ### Why did my camera snap instead of blend?
 
-CCS checks the caller override, transition table, source `ExitTransition`, and target `EnterTransition`, in that order. It cuts when all four are empty or fail to match. Set a target `EnterTransition` to give the camera a default blend. See [Transitions & Blending](../user-guide/transitions-and-blending.md#five-tier-resolution-chain-in-practice).
+CCS checks the caller override, transition table, source `ExitTransition`, and target `EnterTransition`, in that order. It cuts if none resolve or there is no usable source pose, as on first activation. Use the [Routing Matrix](../user-guide/transitions-and-blending.md#authoring-the-transition-table) to see winning rules and fallbacks. Set a target `EnterTransition` to give the camera a default blend. See [Transitions & Blending](../user-guide/transitions-and-blending.md#five-tier-resolution-chain-in-practice).
 
 ### Why did my stacked modifiers not combine their effects?
 

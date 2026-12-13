@@ -29,9 +29,9 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 |--------|------|-------------|
 |  | [`TCameraInterpolator`](#tcamerainterpolator-1) `inline` |  |
 |  | [`~TCameraInterpolator`](#tcamerainterpolator-2) `virtual` | Defaulted destructor. |
-| `void` | [`Reset`](#reset-5) `inline` |  |
-| `ValueType` | [`Run`](#run-3) `virtual` |  |
-| `void` | [`ResetState`](#resetstate-3) `virtual` `inline` | Clear any persistent internal velocity / target-history state on discontinuous teleports. |
+| `void` | [`Reset`](#reset-6) `inline` |  |
+| `ValueType` | [`Run`](#run-5) `virtual` |  |
+| `void` | [`ResetState`](#resetstate-6) `virtual` `inline` | Clear any persistent internal velocity / target-history state on discontinuous teleports. |
 
 ---
 
@@ -61,7 +61,7 @@ Defaulted destructor.
 
 ---
 
-#### Reset { #reset-5 }
+#### Reset { #reset-6 }
 
 `inline`
 
@@ -73,7 +73,7 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 
 ---
 
-#### Run { #run-3 }
+#### Run { #run-5 }
 
 `virtual`
 
@@ -86,12 +86,12 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 ##### Reimplemented by
 
 - [`TIIRInterpolator::Run`](TIIRInterpolator.md#run)
-- [`TSimpleSpringInterpolator::Run`](TSimpleSpringInterpolator.md#run-1)
-- [`TSpringDamperInterpolator::Run`](TSpringDamperInterpolator.md#run-2)
+- [`TSimpleSpringInterpolator::Run`](TSimpleSpringInterpolator.md#run-2)
+- [`TSpringDamperInterpolator::Run`](TSpringDamperInterpolator.md#run-3)
 
 ---
 
-#### ResetState { #resetstate-3 }
+#### ResetState { #resetstate-6 }
 
 `virtual` `inline`
 
@@ -106,24 +106,24 @@ Clear any persistent internal velocity / target-history state on discontinuous t
 ##### Reimplemented by
 
 - [`TIIRInterpolator::ResetState`](TIIRInterpolator.md#resetstate)
-- [`TSpringDamperInterpolator::ResetState`](TSpringDamperInterpolator.md#resetstate-1)
+- [`TSpringDamperInterpolator::ResetState`](TSpringDamperInterpolator.md#resetstate-2)
 
 ### Protected Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| [`WrappedValueType`](#wrappedvaluetype-3) | [`CurrentValue`](#currentvalue-1)  |  |
-| [`WrappedValueType`](#wrappedvaluetype-3) | [`TargetValue`](#targetvalue-1)  |  |
+| [`WrappedValueType`](#wrappedvaluetype-4) | [`CurrentValue`](#currentvalue-2)  |  |
+| [`WrappedValueType`](#wrappedvaluetype-4) | [`TargetValue`](#targetvalue-1)  |  |
 
 ---
 
-#### CurrentValue { #currentvalue-1 }
+#### CurrentValue { #currentvalue-2 }
 
 ```cpp
 WrappedValueType CurrentValue
 ```
 
-Type: [`WrappedValueType`](#wrappedvaluetype-3)
+Type: [`WrappedValueType`](#wrappedvaluetype-4)
 
 Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:137
 
@@ -135,7 +135,7 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 WrappedValueType TargetValue
 ```
 
-Type: [`WrappedValueType`](#wrappedvaluetype-3)
+Type: [`WrappedValueType`](#wrappedvaluetype-4)
 
 Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorBase.h:138
 
@@ -143,11 +143,11 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `void` | [`OnReset`](#onreset-3) `virtual` |  |
+| `void` | [`OnReset`](#onreset-5) `virtual` |  |
 
 ---
 
-#### OnReset { #onreset-3 }
+#### OnReset { #onreset-5 }
 
 `virtual`
 
@@ -162,7 +162,7 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 | Name | Description |
 |------|-------------|
 | [`ConstValueType`](#constvaluetype-3)  |  |
-| [`WrappedValueType`](#wrappedvaluetype-3)  |  |
+| [`WrappedValueType`](#wrappedvaluetype-4)  |  |
 
 ---
 
@@ -176,7 +176,7 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 
 ---
 
-#### WrappedValueType { #wrappedvaluetype-3 }
+#### WrappedValueType { #wrappedvaluetype-4 }
 
 ```cpp
 using WrappedValueType = TValueTypeWrapper< ValueType >
