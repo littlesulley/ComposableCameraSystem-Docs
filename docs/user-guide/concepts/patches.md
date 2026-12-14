@@ -45,7 +45,9 @@ flowchart TB
     end
 ```
 
-Each Patch receives the previous layer's output as its upstream pose. The manager blends the graph result with weight `α × clamp(Scale, 0, 1)`, where α is the current envelope value. Above 1, `Scale` increases the amplitude of [procedural shakes](../camera-patches.md#procedural-shakes) while preserving the envelope.
+Each Patch receives the previous layer's output as its upstream pose. The manager blends the graph result with weight `α × clamp(effective scale, 0, 1)`, where α is the current envelope value. Above 1, the effective scale increases the amplitude of [procedural shakes](../camera-patches.md#procedural-shakes) while preserving the envelope.
+
+For a [world shake](../camera-patches.md#world-shakes), the effective scale is `Scale × distance attenuation`. All world shakes measure distance from the camera position entering the global manager each frame. This keeps one shake from pushing the listener across another shake's boundary. Other Patches use `Scale` directly.
 
 ## The four tools compared
 
@@ -87,7 +89,7 @@ Both ramps use the asset's easing curve. Zero enter duration makes the effect ac
 A Patch can expire through any combination of:
 
 - **Duration** — after a fixed number of seconds in the Active phase.
-- **Manual** — when `ExpirePatch(handle)` is called explicitly.
+- **Manual** — call **Expire Camera Patch** for one instance or [**Expire World Camera Patch**](../camera-patches.md#stopping-a-world-shake) for a saved group of world instances.
 - **Condition** — when the instance's **Remain Condition** object returns `false` from `CanRemain()`. The asset provides the fallback if no object is assigned.
 - **OnCameraChange** — when the Director's running camera changes (per-call flag on `FComposableCameraPatchActivateParams`).
 

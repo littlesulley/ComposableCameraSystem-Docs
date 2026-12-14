@@ -2,7 +2,7 @@
 
 The Context Stack is **Tier 1**. It lets a mode such as a cutscene take over while keeping the previous mode available to resume.
 
-A **context** is a named slot — typically something like `Gameplay`, `Cutscene`, or `UI`. Each context owns its own [Director](evaluation-tree.md#the-director), which in turn owns its own [Evaluation Tree](evaluation-tree.md). The stack itself is LIFO: only the top context is evaluated each frame; contexts below it are suspended.
+A **context** is a named slot such as `Gameplay`, `Cutscene` or `UI`. Each has its own [Director and Evaluation Tree](evaluation-tree.md). The stack evaluates the top context directly. A suspended context can still supply a pose through a reference leaf while blending.
 
 ## Context names are configured, not free-form
 
@@ -27,15 +27,17 @@ The **base context is protected**: it cannot be popped. It can be empty. If no C
 
 ## Transient cameras auto-pop
 
-Cameras can be flagged `bIsTransient` with a fixed `LifeTime`. When a transient camera's `RemainingLifeTime` hits zero, `IsFinished()` returns true, and the context stack's `Evaluate` detects this on the next frame and automatically pops the context.
+Set `bIsTransient` and a `LifeTime` for a one-shot camera. After evaluating the top camera, the stack checks whether it has finished. A finished transient camera on a non-base context triggers an automatic pop.
 
-Transient cameras **always live in their own context**. The system refuses to share a context between a persistent camera and a transient one, because the transient camera expiring would otherwise destroy the persistent camera chain underneath it. In practice this means one-shot cameras (a brief reaction shot, a damage-cam, a quick over-the-shoulder glance) each push a dedicated context and pop it when they expire.
+Give the shot its own context so the gameplay camera underneath can resume. Setting **Is Transient** alone does not create a separate context. Activating in `None` uses the current top context, and the base cannot auto-pop.
 
 ## Inter-context transitions: why the old context keeps evaluating
 
 When a cutscene pops, the stack captures its outgoing tree and source patch manager. The gameplay Director blends from a **reference leaf** containing this snapshot back to its preserved gameplay camera. A push uses the same mechanism in the other direction.
 
-A live source continues to animate. With `bFreezeSourceCamera`, the reference can reuse a cached pose. If the source tree is empty or its live camera has retired, the system cuts to the target. The outgoing context's patches remain available until the last snapshot releases them, even if an earlier blend finishes during the return.
+A live source continues to animate during the blend. With `bFreezeSourceCamera`, the reference can reuse a cached pose. If the source is empty or loses its [required destination](evaluation-tree.md#the-collapse-rule-why-trees-stay-small), the system cuts to the target. The outgoing context's patches remain available until the last snapshot releases them.
+
+Push and pop blends have separate [transition events](../blueprint-api.md#transition-events). The destination context is the one being entered or resumed. Removing a buried context starts no blend. Returning to an empty context leaves Unreal's current view target in control.
 
 ## When you actually interact with the stack
 

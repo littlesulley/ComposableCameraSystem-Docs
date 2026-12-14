@@ -30,7 +30,7 @@ In Details, use the checkbox beside each value. On a Blueprint Make Struct node,
 | `bool` | [`bOverrideExpirationType`](#boverrideexpirationtype)  | When true, ExpirationType overrides the asset's DefaultExpirationType. |
 | `uint8` | [`ExpirationType`](#expirationtype-3)  |  |
 | `bool` | [`bOverrideDuration`](#boverrideduration)  | When true, Duration overrides the asset's DefaultDuration. Only consulted when the Duration channel is enabled (either via the per-call ExpirationType override or via the asset default). |
-| `float` | [`Duration`](#duration-10)  |  |
+| `float` | [`Duration`](#duration-11)  |  |
 | `bool` | [`bExpireOnCameraChange`](#bexpireoncamerachange-2)  | If true, the Patch flips to Exiting when the owning Director's RunningCamera changes. Stacks additively with the ExpirationType channels. No asset-side default. Always uses this per-call value. |
 | `bool` | [`bOverrideLayerIndex`](#boverridelayerindex)  | When true, LayerIndex below overrides the asset's DefaultLayerIndex. |
 | `int32` | [`LayerIndex`](#layerindex-2)  | Composition order. Lower runs earlier (matches GameplayCameras' StackOrder). Only consulted when bOverrideLayerIndex is true; otherwise the asset's DefaultLayerIndex wins. |
@@ -120,7 +120,7 @@ When true, Duration overrides the asset's DefaultDuration. Only consulted when t
 
 ---
 
-#### Duration { #duration-10 }
+#### Duration { #duration-11 }
 
 ```cpp
 float Duration = 0.f

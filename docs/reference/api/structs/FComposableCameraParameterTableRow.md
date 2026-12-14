@@ -22,7 +22,7 @@ Parameter values are stored as strings inside [FComposableCameraExposedParameter
 | Return | Name | Description |
 |--------|------|-------------|
 | TSoftObjectPtr< [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) > | [`CameraType`](#cameratype-1)  | The camera type this row activates. Soft-referenced so DataTable assets don't force-load every camera type in the project at boot. |
-| `FName` | [`ContextName`](#contextname-3)  | Context to activate into. If NAME_None, the active context is used. |
+| `FName` | [`ContextName`](#contextname-4)  | Context to activate into. If NAME_None, the active context is used. |
 | TSoftObjectPtr< [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) > | [`TransitionOverride`](#transitionoverride-1)  | Optional transition override. If null, the type asset's default transition is used. |
 | TSoftObjectPtr< [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) > | [`ExitTransitionOverride`](#exittransitionoverride)  | Optional exit transition override used when popping a temporary context (e.g. exiting a Mesh Camera Layer). |
 | [`FComposableCameraActivateParams`](FComposableCameraActivateParams.md#fcomposablecameraactivateparams) | [`ActivationParams`](#activationparams-2)  | Activation parameters forwarded to the context stack when this row is used. Contains pose preservation, initial transform, transient settings, etc.. Identical to the struct exposed on the K2 node. |
@@ -44,7 +44,7 @@ The camera type this row activates. Soft-referenced so DataTable assets don't fo
 
 ---
 
-#### ContextName { #contextname-3 }
+#### ContextName { #contextname-4 }
 
 ```cpp
 FName ContextName

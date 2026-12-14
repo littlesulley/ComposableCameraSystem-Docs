@@ -73,7 +73,7 @@ Owners holding a [FComposableCameraEvaluator](#fcomposablecameraevaluator) outsi
 FGameplayTagContainer CameraTags
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:240
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:243
 
 ---
 
@@ -83,7 +83,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 FString CameraTagsTraceName { TEXT("(none)") }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:241
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:244
 
 ---
 
@@ -95,7 +95,7 @@ FComposableCameraLensViewConfig LensViewConfig
 
 Type: [`FComposableCameraLensViewConfig`](FComposableCameraLensViewConfig.md#fcomposablecameralensviewconfig)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:243
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:246
 
 ---
 
@@ -107,7 +107,7 @@ FComposableCameraNodeEvaluatorStorage NodeEvaluatorStorage
 
 Type: [`FComposableCameraNodeEvaluatorStorage`](../helpers/Typedefs.md#fcomposablecameranodeevaluatorstorage)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:246
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:249
 
 Contiguous 32B-aligned Arena owning all active [FComposableCameraNodeEvaluator](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) instances.
 
@@ -121,7 +121,7 @@ TArray< FComposableCameraNodeEvaluator * > CameraNodeEvaluators
 
 Type: TArray< [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) * >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:247
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:250
 
 ---
 
@@ -133,7 +133,7 @@ TArray< FComposableCameraNodeEvaluator * > ComputeNodeEvaluators
 
 Type: TArray< [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) * >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:248
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:251
 
 ---
 
@@ -145,7 +145,7 @@ TArray< FComposableCameraNodeEvaluator * > PreTickNodeEvaluators
 
 Type: TArray< [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) * >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:249
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:252
 
 ---
 
@@ -157,7 +157,7 @@ TArray< FComposableCameraNodeEvaluator * > PostTickNodeEvaluators
 
 Type: TArray< [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) * >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:250
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:253
 
 ---
 
@@ -169,7 +169,7 @@ TArray< FComposableCameraNodeEvaluator * > GCReferencedNodeEvaluators
 
 Type: TArray< [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) * >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:251
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:254
 
 ---
 
@@ -181,7 +181,7 @@ TArray< TObjectPtr< UComposableCameraCameraNodeBase > > CameraNodes
 
 Type: TArray< TObjectPtr< [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) > >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:259
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:262
 
 Legacy / Blueprint UObject node slots. Entries are nullptr for all native C++ [FComposableCameraNodeEvaluator](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) nodes (zero DuplicateObject), and non-null ONLY for [FLegacyUObjectCameraNodeEvaluator](FLegacyUObjectCameraNodeEvaluator.md#flegacyuobjectcameranodeevaluator-1) slots (Blueprint camera nodes, unmigrated external subclasses, or ad-hoc unit-test nodes added before [Initialize()](#initialize-2)).
 
@@ -195,7 +195,7 @@ TArray< TObjectPtr< UComposableCameraComputeNodeBase > > ComputeNodes
 
 Type: TArray< TObjectPtr< [`UComposableCameraComputeNodeBase`](../uobjects-other/UComposableCameraComputeNodeBase.md#ucomposablecameracomputenodebase) > >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:260
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:263
 
 ---
 
@@ -205,7 +205,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 TArray< int32 > ComputeNodeTemplateIndices
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:261
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:264
 
 ---
 
@@ -215,7 +215,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 TBitArray< TInlineAllocator< 2 > > MutedCameraNodes
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:262
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:265
 
 ---
 
@@ -225,7 +225,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 TBitArray< TInlineAllocator< 2 > > MutedComputeNodes
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:263
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:266
 
 ---
 
@@ -237,7 +237,7 @@ TArray< TObjectPtr< UComposableCameraCameraNodeBase > > PreTickNodes
 
 Type: TArray< TObjectPtr< [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) > >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:266
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:269
 
 Retained for legacy external signature compatibility; populated only for legacy UObject pre/post-tick nodes.
 
@@ -251,7 +251,7 @@ TArray< TObjectPtr< UComposableCameraCameraNodeBase > > PostTickNodes
 
 Type: TArray< TObjectPtr< [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) > >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:267
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:270
 
 ---
 
@@ -263,7 +263,7 @@ TArray< TWeakObjectPtr< UComposableCameraActionBase > > PreCameraTickActions
 
 Type: TArray< TWeakObjectPtr< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) > >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:269
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:272
 
 ---
 
@@ -275,7 +275,7 @@ TArray< TWeakObjectPtr< UComposableCameraActionBase > > PostCameraTickActions
 
 Type: TArray< TWeakObjectPtr< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) > >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:270
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:273
 
 ---
 
@@ -287,7 +287,7 @@ TArray< TWeakObjectPtr< UComposableCameraActionBase > > PreNodeTickActions
 
 Type: TArray< TWeakObjectPtr< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) > >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:271
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:274
 
 ---
 
@@ -299,7 +299,7 @@ TArray< TWeakObjectPtr< UComposableCameraActionBase > > PostNodeTickActions
 
 Type: TArray< TWeakObjectPtr< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) > >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:272
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:275
 
 ---
 
@@ -311,7 +311,7 @@ TUniquePtr< FComposableCameraRuntimeDataBlock > OwnedRuntimeDataBlock
 
 Type: TUniquePtr< [`FComposableCameraRuntimeDataBlock`](FComposableCameraRuntimeDataBlock.md#fcomposablecameraruntimedatablock) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:274
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:277
 
 ---
 
@@ -323,7 +323,7 @@ TSharedPtr< const FComposableCameraCompiledLayout > CompiledLayout
 
 Type: TSharedPtr< const [`FComposableCameraCompiledLayout`](FComposableCameraCompiledLayout.md#fcomposablecameracompiledlayout) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:275
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:278
 
 ---
 
@@ -335,7 +335,7 @@ TObjectPtr< UComposableCameraTypeAsset > SourceTypeAsset = nullptr
 
 Type: TObjectPtr< [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:277
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:280
 
 ---
 
@@ -345,7 +345,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 TObjectPtr< UClass > SourceCameraClass = nullptr
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:278
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:281
 
 ---
 
@@ -357,7 +357,7 @@ FComposableCameraParameterBlock SourceParameterBlock
 
 Type: [`FComposableCameraParameterBlock`](FComposableCameraParameterBlock.md#fcomposablecameraparameterblock)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:279
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:282
 
 ---
 
@@ -369,7 +369,7 @@ TObjectPtr< UComposableCameraModifierRuntimeState > ModifierRuntimeState = nullp
 
 Type: TObjectPtr< [`UComposableCameraModifierRuntimeState`](../modifiers/UComposableCameraModifierRuntimeState.md#ucomposablecameramodifierruntimestate) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:280
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:283
 
 ---
 
@@ -381,7 +381,7 @@ ComposableCameraModifier::T_EffectiveModifier AppliedEffectiveModifiers
 
 Type: [`ComposableCameraModifier::T_EffectiveModifier`](../helpers/ComposableCameraModifier.md#t_effectivemodifier)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:281
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:284
 
 ---
 
@@ -393,7 +393,7 @@ TMap< FComposableCameraPinKey, TObjectPtr< UObject > > OwnedModifierSubobjectOve
 
 Type: TMap< [`FComposableCameraPinKey`](FComposableCameraPinKey.md#fcomposablecamerapinkey), TObjectPtr< UObject > >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:283
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:286
 
 GC-tracked transient clones of instanced subobject overrides produced by whole-node custom modifiers.
 
@@ -407,7 +407,7 @@ TObjectPtr< UComposableCameraTransitionBase > EnterTransition = nullptr
 
 Type: TObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:284
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:287
 
 ---
 
@@ -419,7 +419,7 @@ FComposableCameraPose CameraPose
 
 Type: [`FComposableCameraPose`](FComposableCameraPose.md#fcomposablecamerapose)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:286
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:289
 
 ---
 
@@ -431,7 +431,7 @@ FComposableCameraPose LastFrameCameraPose
 
 Type: [`FComposableCameraPose`](FComposableCameraPose.md#fcomposablecamerapose)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:287
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:290
 
 ---
 
@@ -441,7 +441,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 uint8 ValidPoseHistoryCount = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:288
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:291
 
 ---
 
@@ -451,7 +451,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 bool bDefaultPreserveCameraPose = true
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:289
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:292
 
 ---
 
@@ -461,7 +461,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 bool bIsTransient = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:291
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:294
 
 ---
 
@@ -471,7 +471,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 float LifeTime = -1.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:292
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:295
 
 ---
 
@@ -481,7 +481,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 float RemainingLifeTime = -1.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:293
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:296
 
 ---
 
@@ -491,7 +491,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 float ExternalAmplitudeScale = 1.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:296
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:299
 
 External amplitude multiplier applied by Patch Scale (> 1.0 boost) or Spatial Shake attenuation.
 
@@ -503,7 +503,7 @@ External amplitude multiplier applied by Patch Scale (> 1.0 boost) or Spatial Sh
 bool bHasExternalPlaySpaceOverride = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:299
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:302
 
 Optional external play-space override (e.g. AddWorldCameraPatch orienting shakes toward epicenter).
 
@@ -515,7 +515,7 @@ Optional external play-space override (e.g. AddWorldCameraPatch orienting shakes
 FRotator ExternalPlaySpaceRotation = FRotator::ZeroRotator
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:300
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:303
 
 ---
 
@@ -525,7 +525,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 uint64 LastTickedFrameCounter = MAX_uint64
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:302
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:305
 
 ---
 
@@ -535,7 +535,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 uint64 ResetGeneration = 1
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:303
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:306
 
 ---
 
@@ -545,7 +545,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 bool bLastTickFramingFailed = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:304
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:307
 
 ---
 
@@ -555,7 +555,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 bool bEvaluationActive = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:305
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:308
 
 ### Public Methods
 
@@ -572,6 +572,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 | `void` | [`BuildFromCameraClass`](#buildfromcameraclass)  | Populate nodes by cloning templates from a legacy [AComposableCameraCameraBase](../actors/AComposableCameraCameraBase.md#acomposablecameracamerabase) class CDO (zero SpawnActor). |
 | `void` | [`InitializeNodes`](#initializenodes-1)  | Initialize all CameraNodes and ComputeNodes and collect PreTick/PostTick opt-in lists. |
 | `void` | [`BeginPlayEvaluator`](#beginplayevaluator)  | Execute one-shot BeginPlay compute chain. |
+| `void` | [`TransferNodeStatesFrom`](#transfernodestatesfrom)  | Seed supported nodes on a newly activated TypeAsset from another camera's last evaluation. |
 | [`FComposableCameraPose`](FComposableCameraPose.md#fcomposablecamerapose) | [`TickEvaluator`](#tickevaluator) `nodiscard` | Evaluate one frame (idempotent within the same GFrameCounter unless [InvalidateTickCache()](#invalidatetickcache-1) is called). |
 | [`FComposableCameraPose`](FComposableCameraPose.md#fcomposablecamerapose) | [`TickWithInputPose`](#tickwithinputpose-1) `nodiscard` | Seed CameraPose with InputPose (preserving COW post-process payload) and evaluate one frame. |
 | `void` | [`ResetState`](#resetstate-3)  | Fast in-place cold-start reset for Sequencer seeks and discontinuous jumps. Restores node template properties, reseeds RuntimeDataBlock from pre-baked SeedStorage via Memcpy, resets pose history to InitialTransform, and re-runs [InitializeNodes()](#initializenodes-1) with ZERO World->SpawnActor and ZERO DuplicateObject allocations. |
@@ -752,6 +753,18 @@ Execute one-shot BeginPlay compute chain.
 
 ---
 
+#### TransferNodeStatesFrom { #transfernodestatesfrom }
+
+```cpp
+void TransferNodeStatesFrom(const FComposableCameraEvaluator & Source)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:100
+
+Seed supported nodes on a newly activated TypeAsset from another camera's last evaluation.
+
+---
+
 #### TickEvaluator { #tickevaluator }
 
 `nodiscard`
@@ -760,7 +773,7 @@ Execute one-shot BeginPlay compute chain.
 [[nodiscard]] FComposableCameraPose TickEvaluator(float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:100
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:103
 
 Evaluate one frame (idempotent within the same GFrameCounter unless [InvalidateTickCache()](#invalidatetickcache-1) is called).
 
@@ -774,7 +787,7 @@ Evaluate one frame (idempotent within the same GFrameCounter unless [InvalidateT
 [[nodiscard]] FComposableCameraPose TickWithInputPose(float DeltaTime, const FComposableCameraPose & InputPose)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:103
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:106
 
 Seed CameraPose with InputPose (preserving COW post-process payload) and evaluate one frame.
 
@@ -786,7 +799,7 @@ Seed CameraPose with InputPose (preserving COW post-process payload) and evaluat
 void ResetState(const FTransform & InitialTransform, const FComposableCameraParameterBlock * OptionalParameters = nullptr)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:111
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:114
 
 Fast in-place cold-start reset for Sequencer seeks and discontinuous jumps. Restores node template properties, reseeds RuntimeDataBlock from pre-baked SeedStorage via Memcpy, resets pose history to InitialTransform, and re-runs [InitializeNodes()](#initializenodes-1) with ZERO World->SpawnActor and ZERO DuplicateObject allocations.
 
@@ -798,7 +811,7 @@ Fast in-place cold-start reset for Sequencer seeks and discontinuous jumps. Rest
 void ResetState(const FTransform & InitialTransform, const FComposableCameraParameterBlock * OptionalParameters, TFunctionRef< void(FComposableCameraEvaluator &)> PreInitializeNodeCallback)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:115
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:118
 
 ---
 
@@ -808,7 +821,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void ForcePoses(const FTransform & Transform)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:121
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:124
 
 Overwrite current and previous pose Position + Rotation from Transform.
 
@@ -822,7 +835,7 @@ Overwrite current and previous pose Position + Rotation from Transform.
 inline void InvalidateTickCache()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:124
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:127
 
 Allow a manual evaluator outside the EvaluationTree DAG to re-evaluate within the same GFrameCounter.
 
@@ -834,7 +847,7 @@ Allow a manual evaluator outside the EvaluationTree DAG to re-evaluate within th
 void StopEvaluation()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:127
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:130
 
 Release reversible world side-effects on nodes (e.g. OcclusionFade material swaps).
 
@@ -846,7 +859,7 @@ Release reversible world side-effects on nodes (e.g. OcclusionFade material swap
 void TeardownNodes()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:130
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:133
 
 Permanently tear down node-owned helper objects/components outside GC.
 
@@ -858,7 +871,7 @@ Permanently tear down node-owned helper objects/components outside GC.
 void RefreshCameraTags()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:133
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:136
 
 Refresh pre-allocated Insights trace scope name from CameraTags.
 
@@ -870,7 +883,7 @@ Refresh pre-allocated Insights trace scope name from CameraTags.
 void ApplyEffectiveModifiers(const ComposableCameraModifier::T_EffectiveModifier & Modifiers, bool bApplyNodeTemplateModifiers = true, bool bApplyLegacyBlueprintModifiers = true)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:137
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:140
 
 ---
 
@@ -880,7 +893,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void ReconcileInPlaceEffectiveModifiersFromAssets(const ComposableCameraModifier::T_EffectiveModifier & Modifiers)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:142
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:145
 
 ---
 
@@ -890,7 +903,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void ReconcileInPlaceModifiersFromAssets(const ComposableCameraModifier::T_NodeModifier & Modifiers)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:145
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:148
 
 ---
 
@@ -900,7 +913,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void ReconcileInPlaceModifiers(const ComposableCameraModifier::T_NodeModifier & Modifiers, UComposableCameraModifierTransitionBase * TransitionOverride)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:148
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:151
 
 ---
 
@@ -912,7 +925,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void BuildModifierDebugSnapshot(TArray< FComposableCameraModifierPropertyDebugSnapshot > & Out) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:152
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:155
 
 ---
 
@@ -922,7 +935,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void RegisterCameraAction(UComposableCameraActionBase * Action)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:157
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:160
 
 ---
 
@@ -932,7 +945,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void UnregisterCameraAction(UComposableCameraActionBase * Action)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:158
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:161
 
 ---
 
@@ -942,7 +955,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void RegisterNodeAction(UComposableCameraActionBase * Action)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:159
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:162
 
 ---
 
@@ -952,7 +965,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void UnregisterNodeAction(UComposableCameraActionBase * Action)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:160
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:163
 
 ---
 
@@ -962,7 +975,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void ClearActionBindings()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:161
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:164
 
 ---
 
@@ -974,7 +987,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 inline bool IsEvaluationActive() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:165
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:168
 
 ---
 
@@ -986,7 +999,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 inline bool IsTransient() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:166
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:169
 
 ---
 
@@ -998,7 +1011,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 inline bool IsFinished() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:167
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:170
 
 ---
 
@@ -1010,7 +1023,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 inline float GetLifeTime() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:168
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:171
 
 ---
 
@@ -1022,7 +1035,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 inline float GetRemainingLifeTime() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:169
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:172
 
 ---
 
@@ -1034,7 +1047,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 inline uint64 GetResetGeneration() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:170
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:173
 
 ---
 
@@ -1046,7 +1059,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 inline UObject * GetContextOwner() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:172
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:175
 
 ---
 
@@ -1058,7 +1071,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 UComposableCameraInstance * GetOwningCameraInstance() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:173
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:176
 
 ---
 
@@ -1070,7 +1083,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 inline AComposableCameraPlayerCameraManager * GetOwningPlayerCameraManager() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:174
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:177
 
 ---
 
@@ -1082,7 +1095,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 UWorld * GetWorld() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:175
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:178
 
 ---
 
@@ -1094,7 +1107,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 UComposableCameraCameraNodeBase * GetNodeByClass(TSubclassOf< UComposableCameraCameraNodeBase > NodeClass) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:177
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:180
 
 ---
 
@@ -1106,7 +1119,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 bool HasCameraNodeOfClass(TSubclassOf< UComposableCameraCameraNodeBase > NodeClass) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:178
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:181
 
 ---
 
@@ -1118,7 +1131,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 int32 GetNumCameraNodeSlots() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:180
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:183
 
 ---
 
@@ -1130,7 +1143,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 FComposableCameraNodeEvaluator * GetCameraNodeEvaluator(int32 NodeIndex) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:181
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:184
 
 ---
 
@@ -1142,7 +1155,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 const UComposableCameraCameraNodeBase * GetCameraNodeTemplate(int32 NodeIndex) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:182
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:185
 
 ---
 
@@ -1154,7 +1167,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 UComposableCameraCameraNodeBase * GetMutableCameraNodeUObject(int32 NodeIndex) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:183
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:186
 
 ---
 
@@ -1164,7 +1177,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 FComposableCameraNodeEvaluator * EnsureCameraNodeEvaluatorForSlot(int32 NodeIndex)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:184
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:187
 
 ---
 
@@ -1176,7 +1189,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 int32 GetNumComputeNodeSlots() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:186
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:189
 
 ---
 
@@ -1188,7 +1201,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 FComposableCameraNodeEvaluator * GetComputeNodeEvaluator(int32 ComputeIndex) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:187
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:190
 
 ---
 
@@ -1200,7 +1213,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 const UComposableCameraComputeNodeBase * GetComputeNodeTemplate(int32 ComputeIndex) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:188
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:191
 
 ---
 
@@ -1212,7 +1225,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 bool IsCameraNodeMuted(int32 NodeIndex) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:190
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:193
 
 ---
 
@@ -1224,7 +1237,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 bool IsComputeNodeMuted(int32 ComputeIndex) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:191
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:194
 
 ---
 
@@ -1234,7 +1247,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void SetCameraNodeMuted(int32 NodeIndex, bool bMuted)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:192
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:195
 
 ---
 
@@ -1246,7 +1259,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 template<typename EvaluatorType> inline EvaluatorType * FindCameraNodeEvaluatorOfClass(TSubclassOf< UComposableCameraCameraNodeBase > NodeClass) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:195
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:198
 
 ---
 
@@ -1256,7 +1269,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void AddReferencedObjects(FReferenceCollector & Collector)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:227
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:230
 
 ---
 
@@ -1268,7 +1281,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void DrawDebug(UWorld * World, bool bDrawFrustum) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:230
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:233
 
 ---
 
@@ -1280,7 +1293,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void DrawDebug(FComposableCameraDebugDrawSink & Draw, bool bDrawFrustum) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:231
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:234
 
 ---
 
@@ -1292,7 +1305,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void DrawDebug2D(UCanvas * Canvas, APlayerController * PC) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:232
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:235
 
 ### Private Attributes
 
@@ -1309,7 +1322,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 TWeakObjectPtr< UObject > ContextOwner
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:332
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:335
 
 ---
 
@@ -1321,7 +1334,7 @@ TObjectPtr< AComposableCameraPlayerCameraManager > CameraManager = nullptr
 
 Type: TObjectPtr< [`AComposableCameraPlayerCameraManager`](../actors/AComposableCameraPlayerCameraManager.md#acomposablecameraplayercameramanager) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:333
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:336
 
 ### Private Methods
 
@@ -1342,7 +1355,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void ClearNodeDebugFlags()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:315
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:318
 
 ---
 
@@ -1352,7 +1365,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void ReplayAppliedEffectiveModifiersToDataBlock(bool bNativeEvaluatorsOnly = false)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:322
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:325
 
 ---
 
@@ -1362,7 +1375,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void ApplyOneShotModifiersToSlot(int32 NodeIndex, const ComposableCameraModifier::T_PropertyModifier & PropertyModifiers, bool bApplyNodeTemplateModifiers, bool bApplyLegacyBlueprintModifiers)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:323
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:326
 
 ---
 
@@ -1372,7 +1385,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 void RebuildEvaluatorLists()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:328
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:331
 
 ---
 
@@ -1382,7 +1395,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 FComposableCameraPose TickEvaluatorInternal(float DeltaTime, bool bPreserveInputPostProcess)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:329
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:332
 
 ---
 
@@ -1394,4 +1407,4 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h
 UObject * ResolveSubobjectOuter() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:330
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluator.h:333

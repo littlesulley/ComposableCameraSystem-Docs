@@ -330,7 +330,7 @@ The exact pair scores 6. A tag query combined with an exact asset can raise the 
 
 **Clamp shape near the endpoints.** If `OvershootAmount` is large and `BounceFrequency > 1`, the curve can briefly go below 0 near the start or above 1 near the end. Add `FMath::Clamp(Shape, -0.2f, 1.2f)` if you want bounded overshoot regardless of parameter values.
 
-**Completion events.** The base class sets `bFinished` for you. If you want the transition to fire a gameplay event on completion (camera shake, SFX), bind `OnTransitionFinishesDelegate` from gameplay code — don't override the `OnFinished` BP event in C++.
+**Gameplay events.** Bind `OnTransitionCompleted` and `OnTransitionInterrupted` on the camera instance or player camera manager. Match the [event](../reference/api/structs/FComposableCameraTransitionEvent.md) to `OnTransitionStarted` by `TransitionId`. The evaluator's `OnTransitionFinishesDelegate` belongs to one evaluator and can be cleared on a copy. The [manager's notifications](../user-guide/transitions-and-blending.md#tracking-overlapping-blends) follow the blend across copies and run after evaluation. Keep transition-specific cleanup in the evaluator lifecycle.
 
 ### Common compile issues
 

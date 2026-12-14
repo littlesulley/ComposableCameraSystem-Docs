@@ -9,7 +9,7 @@
 struct FComposableCameraEvaluationCameraLifetime
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:24
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:25
 
 One shared retirement token per camera instance, held by all of its evaluation leaves.
 
@@ -17,20 +17,20 @@ One shared retirement token per camera instance, held by all of its evaluation l
 
 | Return | Name | Description |
 |--------|------|-------------|
-|  | [`FComposableCameraEvaluationCameraLifetime`](#fcomposablecameraevaluationcameralifetime-1) `inline` `explicit` |  |
+|  | [`FComposableCameraEvaluationCameraLifetime`](#fcomposablecameraevaluationcameralifetime-1) `explicit` |  |
 |  | [`~FComposableCameraEvaluationCameraLifetime`](#fcomposablecameraevaluationcameralifetime-2)  |  |
 
 ---
 
 #### FComposableCameraEvaluationCameraLifetime { #fcomposablecameraevaluationcameralifetime-1 }
 
-`inline` `explicit`
+`explicit`
 
 ```cpp
-inline explicit FComposableCameraEvaluationCameraLifetime(UComposableCameraInstance * InCamera)
+explicit FComposableCameraEvaluationCameraLifetime(UComposableCameraInstance * InCamera)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:26
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:27
 
 ---
 

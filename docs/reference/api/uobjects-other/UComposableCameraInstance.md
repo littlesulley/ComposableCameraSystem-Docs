@@ -9,7 +9,7 @@
 class UComposableCameraInstance
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:39
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:40
 
 > **Inherits:** `UObject`
 
@@ -26,6 +26,9 @@ Replaces World->SpawnActor<AComposableCameraCameraBase> across ContextStack, Dir
 | Return | Name | Description |
 |--------|------|-------------|
 | `FOnComposableCameraInstanceRetired` | [`OnCameraRetired`](#oncameraretired)  | Fired synchronously when this camera instance retires (replacing AActor::OnDestroyed). |
+| `FComposableCameraTransitionEventDelegate` | [`OnTransitionStarted`](#ontransitionstarted)  | A blend involving this instance started. Role identifies the source or target. |
+| `FComposableCameraTransitionEventDelegate` | [`OnTransitionCompleted`](#ontransitioncompleted)  | The blend completed. The original camera may already have retired by delivery. |
+| `FComposableCameraTransitionEventDelegate` | [`OnTransitionInterrupted`](#ontransitioninterrupted)  | An unfinished blend involving this instance lost its last path or its source became unavailable. |
 
 ---
 
@@ -35,9 +38,45 @@ Replaces World->SpawnActor<AComposableCameraCameraBase> across ContextStack, Dir
 FOnComposableCameraInstanceRetired OnCameraRetired
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:97
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:98
 
 Fired synchronously when this camera instance retires (replacing AActor::OnDestroyed).
+
+---
+
+#### OnTransitionStarted { #ontransitionstarted }
+
+```cpp
+FComposableCameraTransitionEventDelegate OnTransitionStarted
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:102
+
+A blend involving this instance started. Role identifies the source or target.
+
+---
+
+#### OnTransitionCompleted { #ontransitioncompleted }
+
+```cpp
+FComposableCameraTransitionEventDelegate OnTransitionCompleted
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:106
+
+The blend completed. The original camera may already have retired by delivery.
+
+---
+
+#### OnTransitionInterrupted { #ontransitioninterrupted }
+
+```cpp
+FComposableCameraTransitionEventDelegate OnTransitionInterrupted
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:110
+
+An unfinished blend involving this instance lost its last path or its source became unavailable.
 
 ### Public Methods
 
@@ -60,6 +99,7 @@ Fired synchronously when this camera instance retires (replacing AActor::OnDestr
 | TSharedPtr< [`FComposableCameraEvaluationCameraLifetime`](../structs/FComposableCameraEvaluationCameraLifetime.md#fcomposablecameraevaluationcameralifetime) > | [`AcquireEvaluationLifetime`](#acquireevaluationlifetime)  | Shared retirement token acquired by every EvaluationTree leaf referencing this camera instance. |
 | `void` | [`Retire`](#retire)  | Deterministically stop evaluation, tear down node resources, broadcast OnCameraRetired, and mark this UObject as garbage so IsValid(Instance) becomes false immediately. |
 | `bool` | [`IsRetired`](#isretired) `const` `inline` |  |
+| TSharedRef< [`FComposableCameraRetiredTransitionListeners`](../structs/FComposableCameraRetiredTransitionListeners.md#fcomposablecameraretiredtransitionlisteners) > | [`AcquireTransitionListeners`](#acquiretransitionlisteners)  | Reserve storage at blend installation for listeners still bound at retirement. |
 | `void` | [`ApplyEffectiveModifiers`](#applyeffectivemodifiers) `inline` |  |
 | `void` | [`ReconcileInPlaceEffectiveModifiersFromAssets`](#reconcileinplaceeffectivemodifiersfromassets) `inline` |  |
 | `void` | [`ReconcileInPlaceModifiersFromAssets`](#reconcileinplacemodifiersfromassets) `inline` |  |
@@ -94,7 +134,7 @@ Fired synchronously when this camera instance retires (replacing AActor::OnDestr
 UComposableCameraInstance()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:44
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:45
 
 ---
 
@@ -106,7 +146,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 virtual UWorld * GetWorld() const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:47
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:48
 
 ---
 
@@ -118,7 +158,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline FComposableCameraEvaluator & GetEvaluator()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:50
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:51
 
 Direct access to the underlying unified evaluation kernel.
 
@@ -132,7 +172,7 @@ Direct access to the underlying unified evaluation kernel.
 inline const FComposableCameraEvaluator & GetEvaluator() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:51
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:52
 
 ---
 
@@ -142,7 +182,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 void BindToPlayerCameraManager(AComposableCameraPlayerCameraManager * InManager)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:54
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:55
 
 Bind owning PCM, register evaluator for evaluation reconciliation, and bind active PCM actions without running InitializeNodes.
 
@@ -154,7 +194,7 @@ Bind owning PCM, register evaluator for evaluation reconciliation, and bind acti
 void Initialize(AComposableCameraPlayerCameraManager * InManager)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:57
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:58
 
 Bind owning PCM, register evaluator for evaluation reconciliation, bind active PCM actions, and initialize existing nodes.
 
@@ -168,7 +208,7 @@ Bind owning PCM, register evaluator for evaluation reconciliation, bind active P
 inline void InitializeNodes()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:60
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:61
 
 Re-initialize all CameraNodes and ComputeNodes on the underlying evaluator.
 
@@ -182,7 +222,7 @@ Re-initialize all CameraNodes and ComputeNodes on the underlying evaluator.
 inline void BeginPlayCamera()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:63
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:64
 
 Run the one-shot BeginPlay compute chain on the underlying evaluator.
 
@@ -196,7 +236,7 @@ Run the one-shot BeginPlay compute chain on the underlying evaluator.
 [[nodiscard]] inline FComposableCameraPose TickCamera(float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:66
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:67
 
 Evaluate one frame (idempotent per GFrameCounter within the EvaluationTree DAG).
 
@@ -210,7 +250,7 @@ Evaluate one frame (idempotent per GFrameCounter within the EvaluationTree DAG).
 [[nodiscard]] inline FComposableCameraPose TickWithInputPose(float DeltaTime, const FComposableCameraPose & InputPose)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:69
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:70
 
 Evaluate one frame seeded from an upstream pose (preserving COW PostProcessPayload).
 
@@ -224,7 +264,7 @@ Evaluate one frame seeded from an upstream pose (preserving COW PostProcessPaylo
 inline void InvalidateTickCache()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:74
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:75
 
 ---
 
@@ -236,7 +276,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline void ForcePoses(const FTransform & Transform)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:75
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:76
 
 ---
 
@@ -248,7 +288,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline void RefreshCameraTags()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:76
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:77
 
 ---
 
@@ -260,7 +300,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline void SetTransientLifetime(bool bInIsTransient, float InLifeTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:78
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:79
 
 ---
 
@@ -270,7 +310,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 TSharedPtr< FComposableCameraEvaluationCameraLifetime > AcquireEvaluationLifetime()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:86
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:87
 
 Shared retirement token acquired by every EvaluationTree leaf referencing this camera instance.
 
@@ -282,7 +322,7 @@ Shared retirement token acquired by every EvaluationTree leaf referencing this c
 void Retire()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:92
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:93
 
 Deterministically stop evaluation, tear down node resources, broadcast OnCameraRetired, and mark this UObject as garbage so IsValid(Instance) becomes false immediately.
 
@@ -296,7 +336,19 @@ Deterministically stop evaluation, tear down node resources, broadcast OnCameraR
 inline bool IsRetired() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:93
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:94
+
+---
+
+#### AcquireTransitionListeners { #acquiretransitionlisteners }
+
+```cpp
+TSharedRef< FComposableCameraRetiredTransitionListeners > AcquireTransitionListeners()
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:113
+
+Reserve storage at blend installation for listeners still bound at retirement.
 
 ---
 
@@ -308,7 +360,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline void ApplyEffectiveModifiers(const ComposableCameraModifier::T_EffectiveModifier & Modifiers, bool bApplyNodeTemplateModifiers = true, bool bApplyLegacyBlueprintModifiers = true)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:101
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:117
 
 ---
 
@@ -320,7 +372,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline void ReconcileInPlaceEffectiveModifiersFromAssets(const ComposableCameraModifier::T_EffectiveModifier & Modifiers)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:109
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:125
 
 ---
 
@@ -332,7 +384,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline void ReconcileInPlaceModifiersFromAssets(const ComposableCameraModifier::T_NodeModifier & Modifiers)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:114
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:130
 
 ---
 
@@ -344,7 +396,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline void ReconcileInPlaceModifiers(const ComposableCameraModifier::T_NodeModifier & Modifiers, UComposableCameraModifierTransitionBase * TransitionOverride)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:119
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:135
 
 ---
 
@@ -356,7 +408,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline void BuildModifierDebugSnapshot(TArray< FComposableCameraModifierPropertyDebugSnapshot > & Out) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:126
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:142
 
 ---
 
@@ -368,7 +420,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline void RegisterCameraAction(UComposableCameraActionBase * Action)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:131
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:147
 
 ---
 
@@ -380,7 +432,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline void RegisterNodeAction(UComposableCameraActionBase * Action)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:132
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:148
 
 ---
 
@@ -392,7 +444,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline UComposableCameraCameraNodeBase * GetNodeByClass(TSubclassOf< UComposableCameraCameraNodeBase > NodeClass) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:137
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:153
 
 ---
 
@@ -404,7 +456,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline AComposableCameraPlayerCameraManager * GetOwningPlayerCameraManager() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:143
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:159
 
 ---
 
@@ -416,7 +468,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline FComposableCameraPose GetCameraPose() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:149
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:165
 
 ---
 
@@ -428,7 +480,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline FComposableCameraPose GetLastFrameCameraPose() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:152
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:168
 
 ---
 
@@ -440,7 +492,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline UComposableCameraTypeAsset * GetSourceTypeAsset() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:155
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:171
 
 ---
 
@@ -452,7 +504,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline FGameplayTagContainer GetCameraTags() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:158
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:174
 
 ---
 
@@ -464,7 +516,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline bool IsTransient() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:161
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:177
 
 ---
 
@@ -476,7 +528,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline float GetLifeTime() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:164
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:180
 
 ---
 
@@ -488,7 +540,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline float GetRemainingLifeTime() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:167
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:183
 
 ---
 
@@ -500,7 +552,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline bool IsFinished() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:170
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:186
 
 ---
 
@@ -512,7 +564,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline TArray< TObjectPtr< UComposableCameraCameraNodeBase > > & GetCameraNodes()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:172
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:188
 
 ---
 
@@ -524,7 +576,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline const TArray< TObjectPtr< UComposableCameraCameraNodeBase > > & GetCameraNodes() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:173
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:189
 
 ---
 
@@ -536,7 +588,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline TArray< TObjectPtr< UComposableCameraComputeNodeBase > > & GetComputeNodes()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:175
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:191
 
 ---
 
@@ -548,7 +600,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline const TArray< TObjectPtr< UComposableCameraComputeNodeBase > > & GetComputeNodes() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:176
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:192
 
 ---
 
@@ -560,7 +612,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline UComposableCameraTransitionBase * GetEnterTransition() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:178
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:194
 
 ---
 
@@ -572,7 +624,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline void DrawCameraDebug(UWorld * World, bool bDrawFrustum) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:185
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:201
 
 ---
 
@@ -584,7 +636,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline void DrawCameraDebug(FComposableCameraDebugDrawSink & Draw, bool bDrawFrustum) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:186
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:202
 
 ---
 
@@ -596,7 +648,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 inline void DrawCameraDebug2D(UCanvas * Canvas, APlayerController * PC) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:187
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:203
 
 ### Public Static Methods
 
@@ -614,7 +666,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 static void AddReferencedObjects(UObject * InThis, FReferenceCollector & Collector)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:46
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:47
 
 ### Private Attributes
 
@@ -622,6 +674,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 |--------|------|-------------|
 | TSharedRef< [`FComposableCameraEvaluator`](../structs/FComposableCameraEvaluator.md#fcomposablecameraevaluator) > | [`Evaluator`](#evaluator)  |  |
 | TWeakPtr< [`FComposableCameraEvaluationCameraLifetime`](../structs/FComposableCameraEvaluationCameraLifetime.md#fcomposablecameraevaluationcameralifetime) > | [`EvaluationLifetime`](#evaluationlifetime)  |  |
+| TWeakPtr< [`FComposableCameraRetiredTransitionListeners`](../structs/FComposableCameraRetiredTransitionListeners.md#fcomposablecameraretiredtransitionlisteners) > | [`PendingTransitionListeners`](#pendingtransitionlisteners)  |  |
 | `bool` | [`bIsRetired`](#bisretired)  |  |
 
 ---
@@ -634,7 +687,7 @@ TSharedRef< FComposableCameraEvaluator > Evaluator
 
 Type: TSharedRef< [`FComposableCameraEvaluator`](../structs/FComposableCameraEvaluator.md#fcomposablecameraevaluator) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:191
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:207
 
 ---
 
@@ -646,7 +699,19 @@ TWeakPtr< FComposableCameraEvaluationCameraLifetime > EvaluationLifetime
 
 Type: TWeakPtr< [`FComposableCameraEvaluationCameraLifetime`](../structs/FComposableCameraEvaluationCameraLifetime.md#fcomposablecameraevaluationcameralifetime) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:192
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:208
+
+---
+
+#### PendingTransitionListeners { #pendingtransitionlisteners }
+
+```cpp
+TWeakPtr< FComposableCameraRetiredTransitionListeners > PendingTransitionListeners
+```
+
+Type: TWeakPtr< [`FComposableCameraRetiredTransitionListeners`](../structs/FComposableCameraRetiredTransitionListeners.md#fcomposablecameraretiredtransitionlisteners) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:209
 
 ---
 
@@ -656,4 +721,4 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:
 bool bIsRetired = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:193
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:210

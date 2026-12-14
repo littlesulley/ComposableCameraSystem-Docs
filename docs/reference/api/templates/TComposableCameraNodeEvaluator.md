@@ -10,7 +10,7 @@ template<typename NodeClass>
 class TComposableCameraNodeEvaluator
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:605
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:611
 
 > **Inherits:** [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator)
 
@@ -41,6 +41,8 @@ Typed CRTP-style convenience base providing [`GetNodeTemplate()`](#getnodetempla
 | [`StopEvaluation`](../structs/FComposableCameraNodeEvaluator.md#stopevaluation-1) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`Teardown`](../structs/FComposableCameraNodeEvaluator.md#teardown) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`IsTornDown`](../structs/FComposableCameraNodeEvaluator.md#istorndown) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
+| [`GetStateTransferKey`](../structs/FComposableCameraNodeEvaluator.md#getstatetransferkey) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
+| [`StageStateTransfer`](../structs/FComposableCameraNodeEvaluator.md#stagestatetransfer) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`AddReferencedObjects`](../structs/FComposableCameraNodeEvaluator.md#addreferencedobjects-5) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`AddTemplateReference`](../structs/FComposableCameraNodeEvaluator.md#addtemplatereference) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`NotifyModifierPropertyChanged`](../structs/FComposableCameraNodeEvaluator.md#notifymodifierpropertychanged) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
@@ -85,6 +87,7 @@ Typed CRTP-style convenience base providing [`GetNodeTemplate()`](#getnodetempla
 | [`OnInitialize`](../structs/FComposableCameraNodeEvaluator.md#oninitialize) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`OnRestoreBaseline`](../structs/FComposableCameraNodeEvaluator.md#onrestorebaseline) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`OnReset`](../structs/FComposableCameraNodeEvaluator.md#onreset-3) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
+| [`OnStageStateTransfer`](../structs/FComposableCameraNodeEvaluator.md#onstagestatetransfer) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`OnFirstTick`](../structs/FComposableCameraNodeEvaluator.md#onfirsttick) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`OnTick`](../structs/FComposableCameraNodeEvaluator.md#ontick-2) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`OnPreTick`](../structs/FComposableCameraNodeEvaluator.md#onpretick) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
@@ -104,8 +107,8 @@ Typed CRTP-style convenience base providing [`GetNodeTemplate()`](#getnodetempla
 | `variable` | [`DebugPoseBeforeTick`](../structs/FComposableCameraNodeEvaluator.md#debugposebeforetick)  |  |
 | `variable` | [`DebugPoseAfterTick`](../structs/FComposableCameraNodeEvaluator.md#debugposeaftertick)  |  |
 | `variable` | [`bDebugWasTickedThisFrame`](../structs/FComposableCameraNodeEvaluator.md#bdebugwastickedthisframe)  |  |
-| `function` | [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator-1)  | Defaulted constructor. |
-| `function` | [`~FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator-2) `virtual` | Defaulted destructor. |
+| `function` | [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator-1)  |  |
+| `function` | [`~FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator-2) `virtual` |  |
 | `function` | [`FComposableCameraNodeEvaluator`](../structs/FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator-3)  | Deleted constructor. |
 | `function` | [`operator=`](../structs/FComposableCameraNodeEvaluator.md#operator-12)  | Deleted assignment operator. |
 | `function` | [`AssignIdentity`](../structs/FComposableCameraNodeEvaluator.md#assignidentity)  |  |
@@ -120,6 +123,8 @@ Typed CRTP-style convenience base providing [`GetNodeTemplate()`](#getnodetempla
 | `function` | [`StopEvaluation`](../structs/FComposableCameraNodeEvaluator.md#stopevaluation-1)  |  |
 | `function` | [`Teardown`](../structs/FComposableCameraNodeEvaluator.md#teardown)  |  |
 | `function` | [`IsTornDown`](../structs/FComposableCameraNodeEvaluator.md#istorndown) `const` `inline` |  |
+| `function` | [`GetStateTransferKey`](../structs/FComposableCameraNodeEvaluator.md#getstatetransferkey) `virtual` `const` `inline` | Opt-in, cooked identity for transferring a node's motion history across camera activations. |
+| `function` | [`StageStateTransfer`](../structs/FComposableCameraNodeEvaluator.md#stagestatetransfer)  |  |
 | `function` | [`AddReferencedObjects`](../structs/FComposableCameraNodeEvaluator.md#addreferencedobjects-5)  |  |
 | `function` | [`AddTemplateReference`](../structs/FComposableCameraNodeEvaluator.md#addtemplatereference)  | Report TemplateNode to GC and FArchiveReplaceObjectRef (keeps template alive and updated across BP reinstancing). |
 | `function` | [`NotifyModifierPropertyChanged`](../structs/FComposableCameraNodeEvaluator.md#notifymodifierpropertychanged) `inline` |  |
@@ -164,6 +169,7 @@ Typed CRTP-style convenience base providing [`GetNodeTemplate()`](#getnodetempla
 | `function` | [`OnInitialize`](../structs/FComposableCameraNodeEvaluator.md#oninitialize) `virtual` `inline` |  |
 | `function` | [`OnRestoreBaseline`](../structs/FComposableCameraNodeEvaluator.md#onrestorebaseline) `virtual` `inline` |  |
 | `function` | [`OnReset`](../structs/FComposableCameraNodeEvaluator.md#onreset-3) `virtual` `inline` |  |
+| `function` | [`OnStageStateTransfer`](../structs/FComposableCameraNodeEvaluator.md#onstagestatetransfer) `virtual` `inline` | Called before first Tick, after matching unique keys and exact native node classes. Copy values only. The source can retire immediately or continue evaluating during a blend. |
 | `function` | [`OnFirstTick`](../structs/FComposableCameraNodeEvaluator.md#onfirsttick) `virtual` `inline` |  |
 | `function` | [`OnTick`](../structs/FComposableCameraNodeEvaluator.md#ontick-2) `virtual` `inline` |  |
 | `function` | [`OnPreTick`](../structs/FComposableCameraNodeEvaluator.md#onpretick) `virtual` `inline` |  |
@@ -193,7 +199,7 @@ Typed CRTP-style convenience base providing [`GetNodeTemplate()`](#getnodetempla
 inline const NodeClass * GetNodeTemplate() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:608
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:614
 
 ---
 
@@ -205,4 +211,4 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluat
 inline const UComposableCameraInterpolatorBase * ResolveInterpolatorTemplate(FName PropertyName, const UComposableCameraInterpolatorBase * AuthoredSubobject) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:613
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:619

@@ -102,7 +102,7 @@ Each group is an exact node class. Check camera tags, candidate scope, priority 
 This card and the modifier card hide automatically when empty.
 
 - **Actions** show `PRE CAM`, `PRE NODE`, `POST NODE` or `POST CAM`, the action name, `curr` or `persist` scope, target and expiration. `MissingTarget` flags a node-scoped action without a target class.
-- **Patches** show phase (`ENTER`, `ACTIVE`, `EXIT` or `EXPIRED`), asset, layer, alpha, timing and expiration. `BP` covers both director and global patch managers. `SEQ` identifies Sequencer overlays and can include the host name. Compare `CCS.Dump.Tree` with `CCS.Dump.Patches` to isolate the active director's patches.
+- **Patches** show phase (`ENTER`, `ACTIVE`, `EXIT` or `EXPIRED`), asset, layer, timing and expiration. `[CTX L0]` means layer 0 on the active context. `GLOBAL` marks the player's global manager. `SEQ` marks a Sequencer overlay and can include the host actor. Each instance has its own row. For world shakes, read envelope `α` and distance factor `Attn` separately.
 - **Logs** show the newest four captured warnings or errors with age and repeat count. The log capture retains 16 entries from `LogComposableCameraSystem` and `LogComposableCameraSystemEditor`. Repeated messages with the same category and verbosity share one entry.
 
 ---
@@ -235,7 +235,9 @@ Shows the active director's running camera, last pose, flattened tree and patche
 
 ### `CCS.Dump.Patches`
 
-Combines the active director's patch manager, the global patch manager and Sequencer overlays in the same world. A row includes layer, asset, phase, alpha, timing and expiration. `[Seq]` marks a Sequencer source and can include the host actor. Read `exp=DMC` as duration, manual and condition channels. `+CamChange` indicates expiration on camera change.
+The HUD, `CCS.Dump.Patches` and the **All Active Patches** section of `CCS.Dump.All` use the same capture. Rows appear in scope order, with `[Ctx]` for the active context, `[Global]` for the player and `[Seq]` for Sequencer overlays in this world. Use `CCS.Dump.Tree` to isolate the active director.
+
+For a [world shake](../../user-guide/camera-patches.md#world-shakes), `a=1.00` and `attn=0.50` mean a full envelope and half the requested scale at the current distance. Moving outside the radius can reduce `attn` to zero while the Patch stays active. Read `exp=DMC` as duration, manual and condition channels. `+CamChange` indicates expiration on camera change.
 
 ### `CCS.Dump.Camera [tag]`
 

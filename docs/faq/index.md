@@ -30,6 +30,10 @@ Select a Camera Type Asset with exposed parameters or variables. Required parame
 
 CCS checks the caller override, transition table, source `ExitTransition`, and target `EnterTransition`, in that order. It cuts if none resolve or there is no usable source pose, as on first activation. Use the [Routing Matrix](../user-guide/transitions-and-blending.md#authoring-the-transition-table) to see winning rules and fallbacks. Set a target `EnterTransition` to give the camera a default blend. See [Transitions & Blending](../user-guide/transitions-and-blending.md#five-tier-resolution-chain-in-practice).
 
+### Why did my transition callback never fire?
+
+First activation and hard cuts start no blend. Bind [transition events](../user-guide/blueprint-api.md#transition-events) immediately after activation and listen for **Interrupted** as well as **Completed**. Check `Role` and `TransitionId`. A camera activated mid-blend can leave the older blend [running as a source](../user-guide/transitions-and-blending.md#tracking-overlapping-blends). For all blends, bind on the player camera manager.
+
 ### Why did my stacked modifiers not combine their effects?
 
 Node Type modifiers can affect different properties on the same node. If two target the same property, the higher `Priority` wins, with later registration breaking ties. A Custom Modifier Class claims the whole node. See [Matching and Priority](../reference/modifiers.md#matching-and-priority).
@@ -42,7 +46,7 @@ Node Type modifiers can affect different properties on the same node. If two tar
 
 ### I popped a context but nothing blended — the cutscene just disappeared.
 
-Set `ExitTransition` on the cutscene's type asset to blend out. The resumed camera's `EnterTransition` is the fallback if the earlier transition checks come up empty.
+Check that you popped the top context and the resumed context has a running camera. Removing a buried context changes no view. With a usable source and target, set `ExitTransition` on the cutscene's type asset to blend out. The resumed camera's `EnterTransition` is the fallback.
 
 ### My camera tracks the target one frame behind.
 

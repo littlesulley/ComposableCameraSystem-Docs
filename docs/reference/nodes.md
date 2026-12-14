@@ -38,9 +38,11 @@ When `PivotOffsetType` is `ActorLocalSpace`, `ActorForLocalSpaceSource` can use 
 
 Moves `PivotPosition` ahead of a moving subject. Place it after `ReceivePivotActorNode` and before nodes that use the pivot, such as `LookAtNode` or `CameraOffsetNode`.
 
-Set `VelocityActorSource` to read an assigned actor or the controlled pawn. If neither resolves, the node estimates motion from the pivot's change between frames. `LookAheadTime` sets how far ahead to predict, and `VelocityDampingTime` smooths sudden changes.
+Set `VelocityActorSource` to read an assigned actor or the controlled pawn. If neither resolves, the node estimates motion from the pivot's change between frames. Start with `LookAheadTime = 0.2` seconds and `VelocityDampingTime = 0.1` seconds. The default `LookAheadTime = 0` adds no offset. Use `MaxLookAheadDistance` to cap the offset in centimeters and `VerticalVelocityScale` to include vertical motion (zero by default).
 
-Enable `CCS.Debug.Viewport.PivotLookAhead 1` to draw the predicted pivot as an orange in-world sphere.
+Set a matching **State Key** on both cameras to [preserve prediction](../user-guide/transitions-and-blending.md#preserving-pivot-motion). The node carries the previous pivot and velocity smoothing history when the target and velocity actor still match.
+
+Enable `CCS.Debug.Viewport 1` and `CCS.Debug.Viewport.PivotLookAhead 1` to draw the predicted pivot as an orange in-world sphere.
 
 **C++ reference:** [`UComposableCameraPivotLookAheadNode`](api/nodes/UComposableCameraPivotLookAheadNode.md)
 
@@ -65,9 +67,13 @@ Enable `CCS.Debug.Viewport.LockOnAimPoint 1` to draw the corrected aim point as 
 
 ### `PivotDampingNode`
 
-Dampens pivot position changes using an Instanced interpolator (IIR, simple spring, or spring-damper). Smooths out jittery or teleport-style pivot updates — for example, when the pivot is bound to a character whose root bone snaps during a montage.
+Smooths pivot movement in six directions. For example, assign IIR interpolators to **Upward Interpolator** and **Downward Interpolator** to soften steps while letting horizontal motion pass through. Each direction has its own settings, such as `UpwardInterpolator.Speed`, which you can [expose as a parameter](../user-guide/authoring-camera-types.md#exposing-parameters).
 
-The interpolator is a subobject UPROPERTY, so its individual parameters (`Speed`, `DampTime`, etc.) are [auto-exposed as subobject pins](../user-guide/authoring-camera-types.md#exposing-parameters) and can be wired or overridden from the type asset.
+For jumps, enable **Use Airborne Z Damping** and drive **Grounded** from the character's movement state. **Airborne Z Damping Time** controls vertical lag in the air. On landing, **Landing Catchup Damping Time** applies for **Landing Catchup Duration** before normal vertical damping resumes.
+
+To [preserve damping](../user-guide/transitions-and-blending.md#preserving-pivot-motion) across camera changes, set the same **State Key** on both nodes. Wire the pivot back to **Receive Pivot Actor** in each graph. A position supplied only as a vector cannot identify the actor.
+
+**C++ reference** · [`UComposableCameraPivotDampingNode`](api/nodes/UComposableCameraPivotDampingNode.md)
 
 ---
 
@@ -410,6 +416,12 @@ These nodes add position, rotation and FOV offsets in a Camera Type or [Camera P
 ### `SubGraphNode`
 
 [Sub-Graph (Camera Prefab)](api/nodes/UComposableCameraSubGraphNode.md) feeds the incoming pose through a reusable Camera Type or Patch graph. Assign `SubGraphAsset` and wire the child's exposed parameters and variables. Exposed variables written by a child Set node also appear as outputs. Shared children are allowed. Cycles and paths deeper than eight levels are rejected, including references through Mixing Camera. See [Reuse a sub-graph](../user-guide/authoring-camera-types.md#reuse-a-sub-graph).
+
+### `ConditionalSubGraphNode`
+
+[Conditional Sub-Graph](api/nodes/UComposableCameraConditionalSubGraphNode.md) reads **Condition** (`bCondition`, default false) each tick. True selects `SubGraphAsset`, false selects `FalseSubGraphAsset`. An empty slot passes through the incoming pose. Both assigned children initialize up front and retain independent state. Only the selected child ticks.
+
+Wire the children's exposed inputs using the `True_` and `False_` prefixes. Variable writes stay local to each branch. Use [Sub-Graph (Camera Prefab)](#subgraphnode) when the parent needs a variable output. See [Choose a sub-graph with a Bool](../user-guide/authoring-camera-types.md#choose-a-sub-graph-with-a-bool) for a target-dependent zoom example.
 
 ### CompositionFramingNode
 

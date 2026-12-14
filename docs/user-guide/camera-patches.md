@@ -10,7 +10,7 @@ In the Content Browser, right-click and choose **Composable Camera System → Co
 
 ![[assets/images/Pasted image 20260426203337.png]]
 
-Wire the graph and expose parameters as you would for a regular camera. A Patch starts from the upstream pose, so use nodes that can modify it. Build validation reports incompatible nodes such as `RelativeFixedPoseNode`, `MixingCameraNode`, and `ViewTargetProxyNode`.
+Wire the graph and expose parameters as you would for a regular camera. A Patch starts from the upstream pose, so use nodes that can modify it. Build validation reports incompatible nodes such as `RelativeFixedPoseNode`, `MixingCameraNode`, and `ViewTargetProxyNode`. Check **Build Messages** for disconnected nodes and unwired pins with defaults. Saving skips those connection warnings in UE's Message Log. Missing required inputs and invalid Patch settings still reach the validator.
 
 ### Patch-specific asset settings
 
@@ -55,7 +55,7 @@ Choose a Blueprint node by how the effect starts and stops.
 |---|---|---|
 | A hit or a zoom with an explicit end | **Add Camera Patch** | A handle for a Patch in one camera context |
 | A condition that you test every tick | [Request Camera Patch This Frame](#continuous-patches) | One continuous instance that fades when requests stop |
-| An event at a world location | [Add World Camera Patch](#world-shakes) | The number of local players affected |
+| An event at a world location | [Add World Camera Patch](#world-shakes) | **Affected Players** and an array of **Patch Handles** |
 
 On all three nodes, select a **Patch Asset** directly on the node to see its required typed inputs. Right-click the node and choose **Add Override Pin** for optional parameters or variables. Connecting a runtime asset reference removes asset-specific pins.
 
@@ -90,7 +90,7 @@ Use the override toggles in `FComposableCameraPatchActivateParams` to replace in
 | `bOverrideLayerIndex` | `LayerIndex` | Override the composition layer index for this call. |
 | `bOverrideSingleInstancePolicy` | `SingleInstancePolicy` | Choose how to handle a repeat request. |
 | `bOverridePlaySpace` | `UserPlaySpaceRotation` | Set a world orientation for all procedural shake nodes in this Patch. |
-| *(always used)* | `Scale` | Defaults to 1. From 0 to 1, scales the entire Patch's blend weight. Above 1, amplifies only procedural shake amplitudes. |
+| *(always used)* | `Scale` | Defaults to 1. World Patches multiply this value by distance attenuation first. From 0 to 1, the result scales the entire Patch's blend weight. Above 1, it amplifies only procedural shake amplitudes. |
 | *(always used)* | `bExpireOnCameraChange` | Set to `true` to auto-expire when the Director's running camera changes. |
 
 In **Make Composable Camera Patch Activate Params → Details → Pin Options**, check **As pin** to override a field. Clear the checkbox to use its asset default. The eye icon only changes visibility. The example below shows the duration and layer pins.
@@ -116,9 +116,23 @@ For a sprint effect, create a Patch with **Wave Oscillator Shake**, expose **Fre
 
 ### World shakes
 
-Use **Add World Camera Patch (Spatial Shake)** for a single event that should reach nearby local players. For example, add **Directional Kick Shake** to a timed Patch, set **Kick Translation X** to a positive value and enable **Orient Towards Epicenter** on the Blueprint node. This aligns the shake's forward axis **from the epicenter to each camera**, pushing each view away from the event.
+Call **Add World Camera Patch (Spatial Shake)** once at the event location. Each nearby local player who receives the Patch gets an instance on their global manager. **Affected Players** counts these players. **Patch Handles** contains one handle per accepted player. Cameras outside the radius when the event fires cannot join later. Requests rejected by `IgnoreIfActive` also have no entry.
 
-The node samples each local camera's position at trigger time and applies the Patch to that player's global manager. With the defaults, the effect has full scale within **100 cm**, half scale at **550 cm** and zero at **1,000 cm**. Set **Outer Radius** above **Inner Radius**. **Falloff** controls the curve between them (1 for linear, 2 for quadratic). Out-of-range cameras and requests rejected by `IgnoreIfActive` do not contribute to the return count.
+Each frame, distance from the fixed **Epicenter** controls the strength for each accepted camera. With the default radii and linear **Falloff**, a camera at 550 cm gets half scale. Move it within 100 cm for full scale. At or beyond 1,000 cm the shake is silent, while the envelope and expiration timer continue. Returning before expiration restores the current distance factor. Set **Outer Radius** above **Inner Radius** and raise **Falloff** to 2 for a quadratic curve.
+
+For an impact, add **Directional Kick Shake** to a timed Patch, set **Kick Translation X** to a positive value and enable **Orient Towards Epicenter**. The forward axis tracks the direction **from the epicenter to each camera**, pushing each view away from the event.
+
+#### Stopping a world shake
+
+For a machine that vibrates while powered, use a **Wave Oscillator Shake** Patch with **Manual** expiration.
+
+1. On power-up, call **Add World Camera Patch** once. Promote **Patch Handles** to a Blueprint array variable.
+2. On power-down, pass the saved array to **Expire World Camera Patch**. This reaches the original instances even if their players have changed contexts or left the radius.
+3. Leave **Exit Duration Override** at −1 to use each instance's fade, set a duration in seconds, or use 0 for an immediate cut. To stop just one listener, pass one array element to **Expire Camera Patch**.
+
+Use `AllowMultiple` and save a separate array per event to stop overlapping effects independently. `RestartExisting` and `RefreshAndMaxScale` reuse the instance and update its epicenter and radii, so older handles can still stop it. **Expire World Camera Patch** skips stale handles and instances reused by an ordinary global Patch.
+
+#### Reusable shake sources
 
 For a reusable emitter, add a **Composable Camera Shake Source** component to an actor. Assign the Patch, activation settings and exposed overrides in Details. Enable **Auto Start** for BeginPlay or call **Start Camera Shake** with a scale multiplier. **Start Camera Patch Shake** accepts an explicit asset and uses the configured parameter overrides only when the assets match. Moving the source affects subsequent triggers. **Stop All Camera Shakes** fades the component's tracked instances, or cuts them with **Immediate**. EndPlay requests an immediate stop.
 
@@ -129,7 +143,7 @@ The Director applies context Patches after evaluating the camera tree. The playe
 **Expiration channels.** The `ExpirationType` bitmask on each instance controls when the Patch transitions to Exiting:
 
 - `Duration` — the Patch automatically flips to Exiting after `Duration` seconds in the Active phase. Useful for any timed effect.
-- `Manual` — the Patch runs indefinitely until you call **Expire Camera Patch** (Blueprint) / `PatchManager->ExpirePatch(Handle)` (C++) explicitly. Useful when the effect's lifetime is controlled by game state (e.g. "stay active while the player is aiming down sights").
+- `Manual` — use **Expire Camera Patch** for one handle or [**Expire World Camera Patch**](#stopping-a-world-shake) for a saved group. Useful when game state controls the effect's lifetime.
 - `Condition` — assign a subclass of `UComposableCameraPatchConditionBase` to **Remain Condition**. Its `CanRemain(DeltaTime, UpstreamPose)` runs during the Active phase. Return `false` to start the exit fade. Without a condition object, the manager falls back to the asset's `CanRemain`.
 - `bExpireOnCameraChange` — a per-call flag (not part of the bitmask). Set it in `FComposableCameraPatchActivateParams` to auto-expire the Patch when the Director switches to a different running camera.
 
@@ -210,7 +224,9 @@ CCS.Debug.Panel 1
 CCS.Debug.Panel.Patches 1
 ```
 
-Look under **Actions · Patches · Logs** for the asset, source (`BP` or `SEQ`), layer, phase and envelope alpha. Alpha is independent of **Scale**. For an individual runtime Patch, query **Get Patch Phase** and **Get Patch Alpha** with its handle. Use `CCS.Dump.Patches` for a text snapshot or `stat CCS` for the `PatchManager Apply` and `Patch TickEvaluator` cycle counters.
+Look under **Actions · Patches · Logs** for the active context (`CTX`), player (`GLOBAL`) and Sequencer (`SEQ`) rows. For world shakes, compare distance attenuation (`Attn`) with envelope alpha. A `GLOBAL` row with alpha 1 and `Attn` 0 can mean the camera left the radius while the Patch remains active.
+
+For an individual runtime Patch, query **Get Patch Phase** and **Get Patch Alpha** with its handle. Alpha is independent of **Scale** and distance. Use `CCS.Dump.Patches` for a text snapshot or `stat CCS` for the `PatchManager Apply` and `Patch TickEvaluator` cycle counters.
 
 ---
 

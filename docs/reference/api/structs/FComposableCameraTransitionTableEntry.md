@@ -26,7 +26,7 @@ Supports exact (Source -> Target) pairs, optional bidirectional matching (Source
 | TSoftObjectPtr< [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) > | [`TargetTypeAsset`](#targettypeasset)  | Target camera type asset (optional when bMatchAnyTarget is true or TargetTagQuery is authored). |
 | `FGameplayTagQuery` | [`TargetTagQuery`](#targettagquery)  | Optional GameplayTag query matching Target->CameraTags (can be used standalone as a tag wildcard or combined with TargetTypeAsset). |
 | `bool` | [`bBidirectional`](#bbidirectional)  | When true, this entry also matches the reverse direction (Target -> Source). |
-| TObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) > | [`Transition`](#transition-1)  | Inline transition instance to use (takes priority over TransitionPreset when non-null). |
+| TObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) > | [`Transition`](#transition-2)  | Inline transition instance to use (takes priority over TransitionPreset when non-null). |
 | TSoftObjectPtr< [`UComposableCameraTransitionDataAsset`](../data-assets/UComposableCameraTransitionDataAsset.md#ucomposablecameratransitiondataasset) > | [`TransitionPreset`](#transitionpreset)  | Optional reusable transition preset asset used when inline Transition is null. |
 | `FString` | [`DisplayTitle`](#displaytitle-1)  | Computed display string for the array header (e.g. "ThirdPerson -> FirstPerson"). |
 
@@ -120,7 +120,7 @@ When true, this entry also matches the reverse direction (Target -> Source).
 
 ---
 
-#### Transition { #transition-1 }
+#### Transition { #transition-2 }
 
 ```cpp
 TObjectPtr< UComposableCameraTransitionBase > Transition

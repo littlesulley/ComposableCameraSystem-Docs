@@ -25,7 +25,7 @@ Deliberately narrower than [`FComposableCameraPose`](FComposableCameraPose.md#fc
 | `FRotator` | [`Rotation`](#rotation-5)  | Rotation at capture (Pitch / Yaw / Roll). |
 | `float` | [`FOVDegrees`](#fovdegrees-1)  | Resolved FOV in degrees (via [`FComposableCameraPose::GetEffectiveFieldOfView`](FComposableCameraPose.md#geteffectivefieldofview)). |
 | `float` | [`GameTime`](#gametime)  | Game-world time in seconds at capture (`UWorld::GetTimeSeconds`). Pauses with the game so the timeline doesn't drift while paused - that's the semantic users expect when scrubbing history. |
-| `FName` | [`ContextName`](#contextname-2)  | Active-context name at capture. Used both for the context-switch marker strip (vertical line across sparklines whenever this changes between adjacent entries) and for the hover tooltip. |
+| `FName` | [`ContextName`](#contextname-3)  | Active-context name at capture. Used both for the context-switch marker strip (vertical line across sparklines whenever this changes between adjacent entries) and for the hover tooltip. |
 
 ---
 
@@ -77,7 +77,7 @@ Game-world time in seconds at capture (`UWorld::GetTimeSeconds`). Pauses with th
 
 ---
 
-#### ContextName { #contextname-2 }
+#### ContextName { #contextname-3 }
 
 ```cpp
 FName ContextName = NAME_None

@@ -45,7 +45,7 @@ Open the HUD during PIE and switch cameras. Read the cards from the top left dow
 - In **Context Stack & Blend Tree**, follow the `from` and `to` branches of a `BLEND`. The curve shows how weight changes during the transition. If an Auto-Director is running, check the `AutoDir` row for the active rule, pending candidate and tags.
 - In **Running Camera · Nodes**, follow execution order, including variable writes. Check output values, camera tags, parameters and variables. Run `CCS.Dump.Camera` to see input sources and pose changes per node.
 - In **Modifiers · By Target Node**, find the property and the asset that owns it. A `PARTIAL` modifier can still drive some properties while another asset wins the others.
-- In **Actions · Patches · Logs**, check when actions fire, how far patches have blended and whether a recent warning explains an unexpected result. Patch rows are on by default. Use `CCS.Debug.Panel.Patches 0` to hide them.
+- In **Actions · Patches · Logs**, check recent warnings and active effects. Look for `CTX` on the active context, `GLOBAL` on the player and `SEQ` on Sequencer overlays. For a [world shake](camera-patches.md#world-shakes), `Attn 0.00` with positive alpha means the envelope is still running but distance has reduced the effect to zero. Use `CCS.Debug.Panel.Patches 0` to hide Patch rows.
 
 The modifier and overlay cards disappear when empty. See the [panel reference](../reference/debugging/debug-panel.md) for all switches and status labels.
 
@@ -123,7 +123,7 @@ Dump commands write a plain-text snapshot to the clipboard and the Output Log (`
 | `CCS.Dump.Stack` | Inspect the Auto-Director summary when present, live contexts, their cameras, trees and patches, plus pending contexts. |
 | `CCS.Dump.Tree` | Focus on the active director's camera, last pose, evaluation tree and patches. |
 | `CCS.Dump.Camera` | Trace a camera's wired inputs, exposed values, per-node pose changes and outputs. |
-| `CCS.Dump.Patches` | Check layer, phase, alpha and expiration across the active director, global patches and Sequencer. |
+| `CCS.Dump.Patches` | Compare layer, phase, alpha, distance attenuation and expiration with the [HUD rows](../reference/debugging/debug-panel.md#ccsdumppatches). |
 
 For example, `CCS.Dump.Camera Gameplay.ThirdPerson.Follow` finds the first live context whose running camera has that exact tag, ignoring case. This includes suspended contexts. If a source camera only survives as a leaf of a blend, use `CCS.Dump.Tree` or `CCS.Dump.Stack`.
 

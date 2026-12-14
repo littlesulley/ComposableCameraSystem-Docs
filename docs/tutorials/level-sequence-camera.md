@@ -5,9 +5,9 @@ Use **Play Cutscene Sequence** to blend from gameplay into a Level Sequence and 
 ## 0. What we're actually building
 
 1. Blueprint calls **Play Cutscene Sequence**, which pushes a cutscene context onto the CCS context stack.
-2. The LS player starts. Each CameraCut section in the sequence fires `SetViewTarget` on the PCM, which creates a transient proxy camera and activates it in the cutscene context — with CCS transitions converted from `FViewTargetTransitionParams`.
-3. The gameplay camera continues evaluating live underneath (reference leaf), so the return blend is seamless.
-4. When the sequence finishes, the action pops the cutscene context automatically, triggering an inter-context transition back to gameplay.
+2. The sequence player sends camera changes to `SetViewTarget` on the PCM. CCS activates a proxy camera for the view target and uses a transition when the supplied blend time is positive.
+3. The gameplay tree can supply the live source during the entry blend. It then stays available to resume.
+4. With the default playback settings, finishing the sequence pops the cutscene context. A resolved exit blend takes you back to gameplay.
 
 ## 1. Author the level sequence
 
@@ -22,7 +22,7 @@ If you already have a suitable level sequence, skip to step 2. Otherwise:
 ![[assets/images/Pasted image 20260419151034.png]]
 
 !!! tip "Multi-camera sequences"
-    You can have multiple CineCameraActors in one level sequence. Add CameraCut sections for each one, and the engine will fire `SetViewTarget` at each cut boundary. CCS converts each cut into a proxy camera activation with a transition — so multi-camera edited sequences work automatically.
+    Give each CineCameraActor its own Camera Cut section. A cut can replace the destination camera while the [entry blend keeps its original ID and endpoints](../user-guide/transitions-and-blending.md#tracking-overlapping-blends).
 
 ## 2. Wire up the Blueprint
 
@@ -44,6 +44,8 @@ On Trigger Overlap Begin
 ![[assets/images/Pasted image 20260419151117.png]]
 
 Keep the **Cutscene Action** output if players can skip the sequence or dismiss a shot that holds on its last frame.
+
+**On Finished** reports sequence playback. To react when the view finishes blending back, bind [transition events](../user-guide/blueprint-api.md#transition-events) on the player camera manager before playback. Track the return blend by its destination context and ID. A cut has no completion event.
 
 ### Stopping early
 
@@ -88,9 +90,9 @@ The context name dropdown on the K2 node is sourced from this list.
 
 Enter PIE. Walk into the trigger. You should see:
 
-1. A smooth blend from the gameplay camera into the first LS camera's position (the inter-context transition from gameplay to cutscene).
-2. The sequence plays — the camera follows the keyframed motion. If the sequence has multiple CameraCut sections, each cut transitions smoothly between LS cameras.
-3. When the sequence finishes, the cutscene context pops and the camera blends back to gameplay — which has been tracking the character the entire time.
+1. With **Enter Transition** configured and a running gameplay camera, the view blends to the first sequence camera.
+2. The camera follows the keys. At a Camera Cut boundary, a zero blend time switches the proxy immediately.
+3. With **Pause at End** disabled, the cutscene context pops at the end and the gameplay camera resumes. Check the exit settings below if you want a blend.
 
 ![[assets/images/CustomModifiers.gif]]
 
@@ -119,8 +121,8 @@ For sequences that should loop indefinitely (e.g. an ambient camera in a menu sc
 ## Common pitfalls
 
 - **Sequence plays but camera doesn't change.** The level sequence has no CameraCut track. The CameraCut track is what fires `SetViewTarget` on the PCM — without it, CCS doesn't know about the LS cameras.
-- **Camera snaps instead of blending at sequence start.** No `Enter Transition` was provided, and the gameplay camera has no default `EnterTransition`. Pass a `TransitionDataAsset` to the **Enter Transition** pin.
-- **Gameplay camera snaps on return.** The gameplay camera wasn't evaluating during the cutscene — this happens if the PCM isn't a `AComposableCameraPlayerCameraManager` (the reference leaf mechanism requires it). Verify the [plugin setup](../getting-started/enabling-plugin.md).
+- **Camera snaps instead of blending at sequence start.** Supply a Transition Data Asset to **Enter Transition** and verify that a gameplay camera is already running.
+- **Gameplay camera snaps on return.** Confirm the resumed context has a running camera and check the exit rule. Try setting `EnterTransition` on the gameplay camera or supply **Exit Transition** for a manual stop.
 - **Context name not found.** The context name passed to the node isn't declared in Project Settings → Context Names. Add it.
 - **Sequence doesn't stop on skip.** You didn't cache the **Cutscene Action** output pin. Store it in a variable so you can call `StopCutsceneSequence` later.
 - **Camera holds after sequence ends.** `bPauseAtEnd = true` in Playback Settings keeps the cutscene context alive. Call `StopCutsceneSequence` to tear it down, or set `bPauseAtEnd = false` for automatic cleanup.

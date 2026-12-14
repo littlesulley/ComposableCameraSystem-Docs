@@ -22,7 +22,7 @@ Moves the camera from SourceTransform to TargetTransform over Duration.
 | [`SourceTransform`](#sourcetransform) | `variable` | Declared here |
 | [`TargetTransform`](#targettransform) | `variable` | Declared here |
 | [`Curve`](#curve-3) | `variable` | Declared here |
-| [`Duration`](#duration-7) | `variable` | Declared here |
+| [`Duration`](#duration-8) | `variable` | Declared here |
 | [`UComposableCameraTwoPointMoveNode`](#ucomposablecameratwopointmovenode-1) | `function` | Declared here |
 | [`OnInitialize_Implementation`](#oninitialize_implementation-13) | `function` | Declared here |
 | [`OnTickNode_Implementation`](#onticknode_implementation-34) | `function` | Declared here |
@@ -330,7 +330,7 @@ Moves the camera from SourceTransform to TargetTransform over Duration.
 | `FTransform` | [`SourceTransform`](#sourcetransform)  |  |
 | `FTransform` | [`TargetTransform`](#targettransform)  |  |
 | `TObjectPtr< UCurveFloat >` | [`Curve`](#curve-3)  |  |
-| `float` | [`Duration`](#duration-7)  |  |
+| `float` | [`Duration`](#duration-8)  |  |
 
 ---
 
@@ -364,7 +364,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraTwoPointMo
 
 ---
 
-#### Duration { #duration-7 }
+#### Duration { #duration-8 }
 
 ```cpp
 float Duration { 1.f }

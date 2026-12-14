@@ -32,7 +32,8 @@ Constructed by [UComposableCameraDirector](../core/UComposableCameraDirector.md#
 | `int32` | [`GetActivePatchCount`](#getactivepatchcount) `const` `inline` |  |
 | `uint64` | [`GetApplyCounter`](#getapplycounter) `const` `inline` | Monotonic counter incremented each time Apply steps active patches. |
 | `bool` | [`WasDestroyedByTeardown`](#wasdestroyedbyteardown) `const` `inline` | True after [DestroyAll()](#destroyall) tears down active patches until a new patch is added. |
-| `void` | [`BuildDebugSnapshot`](#builddebugsnapshot-2) `const` | Capture the current ActivePatches array as a value-type snapshot consumed by the debug HUD / dump commands. Walks ActivePatches in iteration order (sorted by LayerIndex asc, PushSequence asc. Same order Apply uses). |
+| `void` | [`BuildDebugSnapshot`](#builddebugsnapshot-2) `const` | Replace the output with the current ActivePatches as a value-type snapshot consumed by the debug HUD / dump commands. Walks ActivePatches in iteration order (sorted by LayerIndex asc, PushSequence asc. Same order Apply uses). |
+| `void` | [`AppendDebugSnapshot`](#appenddebugsnapshot) `const` | Append one scope without clearing rows captured from other managers. |
 
 ---
 
@@ -218,7 +219,21 @@ void BuildDebugSnapshot(TArray< struct FComposableCameraPatchSnapshot > & OutPat
 
 Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:154
 
-Capture the current ActivePatches array as a value-type snapshot consumed by the debug HUD / dump commands. Walks ActivePatches in iteration order (sorted by LayerIndex asc, PushSequence asc. Same order Apply uses).
+Replace the output with the current ActivePatches as a value-type snapshot consumed by the debug HUD / dump commands. Walks ActivePatches in iteration order (sorted by LayerIndex asc, PushSequence asc. Same order Apply uses).
+
+---
+
+#### AppendDebugSnapshot { #appenddebugsnapshot }
+
+`const`
+
+```cpp
+void AppendDebugSnapshot(TArray< FComposableCameraPatchSnapshot > & OutPatches) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:158
+
+Append one scope without clearing rows captured from other managers.
 
 ### Private Attributes
 
@@ -245,7 +260,7 @@ TArray< TObjectPtr< UComposableCameraPatchInstance > > ActivePatches
 
 Type: TArray< TObjectPtr< [`UComposableCameraPatchInstance`](UComposableCameraPatchInstance.md#ucomposablecamerapatchinstance) > >
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:159
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:164
 
 Sorted by (LayerIndex ascending, PushSequence ascending).
 
@@ -259,7 +274,7 @@ TArray< TObjectPtr< UComposableCameraPatchInstance > > ApplyingPatches
 
 Type: TArray< TObjectPtr< [`UComposableCameraPatchInstance`](UComposableCameraPatchInstance.md#ucomposablecamerapatchinstance) > >
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:163
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:168
 
 Reused, GC-tracked Apply snapshot. Capacity grows only in AddPatch.
 
@@ -271,7 +286,7 @@ Reused, GC-tracked Apply snapshot. Capacity grows only in AddPatch.
 bool bApplyingPatches = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:165
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:170
 
 ---
 
@@ -281,7 +296,7 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchMan
 bool bDestroyingAllPatches = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:166
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:171
 
 ---
 
@@ -291,7 +306,7 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchMan
 bool bDestroyedByTeardown = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:167
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:172
 
 ---
 
@@ -301,7 +316,7 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchMan
 uint64 TeardownSerial = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:169
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:174
 
 Unlike bDestroyedByTeardown, a nested AddPatch cannot hide an intervening teardown.
 
@@ -315,7 +330,7 @@ TArray< TObjectPtr< UComposableCameraPatchTypeAsset >, TInlineAllocator< 2 > > I
 
 Type: TArray< TObjectPtr< [`UComposableCameraPatchTypeAsset`](../data-assets/UComposableCameraPatchTypeAsset.md#ucomposablecamerapatchtypeasset) >, TInlineAllocator< 2 > >
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:171
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:176
 
 Synchronous single-instance builds and restarts, including nested activations of other assets.
 
@@ -327,7 +342,7 @@ Synchronous single-instance builds and restarts, including nested activations of
 uint64 LastEnvelopeStepFrame = MAX_uint64
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:172
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:177
 
 ---
 
@@ -337,7 +352,7 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchMan
 uint64 ApplyCounter = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:173
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:178
 
 ---
 
@@ -347,6 +362,6 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchMan
 int32 NextPushSequence = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:177
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchManager.h:182
 
 Monotonic counter. Assigned to each new instance's PushSequence on insert.

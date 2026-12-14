@@ -19,11 +19,11 @@ Data asset for defining an instanced transition.
 
 | Return | Name | Description |
 |--------|------|-------------|
-| TObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) > | [`Transition`](#transition)  |  |
+| TObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) > | [`Transition`](#transition-1)  |  |
 
 ---
 
-#### Transition { #transition }
+#### Transition { #transition-1 }
 
 ```cpp
 TObjectPtr< UComposableCameraTransitionBase > Transition

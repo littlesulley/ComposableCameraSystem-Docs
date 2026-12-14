@@ -17,7 +17,7 @@ Parameters when activating a new camera.
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `bool` | [`bPreserveCameraPose`](#bpreservecamerapose)  |  |
+| `bool` | [`bPreserveCameraPose`](#bpreservecamerapose)  | Use the current view and [compatible pivot history](../../../user-guide/transitions-and-blending.md#preserving-pivot-motion) if the destination Camera Type also enables `bDefaultPreserveCameraPose`. |
 | `FTransform` | [`InitialTransform`](#initialtransform)  |  |
 | `bool` | [`bUseInitialTransformRotation`](#buseinitialtransformrotation)  |  |
 | `bool` | [`bFreezeSourceCamera`](#bfreezesourcecamera)  |  |

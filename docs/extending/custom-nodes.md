@@ -16,6 +16,15 @@ The graph stores shared node definitions. The callback example below works for c
 
 Built-in C++ nodes use [FComposableCameraNodeEvaluator](../reference/api/structs/FComposableCameraNodeEvaluator.md). To provide the same native path, pair `COMPOSABLECAMERASYSTEM_DECLARE_CAMERA_NODE_EVALUATOR()` in the public class with `COMPOSABLECAMERASYSTEM_DEFINE_CAMERA_NODE_EVALUATOR(NodeClass, EvaluatorClass)` in its implementation. Follow `UComposableCameraCameraOffsetNode` for typed pin bindings. Keep per-camera state in the evaluator, implement `OnTick` and reset history in `OnReset`. Report retained UObjects with `NeedsAddReferencedObjects` and `OnAddReferencedObjects`.
 
+### Transfer motion history between native evaluators
+
+Follow the [pivot nodes](../user-guide/transitions-and-blending.md#preserving-pivot-motion) when your native node needs continuity across Camera Type Asset activations.
+
+1. Store an optional `FName` on the node template and return it from `GetStateTransferKey()`. Use a property that survives cooking. `NAME_None` opts out.
+2. Override `OnStageStateTransfer(const FComposableCameraNodeEvaluator& Source)`. The evaluator matches unique top-level keys and exact node classes. The source must have ticked and the destination must still be waiting for its first tick. Legacy UObject wrappers are excluded.
+3. Copy only compatible history, such as spring velocity. Keep the destination's settings. The source can retire immediately or continue ticking independently during a blend.
+4. Validate the target on the first tick when upstream values are available. Clear staged history on a mismatch and on reset.
+
 ## The two-method contract
 
 Override the `_Implementation` methods of these `BlueprintNativeEvent` hooks in C++. The base class calls them through `Initialize()` and `TickNode()`.
@@ -115,7 +124,7 @@ At runtime, read inputs with `GetInputPinValue<T>(PinName)` and write outputs wi
 
 ## Subobject pins — `Instanced` subobjects auto-expose their fields
 
-If your node has an `Instanced` `UPROPERTY` (e.g. an interpolator), `TryMapPropertyToPinType` intentionally skips it — the *subobject's own fields* are exposed as pins on the parent node instead, via the subobject-pin machinery. This is how nodes like `PivotDampingNode` surface `Interpolator.Speed` and `Interpolator.DampTime` directly on the node.
+For an `Instanced` property such as an interpolator, the editor exposes the subobject's fields as pins on the parent node. For example, assigning an IIR interpolator to `PivotDampingNode.ForwardInterpolator` exposes `ForwardInterpolator.Speed`.
 
 ```cpp
 UPROPERTY(EditAnywhere, Instanced, Category = "Damping")

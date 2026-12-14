@@ -18,6 +18,8 @@ OnFinished()                     — once, when RemainingTime ≤ 0
 - **`OnEvaluate()`** receives delta time and the live source and target poses. It computes the blend weight and returns a pose. Once time runs out the base returns the target directly.
 - **`OnFinished()`** fires once when `RemainingTime` drops to zero. The inner node that owns this transition will be collapsed on the same frame (see [Evaluation Tree → collapse rule](evaluation-tree.md#the-collapse-rule-why-trees-stay-small)).
 
+For gameplay callbacks, [bind transition events](../blueprint-api.md#transition-events) on the camera instance or player camera manager. The tree tracks one logical blend across snapshots. The manager delivers its result after evaluation, including interruptions where the evaluator never reaches `OnFinished()`.
+
 ## InitParams — why velocity matters
 
 `FComposableCameraTransitionInitParams` is the snapshot passed to `TransitionEnabled` and carried into `OnBeginPlay`. It contains:
@@ -30,7 +32,7 @@ Velocity-aware transitions use `(Current - Previous) / DeltaTime` to carry the s
 
 ## Locked rotation paths
 
-Built-in transitions lock the first-frame source-to-target rotation delta before they call their concrete blend logic. They still receive live source and target poses every frame, but rotation changes after the transition starts are accumulated as endpoint offsets and faded by the current source/target blend weights. This keeps a moving source or target from forcing the transition to recalculate a new shortest rotation path midway through the blend.
+Built-in transitions lock the first-frame source-to-target rotation delta. Later changes to live endpoints accumulate as offsets weighted by the current source and target blend weights. A frozen source continues to supply its cached pose.
 
 Custom transitions that use the base helper `BlendPosesByLockedRotationPath(Source, Target, Alpha)` get the same behavior while preserving the normal `FComposableCameraPose::BlendBy` rules for FOV, projection, physical camera fields, and post-process blending.
 

@@ -22,7 +22,7 @@ See the [Reference → Transitions](../reference/transitions.md) catalog for the
 
 ### Rotation path stability
 
-Built-in transitions keep the source-to-target rotation path chosen on the first evaluation frame. The source and target cameras are still evaluated live every frame, so input and target movement continue to affect the blend, but those later endpoint rotations are treated as offsets on top of the original path. This avoids a visible flip when a moving endpoint would otherwise make a transition pick a new shortest rotation path halfway through the blend.
+Built-in transitions lock the initial rotation path. Changes to live endpoint rotations are weighted as offsets along that path. This avoids a visible flip when a moving camera would otherwise choose a new shortest path midway through the blend. A frozen source supplies its cached pose.
 
 ### Choosing duration
 
@@ -35,6 +35,23 @@ A few rules of thumb:
 - **Death cams / reaction shots**: 0.1–0.3s on both enter and exit. Short enough that the player doesn't lose input feel.
 
 An inertialized transition uses `TransitionTime` by default. Enable `bAutoTransitionTime` to compute duration from motion, distance and `MaxAcceleration`. With a positive acceleration limit this calculation starts at one second. Leave automatic timing off for a short, precisely timed switch.
+
+## Preserving pivot motion
+
+When a player starts sprinting, the follow camera may still be catching up. A new camera normally starts damping from the current pivot. Give matching nodes a **State Key** to keep the existing lag and prediction through a cut or blend.
+
+1. In both **Follow** and **Sprint**, put **Receive Pivot Actor → Pivot Damping → Pivot Look Ahead** on the top-level Start chain. Connect the **Pivot Position** data pins in the same order and follow the same pawn.
+2. In each **Pivot Damping** node's Details, set **State Key** to `Follow`. Set both **Pivot Look Ahead** keys to `Predict`. Each key must be unique within each camera. Leave a key at `None` for a fresh start.
+3. Enable **Default Preserve Camera Pose** on the destination Camera Type Asset and **Preserve Camera Pose** in **Activate Camera → Activation Params**. Both default to on. For a teleport of the same pawn, turn off pose preservation on that activation.
+
+The destination checks the actual actors on its first tick, after upstream pins resolve. A different pawn, a missing target, a duplicate key or a different node class starts that node fresh. Muted nodes and nodes inside sub-graphs do not participate.
+
+| Node | What must match |
+|---|---|
+| [Pivot Damping](../reference/nodes.md#pivotdampingnode) | The **Pivot Position** wires must lead back to **Receive Pivot Actor** sampling the same actor. Match **Maintain Camera Space Pivot Position** and **Use Airborne Z Damping**. Each direction keeps its velocity and target history only if the interpolator kind matches. |
+| [Pivot Look Ahead](../reference/nodes.md#pivotlookaheadnode) | Match the pivot actor and the resolved **Velocity Actor**. Both cameras can estimate velocity from pivot movement if neither supplies a velocity actor. With **Pivot Position** unwired, the same valid velocity actor can identify the target on its own. |
+
+The new camera keeps its own tuning. Activating a new camera in another context can copy history from the outgoing context's running camera. Resuming a preserved context reuses its original instance.
 
 ## Where transitions come from
 
@@ -113,6 +130,21 @@ Because transitions are pose-only and cannot see what's happening above them, se
 - **Pausing a camera mid-blend.** If the source camera's node evaluation is suspended (e.g. by gameplay logic), the transition wouldn't notice as long as it still receives a pose — which the source still emits even when paused.
 
 None of these patterns need special-case transition types. Any transition — linear, inertialized, spline, custom — works in any of them, because each receives the source and target poses.
+
+## Tracking overlapping blends
+
+[Bind the three transition events](blueprint-api.md#transition-events) and track each blend by its manager and `TransitionId`. A second activation alone cannot tell you whether the first blend finished.
+
+| While A → B is running | What happens to the first blend |
+|---|---|
+| Start a blend to C | A → B can keep evaluating as the source of the new blend. It can still complete. |
+| Freeze the source | Its cached pose can feed the new blend while its own progress waits. |
+| Cut to C and release the last path to A → B | The unfinished blend reports **Interrupted**. The cut creates no new blend. |
+| Replace the target during a cross-context blend | The outer blend keeps its ID and original endpoints. A separate blend inside the destination gets its own ID. |
+
+The player camera manager delivers queued records at the end of its outermost camera update, first to the manager and then to each distinct endpoint. A short blend can start and finish in that batch. A blend created by a handler waits for the next outer update. Shared tree copies produce at most one terminal result per ID, either **Completed** or **Interrupted**.
+
+Retirement stops the camera immediately. Listeners still bound at retirement can receive pending events even after the camera becomes invalid. The manager discards pending events on `EndPlay`. Use [the cutscene example](../tutorials/cutscene-context.md#watch-the-entry-and-return) to check both directions of a context switch.
 
 ## Common pitfalls
 

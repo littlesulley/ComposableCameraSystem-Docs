@@ -36,7 +36,7 @@ flowchart TB
 Read it top-down:
 
 - **Player Camera Manager (PCM)** sits where Unreal's `APlayerCameraManager` would — it's a subclass (`AComposableCameraPlayerCameraManager`) that every interested PlayerController points at via `PlayerCameraManagerClass` (see [Enabling the Plugin](../../getting-started/enabling-plugin.md)). It owns everything below it and drives the per-frame loop.
-- **Context Stack** is a LIFO stack of named contexts (`Gameplay`, `Cutscene`, `UI`, …). Only the top context is evaluated each frame. Pushing a new context suspends everything below without tearing it down. Context names are registered in `UComposableCameraProjectSettings::ContextNames`; the first entry is the base context and is initialized before any actor's `BeginPlay`. See [Context Stack](context-stack.md).
+- **Context Stack** keeps named contexts such as `Gameplay`, `Cutscene` and `UI`. The top context drives the view. During a blend, a reference leaf can still evaluate a captured branch from another context. The first entry in `UComposableCameraProjectSettings::ContextNames` initializes the base context. See [Context Stack](context-stack.md).
 - **Director** is per-context. It owns an Evaluation Tree, tracks the currently-running camera, and remembers the last two evaluated poses — which transitions use for velocity calculations. See [Evaluation Tree](evaluation-tree.md).
 - **Evaluation Tree** is a binary tree of leaves (wrapping a Camera) and inner nodes (wrapping a Transition). Leaves produce poses; inner nodes blend two poses into one. See [Evaluation Tree](evaluation-tree.md).
 - **Camera instance** (`UComposableCameraInstance`) owns an `FComposableCameraEvaluator`. The evaluator runs the [Camera Type Asset](../authoring-camera-types.md) graph with its own pose, pin values and node state. Standard activation does not spawn a camera actor.
@@ -71,7 +71,7 @@ flowchart TB
     Post --> Final["Apply patches → FMinimalViewInfo → viewport"]
 ```
 
-A camera leaf ticks its ordered node list. A reference leaf evaluates a captured tree or reuses its frozen pose during a cross-context blend. Inner nodes blend those poses. After evaluation, `CollapseFinishedTransitions` removes completed blends.
+A camera leaf ticks its ordered node list. A reference leaf evaluates a captured tree or reuses its frozen pose during a cross-context blend. Inner nodes blend those poses. After evaluation, `CollapseFinishedTransitions` removes completed blends. The manager then delivers queued [transition events](../blueprint-api.md#transition-events) at the end of its outermost update.
 
 ## Where each subsystem is explained
 

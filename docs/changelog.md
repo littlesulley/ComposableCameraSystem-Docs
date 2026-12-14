@@ -2,6 +2,15 @@
 
 Reverse-chronological log of documentation updates.
 
+## 2026-12-14 — plugin [`c2b19b6..6c93e48`](https://github.com/littlesulley/ComposableCameraSystem/compare/c2b19b64478cf77821127695b02bb818246d200c...6c93e48b85154ba9aa79ac0a4a96a20f9b3ff85f)
+
+- Expanded the Blueprint and blending guides with [transition events](user-guide/blueprint-api.md#transition-events), overlapping blends and [pivot state transfer](user-guide/transitions-and-blending.md#preserving-pivot-motion). Updated the follow, aim and cutscene tutorials for current pins, suspension and return timing.
+- Added a [Conditional Sub-Graph exercise](user-guide/authoring-camera-types.md#choose-a-sub-graph-with-a-bool) to camera authoring and updated the node catalog, branch editing and save validation guidance.
+- Added [world shake controls](user-guide/camera-patches.md#stopping-a-world-shake) for individual listeners and groups. Updated the HUD and dump references to distinguish context, global and Sequencer effects, envelope alpha and distance attenuation.
+- Regenerated 338 C++ pages plus the index and navigation from the runtime headers. Five pages are new and 53 changed including the index. On the next regeneration, recheck the manual corrections for pose preservation, teardown and debug fields against the source comments.
+
+---
+
 ## 2026-12-13 — plugin [`867c7a4..c2b19b6`](https://github.com/littlesulley/ComposableCameraSystem/compare/867c7a443c2ed9bf0f7283aca0dcf8e06ffceb3f...c2b19b64478cf77821127695b02bb818246d200c)
 
 Four commits cover native evaluators and the Slate HUD, camera authoring features, runtime and editor fixes, and editor-only test isolation.

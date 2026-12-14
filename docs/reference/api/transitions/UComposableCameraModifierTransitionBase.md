@@ -21,7 +21,7 @@ This class returns only a normalized weight. Property-type interpolation lives i
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `float` | [`Duration`](#duration-11)  | Transition duration. Zero means immediate. |
+| `float` | [`Duration`](#duration-12)  | Transition duration. Zero means immediate. |
 | [`EComposableCameraModifierBlendFunction`](../enumerations/Enumerations.md#ecomposablecameramodifierblendfunction) | [`BlendFunction`](#blendfunction)  |  |
 | `float` | [`BlendExponent`](#blendexponent)  | Exponent used by EaseIn, EaseOut, and EaseInOut. |
 | `TObjectPtr< UCurveFloat >` | [`CustomCurve`](#customcurve)  | Optional normalized 0..1 curve used by CustomCurve. |
@@ -29,7 +29,7 @@ This class returns only a normalized weight. Property-type interpolation lives i
 
 ---
 
-#### Duration { #duration-11 }
+#### Duration { #duration-12 }
 
 ```cpp
 float Duration = 0.25f

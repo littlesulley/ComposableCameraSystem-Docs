@@ -9,7 +9,7 @@
 struct FComposableCameraEvaluationTreeNode
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:174
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:176
 
 A node in the evaluation tree. Can be a leaf (camera), a reference leaf (another context's Director), or an inner (transition) node.
 
@@ -27,7 +27,7 @@ A node in the evaluation tree. Can be a leaf (camera), a reference leaf (another
 friend class UComposableCameraEvaluationTree
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:219
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:221
 
 ### Public Attributes
 
@@ -46,7 +46,7 @@ TVariant< FComposableCameraEvaluationTreeLeafNodeWrapper, FComposableCameraEvalu
 
 Type: TVariant< [`FComposableCameraEvaluationTreeLeafNodeWrapper`](FComposableCameraEvaluationTreeLeafNodeWrapper.md#fcomposablecameraevaluationtreeleafnodewrapper), [`FComposableCameraEvaluationTreeReferenceLeafNodeWrapper`](FComposableCameraEvaluationTreeReferenceLeafNodeWrapper.md#fcomposablecameraevaluationtreereferenceleafnodewrapper), [`FComposableCameraEvaluationTreeInnerNodeWrapper`](FComposableCameraEvaluationTreeInnerNodeWrapper.md#fcomposablecameraevaluationtreeinnernodewrapper) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:180
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:182
 
 ---
 
@@ -58,7 +58,7 @@ FGCMutex GCReferenceMutex
 
 Type: [`FGCMutex`](FGCMutex.md#fgcmutex-3)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:216
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:218
 
 ### Public Methods
 
@@ -84,7 +84,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationT
 FComposableCameraPose Evaluate(float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:183
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:185
 
 ---
 
@@ -94,7 +94,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationT
 void EvaluateInto(float DeltaTime, FComposableCameraPose & OutPose)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:184
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:186
 
 ---
 
@@ -106,7 +106,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationT
 bool IsLeaf() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:187
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:189
 
 Returns true if this is a leaf node (wraps a camera).
 
@@ -120,7 +120,7 @@ Returns true if this is a leaf node (wraps a camera).
 bool IsReferenceLeaf() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:190
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:192
 
 Returns true if this is a reference leaf node (wraps another context's Director).
 
@@ -134,7 +134,7 @@ Returns true if this is a reference leaf node (wraps another context's Director)
 bool IsInner() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:193
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:195
 
 Returns true if this is an inner node (wraps a transition).
 
@@ -146,7 +146,7 @@ Returns true if this is an inner node (wraps a transition).
 FComposableCameraEvaluationTreeLeafNodeWrapper & AsLeaf()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:196
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:198
 
 Access the leaf wrapper. Only valid when [IsLeaf()](#isleaf) is true.
 
@@ -160,7 +160,7 @@ Access the leaf wrapper. Only valid when [IsLeaf()](#isleaf) is true.
 const FComposableCameraEvaluationTreeLeafNodeWrapper & AsLeaf() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:197
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:199
 
 ---
 
@@ -170,7 +170,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationT
 FComposableCameraEvaluationTreeReferenceLeafNodeWrapper & AsReferenceLeaf()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:200
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:202
 
 Access the reference leaf wrapper. Only valid when [IsReferenceLeaf()](#isreferenceleaf) is true.
 
@@ -184,7 +184,7 @@ Access the reference leaf wrapper. Only valid when [IsReferenceLeaf()](#isrefere
 const FComposableCameraEvaluationTreeReferenceLeafNodeWrapper & AsReferenceLeaf() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:201
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:203
 
 ---
 
@@ -194,7 +194,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationT
 FComposableCameraEvaluationTreeInnerNodeWrapper & AsInner()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:204
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:206
 
 Access the inner wrapper. Only valid when [IsInner()](#isinner) is true.
 
@@ -208,7 +208,7 @@ Access the inner wrapper. Only valid when [IsInner()](#isinner) is true.
 const FComposableCameraEvaluationTreeInnerNodeWrapper & AsInner() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:205
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:207
 
 ### Private Attributes
 
@@ -225,7 +225,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationT
 uint64 LastPrunedOperation { 0 }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:222
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:224
 
 Per-operation DAG cleanup cache. Weak even for self-results: never owns a tree path.
 
@@ -239,4 +239,4 @@ TWeakPtr< FComposableCameraEvaluationTreeNode > PrunedReplacement
 
 Type: TWeakPtr< [`FComposableCameraEvaluationTreeNode`](#fcomposablecameraevaluationtreenode) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:223
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:225

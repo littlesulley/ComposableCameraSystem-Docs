@@ -54,6 +54,16 @@ Runtime Level Sequence playback can find a ULevelSequencePlayer directly. Pure e
 ### DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam { #declare_dynamic_multicast_delegate_oneparam }
 
 ```cpp
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FComposableCameraTransitionEventDelegate, const FComposableCameraTransitionEvent &, Event)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Events/ComposableCameraEvents.h:57
+
+---
+
+### DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam { #declare_dynamic_multicast_delegate_oneparam-1 }
+
+```cpp
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnTickFloatCurve, float, Value)
 ```
 
@@ -71,13 +81,13 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncFloatCurveEval
 
 ---
 
-### DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam { #declare_dynamic_multicast_delegate_oneparam-1 }
+### DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam { #declare_dynamic_multicast_delegate_oneparam-2 }
 
 ```cpp
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnComposableCameraInstanceRetired, UComposableCameraInstance *, CameraInstance)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:25
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraInstance.h:26
 
 ---
 
@@ -91,7 +101,7 @@ Defined in Source/ComposableCameraSystem/Public/AsyncActions/AsyncPlayCutsceneSe
 
 ---
 
-### DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam { #declare_dynamic_multicast_delegate_oneparam-2 }
+### DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam { #declare_dynamic_multicast_delegate_oneparam-3 }
 
 ```cpp
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnTickVectorCurve, FVector, Value)

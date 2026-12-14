@@ -4,9 +4,9 @@ Blend from a gameplay camera into a three-second orbit around a statue and back.
 
 ## 0. What we're actually building
 
-1. At `BeginPlay`, the PCM creates a `Gameplay` context and activates the follow camera in it.
+1. The player camera manager (PCM) initializes the base `Gameplay` context. Your `BeginPlay` logic activates the follow camera there.
 2. The trigger calls `Activate Camera` with `Context Name = Cutscene`. Because `Cutscene` isn't on the stack yet, activation **auto-pushes** it onto the top — there is no separate `PushCameraContext` function, pushing is implicit in activation.
-3. The PCM installs a **reference leaf node** pointing at the gameplay context's director inside the `Cutscene` director's evaluation tree. That means while the cutscene is running, the gameplay tree is still being evaluated live on each frame.
+3. A reference leaf supplies the outgoing gameplay pose during the entry blend. After the blend, the gameplay camera stays suspended until it resumes.
 4. A timer fires `TerminateCurrentCamera` (or `PopCameraContext("Cutscene")`), which triggers an [inter-context transition](../user-guide/concepts/context-stack.md#inter-context-transitions-why-the-old-context-keeps-evaluating) back to gameplay.
 
 You'll author the cinematic camera and wire up the trigger and timer.
@@ -73,11 +73,13 @@ This is a Blueprint call. Find or create a trigger actor with a `BoxComponent` f
 
 ![[assets/images/Pasted image 20260417114851.png]]
 
+The screenshot uses `Cube7` as the focus actor. Substitute your statue. The **Return Value** pin on the right is where you can [bind the blend events](#watch-the-entry-and-return).
+
 Activation brings `Cutscene` to the top of the stack. When the higher-priority transition slots are empty, CCS uses `CT_StatueOrbit.EnterTransition`.
 
 ## 5. Trigger the pop
 
-For this tutorial, just fire the pop on a timer three seconds in. In the same trigger Blueprint, right after the `Activate Camera` call:
+Start the three-second timer immediately after activation. The entry blend counts toward the three seconds. The five-second transient lifetime provides a fallback if the timer never fires.
 
 1. Drop a **Delay** node. `Duration` = `3.0`.
 2. Drop a **Get Composable Camera Player Camera Manager** node. `Index` = `0`. Store its return value.
@@ -90,32 +92,43 @@ For this tutorial, just fire the pop on a timer three seconds in. In the same tr
 
 CCS uses `CT_StatueOrbit.ExitTransition` if no higher-priority transition wins. Both cameras keep evaluating during the blend, so the follow camera returns to the character's current position and facing.
 
+### Watch the entry and return
+
+To check the timing, insert [transition event bindings](../user-guide/blueprint-api.md#transition-events) before **Delay**. Drag from the returned camera instance, bind all three events and print the event name, `TransitionId`, `Role` and `ContextName` in each handler. Keep the timer on the activation execution path so a cut still starts it.
+
+| Blend | Role on the orbit instance | Destination | Expected result |
+|---|---|---|---|
+| Gameplay → orbit | `Target` | `Cutscene` | Started and Completed share an ID. |
+| Orbit → gameplay | `Source` | `Gameplay` | Started and Completed share a second ID. |
+
+If the blend loses its last active path before finishing, expect **Interrupted** for its ID. A cut starts no event pair. Keep the return timer independent of these notifications.
+
 ## 6. Play
 
 Walk your character into the trigger. You should see:
 
 1. A smooth inertialized blend from the follow camera into the orbit.
-2. Three seconds of rail-driven cinematic.
+2. The orbit runs until the timer reaches three seconds from activation.
 3. A smooth inertialized blend back to the follow camera, *tracking your character's current position*.
 
 ![[assets/images/CutsceneContext.gif]]
 
-The in-game overlay (`showdebug camera`) or the Debug Panel's **Context Stack & Blend Tree** region (`CCS.Debug.Panel 1`) during the cutscene should show:
+During the entry blend, open `showdebug camera` or the Debug Panel's **Context Stack & Blend Tree** card (`CCS.Debug.Panel 1`). Look for the following entries.
 
 - Context Stack top: `Cutscene`
 - Full stack: `Gameplay, Cutscene`
-- Active tree: `CT_StatueOrbit` leaf + a reference-leaf pointer to `Gameplay/CT_ThirdPersonFollow`
+- Active tree with `CT_StatueOrbit` as the target and a reference to the gameplay tree as the source. Once entry finishes, only the orbit leaf should remain in the active tree.
 
 ## Common pitfalls
 
-- **Context name not found** — you forgot step 1. The push silently no-ops (or errors to `LogComposableCameraSystem`, depending on project settings). Double-check **Project Settings → Context Names** contains `Cutscene`.
+- **Context name not found.** Check **Project Settings → Context Names**. An undeclared name can make activation fall back to the active context, leaving no `Cutscene` entry to pop.
 - **Cutscene snaps in, no blend** — `CT_StatueOrbit.EnterTransition` is null, and nothing else supplied a transition. Either set the enter transition as in step 3, or pass a caller override via the `Transition Override` pin on `Activate Camera`.
-- **Pop-back snaps to a stale gameplay pose** — this should not happen with the shipped system, because the gameplay tree is kept live. If it does, you're probably pausing ticks on the gameplay camera somewhere (e.g. `SetActorTickEnabled(false)` on the player during cutscene). Let it tick.
+- **Pop-back snaps.** Check the follow target is still valid, the `Gameplay` context still has a running camera and a usable exit blend resolved. The gameplay tree can pause between the two blends.
 - **Player input still rotates the cutscene camera** — `LookAtNode.ConstraintType` is **Soft**, which lets the player override the look direction. Set it to **Hard** for cutscene use, or remove `ControlRotateNode` from the cutscene camera entirely.
-- **Cutscene activates but doesn't auto-pop** — transient cameras auto-pop on termination (see [Context Stack → transient cameras](../user-guide/concepts/context-stack.md)), but your cutscene camera isn't transient. Either set `bIsTransient = true` on the activation params (losing modifier support in exchange), or call `PopCameraContext` explicitly as we did.
+- **Cutscene stays active.** Confirm the delay reaches **Terminate Current Camera** with `Cutscene` on top. For automatic expiry, check **Is Transient** and **Life Time** on the orbit instance. The [base context](../user-guide/concepts/context-stack.md#transient-cameras-auto-pop) cannot auto-pop.
 
 ## Where next
 
 - [Custom Transitions](../extending/custom-transitions.md) — authoring a bespoke blend shape (includes a worked bounce-and-settle example) and wiring it into the transition table for a specific `(gameplay, cutscene)` pair.
 - [Transitions & Blending](../user-guide/transitions-and-blending.md) — the full authoring guide for enter/exit transitions and the transition table.
-- [Context Stack](../user-guide/concepts/context-stack.md) — context lifetimes and how suspended cameras keep evaluating.
+- [Context Stack](../user-guide/concepts/context-stack.md) — context lifetimes, suspension and resume.

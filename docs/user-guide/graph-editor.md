@@ -28,7 +28,7 @@ Variable Set nodes are the one exception — they classify themselves dynamicall
 Each node on the canvas carries:
 
 - **Title bar** — the display name and a tooltip. Muted nodes appear dimmed with a **MUTED** badge.
-- **Exec pins** — white triangles on the top-left (in) and top-right (out). One per node, one line, no branches.
+- **Exec pins** — white triangles on the top-left (in) and top-right (out). Each exec output connects to one successor.
 - **Data pins** — coloured circles on the left (input) and right (output). One per pin declared by the node, coloured by type.
 - **Exposed pins** — input pins that have been exposed as camera parameters. They render with a muted grey connector, ignore hover highlights, and refuse wire connections. Right-click and pick **Unexpose Parameter** to turn them back into wireable pins.
 - **Error/warning badges** — if the most recent build produced validation issues for this node, a warning or error icon appears in the **top-right corner** of the node title bar. Hovering the node shows the aggregated build messages as a tooltip. Badges are updated automatically after every `SyncToTypeAsset` round-trip (including the silent tail pass that runs on each graph edit), so they stay current without requiring a manual toolbar Build click.
@@ -68,7 +68,9 @@ Right-click on the canvas to open the context menu. Entries are grouped:
 
 This earlier menu shows a variable named `ExposedPivotActor`. Your variable choices depend on the current asset. Drag a data pin onto empty canvas to filter the menu to compatible entries and wire the chosen node automatically.
 
-For a reusable section of the graph, choose **Camera Nodes → Composition → Sub-Graph (Camera Prefab)**. See [Reuse a sub-graph](authoring-camera-types.md#reuse-a-sub-graph) for a worked example.
+Under **Camera Nodes → Composition**, choose [Sub-Graph (Camera Prefab)](authoring-camera-types.md#reuse-a-sub-graph) to reuse a chain or [Conditional Sub-Graph](authoring-camera-types.md#choose-a-sub-graph-with-a-bool) to choose a child with a Bool.
+
+The conditional node title shows both assigned assets and labels empty slots **Pass Through**. Changing either asset in Details refreshes its inputs. For a child input labelled **Zoom**, look for **True - Zoom** or **False - Zoom**. Right-click the node and choose **Open True Sub-Graph** or **Open False Sub-Graph** to edit a specific child. Double-click opens the first assigned child, checking True first.
 
 ## Wiring rules
 
@@ -138,6 +140,10 @@ Moving nodes on the canvas leaves their execution order unchanged. If a camera o
 ## Build pane
 
 Click **Build** to validate the graph, compile the runtime layout and refresh **Build Messages**. Check for duplicate names, missing required inputs, recursive sub-graph references and nodes outside a wired chain. Click a node-specific diagnostic to focus that node.
+
+Build checks both conditional children even with a constant **Condition**. If a prefixed input fails validation, give the child's exposed parameters and variables distinct, shorter names. Both children also count toward nesting limits and Patch and Sequencer compatibility checks.
+
+For Camera Type and Patch assets, **Build Messages** and manual validation still report disconnected nodes and unwired inputs with fallback values. Saving skips those wiring warnings in Unreal's Message Log. It still reports other warnings and errors, including required inputs with no fallback.
 
 ## What gets saved
 

@@ -4,9 +4,9 @@ Hold aim to move the camera closer over the shoulder, narrow its FOV, and slow t
 
 ## 0. What we're actually building
 
-1. At `BeginPlay`, the PCM creates a `Gameplay` context and activates the follow camera in it (same as the [Follow Camera](follow-camera.md) tutorial).
+1. The PCM initializes the base `Gameplay` context before `BeginPlay`. Your character activates the [follow camera](follow-camera.md) there at `BeginPlay`.
 2. On aim-button press, gameplay code calls `Activate Camera` with `Context Name = Aim`. Because `Aim` isn't on the stack yet, activation auto-pushes it.
-3. The PCM installs a reference leaf pointing at the gameplay director, so the gameplay camera keeps evaluating live under the aim camera.
+3. A reference leaf captures the gameplay tree. The gameplay camera can keep moving during the blend into aim, then its context stays suspended until release.
 4. On aim-button release, `TerminateCurrentCamera` blends back to `Gameplay`.
 
 You'll build the aim camera asset and wire the press and release events. The [Cutscene Context](cutscene-context.md) tutorial uses the same stack behavior with a trigger.
@@ -35,8 +35,8 @@ Content Browser → right-click → **Composable Camera System → Composable Ca
 The aim camera follows the same structural pattern as the gameplay camera — pivot on target, offset, rotation, collision — but with tighter values:
 
 ```
-ReceivePivotActorNode     reads FollowTarget, publishes PivotPosition
-  → ControlRotateNode     same input, but slower sensitivity
+ControlRotateNode         same input, but slower sensitivity
+  → ReceivePivotActorNode reads FollowTarget, publishes PivotPosition
   → PivotOffsetNode       closer shoulder offset
   → CameraOffsetNode      shorter boom
   → CollisionPushNode     collision still needed
@@ -51,19 +51,19 @@ Drop these nodes in the graph editor and wire the exec chain from Start through 
 
 | Node          | Property          | Gameplay camera   | Aim camera     | Why                                                              |
 | ------------- | ----------------- | ----------------- | -------------- | ---------------------------------------------------------------- |
-| PivotOffset   | `Offset`          | `(0, 0, 80)`      | `(0, 0, 70)`   | Tighter to the right shoulder — the "over-the-shoulder" ADS feel |
-| CameraOffset  | `Offset`          | `(-400, 50, 100)` | `(-80, 20, 0)` | Shorter boom — closer to the character                           |
+| PivotOffset   | `PivotOffset`     | `(0, 0, 80)`      | `(0, 0, 70)`   | Lower the pivot by 10 cm |
+| CameraOffset  | `CameraOffset`    | `(-400, 50, 20)`  | `(-80, 20, 0)` | Shorter boom — closer to the character                           |
 | ControlRotate | `HorizontalSpeed` | `1`               | `0.75`         | Slower yaw during aim — precision aiming                         |
 | ControlRotate | `VerticalSpeed`   | `1`               | `0.75`         | Slower pitch too                                                 |
-| FieldOfView   | `FieldOfView`     | `79`              | `65`           | Zoomed in — the "scope" feel                                     |
+| FieldOfView   | `FieldOfView`     | `70`              | `65`           | Narrower field of view |
 
 Use these as starting values and tune them in PIE.
 
 ### Expose `FollowTarget`
 
-Expose the `ReceivePivotActorNode`'s `Actor` pin as a camera parameter named `FollowTarget`, and mark it as **Required**. This is the same parameter name the gameplay camera uses — keeping it consistent means the activation call looks the same.
+Add an **Actor** variable named `FollowTarget` under **Exposed Variables**. Leave **Reset Every Frame** off. Connect **Get FollowTarget** to **Rotation Input Actor** on **Control Rotate** and **Pivot Actor** on both **Receive Pivot Actor** and **Collision Push**. Keep their sources on **Explicit Actor**.
 
-Wire the `FollowTarget` parameter into `ControlRotateNode`'s `RotationInputActor` pin as well (the aim camera still reads input from the same actor).
+Connect the **Pivot Position** pins from **Receive Pivot Actor** through **Pivot Offset** to **Camera Offset**. The graph above uses an immediate pivot. To [keep the follow camera's damping](../user-guide/transitions-and-blending.md#preserving-pivot-motion), insert **Pivot Damping** after **Pivot Offset** on both wires, copy its directional settings and set **State Key** to `Follow`. Leave pose preservation enabled.
 
 ### Set the enter transition
 
@@ -77,13 +77,13 @@ The screenshot also sets a `0.5`-second **Cubic** exit transition. Set **Exit Tr
 
 ### Tag the camera
 
-In Details, add `Camera.ADS` to `CameraTags`. A weapon-specific FOV [modifier](../user-guide/concepts/modifiers.md) can match that tag through `CameraTagQuery`.
+The earlier screenshot shows a single **Camera Tag**. In the current Details panel, add `Camera.ADS` to **Camera Tags**. An FOV [modifier](../user-guide/concepts/modifiers.md) can match that tag through `CameraTagQuery`.
 
 Save the asset.
 
 ## 3. Wire up aim input in Blueprint
 
-Open your character or player controller Blueprint and wire the two aim events.
+Open your character Blueprint and wire the two aim events. After choosing the aim asset, right-click **Activate Camera** and select **Add Override Pin → FollowTarget**. If using a player controller Blueprint, pass its controlled pawn as **Follow Target**.
 
 **Aim start:**
 
@@ -118,7 +118,7 @@ Enter PIE and hold aim.
 
 1. A quick inertialized blend from the gameplay camera's wide view to the tighter ADS position.
 2. The aim camera holds for as long as the button is held — tighter offset, slower sensitivity, zoomed FOV.
-3. On release, a smooth blend back to the gameplay camera — which has been tracking the character the whole time, so the return position is correct.
+3. On release, the preserved gameplay camera resumes with its own damping history and samples the character's current position.
 
 ![[assets/images/ADS.gif]]
 

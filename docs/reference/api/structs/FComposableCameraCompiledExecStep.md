@@ -17,7 +17,7 @@ Single pre-compiled step in either the per-frame camera chain or BeginPlay compu
 
 | Return | Name | Description |
 |--------|------|-------------|
-| [`EComposableCameraCompiledStepKind`](../enumerations/Enumerations.md#ecomposablecameracompiledstepkind) | [`Kind`](#kind-1)  |  |
+| [`EComposableCameraCompiledStepKind`](../enumerations/Enumerations.md#ecomposablecameracompiledstepkind) | [`Kind`](#kind-2)  |  |
 | `int32` | [`NodeIndex`](#nodeindex-2)  |  |
 | `int32` | [`SourceOffset`](#sourceoffset)  |  |
 | `int32` | [`TargetOffset`](#targetoffset)  |  |
@@ -26,7 +26,7 @@ Single pre-compiled step in either the per-frame camera chain or BeginPlay compu
 
 ---
 
-#### Kind { #kind-1 }
+#### Kind { #kind-2 }
 
 ```cpp
 EComposableCameraCompiledStepKind Kind = EComposableCameraCompiledStepKind::CameraNode

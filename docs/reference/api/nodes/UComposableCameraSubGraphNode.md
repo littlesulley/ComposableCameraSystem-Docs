@@ -12,6 +12,7 @@ class UComposableCameraSubGraphNode
 Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraSubGraphNode.h:25
 
 > **Inherits:** [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase)
+> **Subclassed by:** [`UComposableCameraConditionalSubGraphNode`](UComposableCameraConditionalSubGraphNode.md#ucomposablecameraconditionalsubgraphnode)
 
 Reusable sub-graph (Camera Prefab) node that executes an embedded [UComposableCameraTypeAsset](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) inline (`InputPose -> ChildEvaluator -> OutPose`) with zero Actor or UObject node allocations.
 
@@ -29,8 +30,12 @@ Reusable sub-graph (Camera Prefab) node that executes an embedded [UComposableCa
 | [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-11) | `function` | Declared here |
 | [`GetLevelSequenceCompatibility_Implementation`](#getlevelsequencecompatibility_implementation) | `function` | Declared here |
 | [`GetPatchCompatibility_Implementation`](#getpatchcompatibility_implementation) | `function` | Declared here |
+| [`GetBranchCount`](#getbranchcount) | `function` | Declared here |
+| [`GetBranchAsset`](#getbranchasset) | `function` | Declared here |
+| [`GetProjectedPinName`](#getprojectedpinname) | `function` | Declared here |
 | [`MaxNestingDepth`](#maxnestingdepth) | `variable` | Declared here |
 | [`ValidateSubGraphHierarchy`](#validatesubgraphhierarchy) | `function` | Declared here |
+| [`AppendBranchPins`](#appendbranchpins) | `function` | Declared here |
 | [`FLegacyUObjectCameraNodeEvaluator`](../uobjects-other/UComposableCameraCameraNodeBase.md#flegacyuobjectcameranodeevaluator) | `friend` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`PaletteCategory`](../uobjects-other/UComposableCameraCameraNodeBase.md#palettecategory) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
 | [`bIsMuted`](../uobjects-other/UComposableCameraCameraNodeBase.md#bismuted) | `variable` | Inherited from [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) |
@@ -341,7 +346,7 @@ TObjectPtr< UComposableCameraTypeAsset > SubGraphAsset = nullptr
 
 Type: TObjectPtr< [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraSubGraphNode.h:53
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraSubGraphNode.h:61
 
 Reusable Camera Type Asset (or Patch Type Asset) executed inline by this node.
 
@@ -354,6 +359,9 @@ Reusable Camera Type Asset (or Patch Type Asset) executed inline by this node.
 | `void` | [`GetPinDeclarations_Implementation`](#getpindeclarations_implementation-11) `virtual` `const` `override` |  |
 | [`EComposableCameraNodeLevelSequenceCompatibility`](../enumerations/Enumerations.md#ecomposablecameranodelevelsequencecompatibility) | [`GetLevelSequenceCompatibility_Implementation`](#getlevelsequencecompatibility_implementation) `virtual` `const` `override` |  |
 | [`EComposableCameraNodePatchCompatibility`](../enumerations/Enumerations.md#ecomposablecameranodepatchcompatibility) | [`GetPatchCompatibility_Implementation`](#getpatchcompatibility_implementation) `virtual` `const` `override` |  |
+| `int32` | [`GetBranchCount`](#getbranchcount) `virtual` `const` `inline` | Ordered child slots. Slot 0 is the ordinary or true branch. Null means pass-through. |
+| [`UComposableCameraTypeAsset`](../data-assets/UComposableCameraTypeAsset.md#ucomposablecameratypeasset) * | [`GetBranchAsset`](#getbranchasset) `virtual` `const` |  |
+| `FName` | [`GetProjectedPinName`](#getprojectedpinname) `const` |  |
 
 ---
 
@@ -429,6 +437,52 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraSubGraphNo
 
 - [`UComposableCameraCameraNodeBase::GetPatchCompatibility_Implementation`](../uobjects-other/UComposableCameraCameraNodeBase.md#getpatchcompatibility_implementation-1)
 
+---
+
+#### GetBranchCount { #getbranchcount }
+
+`virtual` `const` `inline`
+
+```cpp
+virtual inline int32 GetBranchCount() const
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraSubGraphNode.h:51
+
+Ordered child slots. Slot 0 is the ordinary or true branch. Null means pass-through.
+
+##### Reimplemented by
+
+- [`UComposableCameraConditionalSubGraphNode::GetBranchCount`](UComposableCameraConditionalSubGraphNode.md#getbranchcount-1)
+
+---
+
+#### GetBranchAsset { #getbranchasset }
+
+`virtual` `const`
+
+```cpp
+virtual UComposableCameraTypeAsset * GetBranchAsset(int32 Index) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraSubGraphNode.h:52
+
+##### Reimplemented by
+
+- [`UComposableCameraConditionalSubGraphNode::GetBranchAsset`](UComposableCameraConditionalSubGraphNode.md#getbranchasset-1)
+
+---
+
+#### GetProjectedPinName { #getprojectedpinname }
+
+`const`
+
+```cpp
+FName GetProjectedPinName(int32 BranchIndex, FName ChildName) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraSubGraphNode.h:53
+
 ### Public Static Attributes
 
 | Return | Name | Description |
@@ -466,3 +520,21 @@ static bool ValidateSubGraphHierarchy(const UComposableCameraTypeAsset * Optiona
 Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraSubGraphNode.h:45
 
 Validate that embedding CandidateSubGraph inside OptionalRootOwner introduces neither a cycle along any active recursion spine nor a nesting depth exceeding MaxNestingDepth. Permits diamond DAG reuse where two sibling SubGraphNodes reference the same child asset.
+
+### Private Methods
+
+| Return | Name | Description |
+|--------|------|-------------|
+| `void` | [`AppendBranchPins`](#appendbranchpins) `const` |  |
+
+---
+
+#### AppendBranchPins { #appendbranchpins }
+
+`const`
+
+```cpp
+void AppendBranchPins(int32 BranchIndex, TArray< FComposableCameraNodePinDeclaration > & OutPins) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraSubGraphNode.h:56

@@ -82,7 +82,7 @@ Press **Play**. Your camera should snap to the configured offset behind the targ
 ## Common issues
 
 - **"No camera is active" in the debug overlay** — the Activate node never ran. Common causes: `BeginPlay` fires before your follow target spawns (wire the node to a later event), or the PlayerController class in the GameMode doesn't use `AComposableCameraPlayerCameraManager` (revisit [Enabling the Plugin](enabling-plugin.md)).
-- **Camera is at world origin, not behind the target** — the `ReceivePivotActor` node's **Actor** pin isn't wired, or the actor you're passing in is `None`. Print-string the target before the activation call.
+- **Camera is at the world origin** — check the **Pivot Actor** input on **Receive Pivot Actor** and the **Pivot Position** wire into **Camera Offset**. Print the target before activation to confirm it resolves to a valid actor.
 - **Controller Controlled Pawn resolves no actor** — the camera is not owned by a `AComposableCameraPlayerCameraManager`, the owning controller has no pawn yet, or the asset is being evaluated from Sequencer/editor preview. Use the explicit actor path in those cases.
 - **Camera pops to the new position with no blend** — that's expected for a first activation. Blending is driven by **transitions**, which are covered in [Transitions & Blending](../user-guide/transitions-and-blending.md) in the User Guide.
 

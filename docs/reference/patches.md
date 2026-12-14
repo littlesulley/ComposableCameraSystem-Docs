@@ -74,7 +74,7 @@ Pass the handle returned by `AddPatch` to `ExpirePatch` to retire the Patch. The
 | Bit | Channel |
 |---|---|
 | `Duration` | Auto-expires after N seconds in Active phase. |
-| `Manual` | Expires only on explicit `ExpirePatch(handle)` call. |
+| `Manual` | Use `ExpireCameraPatch` for one handle or `ExpireWorldCameraPatch` for a group of world Patch handles. |
 | `Condition` | Expires when the condition object's `CanRemain()` or its asset fallback returns false. |
 
 Enable multiple channels to start the exit as soon as any one fires.
@@ -87,7 +87,7 @@ Enable multiple channels to start the exit as soon as any one fires.
 
 Use the corresponding `bOverride*` flag to override timing, expiration channels or layer per call. In Blueprint, select the Make Struct node and use **Details → Pin Options → As pin** to toggle the override. Clear the checkbox to use the asset default. The eye icon only changes visibility.
 
-- `Scale` multiplies the envelope weight from 0 to 1. Above 1, only the procedural shake amplitudes increase.
+- `Scale` is the base intensity. World Patches multiply it by current distance attenuation. From 0 to 1 the resulting scale multiplies the envelope weight. Above 1, only the procedural shake amplitudes increase.
 - `bOverridePlaySpace` supplies `UserPlaySpaceRotation` to procedural shake nodes.
 - `bExpireOnCameraChange` requests exit when the running camera differs from the one at activation. This check runs in the Active phase.
 - `bOverrideSingleInstancePolicy` selects `AllowMultiple`, `RestartExisting`, `IgnoreIfActive` or `RefreshAndMaxScale` for explicit adds. See [Repeated activations](../user-guide/camera-patches.md#repeated-activations). On an ignored request, `WasRequestIgnored()` identifies a handle to the original instance. Leave cleanup to its owner.
@@ -97,10 +97,14 @@ Use the corresponding `bOverride*` flag to override timing, expiration channels 
 | API | Use |
 |---|---|
 | `RequestCameraPatchThisFrame` | [Update a continuous Patch](../user-guide/camera-patches.md#continuous-patches) on the player or a context. The Blueprint node defaults to global. |
-| `AddWorldCameraPatch` | [Trigger a spatial Patch](../user-guide/camera-patches.md#world-shakes) per nearby local player and return the affected count. C++ callers can collect handles with `AddWorldCameraPatchWithHandles`. |
+| `AddWorldCameraPatch` | [Trigger a spatial Patch](../user-guide/camera-patches.md#world-shakes) on each accepted local player's global manager. Return the affected count. |
+| `AddWorldCameraPatchWithHandles` | Pass a C++ output array pointer to collect one handle per accepted player. The function resets the array on every call, including rejected requests. The Blueprint node uses `AddWorldCameraPatchAndGetHandles` when **Patch Handles** is connected. |
+| `ExpireWorldCameraPatch(PatchHandles, ExitDurationOverride)` | [Stop a saved group](../user-guide/camera-patches.md#stopping-a-world-shake) by instance identity, regardless of current range. Invalid, ignored, expired and non-world handles are skipped. A negative override uses each instance's exit duration. Zero cuts immediately. |
 | [`UComposableCameraShakeSourceComponent`](api/uobjects-other/UComposableCameraShakeSourceComponent.md) | Trigger at the component location with `StartCameraShake` or `StartCameraPatchShake`. `StopAllCameraShakes` stops the tracked instances. |
 
-The source's [`ShakeConfig`](api/structs/FComposableCameraShakeSourceConfig.md) holds the Patch asset, activation parameters and typed overrides. For `0 ≤ InnerRadius < OuterRadius`, attenuation is 1 inside the inner radius and 0 at or beyond the outer radius. Between them it is `((OuterRadius - distance) / (OuterRadius - InnerRadius)) ^ Falloff`. Use `ComputeAttenuationFactor(Location)` on the component to check a listener position.
+The source's [`ShakeConfig`](api/structs/FComposableCameraShakeSourceConfig.md) holds the Patch asset, activation parameters and typed overrides. Use `ComputeAttenuationFactor(Location)` to check a listener against the component's current location. Each trigger fixes its own epicenter.
+
+The initial distance check selects listeners. Each subsequent `Apply` samples the incoming global pose before any global layer modifies it. At or beyond `OuterRadius`, attenuation is zero even if `InnerRadius` equals or exceeds it. Otherwise the factor is 1 through `InnerRadius`, then `((OuterRadius - distance) / (OuterRadius - InnerRadius)) ^ Falloff`. At zero attenuation the manager skips the graph tick and continues the envelope and expiration checks.
 
 ---
 

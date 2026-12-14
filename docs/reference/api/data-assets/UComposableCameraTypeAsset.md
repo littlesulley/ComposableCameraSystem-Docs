@@ -9,7 +9,7 @@
 class UComposableCameraTypeAsset
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:246
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:247
 
 > **Inherits:** `UPrimaryDataAsset`
 > **Subclassed by:** [`UComposableCameraPatchTypeAsset`](UComposableCameraPatchTypeAsset.md#ucomposablecamerapatchtypeasset)
@@ -33,7 +33,7 @@ At runtime, Instantiate() creates an [AComposableCameraCameraBase](../actors/ACo
 | TArray< [`FComposableCameraExecEntry`](../structs/FComposableCameraExecEntry.md#fcomposablecameraexecentry) > | [`ComputeFullExecChain`](#computefullexecchain)  | Full BeginPlay execution chain including both compute nodes and internal-variable Set operations, in exec-wire order. Parallel to FullExecChain but for the compute chain. |
 | `FGameplayTagContainer` | [`CameraTags`](#cameratags)  | Tags for this camera type. Propagated to spawned camera instances so modifiers can distinguish different cameras at runtime. Mirrors [AComposableCameraCameraBase::CameraTags](../actors/AComposableCameraCameraBase.md#cameratags-1). The TypeAsset carries them so designers don't need to subclass the camera in Blueprint just to set tags. |
 | `FGameplayTag` | [`CameraTag`](#cameratag)  | Legacy single tag. Migrated into CameraTags during PostLoad. |
-| `bool` | [`bDefaultPreserveCameraPose`](#bdefaultpreservecamerapose)  | Whether cameras of this type preserve the previous camera's pose when resumed from the context stack (e.g., after a transient camera pops). Propagated to spawned camera instances. Mirrors [AComposableCameraCameraBase::bDefaultPreserveCameraPose](../actors/AComposableCameraCameraBase.md#bdefaultpreservecamerapose-1). |
+| `bool` | [`bDefaultPreserveCameraPose`](#bdefaultpreservecamerapose)  | When activating a Camera Type, enable this and `bPreserveCameraPose` to start from the current view and copy [compatible pivot history](../../../user-guide/transitions-and-blending.md#preserving-pivot-motion). |
 | TObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) > | [`EnterTransition`](#entertransition-1)  | Optional enter transition. Used when this camera type becomes active. The full resolution chain is: |
 | TObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) > | [`ExitTransition`](#exittransition)  | Optional exit transition. Used when leaving this camera type. Checked at priority 3 in the resolution chain (after the table, before the target's EnterTransition). Useful for cameras that must always leave with a specific transition regardless of what comes next (e.g., puzzle cameras, UI overlays). |
 | TArray< [`FComposableCameraExposedParameter`](../structs/FComposableCameraExposedParameter.md#fcomposablecameraexposedparameter) > | [`ExposedParameters`](#exposedparameters)  | Parameters that callers provide when activating this camera type. |
@@ -54,7 +54,7 @@ TArray< TObjectPtr< UComposableCameraCameraNodeBase > > NodeTemplates
 
 Type: TArray< TObjectPtr< [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) > >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:268
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:269
 
 Flat list of node template UObjects owned by this asset.
 
@@ -72,7 +72,7 @@ TArray< FComposableCameraNodeTemplatePinOverrides > NodePinOverrides
 
 Type: TArray< [`FComposableCameraNodeTemplatePinOverrides`](../structs/FComposableCameraNodeTemplatePinOverrides.md#fcomposablecameranodetemplatepinoverrides) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:288
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:289
 
 Per-asset authoring overrides for the pins on each node template.
 
@@ -92,7 +92,7 @@ TArray< TObjectPtr< UComposableCameraComputeNodeBase > > ComputeNodeTemplates
 
 Type: TArray< TObjectPtr< [`UComposableCameraComputeNodeBase`](../uobjects-other/UComposableCameraComputeNodeBase.md#ucomposablecameracomputenodebase) > >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:316
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:317
 
 Flat list of compute node templates authored on this type asset. Hidden from Details for the same reason NodeTemplates is. The visual graph editor is the authoritative editing surface.
 
@@ -106,7 +106,7 @@ TArray< FComposableCameraNodeTemplatePinOverrides > ComputeNodePinOverrides
 
 Type: TArray< [`FComposableCameraNodeTemplatePinOverrides`](../structs/FComposableCameraNodeTemplatePinOverrides.md#fcomposablecameranodetemplatepinoverrides) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:323
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:324
 
 Per-asset authoring overrides for the pins on each compute node template. Parallel array to ComputeNodeTemplates; same semantics as NodePinOverrides. Invariant: after any successful SyncToTypeAsset, ComputeNodePinOverrides.Num() == ComputeNodeTemplates.Num().
 
@@ -120,7 +120,7 @@ TArray< FComposableCameraPinConnection > ComputePinConnections
 
 Type: TArray< [`FComposableCameraPinConnection`](../structs/FComposableCameraPinConnection.md#fcomposablecamerapinconnection) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:330
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:331
 
 Intra-compute-chain data wires. Same struct as PinConnections but the Source/Target node indices refer to ComputeNodeTemplates rather than NodeTemplates. Cross-chain data wires are disallowed by the schema, so this array never contains camera-node endpoints.
 
@@ -132,7 +132,7 @@ Intra-compute-chain data wires. Same struct as PinConnections but the Source/Tar
 TArray< int32 > ComputeExecutionOrder
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:338
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:339
 
 Ordered list of compute node indices defining the BeginPlay execution chain, filtered to compute nodes only. This is a compute-node-only projection of ComputeFullExecChain (analogous to how ExecutionOrder is a camera-node-only projection of FullExecChain). Kept for backward compat with code paths that only care about node ordering.
 
@@ -146,7 +146,7 @@ TArray< FComposableCameraExecEntry > ComputeFullExecChain
 
 Type: TArray< [`FComposableCameraExecEntry`](../structs/FComposableCameraExecEntry.md#fcomposablecameraexecentry) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:354
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:355
 
 Full BeginPlay execution chain including both compute nodes and internal-variable Set operations, in exec-wire order. Parallel to FullExecChain but for the compute chain.
 
@@ -162,7 +162,7 @@ The runtime copies this to AComposableCameraCameraBase::ComputeFullExecChain dur
 FGameplayTagContainer CameraTags
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:363
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:364
 
 Tags for this camera type. Propagated to spawned camera instances so modifiers can distinguish different cameras at runtime. Mirrors [AComposableCameraCameraBase::CameraTags](../actors/AComposableCameraCameraBase.md#cameratags-1). The TypeAsset carries them so designers don't need to subclass the camera in Blueprint just to set tags.
 
@@ -174,7 +174,7 @@ Tags for this camera type. Propagated to spawned camera instances so modifiers c
 FGameplayTag CameraTag
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:368
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:369
 
 Legacy single tag. Migrated into CameraTags during PostLoad.
 
@@ -186,9 +186,9 @@ Legacy single tag. Migrated into CameraTags during PostLoad.
 bool bDefaultPreserveCameraPose = true
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:375
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:376
 
-Whether cameras of this type preserve the previous camera's pose when resumed from the context stack (e.g., after a transient camera pops). Propagated to spawned camera instances. Mirrors [AComposableCameraCameraBase::bDefaultPreserveCameraPose](../actors/AComposableCameraCameraBase.md#bdefaultpreservecamerapose-1).
+When activating a Camera Type, enable this and `bPreserveCameraPose` to start from the current view and copy [compatible pivot history](../../../user-guide/transitions-and-blending.md#preserving-pivot-motion).
 
 ---
 
@@ -200,7 +200,7 @@ TObjectPtr< UComposableCameraTransitionBase > EnterTransition
 
 Type: TObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:388
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:389
 
 Optional enter transition. Used when this camera type becomes active. The full resolution chain is:
 
@@ -220,7 +220,7 @@ TObjectPtr< UComposableCameraTransitionBase > ExitTransition
 
 Type: TObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:396
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:397
 
 Optional exit transition. Used when leaving this camera type. Checked at priority 3 in the resolution chain (after the table, before the target's EnterTransition). Useful for cameras that must always leave with a specific transition regardless of what comes next (e.g., puzzle cameras, UI overlays).
 
@@ -234,7 +234,7 @@ TArray< FComposableCameraExposedParameter > ExposedParameters
 
 Type: TArray< [`FComposableCameraExposedParameter`](../structs/FComposableCameraExposedParameter.md#fcomposablecameraexposedparameter) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:430
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:431
 
 Parameters that callers provide when activating this camera type.
 
@@ -254,7 +254,7 @@ TArray< FComposableCameraInternalVariable > InternalVariables
 
 Type: TArray< [`FComposableCameraInternalVariable`](../structs/FComposableCameraInternalVariable.md#fcomposablecamerainternalvariable) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:445
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:446
 
 Camera-level variables not exposed to callers but readable/writable by nodes. Used for cross-node communication and cross-frame state caching.
 
@@ -270,7 +270,7 @@ TArray< FComposableCameraInternalVariable > ExposedVariables
 
 Type: TArray< [`FComposableCameraInternalVariable`](../structs/FComposableCameraInternalVariable.md#fcomposablecamerainternalvariable) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:472
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:473
 
 Camera-level variables whose initial value may be overridden by the caller at activation time, but which are otherwise identical to internal variables.
 
@@ -292,7 +292,7 @@ TArray< FComposableCameraPinConnection > PinConnections
 
 Type: TArray< [`FComposableCameraPinConnection`](../structs/FComposableCameraPinConnection.md#fcomposablecamerapinconnection) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:479
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:480
 
 Describes all data-pin connections between nodes. Each entry maps a target node's input pin to a source node's output pin.
 
@@ -304,7 +304,7 @@ Describes all data-pin connections between nodes. Each entry maps a target node'
 TArray< int32 > ExecutionOrder
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:494
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:495
 
 Ordered list of node indices defining the execution chain, filtered down to camera nodes only.
 
@@ -322,7 +322,7 @@ TArray< FComposableCameraExecEntry > FullExecChain
 
 Type: TArray< [`FComposableCameraExecEntry`](../structs/FComposableCameraExecEntry.md#fcomposablecameraexecentry) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:506
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:507
 
 Full execution chain including both camera nodes and internal-variable Set operations, in exec-wire order.
 
@@ -340,7 +340,7 @@ TArray< FComposableCameraCompiledVariableRead > CompiledVariableReads
 
 Type: TArray< [`FComposableCameraCompiledVariableRead`](../structs/FComposableCameraCompiledVariableRead.md#fcomposablecameracompiledvariableread) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:510
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:511
 
 Cooked runtime projection of Get-variable wires lowered from VariableNodes at Build/Save time.
 
@@ -370,7 +370,7 @@ Cooked runtime projection of Get-variable wires lowered from VariableNodes at Bu
 virtual void PostLoad() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:594
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:595
 
 ---
 
@@ -382,7 +382,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 inline uint32 GetEvaluationRevision() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:598
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:599
 
 Process-local invalidation for isolated Sequencer evaluators. Never an asset identity.
 
@@ -396,7 +396,7 @@ Process-local invalidation for isolated Sequencer evaluators. Never an asset ide
 TSharedRef< const FComposableCameraCompiledLayout > GetCompiledLayout() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:601
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:602
 
 Return the up-to-date immutable compiled layout for fast activation and zero-lookup tick.
 
@@ -410,7 +410,7 @@ Return the up-to-date immutable compiled layout for fast activation and zero-loo
 void InstantiateCompiledDataBlock(FComposableCameraRuntimeDataBlock & OutDataBlock, const FComposableCameraParameterBlock & Parameters, TSharedPtr< const FComposableCameraCompiledLayout > * OutLayout = nullptr) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:604
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:605
 
 Fast activation path: initializes OutDataBlock from pre-baked SeedStorage + applies caller overrides.
 
@@ -424,7 +424,7 @@ Fast activation path: initializes OutDataBlock from pre-baked SeedStorage + appl
 inline const TArray< FComposableCameraExposedParameter > & GetExposedParameters() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:610
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:611
 
 Get the list of exposed parameters for K2Node / DataTable introspection.
 
@@ -438,7 +438,7 @@ Get the list of exposed parameters for K2Node / DataTable introspection.
 FString GetExposedParameterDefaultValue(const FComposableCameraExposedParameter & Param) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:622
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:623
 
 Resolve the effective default value for an exposed parameter.
 
@@ -456,7 +456,7 @@ Returns an empty string if the target node/pin cannot be resolved (stale index, 
 FComposableCameraRuntimeDataBlock BuildRuntimeDataLayout() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:631
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:632
 
 Build a RuntimeDataBlock layout from this type asset's pin declarations, connections, exposed parameters, and internal variables.
 
@@ -472,7 +472,7 @@ This computes all byte offsets and connection mappings. Called once per camera i
 void ApplyParameterInputs(FComposableCameraRuntimeDataBlock & DataBlock, const FComposableCameraParameterBlock & Parameters, bool bApplyExposedVariables = true, bool bApplyExposedParameters = true) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:635
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:636
 
 Refresh supplied exposed inputs on an existing evaluator. Internal variables and omitted exposed variables retain their runtime state.
 
@@ -486,7 +486,7 @@ Refresh supplied exposed inputs on an existing evaluator. Internal variables and
 void ApplyDelegateBindings(TConstArrayView< TObjectPtr< UComposableCameraCameraNodeBase > > InCameraNodes, const FComposableCameraParameterBlock & Parameters) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:652
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:653
 
 Apply delegate bindings from the parameter block to DataBlock::DelegateBindings and any legacy UObject nodes.
 
@@ -500,7 +500,7 @@ Apply delegate bindings from the parameter block to DataBlock::DelegateBindings 
 void ApplyDelegateBindingsToEvaluator(FComposableCameraRuntimeDataBlock * DataBlock, TConstArrayView< TObjectPtr< UComposableCameraCameraNodeBase > > InCameraNodes, TConstArrayView< TObjectPtr< UComposableCameraComputeNodeBase > > InComputeNodes, TConstArrayView< int32 > InComputeNodeTemplateIndices, const FComposableCameraParameterBlock & Parameters, bool bWarnOnMissingRequired = true) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:656
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:657
 
 ---
 
@@ -512,7 +512,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 virtual FPrimaryAssetId GetPrimaryAssetId() const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:759
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:760
 
 ### Public Static Methods
 
@@ -530,7 +530,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 static void AddReferencedObjects(UObject * InThis, FReferenceCollector & Collector)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:593
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:594
 
 ### Private Attributes
 
@@ -547,7 +547,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 uint32 EvaluationRevision = 1
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:771
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:774
 
 ---
 
@@ -559,7 +559,7 @@ TSharedPtr< FComposableCameraCompiledLayout > CachedCompiledLayout
 
 Type: TSharedPtr< [`FComposableCameraCompiledLayout`](../structs/FComposableCameraCompiledLayout.md#fcomposablecameracompiledlayout) >
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:772
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:775
 
 ### Private Methods
 
@@ -579,7 +579,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 void ApplyParameterBlockInternal(FComposableCameraRuntimeDataBlock & DataBlock, const FComposableCameraParameterBlock & Parameters, bool bInitializeVariables, bool bWarnOnMissingRequired, bool bApplyExposedVariables = true, bool bApplyExposedParameters = true) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:642
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:643
 
 ---
 
@@ -591,7 +591,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 FComposableCameraRuntimeDataBlock BuildRuntimeDataLayoutUncached() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:761
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:762
 
 ---
 
@@ -603,4 +603,4 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 TSharedRef< FComposableCameraCompiledLayout > CompileRuntimeLayoutInternal() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:762
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:763

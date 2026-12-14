@@ -178,13 +178,48 @@ Initial phase policy for individual harmonic wave axes.
 
 ---
 
+### EComposableCameraTransitionRole { #ecomposablecameratransitionrole }
+
+```cpp
+enum EComposableCameraTransitionRole
+```
+
+Defined in Source/ComposableCameraSystem/Public/Events/ComposableCameraEvents.h:12
+
+Which binding received this event, even if its original camera has retired.
+
+| Value | Description |
+|-------|-------------|
+| `Manager` | Player-wide binding on the owning camera manager. |
+| `Source` | The outgoing instance when the blend started. |
+| `Target` | The destination instance when the blend started. |
+| `SourceAndTarget` | One instance fills both roles and receives one notification. |
+
+---
+
+### EComposableCameraQueuedEventKind { #ecomposablecameraqueuedeventkind }
+
+```cpp
+enum EComposableCameraQueuedEventKind
+```
+
+Defined in Source/ComposableCameraSystem/Public/Events/ComposableCameraEvents.h:60
+
+| Value | Description |
+|-------|-------------|
+| `Started` | The tree installed a blend with a usable source. |
+| `Completed` | The blend finished. |
+| `Interrupted` | The unfinished blend lost its source or its last path. |
+
+---
+
 ### EComposableCameraBuildStatus { #ecomposablecamerabuildstatus }
 
 ```cpp
 enum EComposableCameraBuildStatus
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:23
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:24
 
 Build status for camera type asset validation.
 
@@ -856,8 +891,9 @@ Where a patch entry was sourced from. Drives the row's prefix label so the desig
 
 | Value | Description |
 |-------|-------------|
-| `BlueprintLibrary` | Added via BP `AddCameraPatch` library / runtime PCM path. Lives on the Director's PatchManager; uses stateful envelope. |
+| `BlueprintLibrary` | Patch owned by the active director. The panel labels this scope `CTX`. |
 | `Sequencer` | Driven by a Sequencer [`UMovieSceneComposableCameraPatchTrack`](../uobjects-other/UMovieSceneComposableCameraPatchTrack.md#umoviescenecomposablecamerapatchtrack) section bound to an [`AComposableCameraLevelSequenceActor`](../actors/AComposableCameraLevelSequenceActor.md#acomposablecameralevelsequenceactor) via `TargetActorBinding`. Lives on the LS Component's overlay map; uses stateless envelope. |
+| `Global` | Owned by the player's global PatchManager, including world shakes. |
 
 ---
 

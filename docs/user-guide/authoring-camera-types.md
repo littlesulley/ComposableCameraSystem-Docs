@@ -46,7 +46,7 @@ For pawn-centric gameplay cameras, actor inputs on nodes such as `ReceivePivotAc
 
 Use exec pins for order and data pins for values.
 
-**Exec pins** (the white triangles at top-left and top-right) define the execution order. Each node has at most one exec-in and one exec-out, and the chain is strictly linear — no branching, no loops.
+**Exec pins** (the white triangles at top-left and top-right) define the execution order. Each node has at most one exec-in and one exec-out. The chain stays linear, even when a [Conditional Sub-Graph](#choose-a-sub-graph-with-a-bool) chooses which child to run.
 
 **Data pins** (the coloured circles on the sides) are how nodes pass typed values to each other. An output data pin on one node can wire into an input data pin on another; the input reads whatever the source wrote this frame. Common patterns:
 
@@ -91,7 +91,7 @@ The yellow highlights pair an exposed variable with its Get node. The blue highl
 Use a wire when a downstream node needs a value computed earlier on the same chain. To read last frame's result, use a persistent variable and read it before the next Set.
 
 !!! tip "When to expose vs keep internal"
-    Keep local state internal. Expose a variable when a caller needs to supply its initial value or when a parent graph needs to read a child graph's result.
+    Keep local state internal. Expose a variable when a caller needs to supply its initial value. A [Sub-Graph (Camera Prefab)](#reuse-a-sub-graph) can also return an exposed variable to its parent.
 
 ## Reuse a sub-graph
 
@@ -107,6 +107,19 @@ For example, to reuse a damped pivot in a follow camera and an aim camera, build
 Static defaults seed persistent child variables on initialization or reset. A wire from a per-frame source can overwrite that value each tick, so leave the input unwired when the child owns the running value.
 
 The node also accepts a Patch Type Asset. Child nodes still have to work in the parent's evaluation context, including any Patch or Sequencer restrictions. A child can appear in several places. Build rejects references back to an ancestor and nesting deeper than eight levels, including paths through Mixing Camera nodes.
+
+## Choose a sub-graph with a Bool
+
+Use **Conditional Sub-Graph** to switch part of a running camera. For example, tighten the field of view while a target exists and keep the original view when the target disappears.
+
+1. Create a child Camera Type with **Start → Field Of View → Output**. Set the field of view to 60 degrees, build and save.
+2. In the parent, add **Camera Nodes → Composition → Conditional Sub-Graph**. Wire **Start → Field Of View → Math: Is Valid Actor → Conditional Sub-Graph → Output**. Set the parent's field of view to 90 degrees.
+3. [Expose](#exposing-parameters) **Actor** on **Math: Is Valid Actor** so the caller can supply a target at activation. Wire **Result** to **Condition**. For a fixed choice, leave **Condition** unwired and set its default (initially false).
+4. Select the conditional node. In Details, assign the child to **True Sub-Graph**. Leave **False Sub-Graph** empty. Build the parent. With a valid target, the child sets the FOV to 60 degrees. When the target disappears, the empty branch passes the incoming pose through with its 90-degree FOV.
+
+To give each branch its own settings, expose the child's FOV with `Zoom` as both the parameter key and display name. Save the child, reopen the parent and assign the same asset to both slots. Set **True - Zoom** (`True_Zoom`) and **False - Zoom** (`False_Zoom`) independently. Exposed parameters and variables use these prefixes. Each branch keeps its variable writes local, so only the selected pose continues down the parent chain.
+
+Both assigned children initialize when the parent starts, including their BeginPlay calculations. Only the selected child ticks. Switching stops the outgoing child's evaluation and releases its reversible effects. Switching back resumes its saved state. The switch itself applies no blend.
 
 ## Typical compositions
 

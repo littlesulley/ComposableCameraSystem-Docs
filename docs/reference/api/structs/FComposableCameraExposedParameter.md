@@ -9,7 +9,7 @@
 struct FComposableCameraExposedParameter
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:63
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:64
 
 Describes a parameter exposed to callers from a camera type asset. Created when a designer right-clicks a node input pin and selects "Expose as Camera Parameter".
 
@@ -36,7 +36,7 @@ Describes a parameter exposed to callers from a camera type asset. Created when 
 FName ParameterName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:78
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:79
 
 Unique name of the parameter (used in K2Node pins, DataTable columns, and ParameterBlock keys).
 
@@ -50,7 +50,7 @@ This key is read-only in Details. To change it, right-click the exposed camera i
 FText DisplayName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:82
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:83
 
 Display name shown in the editor and K2Node.
 
@@ -64,7 +64,7 @@ EComposableCameraPinType PinType = EComposableCameraPinType::Float
 
 Type: [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype)
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:86
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:87
 
 The data type of this parameter (mirrors the source node pin's type).
 
@@ -76,7 +76,7 @@ The data type of this parameter (mirrors the source node pin's type).
 TObjectPtr< UScriptStruct > StructType = nullptr
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:90
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:91
 
 For Struct types: the specific USTRUCT.
 
@@ -88,7 +88,7 @@ For Struct types: the specific USTRUCT.
 TObjectPtr< UEnum > EnumType = nullptr
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:94
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:95
 
 For Enum types: the specific UEnum. Mirrors the source node pin's EnumType.
 
@@ -100,7 +100,7 @@ For Enum types: the specific UEnum. Mirrors the source node pin's EnumType.
 TObjectPtr< UFunction > SignatureFunction = nullptr
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:100
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:101
 
 For Delegate types: the UFunction defining the delegate signature. Mirrors the source node pin's SignatureFunction. Used by the editor to emit a PC_Delegate pin with the correct MemberReference. Ignored for other pin types.
 
@@ -112,7 +112,7 @@ For Delegate types: the UFunction defining the delegate signature. Mirrors the s
 int32 TargetNodeIndex = INDEX_NONE
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:104
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:105
 
 Which node this parameter feeds into (index in NodeTemplates).
 
@@ -124,7 +124,7 @@ Which node this parameter feeds into (index in NodeTemplates).
 FName TargetPinName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:108
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:109
 
 Which input pin on the target node this parameter feeds into.
 
@@ -136,7 +136,7 @@ Which input pin on the target node this parameter feeds into.
 bool bRequired = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:112
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:113
 
 Whether the caller is required to provide this parameter.
 
@@ -148,6 +148,6 @@ Whether the caller is required to provide this parameter.
 FText Tooltip
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:116
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:117
 
 Tooltip shown in the K2Node and editor.

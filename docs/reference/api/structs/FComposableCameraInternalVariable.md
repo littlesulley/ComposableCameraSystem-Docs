@@ -9,7 +9,7 @@
 struct FComposableCameraInternalVariable
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:139
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:140
 
 Describes a camera-level variable (internal or caller-exposed).
 
@@ -42,7 +42,7 @@ All fields apply to both usages; none are ignored in either case.
 FGuid VariableGuid
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:158
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:159
 
 Stable identifier for this variable, independent of VariableName.
 
@@ -58,7 +58,7 @@ This field is never read by the runtime. It exists purely for editor identity tr
 FName VariableName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:168
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:169
 
 Name of this variable.
 
@@ -74,7 +74,7 @@ EComposableCameraPinType VariableType = EComposableCameraPinType::Float
 
 Type: [`EComposableCameraPinType`](../enumerations/Enumerations.md#ecomposablecamerapintype)
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:171
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:172
 
 ---
 
@@ -84,7 +84,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 TObjectPtr< UScriptStruct > StructType = nullptr
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:174
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:175
 
 ---
 
@@ -94,7 +94,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 TObjectPtr< UEnum > EnumType = nullptr
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:179
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:180
 
 For VariableType == Enum: the specific UEnum this variable represents. Stored internally as a normalized int64 (matching Enum pin behavior).
 
@@ -106,7 +106,7 @@ For VariableType == Enum: the specific UEnum this variable represents. Stored in
 FInstancedPropertyBag InitialValueBag
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:184
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:185
 
 Typed initial value at camera instantiation backed by UE's FInstancedPropertyBag. Stores a single property named InitialValuePropertyName matching (VariableType, StructType, EnumType).
 
@@ -118,7 +118,7 @@ Typed initial value at camera instantiation backed by UE's FInstancedPropertyBag
 FString InitialValueString
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:189
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:190
 
 Legacy string-serialized initial value retained for backward compatibility with existing assets and tests. Auto-migrated into InitialValueBag in PostLoad.
 
@@ -130,7 +130,7 @@ Legacy string-serialized initial value retained for backward compatibility with 
 bool bResetEveryFrame = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:194
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:195
 
 If true, the variable resets to InitialValue at the start of every frame (before node execution). If false, the variable persists across frames.
 
@@ -142,7 +142,7 @@ If true, the variable resets to InitialValue at the start of every frame (before
 FText Tooltip
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:197
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:198
 
 ### Public Methods
 
@@ -163,7 +163,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 bool HasTypedInitialValue() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:202
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:203
 
 True when InitialValueBag holds a typed property matching (VariableType, StructType, EnumType).
 
@@ -175,7 +175,7 @@ True when InitialValueBag holds a typed property matching (VariableType, StructT
 bool MigrateLegacyInitialValueString()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:205
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:206
 
 Migrate non-empty legacy InitialValueString into InitialValueBag and clear InitialValueString on success.
 
@@ -189,7 +189,7 @@ Migrate non-empty legacy InitialValueString into InitialValueBag and clear Initi
 FString GetInitialValueAsString() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:208
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:209
 
 Export the effective initial value as a string (reads InitialValueBag first, falls back to InitialValueString).
 
@@ -203,7 +203,7 @@ Export the effective initial value as a string (reads InitialValueBag first, fal
 bool CopyInitialValueIntoBlock(FComposableCameraParameterBlock & OutBlock, FString * OutError = nullptr) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:211
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:212
 
 Copy the effective initial value into OutBlock under VariableName (typed bag first, zero string parsing).
 
@@ -223,4 +223,4 @@ Copy the effective initial value into OutBlock under VariableName (typed bag fir
 const FName InitialValuePropertyName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:199
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:200

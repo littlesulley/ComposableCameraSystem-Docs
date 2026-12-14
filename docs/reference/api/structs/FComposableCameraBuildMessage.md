@@ -9,7 +9,7 @@
 struct FComposableCameraBuildMessage
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:35
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:36
 
 A single message from the build/validation pipeline.
 
@@ -31,7 +31,7 @@ A single message from the build/validation pipeline.
 uint8 Severity = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:40
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:41
 
 ---
 
@@ -41,7 +41,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 FText Message
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:43
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:44
 
 ---
 
@@ -51,7 +51,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 int32 NodeIndex = INDEX_NONE
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:47
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:48
 
 Which node the message relates to (-1 for asset-level).
 
@@ -63,7 +63,7 @@ Which node the message relates to (-1 for asset-level).
 bool bIsComputeChain = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:51
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:52
 
 True when NodeIndex refers to ComputeNodeTemplates; false for NodeTemplates.
 
@@ -75,6 +75,6 @@ True when NodeIndex refers to ComputeNodeTemplates; false for NodeTemplates.
 FName PinName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:55
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:56
 
 Which pin the message relates to (None for node-level).

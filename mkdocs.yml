@@ -163,6 +163,7 @@ nav:
             - 'UComposableCameraCompositionFramingNode': reference/api/nodes/UComposableCameraCompositionFramingNode.md
             - 'UComposableCameraComputeDistanceToActorNode': reference/api/nodes/UComposableCameraComputeDistanceToActorNode.md
             - 'UComposableCameraComputePositionBetweenActorsNode': reference/api/nodes/UComposableCameraComputePositionBetweenActorsNode.md
+            - 'UComposableCameraConditionalSubGraphNode': reference/api/nodes/UComposableCameraConditionalSubGraphNode.md
             - 'UComposableCameraControlRotateNode': reference/api/nodes/UComposableCameraControlRotateNode.md
             - 'UComposableCameraCurveSampleNode': reference/api/nodes/UComposableCameraCurveSampleNode.md
             - 'UComposableCameraDirectionalKickNode': reference/api/nodes/UComposableCameraDirectionalKickNode.md
@@ -375,8 +376,10 @@ nav:
             - 'FComposableCameraPose': reference/api/structs/FComposableCameraPose.md
             - 'FComposableCameraPoseHistoryEntry': reference/api/structs/FComposableCameraPoseHistoryEntry.md
             - 'FComposableCameraPrimitiveCaptureSink': reference/api/structs/FComposableCameraPrimitiveCaptureSink.md
+            - 'FComposableCameraQueuedEvent': reference/api/structs/FComposableCameraQueuedEvent.md
             - 'FComposableCameraRayDefinition': reference/api/structs/FComposableCameraRayDefinition.md
             - 'FComposableCameraRayFeeler': reference/api/structs/FComposableCameraRayFeeler.md
+            - 'FComposableCameraRetiredTransitionListeners': reference/api/structs/FComposableCameraRetiredTransitionListeners.md
             - 'FComposableCameraRuntimeDataBlock': reference/api/structs/FComposableCameraRuntimeDataBlock.md
             - 'FComposableCameraScreenSpaceRotationParams': reference/api/structs/FComposableCameraScreenSpaceRotationParams.md
             - 'FComposableCameraScreenSpaceTranslationParams': reference/api/structs/FComposableCameraScreenSpaceTranslationParams.md
@@ -391,6 +394,7 @@ nav:
             - 'FComposableCameraTargetInfo': reference/api/structs/FComposableCameraTargetInfo.md
             - 'FComposableCameraTracePose': reference/api/structs/FComposableCameraTracePose.md
             - 'FComposableCameraTransitionEvaluator': reference/api/structs/FComposableCameraTransitionEvaluator.md
+            - 'FComposableCameraTransitionEvent': reference/api/structs/FComposableCameraTransitionEvent.md
             - 'FComposableCameraTransitionInitParams': reference/api/structs/FComposableCameraTransitionInitParams.md
             - 'FComposableCameraTransitionPairEvaluation': reference/api/structs/FComposableCameraTransitionPairEvaluation.md
             - 'FComposableCameraTransitionTableEntry': reference/api/structs/FComposableCameraTransitionTableEntry.md
@@ -402,6 +406,7 @@ nav:
             - 'FComposableCameraViewportDebugColors': reference/api/structs/FComposableCameraViewportDebugColors.md
             - 'FComposableCameraViewportDebugLegendEntry': reference/api/structs/FComposableCameraViewportDebugLegendEntry.md
             - 'FComposableCameraWaveAxisConfig': reference/api/structs/FComposableCameraWaveAxisConfig.md
+            - 'FComposableCameraWorldPatchState': reference/api/structs/FComposableCameraWorldPatchState.md
             - 'FDeleter': reference/api/structs/FDeleter.md
             - 'FGCMutex': reference/api/structs/FGCMutex.md
             - 'FGetActiveEditorViewport': reference/api/structs/FGetActiveEditorViewport.md

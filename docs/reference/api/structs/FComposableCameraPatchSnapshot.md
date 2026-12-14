@@ -9,9 +9,9 @@
 struct FComposableCameraPatchSnapshot
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:140
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:139
 
-One active Camera Patch surfaced for the Debug Panel / dump commands. Produced by either [`UComposableCameraPatchManager::BuildDebugSnapshot`](../uobjects-other/UComposableCameraPatchManager.md#builddebugsnapshot-2) (BP path, one snapshot per active director) or [`UComposableCameraLevelSequenceComponent::BuildSequencerPatchSnapshot`](../uobjects-other/UComposableCameraLevelSequenceComponent.md#buildsequencerpatchsnapshot) (Sequencer path, one snapshot per LS Component overlay). The two are merged into a single list in `BuildPatchesLines`; [`Source`](#source) distinguishes them in the row label.
+One active Camera Patch surfaced for the Debug Panel / dump commands. The PCM collects the active director, global manager and same-world Sequencer overlays into one list. Each instance keeps its own row and source label.
 
 ### Public Attributes
 
@@ -20,7 +20,8 @@ One active Camera Patch surfaced for the Debug Panel / dump commands. Produced b
 | `FString` | [`AssetName`](#assetname)  | Patch asset display name; "(missing)" if the weak ptr resolved null. |
 | `int32` | [`LayerIndex`](#layerindex-1)  | Effective layer index (resolved from asset default + AddPatch override). |
 | `int8` | [`Phase`](#phase-1)  | Lifecycle phase (0 = Entering, 1 = Active, 2 = Exiting, 3 = Expired). Stored as int8 to keep the snapshot decoupled from the runtime enum. For Sequencer-source entries this is always Active (1) since the envelope is stateless and alpha alone carries phase semantics. |
-| `float` | [`Alpha`](#alpha-1)  | Current effect alpha. Drives BlendBy(InputPose, Evaluated, alpha). |
+| `float` | [`Alpha`](#alpha-1)  | Envelope before scale and spatial attenuation. |
+| `TOptional< float >` | [`WorldAttenuation`](#worldattenuation)  | Latest distance factor for a world patch, including zero while out of range. |
 | `float` | [`ElapsedInPhase`](#elapsedinphase-1)  | Time spent in the current Phase (resets on every transition). 0 for Sequencer-source entries (no stateful phase tracking). |
 | `float` | [`ElapsedTimeActive`](#elapsedtimeactive-1)  | Time spent in Active phase total (drives the Duration channel). 0 for Sequencer-source entries. |
 | `float` | [`EnterDuration`](#enterduration-1)  | Authored EnterDuration / ExitDuration (in seconds) for ramp progress display. |
@@ -28,8 +29,8 @@ One active Camera Patch surfaced for the Debug Panel / dump commands. Produced b
 | `float` | [`Duration`](#duration-6)  | Active-phase Duration cap (0 if Duration channel is not enabled). For Sequencer-source entries this is the section's range converted to seconds. |
 | `uint8` | [`ExpirationType`](#expirationtype-2)  | Bitmask of [EComposableCameraPatchExpirationType](../enumerations/Enumerations.md#ecomposablecamerapatchexpirationtype). What channels can fire. For Sequencer-source entries this is always 0 (section's TrueRange is the lifetime; no per-channel expiration semantics). |
 | `bool` | [`bExpireOnCameraChange`](#bexpireoncamerachange-1)  | Auxiliary "expire when running camera changes" flag. False for Sequencer-source entries. |
-| [`EComposableCameraPatchSource`](../enumerations/Enumerations.md#ecomposablecamerapatchsource) | [`Source`](#source)  | Where this entry came from. Drives the Debug Panel row's source-tag prefix ("[BP]" vs "[Seq]") so designers can tell which path is producing each visible patch. |
-| `FString` | [`HostActorName`](#hostactorname)  | For Sequencer-source entries, the bound LS Actor's display name - empty for BP-source entries. Lets the panel show "[Seq] Asset on Actor" when there are multiple LS Actors with overlapping patches. |
+| [`EComposableCameraPatchSource`](../enumerations/Enumerations.md#ecomposablecamerapatchsource) | [`Source`](#source)  | Identifies the owning scope even when several scopes play the same asset. |
+| `FString` | [`HostActorName`](#hostactorname)  | The bound Level Sequence Actor name shown alongside a Sequencer overlay. Empty for context and global patches. |
 
 ---
 
@@ -39,7 +40,7 @@ One active Camera Patch surfaced for the Debug Panel / dump commands. Produced b
 FString AssetName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:143
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:142
 
 Patch asset display name; "(missing)" if the weak ptr resolved null.
 
@@ -51,7 +52,7 @@ Patch asset display name; "(missing)" if the weak ptr resolved null.
 int32 LayerIndex = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:146
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:145
 
 Effective layer index (resolved from asset default + AddPatch override).
 
@@ -63,7 +64,7 @@ Effective layer index (resolved from asset default + AddPatch override).
 int8 Phase = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:152
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:151
 
 Lifecycle phase (0 = Entering, 1 = Active, 2 = Exiting, 3 = Expired). Stored as int8 to keep the snapshot decoupled from the runtime enum. For Sequencer-source entries this is always Active (1) since the envelope is stateless and alpha alone carries phase semantics.
 
@@ -75,9 +76,21 @@ Lifecycle phase (0 = Entering, 1 = Active, 2 = Exiting, 3 = Expired). Stored as 
 float Alpha = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:155
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:154
 
-Current effect alpha. Drives BlendBy(InputPose, Evaluated, alpha).
+Envelope before scale and spatial attenuation.
+
+---
+
+#### WorldAttenuation { #worldattenuation }
+
+```cpp
+TOptional< float > WorldAttenuation
+```
+
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:157
+
+Latest distance factor for a world patch, including zero while out of range.
 
 ---
 
@@ -87,7 +100,7 @@ Current effect alpha. Drives BlendBy(InputPose, Evaluated, alpha).
 float ElapsedInPhase = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:159
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:161
 
 Time spent in the current Phase (resets on every transition). 0 for Sequencer-source entries (no stateful phase tracking).
 
@@ -99,7 +112,7 @@ Time spent in the current Phase (resets on every transition). 0 for Sequencer-so
 float ElapsedTimeActive = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:163
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:165
 
 Time spent in Active phase total (drives the Duration channel). 0 for Sequencer-source entries.
 
@@ -111,7 +124,7 @@ Time spent in Active phase total (drives the Duration channel). 0 for Sequencer-
 float EnterDuration = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:166
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:168
 
 Authored EnterDuration / ExitDuration (in seconds) for ramp progress display.
 
@@ -123,7 +136,7 @@ Authored EnterDuration / ExitDuration (in seconds) for ramp progress display.
 float ExitDuration = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:167
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:169
 
 ---
 
@@ -133,7 +146,7 @@ Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanel
 float Duration = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:171
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:173
 
 Active-phase Duration cap (0 if Duration channel is not enabled). For Sequencer-source entries this is the section's range converted to seconds.
 
@@ -145,7 +158,7 @@ Active-phase Duration cap (0 if Duration channel is not enabled). For Sequencer-
 uint8 ExpirationType = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:176
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:178
 
 Bitmask of [EComposableCameraPatchExpirationType](../enumerations/Enumerations.md#ecomposablecamerapatchexpirationtype). What channels can fire. For Sequencer-source entries this is always 0 (section's TrueRange is the lifetime; no per-channel expiration semantics).
 
@@ -157,7 +170,7 @@ Bitmask of [EComposableCameraPatchExpirationType](../enumerations/Enumerations.m
 bool bExpireOnCameraChange = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:180
+Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:182
 
 Auxiliary "expire when running camera changes" flag. False for Sequencer-source entries.
 
@@ -173,7 +186,7 @@ Type: [`EComposableCameraPatchSource`](../enumerations/Enumerations.md#ecomposab
 
 Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:185
 
-Where this entry came from. Drives the Debug Panel row's source-tag prefix ("[BP]" vs "[Seq]") so designers can tell which path is producing each visible patch.
+Identifies the owning scope even when several scopes play the same asset.
 
 ---
 
@@ -185,4 +198,4 @@ FString HostActorName
 
 Defined in Source/ComposableCameraSystem/Public/Debug/ComposableCameraDebugPanelData.h:189
 
-For Sequencer-source entries, the bound LS Actor's display name - empty for BP-source entries. Lets the panel show "[Seq] Asset on Actor" when there are multiple LS Actors with overlapping patches.
+The bound Level Sequence Actor name shown alongside a Sequencer overlay. Empty for context and global patches.

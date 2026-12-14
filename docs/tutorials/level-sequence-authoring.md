@@ -88,7 +88,7 @@ A **Composable Camera Shot Template Library** offers named starting points. Pick
 
 ## 6. Play through the sequence from Blueprint
 
-If you want this sequence to play as a proper CCS cutscene (with enter/exit transitions, context push, and gameplay camera live underneath), wire it into the same **Play Cutscene Sequence** node from the Level Sequence Integration tutorial:
+To blend into this sequence and resume the suspended gameplay camera afterwards, use [Play Cutscene Sequence](level-sequence-camera.md).
 
 ```
 On Trigger Overlap Begin

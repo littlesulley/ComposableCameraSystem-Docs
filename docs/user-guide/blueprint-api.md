@@ -16,11 +16,11 @@ The node has a fixed set of always-visible pins:
 |---|---|---|
 | *Exec in / out* | — | Standard flow-of-control |
 | **Player Index** | `int32` | Which player the camera belongs to (default `0`) |
-| **Camera Type** | `UComposableCameraTypeAsset*` | The type asset to activate — asset picker |
+| **Camera Type Asset** | `UComposableCameraTypeAsset*` | The asset to activate |
 | **Context Name** | `FName` | Which context to activate into; dropdown sourced from **Project Settings → ComposableCameraSystem → Context Names**. Leave `None` to activate in the current top context. If the named context isn't yet on the stack, activation **auto-pushes** it — there is no separate "Push Camera Context" function. |
 | **Transition Override** | `UComposableCameraTransitionDataAsset*` | Optional — wins over every other transition tier |
-| **Activation Params** | `FComposableCameraActivateParams` | Struct covering pose preservation, transient-ness, lifetime |
-| **Return Value** | `UComposableCameraInstance*` | The running camera instance, or null if activation failed |
+| **Activation Params** | `FComposableCameraActivateParams` | Control the initial pose, [pivot history](transitions-and-blending.md#preserving-pivot-motion), source freezing and transient lifetime. |
+| **Return Value** | `UComposableCameraInstance*` | Bind [transition events](#transition-events) on this instance. Check validity first. A rejected request can return null or leave the previous camera running. |
 
 Below those, the node generates **dynamic pins** based on the selected Camera Type Asset.
 
@@ -44,6 +44,23 @@ To edit one member of a struct, use **Split Struct Pin**. The compiler keeps con
 ### Auto-refresh when the asset changes
 
 If you edit the underlying type asset (add a new exposed parameter, flip one to required, rename an entry) while the Blueprint that references it is open, the K2 node reconstructs itself live — subscribing to `OnObjectPropertyChanged` keeps the node's pin set in sync with the asset without needing to reopen the Blueprint. Orphans (override names that no longer exist on the asset) are automatically removed during refresh.
+
+## Transition events
+
+Use **On Transition Started**, **On Transition Completed** and **On Transition Interrupted** to follow a blend. Choose where to bind based on what should react.
+
+- **One camera.** Drag from **Activate Camera → Return Value**, select **Bind Event to On Transition Started** and connect a custom event. Repeat for completion and interruption. Bind immediately on the success path, before any delay. The start is queued, so the new instance can hear its own entry.
+- **All blends for one player.** [Get the Composable Camera Player Camera Manager](#resolving-the-pcm) for that player and bind the same three events once. This also covers context changes and automatic camera selection.
+
+For example, to show a title when the cutscene camera settles, break the [Event struct](../reference/api/structs/FComposableCameraTransitionEvent.md) in each handler on the cutscene instance.
+
+1. On **Started**, check for `Role = Target` and `ContextName = Cutscene`. Save `TransitionId`.
+2. On **Completed**, show the title only if the ID matches the saved entry. Clear the saved ID.
+3. On **Interrupted**, clear the matching ID without showing the title. Handle an intentional cut directly in the activation flow. A first camera or a cut produces no new start or completion.
+
+Each player manager assigns its own IDs. A return blend has a new ID, the resumed context's name and, on the outgoing cutscene camera, `Role = Source`. If one instance fills both roles, it gets a single notification with `SourceAndTarget`. A manager binding always sees `Manager`.
+
+`SourceName`, `TargetName`, `TransitionClass` and `Duration` describe the blend when installed. Use the names for logging. Check `SourceCamera` and `TargetCamera` before using them because either weak reference can expire by delivery. See [how overlapping blends deliver events](transitions-and-blending.md#tracking-overlapping-blends).
 
 ## Activate from DataTable
 
@@ -88,13 +105,15 @@ Choose a Patch Type Asset to expose typed inputs on these nodes.
 |---|---|---|
 | **Add Camera Patch** | One effect in the active or named context | A patch handle |
 | [**Request Camera Patch This Frame**](camera-patches.md#continuous-patches) | A continuous effect requested each frame. Clear **Global Patch** to target a context. | The effect starts to fade when requests stop. No handle is returned. |
-| [**Add World Camera Patch (Spatial Shake)**](camera-patches.md#world-shakes) | A spatial event affecting nearby local players across contexts | Count of affected players, excluding ignored requests |
+| [**Add World Camera Patch (Spatial Shake)**](camera-patches.md#world-shakes) | A spatial event whose strength follows each accepted camera's distance from the epicenter | **Affected Players** (integer) and **Patch Handles** (one per affected local player) |
+
+Save **Patch Handles** in an array variable. Pass it to [**Expire World Camera Patch**](camera-patches.md#stopping-a-world-shake) to stop the group, or pass one element to **Expire Camera Patch**. Out-of-range and ignored requests contribute to neither output. Older graphs keep their integer connections when the node loads. Leave the array unwired to collect only the count.
 
 For a reusable emitter, add a **Composable Camera Shake Source** component to an actor and call **Start Camera Shake**, **Start Camera Patch Shake** or **Stop All Camera Shakes**.
 
 ## Blueprint function library
 
-`UComposableCameraBlueprintLibrary` collects the rest of the runtime API. All functions are `static` with a `WorldContextObject` parameter — callable from anywhere you have a world context (Actor, Component, GameMode, etc.).
+`UComposableCameraBlueprintLibrary` provides static functions for camera control. Nodes that resolve a player use a world context such as an Actor or Component. The Patch expiration nodes resolve the manager from the supplied handles.
 
 Check the player input on each node. **Activate Camera** and **Add Camera Patch** take a player index. Context, action and modifier calls can take a resolved player camera manager (PCM).
 
@@ -180,7 +199,7 @@ On Trigger Entered
         Transition Override: None
 ```
 
-Because `Cutscene` wasn't on the stack before, activation auto-pushes it. The previous gameplay camera is suspended but kept evaluating (see [reference leaf nodes](concepts/evaluation-tree.md)). When the cutscene ends, call `TerminateCurrentCamera` and the stack pops back with whatever transition the [five-tier resolution](transitions-and-blending.md#five-tier-resolution-chain-in-practice) picks for the pop.
+Activation pushes `Cutscene`. During the entry blend, a [reference leaf](concepts/evaluation-tree.md) can keep the gameplay view moving. Once that blend finishes, the gameplay tree stays suspended until needed again. When the cutscene ends, call `TerminateCurrentCamera` to return using the [usual transition rules](transitions-and-blending.md#five-tier-resolution-chain-in-practice).
 
 ```
 On Cutscene Finished

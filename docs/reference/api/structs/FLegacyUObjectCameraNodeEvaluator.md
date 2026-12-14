@@ -9,7 +9,7 @@
 class FLegacyUObjectCameraNodeEvaluator
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:637
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:643
 
 > **Inherits:** [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator)
 
@@ -57,6 +57,8 @@ Used for [`UComposableCameraBlueprintCameraNode`](../nodes/UComposableCameraBlue
 | [`StopEvaluation`](FComposableCameraNodeEvaluator.md#stopevaluation-1) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`Teardown`](FComposableCameraNodeEvaluator.md#teardown) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`IsTornDown`](FComposableCameraNodeEvaluator.md#istorndown) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
+| [`GetStateTransferKey`](FComposableCameraNodeEvaluator.md#getstatetransferkey) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
+| [`StageStateTransfer`](FComposableCameraNodeEvaluator.md#stagestatetransfer) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`AddReferencedObjects`](FComposableCameraNodeEvaluator.md#addreferencedobjects-5) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`AddTemplateReference`](FComposableCameraNodeEvaluator.md#addtemplatereference) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`NotifyModifierPropertyChanged`](FComposableCameraNodeEvaluator.md#notifymodifierpropertychanged) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
@@ -101,6 +103,7 @@ Used for [`UComposableCameraBlueprintCameraNode`](../nodes/UComposableCameraBlue
 | [`OnInitialize`](FComposableCameraNodeEvaluator.md#oninitialize) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`OnRestoreBaseline`](FComposableCameraNodeEvaluator.md#onrestorebaseline) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`OnReset`](FComposableCameraNodeEvaluator.md#onreset-3) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
+| [`OnStageStateTransfer`](FComposableCameraNodeEvaluator.md#onstagestatetransfer) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`OnFirstTick`](FComposableCameraNodeEvaluator.md#onfirsttick) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`OnTick`](FComposableCameraNodeEvaluator.md#ontick-2) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`OnPreTick`](FComposableCameraNodeEvaluator.md#onpretick) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
@@ -120,8 +123,8 @@ Used for [`UComposableCameraBlueprintCameraNode`](../nodes/UComposableCameraBlue
 | `variable` | [`DebugPoseBeforeTick`](FComposableCameraNodeEvaluator.md#debugposebeforetick)  |  |
 | `variable` | [`DebugPoseAfterTick`](FComposableCameraNodeEvaluator.md#debugposeaftertick)  |  |
 | `variable` | [`bDebugWasTickedThisFrame`](FComposableCameraNodeEvaluator.md#bdebugwastickedthisframe)  |  |
-| `function` | [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator-1)  | Defaulted constructor. |
-| `function` | [`~FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator-2) `virtual` | Defaulted destructor. |
+| `function` | [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator-1)  |  |
+| `function` | [`~FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator-2) `virtual` |  |
 | `function` | [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator-3)  | Deleted constructor. |
 | `function` | [`operator=`](FComposableCameraNodeEvaluator.md#operator-12)  | Deleted assignment operator. |
 | `function` | [`AssignIdentity`](FComposableCameraNodeEvaluator.md#assignidentity)  |  |
@@ -136,6 +139,8 @@ Used for [`UComposableCameraBlueprintCameraNode`](../nodes/UComposableCameraBlue
 | `function` | [`StopEvaluation`](FComposableCameraNodeEvaluator.md#stopevaluation-1)  |  |
 | `function` | [`Teardown`](FComposableCameraNodeEvaluator.md#teardown)  |  |
 | `function` | [`IsTornDown`](FComposableCameraNodeEvaluator.md#istorndown) `const` `inline` |  |
+| `function` | [`GetStateTransferKey`](FComposableCameraNodeEvaluator.md#getstatetransferkey) `virtual` `const` `inline` | Opt-in, cooked identity for transferring a node's motion history across camera activations. |
+| `function` | [`StageStateTransfer`](FComposableCameraNodeEvaluator.md#stagestatetransfer)  |  |
 | `function` | [`AddReferencedObjects`](FComposableCameraNodeEvaluator.md#addreferencedobjects-5)  |  |
 | `function` | [`AddTemplateReference`](FComposableCameraNodeEvaluator.md#addtemplatereference)  | Report TemplateNode to GC and FArchiveReplaceObjectRef (keeps template alive and updated across BP reinstancing). |
 | `function` | [`NotifyModifierPropertyChanged`](FComposableCameraNodeEvaluator.md#notifymodifierpropertychanged) `inline` |  |
@@ -180,6 +185,7 @@ Used for [`UComposableCameraBlueprintCameraNode`](../nodes/UComposableCameraBlue
 | `function` | [`OnInitialize`](FComposableCameraNodeEvaluator.md#oninitialize) `virtual` `inline` |  |
 | `function` | [`OnRestoreBaseline`](FComposableCameraNodeEvaluator.md#onrestorebaseline) `virtual` `inline` |  |
 | `function` | [`OnReset`](FComposableCameraNodeEvaluator.md#onreset-3) `virtual` `inline` |  |
+| `function` | [`OnStageStateTransfer`](FComposableCameraNodeEvaluator.md#onstagestatetransfer) `virtual` `inline` | Called before first Tick, after matching unique keys and exact native node classes. Copy values only. The source can retire immediately or continue evaluating during a blend. |
 | `function` | [`OnFirstTick`](FComposableCameraNodeEvaluator.md#onfirsttick) `virtual` `inline` |  |
 | `function` | [`OnTick`](FComposableCameraNodeEvaluator.md#ontick-2) `virtual` `inline` |  |
 | `function` | [`OnPreTick`](FComposableCameraNodeEvaluator.md#onpretick) `virtual` `inline` |  |
@@ -207,7 +213,7 @@ Used for [`UComposableCameraBlueprintCameraNode`](../nodes/UComposableCameraBlue
 FLegacyUObjectCameraNodeEvaluator(const UComposableCameraCameraNodeBase * InTemplate, UObject * InOuter, bool bWrapExistingInPlace)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:640
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:646
 
 ---
 
@@ -219,7 +225,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluat
 virtual inline UComposableCameraCameraNodeBase * GetMutableUObjectNode() const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:645
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:651
 
 Non-null ONLY on [FLegacyUObjectCameraNodeEvaluator](#flegacyuobjectcameranodeevaluator-1) (Blueprint camera nodes & legacy unmigrated C++ nodes).
 
@@ -255,7 +261,7 @@ Non-null ONLY on [FLegacyUObjectCameraNodeEvaluator](#flegacyuobjectcameranodeev
 virtual void OnBindPins(const FComposableCameraNodePinBinder & Binder) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:656
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:662
 
 ##### Reimplements
 
@@ -271,7 +277,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluat
 virtual void OnInitialize() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:657
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:663
 
 ##### Reimplements
 
@@ -287,7 +293,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluat
 virtual void OnRestoreBaseline() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:658
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:664
 
 ##### Reimplements
 
@@ -303,7 +309,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluat
 virtual void OnReset() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:659
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:665
 
 ##### Reimplements
 
@@ -319,7 +325,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluat
 virtual void OnTick(float DeltaTime, const FComposableCameraPose & CurrentPose, FComposableCameraPose & OutPose) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:660
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:666
 
 ##### Reimplements
 
@@ -335,7 +341,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluat
 virtual void OnPreTick(float DeltaTime, const FComposableCameraPose & CurrentPose, FComposableCameraPose & OutPose) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:661
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:667
 
 ##### Reimplements
 
@@ -351,7 +357,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluat
 virtual void OnPostTick(float DeltaTime, const FComposableCameraPose & CurrentPose, FComposableCameraPose & OutPose) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:662
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:668
 
 ##### Reimplements
 
@@ -367,7 +373,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluat
 virtual void OnExecuteBeginPlay() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:663
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:669
 
 ##### Reimplements
 
@@ -383,7 +389,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluat
 virtual void OnEvaluationStopped() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:664
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:670
 
 ##### Reimplements
 
@@ -399,7 +405,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluat
 virtual void OnTeardown() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:665
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:671
 
 ##### Reimplements
 
@@ -415,7 +421,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluat
 virtual void OnAddReferencedObjects(FReferenceCollector & Collector) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:666
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:672
 
 ##### Reimplements
 
@@ -431,7 +437,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluat
 virtual void OnDrawDebug(FComposableCameraDebugDrawSink & Draw, bool bViewerIsOutsideCamera) const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:669
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:675
 
 ##### Reimplements
 
@@ -447,7 +453,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluat
 virtual void OnDrawDebug2D(UCanvas * Canvas, APlayerController * PC) const override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:670
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:676
 
 ##### Reimplements
 
@@ -470,7 +476,7 @@ TObjectPtr< UComposableCameraCameraNodeBase > RuntimeInstance = nullptr
 
 Type: TObjectPtr< [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:677
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:683
 
 ---
 
@@ -480,4 +486,4 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluat
 bool bOwnsClonedInstance = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:678
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraNodeEvaluator.h:684

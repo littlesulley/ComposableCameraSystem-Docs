@@ -28,6 +28,7 @@ Separates genuine world-space target tracking ([`Run`](#run-1)) from per-frame r
 | [`FComposableCameraInterpolatorParams`](../structs/FComposableCameraInterpolatorParams.md#fcomposablecamerainterpolatorparams) & | [`GetMutableParams`](#getmutableparams) `inline` |  |
 | `bool` | [`IsActive`](#isactive) `const` `inline` |  |
 | `void` | [`ResetState`](#resetstate-1) `inline` |  |
+| `void` | [`CopyHistoryFrom`](#copyhistoryfrom) `inline` | Keep this camera's tuning. Only matching integrators can interpret the same history. |
 | `void` | [`ShiftLastTarget`](#shiftlasttarget) `inline` | Shift tracked target reference by Offset when wrapping periodic domains (e.g. Spline loop [0, 1)) without losing velocity continuity. |
 | `ValueType` | [`Run`](#run-1) `inline` | Step from CurrentValue toward a genuine world/reference-space TargetValue. Fixed-step IIR estimates target velocity from (TargetValue - LastTargetValue) / DeltaTime. |
 | `ValueType` | [`DampDelta`](#dampdelta) `inline` | Step from zero toward RemainingDelta (returning the damped step to add to a stored state, or use `Current + DampDelta(Target - Current, dt)`). Fixed-step IIR substeps against a stationary target `RemainingDelta` without synthesizing backward equilibrium velocity from frame-to-frame error shrinkage. |
@@ -130,6 +131,20 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 
 ---
 
+#### CopyHistoryFrom { #copyhistoryfrom }
+
+`inline`
+
+```cpp
+inline void CopyHistoryFrom(const TCameraInterpolatorState & Source)
+```
+
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:132
+
+Keep this camera's tuning. Only matching integrators can interpret the same history.
+
+---
+
 #### ShiftLastTarget { #shiftlasttarget }
 
 `inline`
@@ -138,7 +153,7 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 inline void ShiftLastTarget(const ValueType & Offset)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:132
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:143
 
 Shift tracked target reference by Offset when wrapping periodic domains (e.g. Spline loop [0, 1)) without losing velocity continuity.
 
@@ -152,7 +167,7 @@ Shift tracked target reference by Offset when wrapping periodic domains (e.g. Sp
 inline ValueType Run(const ValueType & CurrentValue, const ValueType & TargetValue, float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:144
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:155
 
 Step from CurrentValue toward a genuine world/reference-space TargetValue. Fixed-step IIR estimates target velocity from (TargetValue - LastTargetValue) / DeltaTime.
 
@@ -166,7 +181,7 @@ Step from CurrentValue toward a genuine world/reference-space TargetValue. Fixed
 inline ValueType DampDelta(const ValueType & RemainingDelta, float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:178
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:189
 
 Step from zero toward RemainingDelta (returning the damped step to add to a stored state, or use `Current + DampDelta(Target - Current, dt)`). Fixed-step IIR substeps against a stationary target `RemainingDelta` without synthesizing backward equilibrium velocity from frame-to-frame error shrinkage.
 
@@ -233,7 +248,7 @@ FComposableCameraInterpolatorParams Params
 
 Type: [`FComposableCameraInterpolatorParams`](../structs/FComposableCameraInterpolatorParams.md#fcomposablecamerainterpolatorparams)
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:350
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:361
 
 ---
 
@@ -245,7 +260,7 @@ WrappedValueType LastTargetValue {}
 
 Type: [`WrappedValueType`](#wrappedvaluetype-1)
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:351
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:362
 
 ---
 
@@ -257,7 +272,7 @@ WrappedIntermediateValueType Velocity {}
 
 Type: [`WrappedIntermediateValueType`](#wrappedintermediatevaluetype)
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:352
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:363
 
 ---
 
@@ -267,7 +282,7 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 bool bHasLastTarget = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:353
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:364
 
 ### Private Methods
 
@@ -286,7 +301,7 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 inline ValueType StepIIR(const ValueType & InCurrent, const ValueType & InTarget, float DeltaTime, bool bTrackTargetVelocity)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:211
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:222
 
 ---
 
@@ -298,7 +313,7 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 inline ValueType StepSpringDamper(const ValueType & InCurrent, const ValueType & InTarget, float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:279
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:290
 
 ### Private Static Attributes
 
@@ -317,7 +332,7 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 float MaxSubstepTime = 1.f / 120.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:208
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:219
 
 ---
 
@@ -329,4 +344,4 @@ Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInt
 int32 MaxSubsteps = 16
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:209
+Defined in Source/ComposableCameraSystem/Public/Interpolator/ComposableCameraInterpolatorState.h:220

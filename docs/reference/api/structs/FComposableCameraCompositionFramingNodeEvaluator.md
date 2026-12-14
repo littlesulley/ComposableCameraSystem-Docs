@@ -74,6 +74,8 @@ Native Arena-allocated node evaluator for [UComposableCameraCompositionFramingNo
 | [`StopEvaluation`](FComposableCameraNodeEvaluator.md#stopevaluation-1) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`Teardown`](FComposableCameraNodeEvaluator.md#teardown) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`IsTornDown`](FComposableCameraNodeEvaluator.md#istorndown) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
+| [`GetStateTransferKey`](FComposableCameraNodeEvaluator.md#getstatetransferkey) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
+| [`StageStateTransfer`](FComposableCameraNodeEvaluator.md#stagestatetransfer) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`AddReferencedObjects`](FComposableCameraNodeEvaluator.md#addreferencedobjects-5) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`AddTemplateReference`](FComposableCameraNodeEvaluator.md#addtemplatereference) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`NotifyModifierPropertyChanged`](FComposableCameraNodeEvaluator.md#notifymodifierpropertychanged) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
@@ -118,6 +120,7 @@ Native Arena-allocated node evaluator for [UComposableCameraCompositionFramingNo
 | [`OnInitialize`](FComposableCameraNodeEvaluator.md#oninitialize) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`OnRestoreBaseline`](FComposableCameraNodeEvaluator.md#onrestorebaseline) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`OnReset`](FComposableCameraNodeEvaluator.md#onreset-3) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
+| [`OnStageStateTransfer`](FComposableCameraNodeEvaluator.md#onstagestatetransfer) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`OnFirstTick`](FComposableCameraNodeEvaluator.md#onfirsttick) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`OnTick`](FComposableCameraNodeEvaluator.md#ontick-2) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
 | [`OnPreTick`](FComposableCameraNodeEvaluator.md#onpretick) | `function` | Inherited from [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator) |
@@ -144,8 +147,8 @@ Native Arena-allocated node evaluator for [UComposableCameraCompositionFramingNo
 | `variable` | [`DebugPoseBeforeTick`](FComposableCameraNodeEvaluator.md#debugposebeforetick)  |  |
 | `variable` | [`DebugPoseAfterTick`](FComposableCameraNodeEvaluator.md#debugposeaftertick)  |  |
 | `variable` | [`bDebugWasTickedThisFrame`](FComposableCameraNodeEvaluator.md#bdebugwastickedthisframe)  |  |
-| `function` | [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator-1)  | Defaulted constructor. |
-| `function` | [`~FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator-2) `virtual` | Defaulted destructor. |
+| `function` | [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator-1)  |  |
+| `function` | [`~FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator-2) `virtual` |  |
 | `function` | [`FComposableCameraNodeEvaluator`](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator-3)  | Deleted constructor. |
 | `function` | [`operator=`](FComposableCameraNodeEvaluator.md#operator-12)  | Deleted assignment operator. |
 | `function` | [`AssignIdentity`](FComposableCameraNodeEvaluator.md#assignidentity)  |  |
@@ -160,6 +163,8 @@ Native Arena-allocated node evaluator for [UComposableCameraCompositionFramingNo
 | `function` | [`StopEvaluation`](FComposableCameraNodeEvaluator.md#stopevaluation-1)  |  |
 | `function` | [`Teardown`](FComposableCameraNodeEvaluator.md#teardown)  |  |
 | `function` | [`IsTornDown`](FComposableCameraNodeEvaluator.md#istorndown) `const` `inline` |  |
+| `function` | [`GetStateTransferKey`](FComposableCameraNodeEvaluator.md#getstatetransferkey) `virtual` `const` `inline` | Opt-in, cooked identity for transferring a node's motion history across camera activations. |
+| `function` | [`StageStateTransfer`](FComposableCameraNodeEvaluator.md#stagestatetransfer)  |  |
 | `function` | [`AddReferencedObjects`](FComposableCameraNodeEvaluator.md#addreferencedobjects-5)  |  |
 | `function` | [`AddTemplateReference`](FComposableCameraNodeEvaluator.md#addtemplatereference)  | Report TemplateNode to GC and FArchiveReplaceObjectRef (keeps template alive and updated across BP reinstancing). |
 | `function` | [`NotifyModifierPropertyChanged`](FComposableCameraNodeEvaluator.md#notifymodifierpropertychanged) `inline` |  |
@@ -204,6 +209,7 @@ Native Arena-allocated node evaluator for [UComposableCameraCompositionFramingNo
 | `function` | [`OnInitialize`](FComposableCameraNodeEvaluator.md#oninitialize) `virtual` `inline` |  |
 | `function` | [`OnRestoreBaseline`](FComposableCameraNodeEvaluator.md#onrestorebaseline) `virtual` `inline` |  |
 | `function` | [`OnReset`](FComposableCameraNodeEvaluator.md#onreset-3) `virtual` `inline` |  |
+| `function` | [`OnStageStateTransfer`](FComposableCameraNodeEvaluator.md#onstagestatetransfer) `virtual` `inline` | Called before first Tick, after matching unique keys and exact native node classes. Copy values only. The source can retire immediately or continue evaluating during a blend. |
 | `function` | [`OnFirstTick`](FComposableCameraNodeEvaluator.md#onfirsttick) `virtual` `inline` |  |
 | `function` | [`OnTick`](FComposableCameraNodeEvaluator.md#ontick-2) `virtual` `inline` |  |
 | `function` | [`OnPreTick`](FComposableCameraNodeEvaluator.md#onpretick) `virtual` `inline` |  |

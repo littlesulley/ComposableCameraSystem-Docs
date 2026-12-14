@@ -9,6 +9,8 @@ Every transition inherits from `UComposableCameraTransitionBase`, which provides
 
 A custom UObject transition receives delta time and the live source and target poses in `OnEvaluate`. Compute the weight from timing or another driving transition and return the blended pose.
 
+For any transition type, bind [transition events](../user-guide/blueprint-api.md#transition-events) on the player camera manager or a participating camera instance. Use the [event payload](api/structs/FComposableCameraTransitionEvent.md) to identify the blend and handle interruptions.
+
 Built-in transitions lock their rotation path on the first frame. Source and target poses keep updating live, and the blend weight fades in or out the rotation changes at each end. With `bLockToPivot` enabled, `CylindricalTransition` faces the derived pivot for the duration of the arc.
 
 ## `LinearTransition`

@@ -11,7 +11,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `EMutation` | [`Kind`](#kind-3)  |  |
+| `EMutation` | [`Kind`](#kind-4)  |  |
 | `TWeakObjectPtr< APlayerController >` | [`Player`](#player)  |  |
 | `TWeakObjectPtr< AActor >` | [`Actor`](#actor-2)  |  |
 | `FHitResult` | [`GroundHit`](#groundhit)  |  |
@@ -19,7 +19,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 
 ---
 
-#### Kind { #kind-3 }
+#### Kind { #kind-4 }
 
 ```cpp
 EMutation Kind = EMutation::Clear
@@ -81,7 +81,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 
 | Return | Name | Description |
 |--------|------|-------------|
-| `EMutation` | [`Kind`](#kind-3)  |  |
+| `EMutation` | [`Kind`](#kind-4)  |  |
 | `TWeakObjectPtr< APlayerController >` | [`Player`](#player)  |  |
 | `TWeakObjectPtr< AActor >` | [`Actor`](#actor-2)  |  |
 | `FHitResult` | [`GroundHit`](#groundhit)  |  |
@@ -89,7 +89,7 @@ Defined in Source/ComposableCameraSystem/Public/MeshCamera/ComposableCameraMeshW
 
 ---
 
-#### Kind { #kind-3 }
+#### Kind { #kind-4 }
 
 ```cpp
 EMutation Kind = EMutation::Clear

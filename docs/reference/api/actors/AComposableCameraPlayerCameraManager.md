@@ -9,14 +9,33 @@
 class AComposableCameraPlayerCameraManager
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:32
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:33
 
 > **Inherits:** `APlayerCameraManager`
+
+### Friends
+
+| Name | Description |
+|------|-------------|
+| [`FComposableCameraTransitionEventToken`](#fcomposablecameratransitioneventtoken)  |  |
+
+---
+
+#### FComposableCameraTransitionEventToken { #fcomposablecameratransitioneventtoken }
+
+```cpp
+friend struct FComposableCameraTransitionEventToken
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:245
 
 ### Public Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
+| `FComposableCameraTransitionEventDelegate` | [`OnTransitionStarted`](#ontransitionstarted-1)  | Fired after the camera update that installs a blend. Cuts do not start a blend. |
+| `FComposableCameraTransitionEventDelegate` | [`OnTransitionCompleted`](#ontransitioncompleted-1)  | A blend reached its target. Match the event to its start by `TransitionId`. |
+| `FComposableCameraTransitionEventDelegate` | [`OnTransitionInterrupted`](#ontransitioninterrupted-1)  | An unfinished blend lost its last path, or its source became unavailable. |
 | `bool` | [`bSyncToControlRotation`](#bsynctocontrolrotation)  |  |
 | `bool` | [`bSyncControlRotationOnlyInBaseContext`](#bsynccontrolrotationonlyinbasecontext)  | When true, ControlRotation sync only runs while the base Gameplay context is active (skipping cutscenes / UI overlays). |
 | `bool` | [`bStripRollWhenSyncingControlRotation`](#bstriprollwhensyncingcontrolrotation)  | When true, Roll is zeroed when syncing camera rotation back to PlayerController::ControlRotation. |
@@ -30,13 +49,47 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 
 ---
 
+#### OnTransitionStarted { #ontransitionstarted-1 }
+
+```cpp
+FComposableCameraTransitionEventDelegate OnTransitionStarted
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:47
+
+Fired after the camera update that installs a blend. Cuts do not start a blend.
+
+---
+
+#### OnTransitionCompleted { #ontransitioncompleted-1 }
+
+```cpp
+FComposableCameraTransitionEventDelegate OnTransitionCompleted
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:50
+
+---
+
+#### OnTransitionInterrupted { #ontransitioninterrupted-1 }
+
+```cpp
+FComposableCameraTransitionEventDelegate OnTransitionInterrupted
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:54
+
+An unfinished blend lost its last path, or its source became unavailable.
+
+---
+
 #### bSyncToControlRotation { #bsynctocontrolrotation }
 
 ```cpp
 bool bSyncToControlRotation { true }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:328
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:356
 
 ---
 
@@ -46,7 +99,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 bool bSyncControlRotationOnlyInBaseContext { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:332
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:360
 
 When true, ControlRotation sync only runs while the base Gameplay context is active (skipping cutscenes / UI overlays).
 
@@ -58,7 +111,7 @@ When true, ControlRotation sync only runs while the base Gameplay context is act
 bool bStripRollWhenSyncingControlRotation { true }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:336
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:364
 
 When true, Roll is zeroed when syncing camera rotation back to PlayerController::ControlRotation.
 
@@ -70,7 +123,7 @@ When true, Roll is zeroed when syncing camera rotation back to PlayerController:
 FName CurrentContext
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:340
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:368
 
 ---
 
@@ -82,7 +135,7 @@ TObjectPtr< UComposableCameraInstance > RunningCamera
 
 Type: TObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:344
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:372
 
 ---
 
@@ -94,7 +147,7 @@ FComposableCameraPose CurrentCameraPose
 
 Type: [`FComposableCameraPose`](../structs/FComposableCameraPose.md#fcomposablecamerapose)
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:348
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:376
 
 ---
 
@@ -106,7 +159,7 @@ TSet< TObjectPtr< UComposableCameraActionBase > > CameraActions
 
 Type: TSet< TObjectPtr< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) > >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:352
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:380
 
 ---
 
@@ -118,7 +171,7 @@ TArray< UComposableCameraActionBase * > CameraActionsRemovalScratch
 
 Type: TArray< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) * >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:373
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:401
 
 Per-frame scratch buffer for `UpdateActions`: collects pointers of expired/null actions during the iteration so the actual `Remove`s happen in a second pass. TSet mutation during iteration is not). Member-scoped so the TArray's heap allocation amortizes across frames; `Reset()` keeps capacity. Earlier code constructed a fresh `TSet<UObject*>` every tick. TSet allocates a node per insert and may rehash, so even an empty set paid one heap alloc per frame and a populated set paid more. Move to a `TArray` of raw pointers since (a) we never look up by key, (b) actions can't appear twice in the source set so dedup-via-set buys nothing.
 
@@ -134,7 +187,7 @@ TArray< TObjectPtr< UComposableCameraActionBase > > CameraActionsPendingAddScrat
 
 Type: TArray< TObjectPtr< [`UComposableCameraActionBase`](../actions/UComposableCameraActionBase.md#ucomposablecameraactionbase) > >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:399
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:427
 
 Re-entrancy companion to [`CameraActionsRemovalScratch`](#cameraactionsremovalscratch). When `bIsUpdatingActions` is set, [`AddCameraAction`](#addcameraaction) queues newly- constructed actions here instead of mutating [`CameraActions`](#cameraactions) immediately; the post-loop sweep (after the removals sweep) drains this list, adding to [`CameraActions`](#cameraactions) AND binding to RunningCamera in one shot. This also protects future re-entrant additions during `UpdateActions` from invalidating its [`CameraActions`](#cameraactions) iterator. The newly-added Action takes effect on the NEXT frame's UpdateActions tick (it does not retroactively join the iteration that spawned it).
 
@@ -150,7 +203,7 @@ TMap< TWeakObjectPtr< UComposableCameraInstance >, FOnCameraFinishConstructed, F
 
 Type: TMap< TWeakObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) >, FOnCameraFinishConstructed, FDefaultSetAllocator, TWeakObjectPtrMapKeyFuncs< TWeakObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) >, FOnCameraFinishConstructed > >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:406
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:434
 
 Pre-BeginPlay construct delegate per camera instance, replayed only when THAT instance is reactivated (ReactivateCurrentCamera). A PCM-global "last delegate" was replayed onto whatever camera happened to be running after a context pop (camera hijack). Dynamic delegates hold weak object refs, so no GC reporting is required. Dead keys pruned on write.
 
@@ -199,6 +252,7 @@ Pre-BeginPlay construct delegate per camera instance, replayed only when THAT in
 | `FName` | [`PushTemporaryCameraContext`](#pushtemporarycameracontext)  | Push a unique transient camera context above the current active context and return its generated FName (NAME_None on failure). |
 | const [`UComposableCameraModifierManager`](../modifiers/UComposableCameraModifierManager.md#ucomposablecameramodifiermanager) * | [`GetModifierManager`](#getmodifiermanager) `const` `inline` | Read-only access to the modifier manager. Intended for debug tooling ([FComposableCameraDebugPanel](../structs/FComposableCameraDebugPanel.md#fcomposablecameradebugpanel)'s Modifier region). Gameplay code should go through [`AddModifier`](#addmodifier-2) / [`RemoveModifier`](#removemodifier-2) on the PCM, which also triggers reactivation on change. |
 | [`UComposableCameraPatchManager`](../uobjects-other/UComposableCameraPatchManager.md#ucomposablecamerapatchmanager) * | [`GetGlobalPatchManager`](#getglobalpatchmanager) `const` `inline` | Global PCM-level PatchManager applied after ContextStack evaluation across all contexts. |
+| `void` | [`BuildActivePatchDebugSnapshot`](#buildactivepatchdebugsnapshot) `const` | In non-Shipping builds, replace the output with active context, global and same-world Sequencer patches, in that order. |
 | `void` | [`GetPoseHistory`](#getposehistory) `const` | Copy the per-frame pose history ring into `OutHistory`, oldest entry first. The PCM captures one entry per [`DoUpdateCamera`](#doupdatecamera) tick after the current-frame pose is finalized; capacity caps at [`PoseHistoryCapacity`](#posehistorycapacity) frames (~2 s at 60 fps). |
 | [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) * | [`ResolveTransition`](#resolvetransition) `const` | Resolve which transition to use when switching from one type-asset camera to another. Implements the five-tier resolution chain: |
 | `void` | [`SetCameraPreBeginplayEvent`](#setcameraprebeginplayevent)  |  |
@@ -211,7 +265,7 @@ Pre-BeginPlay construct delegate per camera instance, replayed only when THAT in
 AComposableCameraPlayerCameraManager(const FObjectInitializer & ObjectInitializer)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:38
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:39
 
 ---
 
@@ -223,7 +277,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 virtual void BeginPlay() override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:40
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:41
 
 ---
 
@@ -235,7 +289,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:41
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:42
 
 ---
 
@@ -247,7 +301,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 virtual void InitializeFor(APlayerController * PlayerController) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:42
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:43
 
 ---
 
@@ -257,7 +311,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 void RegisterEvaluatorForEvaluation(const TWeakPtr< FComposableCameraEvaluator > & Evaluator)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:44
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:56
 
 ---
 
@@ -269,7 +323,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 virtual void SetViewTarget(AActor * NewViewTarget, FViewTargetTransitionParams TransitionParams = FViewTargetTransitionParams()) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:45
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:57
 
 ---
 
@@ -279,7 +333,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 void SetExplicitViewTargetDirector(UComposableCameraDirector * InDirector)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:46
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:58
 
 ---
 
@@ -289,7 +343,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 void ClearExplicitViewTargetDirector(UComposableCameraDirector * InDirector)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:47
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:59
 
 ---
 
@@ -299,7 +353,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 void PushSuppressImplicitViewTargetActivation()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:48
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:60
 
 ---
 
@@ -309,7 +363,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 void PopSuppressImplicitViewTargetActivation()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:49
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:61
 
 ---
 
@@ -321,7 +375,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 virtual void ProcessViewRotation(float DeltaTime, FRotator & OutViewRotation, FRotator & OutDeltaRot) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:50
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:62
 
 ---
 
@@ -333,7 +387,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 virtual void DisplayDebug(class UCanvas * Canvas, const class FDebugDisplayInfo & DebugDisplay, float & YL, float & YPos) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:51
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:63
 
 ---
 
@@ -343,7 +397,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 UComposableCameraInstance * ActivateNewCamera(TSubclassOf< AComposableCameraCameraBase > CameraClass, UComposableCameraTransitionDataAsset * Transition, const FComposableCameraActivateParams & ActivationParams, FOnCameraFinishConstructed OnPreBeginplayEvent, FName ContextName = NAME_None)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:53
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:65
 
 ---
 
@@ -353,7 +407,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 UComposableCameraInstance * ActivateNewCamera(TSubclassOf< AComposableCameraCameraBase > CameraClass, UComposableCameraTransitionBase * TransitionInstance, const FComposableCameraActivateParams & ActivationParams, FOnCameraFinishConstructed OnPreBeginplayEvent, FName ContextName = NAME_None)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:60
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:72
 
 ---
 
@@ -363,7 +417,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 UComposableCameraInstance * ActivateNewCameraFromTypeAsset(UComposableCameraTypeAsset * CameraTypeAsset, UComposableCameraTransitionDataAsset * TransitionOverride, const FComposableCameraActivateParams & ActivationParams, const FComposableCameraParameterBlock & Parameters, FName ContextName = NAME_None)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:67
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:79
 
 ---
 
@@ -373,7 +427,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 UComposableCameraInstance * ActivateNewCameraFromTypeAssetInTemporaryContext(UComposableCameraTypeAsset * CameraTypeAsset, UComposableCameraTransitionDataAsset * TransitionOverride, const FComposableCameraActivateParams & ActivationParams, const FComposableCameraParameterBlock & Parameters, FName DebugNameHint, FName & OutTemporaryContextName, FName InsertBelowContextName = NAME_None)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:74
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:86
 
 ---
 
@@ -383,7 +437,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 UComposableCameraInstance * ReactivateCurrentCamera(UComposableCameraTransitionBase * Transition)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:83
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:95
 
 ---
 
@@ -393,7 +447,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 const TSet< TObjectPtr< UComposableCameraActionBase > > & GetCameraActions()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:86
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:98
 
 ---
 
@@ -403,7 +457,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 void AddModifier(UComposableCameraNodeModifierDataAsset * ModifierAsset)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:87
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:99
 
 ---
 
@@ -413,7 +467,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 void RemoveModifier(UComposableCameraNodeModifierDataAsset * ModifierAsset)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:88
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:100
 
 ---
 
@@ -423,7 +477,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 void ReplaceModifiers(TConstArrayView< UComposableCameraNodeModifierDataAsset * > ModifierAssetsToRemove, TConstArrayView< UComposableCameraNodeModifierDataAsset * > ModifierAssetsToAdd, bool bReactivateCurrentCamera = true)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:96
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:108
 
 Applies a source-owned modifier-set replacement.
 
@@ -437,7 +491,7 @@ Set bReactivateCurrentCamera false when a new Camera Type activation will immedi
 void RefreshEffectiveModifierSelection()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:101
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:113
 
 Recompute ModifierManager selection without rebuilding or mutating the running camera.
 
@@ -449,7 +503,7 @@ Recompute ModifierManager selection without rebuilding or mutating the running c
 void ApplyModifiers(UComposableCameraInstance * Camera, bool bRefreshModifierData = false, bool bApplyNodeTemplateModifiers = true, bool bApplyLegacyBlueprintModifiers = true)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:102
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:114
 
 ---
 
@@ -461,7 +515,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 FString GetRunningCameraModifierDecision() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:108
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:120
 
 Last modifier-selection decision for this exact running camera; debug only.
 
@@ -473,7 +527,7 @@ Last modifier-selection decision for this exact running camera; debug only.
 void OnModifierChanged()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:111
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:123
 
 ---
 
@@ -483,7 +537,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 UComposableCameraActionBase * AddCameraAction(TSubclassOf< UComposableCameraActionBase > ActionClass, bool bOnlyForCurrentCamera)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:115
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:127
 
 ---
 
@@ -493,7 +547,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 UComposableCameraActionBase * AddCameraActionFromAsset(UComposableCameraActionTypeAsset * ActionAsset, const FComposableCameraParameterBlock & Parameters, bool bOnlyForCurrentCamera)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:116
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:128
 
 ---
 
@@ -503,7 +557,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 UComposableCameraActionBase * FindCameraAction(TSubclassOf< UComposableCameraActionBase > ActionClass)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:120
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:132
 
 ---
 
@@ -513,7 +567,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 void RemoveCameraAction(UComposableCameraActionBase * Action)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:128
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:140
 
 Public API: fully remove an action. Unbind from RunningCamera AND drop it from the [`CameraActions`](#cameraactions) TSet so neither [`FindCameraAction`](#findcameraaction) returns it nor [`BindCameraActionsForNewCamera`](#bindcameraactionsfornewcamera) re-binds it onto the next camera. Previously this only unbound from RunningCamera, leaving the action strongly referenced by the PCM's TSet. External callers that expected "remove" semantics ended up with the action zombie-bound to every subsequent camera switch.
 
@@ -525,7 +579,7 @@ Public API: fully remove an action. Unbind from RunningCamera AND drop it from t
 void ExpireCameraAction(TSubclassOf< UComposableCameraActionBase > ActionClass)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:129
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:141
 
 ---
 
@@ -535,7 +589,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 void BindCameraActionsForNewCamera(UComposableCameraInstance * Camera)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:130
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:142
 
 ---
 
@@ -545,7 +599,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 void PopCameraContext(FName ContextName, UComposableCameraTransitionDataAsset * TransitionOverride = nullptr, const FComposableCameraActivateParams & ActivationParams = FComposableCameraActivateParams())
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:144
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:156
 
 Pop a specific camera context by name. If this is the active context, the previous context resumes with an optional transition. Cannot pop the base context if it is the last one remaining.
 
@@ -565,7 +619,7 @@ Pop a specific camera context by name. If this is the active context, the previo
 void TerminateCurrentCamera(UComposableCameraTransitionDataAsset * TransitionOverride = nullptr, const FComposableCameraActivateParams & ActivationParams = FComposableCameraActivateParams())
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:158
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:170
 
 Terminate the current camera context. Pops the active (top) context off the stack. The previous context resumes with an optional transition. Cannot pop the base context. This is the explicit way to end a context. Transient cameras trigger this automatically.
 
@@ -586,7 +640,7 @@ Terminate the current camera context. Pops the active (top) context off the stac
 int32 GetContextStackDepth() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:164
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:176
 
 Get the number of contexts on the stack.
 
@@ -600,7 +654,7 @@ Get the number of contexts on the stack.
 FName GetActiveContextName() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:168
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:180
 
 Get the name of the currently active (top) context.
 
@@ -614,7 +668,7 @@ Get the name of the currently active (top) context.
 inline UComposableCameraInstance * GetRunningCamera() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:172
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:184
 
 ---
 
@@ -626,7 +680,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 inline FComposableCameraPose GetCurrentCameraPose() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:178
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:190
 
 ---
 
@@ -638,7 +692,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 inline const UComposableCameraContextStack * GetContextStack() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:187
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:199
 
 Read-only access to the Tier-1 context stack. Intended for debug tooling ([FComposableCameraDebugPanel](../structs/FComposableCameraDebugPanel.md#fcomposablecameradebugpanel), editor inspectors, tests). Gameplay code should go through the PCM's ActivateCamera / Pop* methods. Do not mutate the stack through this pointer.
 
@@ -650,7 +704,7 @@ Read-only access to the Tier-1 context stack. Intended for debug tooling ([FComp
 FName PushTemporaryCameraContext(FName DebugNameHint = TEXT("Temporary"))
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:190
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:202
 
 Push a unique transient camera context above the current active context and return its generated FName (NAME_None on failure).
 
@@ -664,7 +718,7 @@ Push a unique transient camera context above the current active context and retu
 inline const UComposableCameraModifierManager * GetModifierManager() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:196
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:208
 
 Read-only access to the modifier manager. Intended for debug tooling ([FComposableCameraDebugPanel](../structs/FComposableCameraDebugPanel.md#fcomposablecameradebugpanel)'s Modifier region). Gameplay code should go through [`AddModifier`](#addmodifier-2) / [`RemoveModifier`](#removemodifier-2) on the PCM, which also triggers reactivation on change.
 
@@ -678,9 +732,23 @@ Read-only access to the modifier manager. Intended for debug tooling ([FComposab
 inline UComposableCameraPatchManager * GetGlobalPatchManager() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:199
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:211
 
 Global PCM-level PatchManager applied after ContextStack evaluation across all contexts.
+
+---
+
+#### BuildActivePatchDebugSnapshot { #buildactivepatchdebugsnapshot }
+
+`const`
+
+```cpp
+void BuildActivePatchDebugSnapshot(TArray< struct FComposableCameraPatchSnapshot > & OutPatches) const
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:215
+
+In non-Shipping builds, replace the output with active context, global and same-world Sequencer patches, in that order.
 
 ---
 
@@ -692,7 +760,7 @@ Global PCM-level PatchManager applied after ContextStack evaluation across all c
 void GetPoseHistory(TArray< FComposableCameraPoseHistoryEntry > & OutHistory) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:215
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:232
 
 Copy the per-frame pose history ring into `OutHistory`, oldest entry first. The PCM captures one entry per [`DoUpdateCamera`](#doupdatecamera) tick after the current-frame pose is finalized; capacity caps at [`PoseHistoryCapacity`](#posehistorycapacity) frames (~2 s at 60 fps).
 
@@ -710,7 +778,7 @@ In shipping builds this is a no-op returning an empty array (the ring itself is 
 UComposableCameraTransitionBase * ResolveTransition(const UComposableCameraTypeAsset * SourceTypeAsset, const UComposableCameraTypeAsset * TargetTypeAsset, UComposableCameraTransitionDataAsset * CallerOverride) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:302
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:330
 
 Resolve which transition to use when switching from one type-asset camera to another. Implements the five-tier resolution chain:
 
@@ -742,7 +810,7 @@ The resolved transition instance (owned by the type asset or table entry), or nu
 void SetCameraPreBeginplayEvent(UComposableCameraInstance * Camera, const FOnCameraFinishConstructed & Event)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:408
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:436
 
 ### Public Static Attributes
 
@@ -760,7 +828,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 int32 PoseHistoryCapacity = 120
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:221
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:238
 
 Fixed ring-buffer capacity. 120 frames <=2 seconds at 60 fps, which is enough to catch the "what happened half a second ago?" class of debug questions without blowing memory. Per-entry footprint is ~48 bytes so total is ~6 KB per PCM.
 
@@ -780,7 +848,7 @@ Fixed ring-buffer capacity. 120 frames <=2 seconds at 60 fps, which is enough to
 static bool IsPoseHistoryFrozen()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:482
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:510
 
 Whether the pose-history ring buffer is currently frozen (driven by `CCS.Debug.Panel.PoseHistory.Freeze`). Read-only accessor for the debug panel so it can render a `[FROZEN]` indicator in the title bar without having to duplicate the CVar declaration. Shipping builds return false because the debug CVar is compiled out.
 
@@ -801,7 +869,7 @@ Whether the pose-history ring buffer is currently frozen (driven by `CCS.Debug.P
 void PopulateCameraViewFromCameraPose(const FComposableCameraPose & OutPose, FMinimalViewInfo & OutDesiredView) const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:224
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:241
 
 ---
 
@@ -813,12 +881,17 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 virtual void DoUpdateCamera(float DeltaTime) override
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:225
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:242
 
 ### Private Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
+| `int32` | [`OpenTransitionCount`](#opentransitioncount)  |  |
+| `int64` | [`NextTransitionId`](#nexttransitionid)  |  |
+| `bool` | [`bInsideCameraUpdate`](#binsidecameraupdate)  |  |
+| `bool` | [`bCameraEventsClosed`](#bcameraeventsclosed)  |  |
+| TArray< [`FComposableCameraQueuedEvent`](../structs/FComposableCameraQueuedEvent.md#fcomposablecameraqueuedevent) > | [`QueuedCameraEvents`](#queuedcameraevents)  |  |
 | TObjectPtr< [`UComposableCameraTransitionTableDataAsset`](../data-assets/UComposableCameraTransitionTableDataAsset.md#ucomposablecameratransitiontabledataasset) > | [`LoadedTransitionTable`](#loadedtransitiontable)  | Preloaded before PCM initialization callbacks; strong for this PCM's lifetime. |
 | TArray< TWeakPtr< [`FComposableCameraEvaluator`](../structs/FComposableCameraEvaluator.md#fcomposablecameraevaluator) > > | [`RegisteredEvaluators`](#registeredevaluators)  |  |
 | TObjectPtr< [`UComposableCameraContextStack`](../core/UComposableCameraContextStack.md#ucomposablecameracontextstack) > | [`ContextStack`](#contextstack)  |  |
@@ -841,6 +914,58 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 
 ---
 
+#### OpenTransitionCount { #opentransitioncount }
+
+```cpp
+int32 OpenTransitionCount = 0
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:249
+
+---
+
+#### NextTransitionId { #nexttransitionid }
+
+```cpp
+int64 NextTransitionId = 0
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:250
+
+---
+
+#### bInsideCameraUpdate { #binsidecameraupdate }
+
+```cpp
+bool bInsideCameraUpdate = false
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:251
+
+---
+
+#### bCameraEventsClosed { #bcameraeventsclosed }
+
+```cpp
+bool bCameraEventsClosed = false
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:252
+
+---
+
+#### QueuedCameraEvents { #queuedcameraevents }
+
+```cpp
+TArray< FComposableCameraQueuedEvent > QueuedCameraEvents
+```
+
+Type: TArray< [`FComposableCameraQueuedEvent`](../structs/FComposableCameraQueuedEvent.md#fcomposablecameraqueuedevent) >
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:254
+
+---
+
 #### LoadedTransitionTable { #loadedtransitiontable }
 
 ```cpp
@@ -849,7 +974,7 @@ TObjectPtr< UComposableCameraTransitionTableDataAsset > LoadedTransitionTable
 
 Type: TObjectPtr< [`UComposableCameraTransitionTableDataAsset`](../data-assets/UComposableCameraTransitionTableDataAsset.md#ucomposablecameratransitiontabledataasset) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:310
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:338
 
 Preloaded before PCM initialization callbacks; strong for this PCM's lifetime.
 
@@ -863,7 +988,7 @@ TArray< TWeakPtr< FComposableCameraEvaluator > > RegisteredEvaluators
 
 Type: TArray< TWeakPtr< [`FComposableCameraEvaluator`](../structs/FComposableCameraEvaluator.md#fcomposablecameraevaluator) > >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:312
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:340
 
 ---
 
@@ -875,7 +1000,7 @@ TObjectPtr< UComposableCameraContextStack > ContextStack
 
 Type: TObjectPtr< [`UComposableCameraContextStack`](../core/UComposableCameraContextStack.md#ucomposablecameracontextstack) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:412
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:440
 
 ---
 
@@ -887,7 +1012,7 @@ TObjectPtr< UComposableCameraModifierManager > ModifierManager
 
 Type: TObjectPtr< [`UComposableCameraModifierManager`](../modifiers/UComposableCameraModifierManager.md#ucomposablecameramodifiermanager) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:415
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:443
 
 ---
 
@@ -899,7 +1024,7 @@ TObjectPtr< UComposableCameraPatchManager > GlobalPatchManager
 
 Type: TObjectPtr< [`UComposableCameraPatchManager`](../uobjects-other/UComposableCameraPatchManager.md#ucomposablecamerapatchmanager) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:418
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:446
 
 ---
 
@@ -909,7 +1034,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 FString LastModifierDecision
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:420
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:448
 
 ---
 
@@ -921,7 +1046,7 @@ TWeakObjectPtr< UComposableCameraInstance > LastModifierDecisionCamera
 
 Type: TWeakObjectPtr< [`UComposableCameraInstance`](../uobjects-other/UComposableCameraInstance.md#ucomposablecamerainstance) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:421
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:449
 
 ---
 
@@ -931,7 +1056,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 FMinimalViewInfo LastDesiredView
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:424
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:452
 
 ---
 
@@ -941,7 +1066,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 bool bHasLastDesiredView { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:426
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:454
 
 ---
 
@@ -951,7 +1076,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 bool bLastDesiredViewHadPostProcess { true }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:427
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:455
 
 ---
 
@@ -961,7 +1086,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 bool bIsImplicitlyActivating { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:434
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:462
 
 Guard against re-entrant SetViewTarget calls during implicit activation. When the PCM calls ActivateNewCamera internally, the Director may call Super::SetViewTarget as part of its bookkeeping. The guard prevents that from recursing back into implicit activation.
 
@@ -973,7 +1098,7 @@ Guard against re-entrant SetViewTarget calls during implicit activation. When th
 int32 ImplicitViewTargetSuppressionCount { 0 }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:435
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:463
 
 ---
 
@@ -983,7 +1108,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 FName ImplicitViewTargetContextName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:441
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:469
 
 Temporary context owned by standalone SetViewTarget(CameraActor) so switching back to a Pawn cleanly pops and resumes gameplay.
 
@@ -995,7 +1120,7 @@ Temporary context owned by standalone SetViewTarget(CameraActor) so switching ba
 TWeakObjectPtr< AActor > PendingImplicitViewTarget
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:442
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:470
 
 ---
 
@@ -1007,7 +1132,7 @@ TWeakObjectPtr< UComposableCameraDirector > ExplicitViewTargetDirector
 
 Type: TWeakObjectPtr< [`UComposableCameraDirector`](../core/UComposableCameraDirector.md#ucomposablecameradirector) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:443
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:471
 
 ---
 
@@ -1017,7 +1142,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 bool bIsUpdatingActions { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:455
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:483
 
 True only inside `UpdateActions`'s range-for over [`CameraActions`](#cameraactions). The public [`RemoveCameraAction`](#removecameraaction) checks this. When set, it performs the unbind half + queues the action into [`CameraActionsRemovalScratch`](#cameraactionsremovalscratch) instead of mutating the TSet directly. UpdateActions then does a single post-loop sweep that drains the scratch with `Remove`. Without this gate, a re-entrant `PCM->RemoveCameraAction` call would mutate the very TSet the caller is iterating, invalidating the range-for's hash buckets and crashing on the next advance. Outside UpdateActions, RemoveCameraAction is the regular "unbind + drop from TSet" public API.
 
@@ -1031,7 +1156,7 @@ TArray< FComposableCameraPoseHistoryEntry > PoseHistoryRing
 
 Type: TArray< [`FComposableCameraPoseHistoryEntry`](../structs/FComposableCameraPoseHistoryEntry.md#fcomposablecameraposehistoryentry) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:467
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:495
 
 ---
 
@@ -1041,7 +1166,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 int32 PoseHistoryHead = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:468
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:496
 
 ---
 
@@ -1051,12 +1176,13 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 int32 PoseHistoryCountUsed = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:469
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:497
 
 ### Private Methods
 
 | Return | Name | Description |
 |--------|------|-------------|
+| `void` | [`DispatchCameraEvents`](#dispatchcameraevents)  |  |
 | [`UComposableCameraDirector`](../core/UComposableCameraDirector.md#ucomposablecameradirector) * | [`GetActiveDirectorSafe`](#getactivedirectorsafe) `const` | Safe accessor for the current active director. Returns nullptr if `ContextStack` itself is null (subobject creation failed, post-teardown reentry, etc.) so callers can branch on the result without paying for a manual `ContextStack ? ... : nullptr` expression at every site. Public-edge call sites that need a guaranteed non-null director should use `ResolveActiveDirectorOrFallback` instead. |
 | [`UComposableCameraDirector`](../core/UComposableCameraDirector.md#ucomposablecameradirector) * | [`ResolveActiveDirectorOrFallback`](#resolveactivedirectororfallback)  | Resolve a non-null director by: |
 | `void` | [`UnbindCameraActionFromCamera`](#unbindcameraactionfromcamera)  | Unbind an action's delegates / node hooks from the running camera, but do NOT touch the [`CameraActions`](#cameraactions) TSet. Used by `UpdateActions`'s iterate-then-remove pattern (mutating the TSet during iteration is unsafe; the scratch + post-loop `Remove` handles the membership side). External callers wanting "remove and forget" should call the public [`RemoveCameraAction`](#removecameraaction), which composes this helper with the TSet drop. |
@@ -1070,6 +1196,16 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 
 ---
 
+#### DispatchCameraEvents { #dispatchcameraevents }
+
+```cpp
+void DispatchCameraEvents()
+```
+
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:246
+
+---
+
 #### GetActiveDirectorSafe { #getactivedirectorsafe }
 
 `const`
@@ -1078,7 +1214,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 UComposableCameraDirector * GetActiveDirectorSafe() const
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:234
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:262
 
 Safe accessor for the current active director. Returns nullptr if `ContextStack` itself is null (subobject creation failed, post-teardown reentry, etc.) so callers can branch on the result without paying for a manual `ContextStack ? ... : nullptr` expression at every site. Public-edge call sites that need a guaranteed non-null director should use `ResolveActiveDirectorOrFallback` instead.
 
@@ -1090,7 +1226,7 @@ Safe accessor for the current active director. Returns nullptr if `ContextStack`
 UComposableCameraDirector * ResolveActiveDirectorOrFallback(const TCHAR * Caller)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:244
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:272
 
 Resolve a non-null director by:
 
@@ -1105,7 +1241,7 @@ Resolve a non-null director by:
 void UnbindCameraActionFromCamera(UComposableCameraActionBase * Action)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:252
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:280
 
 Unbind an action's delegates / node hooks from the running camera, but do NOT touch the [`CameraActions`](#cameraactions) TSet. Used by `UpdateActions`'s iterate-then-remove pattern (mutating the TSet during iteration is unsafe; the scratch + post-loop `Remove` handles the membership side). External callers wanting "remove and forget" should call the public [`RemoveCameraAction`](#removecameraaction), which composes this helper with the TSet drop.
 
@@ -1117,7 +1253,7 @@ Unbind an action's delegates / node hooks from the running camera, but do NOT to
 void BindCameraActionToRunningCamera(UComposableCameraActionBase * Action)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:259
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:287
 
 Mirror of `UnbindCameraActionFromCamera`. The bind side of the per-Action delegate / node-hook setup. Pulled out of the public [`AddCameraAction`](#addcameraaction) body so the post-loop sweep in `UpdateActions` can finish the deferred-add path without duplicating the dispatch switch. No-op if Action or RunningCamera is null.
 
@@ -1129,7 +1265,7 @@ Mirror of `UnbindCameraActionFromCamera`. The bind side of the per-Action delega
 UComposableCameraActionBase * RegisterCameraActionInstance(UComposableCameraActionBase * Action, bool bOnlyForCurrentCamera)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:260
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:288
 
 ---
 
@@ -1139,7 +1275,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 void UpdateActions(float DeltaTime)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:264
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:292
 
 ---
 
@@ -1149,7 +1285,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 void BuildModifierDebugString(FDisplayDebugManager & DisplayDebugManager)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:267
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:295
 
 ---
 
@@ -1159,7 +1295,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 void ReconcileCameraEvaluation()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:313
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:341
 
 ---
 
@@ -1169,7 +1305,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 void ConstructImplicitViewTargetCamera(UComposableCameraInstance * Camera)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:438
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:466
 
 ---
 
@@ -1179,6 +1315,6 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCamer
 void CaptureCurrentFrameToPoseHistory()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:473
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraPlayerCameraManager.h:501
 
 Capture one frame into the ring. Called from [`DoUpdateCamera`](#doupdatecamera) after [`CurrentCameraPose`](#currentcamerapose) is finalized.

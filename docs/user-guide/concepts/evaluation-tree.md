@@ -60,7 +60,7 @@ flowchart LR
     Before ~~~ After
 ```
 
-The new camera becomes the root. A snapshot that still needs the old tree keeps it alive.
+The new camera normally becomes the root. A snapshot that still needs the old tree keeps it alive. If a cross-context blend is already in progress, a cut inside the destination replaces only its right branch. A new local blend also goes on that branch. The outer blend keeps its original [transition ID and endpoints](../transitions-and-blending.md#tracking-overlapping-blends).
 
 **With a reference source** (the inter-context case):
 
@@ -71,17 +71,19 @@ flowchart TB
     Inner --> B["Leaf: CamB"]
 ```
 
-The reference leaf supplies the outgoing context's pose. The right leaf supplies the resumed camera's pose. The transition blends those two inputs.
+The reference leaf supplies the outgoing context's pose. The right branch supplies the new camera on push or the preserved tree on resume.
 
 ## The collapse rule — why trees stay small
 
-After evaluation, `CollapseFinishedTransitions` promotes the target when a blend finishes or its live source disappears. It also checks nested branches and snapshots. An empty source cuts to the target. A frozen branch with a valid cached pose can still blend. When two snapshots share a branch, changing one can copy that branch so the other keeps its original state.
+After evaluation, `CollapseFinishedTransitions` promotes the target when a blend finishes or its live source disappears. When two snapshots share a branch, changing one can copy it so the other keeps its original state.
+
+Suppose C is blending from the live result of A → B. If A retires, the inner blend can fall back to B and C still has a source. If B retires, that live branch loses its destination. The outer blend cuts to C and reports an interruption if already running. A frozen branch with a cached pose remains usable. The same checks apply when the source comes through a reference leaf.
 
 ## Node-inside-camera evaluation
 
 The Camera Type Asset supplies immutable templates and a compiled execution order. Each instance has its own runtime data block. For built-in C++ nodes the evaluator allocates node and interpolator state together in an arena. This keeps a damper's history independent across two instances of the same asset.
 
-1. At activation, bind typed inputs and outputs, initialize node state and run the BeginPlay chain.
+1. At activation, bind typed inputs and outputs, initialize node state and run the BeginPlay chain. Before replacing the old leaf, the Director can [copy pivot history](../transitions-and-blending.md#preserving-pivot-motion) from the running camera. Even during an unfinished blend, the history comes from that camera's last evaluation, independently of the blended pose.
 2. Each frame, reset variables marked for per-frame reset and run pre-tick callbacks. Walk the Start chain in order. Each node receives the previous pose, writes a new pose and can publish values for later steps.
 3. Run post-tick callbacks and return the pose. A [muted node](../graph-editor.md#find-and-bypass-nodes) skips evaluation.
 

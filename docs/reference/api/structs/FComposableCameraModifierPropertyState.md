@@ -35,7 +35,7 @@ One cached property operation. Reflection and pin discovery happen only when thi
 | [`FComposableCameraModifierPropertyValue`](FComposableCameraModifierPropertyValue.md#fcomposablecameramodifierpropertyvalue) | [`CurrentValue`](#currentvalue)  | Latest applied snapshot for native non-UObject Node Evaluators (used by Replace/Exit capture & Debug snapshots). |
 | `int32` | [`ModifierDataSlotOffset`](#modifierdataslotoffset)  | Offset inside DataBlock (`ModifierOverrideOffsets`) when targeting a native [FComposableCameraNodeEvaluator](FComposableCameraNodeEvaluator.md#fcomposablecameranodeevaluator). |
 | TObjectPtr< [`UComposableCameraCameraNodeBase`](../uobjects-other/UComposableCameraCameraNodeBase.md#ucomposablecameracameranodebase) > | [`TargetTemplate`](#targettemplate)  |  |
-| TObjectPtr< [`UComposableCameraModifierTransitionBase`](../transitions/UComposableCameraModifierTransitionBase.md#ucomposablecameramodifiertransitionbase) > | [`Transition`](#transition-2)  |  |
+| TObjectPtr< [`UComposableCameraModifierTransitionBase`](../transitions/UComposableCameraModifierTransitionBase.md#ucomposablecameramodifiertransitionbase) > | [`Transition`](#transition-3)  |  |
 | TObjectPtr< [`UComposableCameraModifierBase`](../modifiers/UComposableCameraModifierBase.md#ucomposablecameramodifierbase) > | [`DesiredModifier`](#desiredmodifier)  |  |
 | TObjectPtr< [`UComposableCameraNodeModifierDataAsset`](../data-assets/UComposableCameraNodeModifierDataAsset.md#ucomposablecameranodemodifierdataasset) > | [`DesiredAsset`](#desiredasset)  |  |
 
@@ -244,7 +244,7 @@ Defined in Source/ComposableCameraSystem/Public/Modifiers/ComposableCameraModifi
 
 ---
 
-#### Transition { #transition-2 }
+#### Transition { #transition-3 }
 
 ```cpp
 TObjectPtr< UComposableCameraModifierTransitionBase > Transition

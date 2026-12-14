@@ -17,14 +17,14 @@ Authored / pin-resolved tuning parameters for [TCameraInterpolatorState](../temp
 
 | Return | Name | Description |
 |--------|------|-------------|
-| [`EComposableCameraInterpolatorKind`](../enumerations/Enumerations.md#ecomposablecamerainterpolatorkind) | [`Kind`](#kind-4)  |  |
+| [`EComposableCameraInterpolatorKind`](../enumerations/Enumerations.md#ecomposablecamerainterpolatorkind) | [`Kind`](#kind-5)  |  |
 | `float` | [`PrimaryRate`](#primaryrate)  | Speed (IIR) or Frequency (SpringDamper). |
 | `float` | [`SecondaryParam`](#secondaryparam)  | DampTime (SimpleSpring) or DampRatio (SpringDamper). |
 | `bool` | [`bUseFixedStep`](#busefixedstep-2)  | Fixed-substep equilibrium integration flag (IIR). |
 
 ---
 
-#### Kind { #kind-4 }
+#### Kind { #kind-5 }
 
 ```cpp
 EComposableCameraInterpolatorKind Kind = EComposableCameraInterpolatorKind::None

@@ -9,7 +9,7 @@
 class UComposableCameraPatchInstance
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:23
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:34
 
 > **Inherits:** `UObject`
 
@@ -36,7 +36,8 @@ Holds the source asset reference, non-Actor evaluator, layer / push sequence ord
 | `float` | [`ElapsedInPhase`](#elapsedinphase)  | Time spent in the current Phase. Reset to 0 on every phase transition. |
 | `float` | [`ElapsedTimeActive`](#elapsedtimeactive)  | Cumulative time spent in the Active phase (used by the Duration channel). |
 | `float` | [`CurrentAlpha`](#currentalpha)  |  |
-| `float` | [`Scale`](#scale)  | Effective intensity multiplier (>= 0). Values in [0..1] attenuate blend weight; values > 1 boost Evaluator->ExternalAmplitudeScale. |
+| `float` | [`Scale`](#scale)  | Base intensity before world attenuation. Values above one can boost procedural amplitude. |
+| TOptional< [`FComposableCameraWorldPatchState`](../structs/FComposableCameraWorldPatchState.md#fcomposablecameraworldpatchstate) > | [`WorldPatch`](#worldpatch)  | Set only for an accepted world patch. No additional allocations in Apply. |
 | `bool` | [`bFramePolled`](#bframepolled)  | True when managed by RequestPatchThisFrame: automatically transitions to Exiting on the first Apply pass without a fresh poll. |
 | `bool` | [`bPolledSinceLastApply`](#bpolledsincelastapply)  | Set to true on each RequestPatchThisFrame call and consumed during non-duplicate Apply passes. |
 | `float` | [`ExitStartAlpha`](#exitstartalpha)  | The CurrentAlpha at the moment Phase flipped to Exiting. The exit ramp scales the eased curve by this value so a Patch retired mid-Entering fades out from wherever it had reached, instead of popping to 1 first. Stays at 1 by default for the common case (Active ->Exiting transition). |
@@ -53,7 +54,7 @@ TObjectPtr< UComposableCameraPatchTypeAsset > SourcePatchAsset
 
 Type: TObjectPtr< [`UComposableCameraPatchTypeAsset`](../data-assets/UComposableCameraPatchTypeAsset.md#ucomposablecamerapatchtypeasset) >
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:47
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:58
 
 Source patch asset.
 
@@ -68,7 +69,7 @@ ref + survive cleanly when null" model would have to either early-expire or no-o
 FString PatchAssetTraceName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:54
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:65
 
 Cached `Asset->GetName()` populated at AddPatch time. Reused by the per-Apply `TRACE_CPUPROFILER_EVENT_SCOPE_STR` so the dynamic Insights label doesn't allocate an FString per patch per frame. The asset identity is immutable for the lifetime of the instance, so we compute it once when the instance is constructed.
 
@@ -82,7 +83,7 @@ TSharedPtr< FComposableCameraEvaluator > Evaluator
 
 Type: TSharedPtr< [`FComposableCameraEvaluator`](../structs/FComposableCameraEvaluator.md#fcomposablecameraevaluator) >
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:58
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:69
 
 Non-Actor Patch evaluator built from the patch asset (zero SpawnActor). GC references inside Evaluator are walked via [UComposableCameraPatchInstance::AddReferencedObjects](#addreferencedobjects-6).
 
@@ -94,7 +95,7 @@ Non-Actor Patch evaluator built from the patch asset (zero SpawnActor). GC refer
 int32 LayerIndex = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:63
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:74
 
 Effective composition order. Resolved from the asset default and the per-AddPatch override (Params.bOverrideLayerIndex true ->use Params.LayerIndex).
 
@@ -106,7 +107,7 @@ Effective composition order. Resolved from the asset default and the per-AddPatc
 int32 PushSequence = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:67
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:78
 
 Monotonic insertion sequence. Tiebreaker for equal LayerIndex. Older first.
 
@@ -118,7 +119,7 @@ Monotonic insertion sequence. Tiebreaker for equal LayerIndex. Older first.
 uint8 ExpirationType = 0
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:73
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:84
 
 Bitmask of [EComposableCameraPatchExpirationType](../enumerations/Enumerations.md#ecomposablecamerapatchexpirationtype) channels that may fire.
 
@@ -130,7 +131,7 @@ Bitmask of [EComposableCameraPatchExpirationType](../enumerations/Enumerations.m
 float Duration = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:76
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:87
 
 ---
 
@@ -140,7 +141,7 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchIns
 bool bExpireOnCameraChange = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:79
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:90
 
 ---
 
@@ -150,7 +151,7 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchIns
 float EnterDuration = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:84
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:95
 
 ---
 
@@ -160,7 +161,7 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchIns
 float ExitDuration = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:87
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:98
 
 ---
 
@@ -172,7 +173,7 @@ EComposableCameraPatchEase EaseType = EComposableCameraPatchEase::EaseInOut
 
 Type: [`EComposableCameraPatchEase`](../enumerations/Enumerations.md#ecomposablecamerapatchease)
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:90
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:101
 
 ---
 
@@ -184,7 +185,7 @@ EComposableCameraPatchPhase Phase = EComposableCameraPatchPhase::Entering
 
 Type: [`EComposableCameraPatchPhase`](../enumerations/Enumerations.md#ecomposablecamerapatchphase)
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:93
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:104
 
 ---
 
@@ -194,7 +195,7 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchIns
 float ElapsedInPhase = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:97
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:108
 
 Time spent in the current Phase. Reset to 0 on every phase transition.
 
@@ -206,7 +207,7 @@ Time spent in the current Phase. Reset to 0 on every phase transition.
 float ElapsedTimeActive = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:101
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:112
 
 Cumulative time spent in the Active phase (used by the Duration channel).
 
@@ -218,7 +219,7 @@ Cumulative time spent in the Active phase (used by the Duration channel).
 float CurrentAlpha = 0.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:104
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:115
 
 ---
 
@@ -228,9 +229,23 @@ Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchIns
 float Scale = 1.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:108
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:119
 
-Effective intensity multiplier (>= 0). Values in [0..1] attenuate blend weight; values > 1 boost Evaluator->ExternalAmplitudeScale.
+Base intensity before world attenuation. Values above one can boost procedural amplitude.
+
+---
+
+#### WorldPatch { #worldpatch }
+
+```cpp
+TOptional< FComposableCameraWorldPatchState > WorldPatch
+```
+
+Type: TOptional< [`FComposableCameraWorldPatchState`](../structs/FComposableCameraWorldPatchState.md#fcomposablecameraworldpatchstate) >
+
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:122
+
+Set only for an accepted world patch. No additional allocations in Apply.
 
 ---
 
@@ -240,7 +255,7 @@ Effective intensity multiplier (>= 0). Values in [0..1] attenuate blend weight; 
 bool bFramePolled = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:112
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:126
 
 True when managed by RequestPatchThisFrame: automatically transitions to Exiting on the first Apply pass without a fresh poll.
 
@@ -252,7 +267,7 @@ True when managed by RequestPatchThisFrame: automatically transitions to Exiting
 bool bPolledSinceLastApply = false
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:115
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:129
 
 Set to true on each RequestPatchThisFrame call and consumed during non-duplicate Apply passes.
 
@@ -264,7 +279,7 @@ Set to true on each RequestPatchThisFrame call and consumed during non-duplicate
 float ExitStartAlpha = 1.f
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:122
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:136
 
 The CurrentAlpha at the moment Phase flipped to Exiting. The exit ramp scales the eased curve by this value so a Patch retired mid-Entering fades out from wherever it had reached, instead of popping to 1 first. Stays at 1 by default for the common case (Active ->Exiting transition).
 
@@ -278,7 +293,7 @@ TWeakObjectPtr< UComposableCameraInstance > RunningCameraAtAdd
 
 Type: TWeakObjectPtr< [`UComposableCameraInstance`](UComposableCameraInstance.md#ucomposablecamerainstance) >
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:132
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:146
 
 RunningCamera observed on the owning Director at AddPatch time. When bExpireOnCameraChange is true, the schedule check compares this against the Director's current RunningCamera each frame and flips the Patch to Exiting if they differ (per-patch tracking. A Patch born during camera A never treats its own birth as a "change").
 
@@ -292,7 +307,7 @@ TObjectPtr< UComposableCameraPatchConditionBase > ConditionInstance
 
 Type: TObjectPtr< [`UComposableCameraPatchConditionBase`](UComposableCameraPatchConditionBase.md#ucomposablecamerapatchconditionbase) >
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:136
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:150
 
 Per-instance duplicated condition subobject when SourcePatchAsset->RemainCondition is authored.
 
@@ -312,4 +327,4 @@ Per-instance duplicated condition subobject when SourcePatchAsset->RemainConditi
 static void AddReferencedObjects(UObject * InThis, FReferenceCollector & Collector)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:28
+Defined in Source/ComposableCameraSystem/Public/Patches/ComposableCameraPatchInstance.h:39

@@ -20,10 +20,10 @@ Spatial camera shake emitter component that triggers distance-attenuated Camera 
 | Return | Name | Description |
 |--------|------|-------------|
 | [`FComposableCameraShakeSourceConfig`](../structs/FComposableCameraShakeSourceConfig.md#fcomposablecamerashakesourceconfig) | [`ShakeConfig`](#shakeconfig)  | Patch asset, envelope/scale overrides, and typed parameter overrides. |
-| `float` | [`InnerRadius`](#innerradius)  | Distance (cm) within which the shake plays at full 100% scale. |
-| `float` | [`OuterRadius`](#outerradius)  | Distance (cm) beyond which the shake falls off to 0% and is skipped completely. |
-| `float` | [`Falloff`](#falloff)  | Exponent shaping radial attenuation between InnerRadius and OuterRadius (1.0 = linear, 2.0 = quadratic). |
-| `bool` | [`bOrientTowardsEpicenter`](#borienttowardsepicenter)  | When true, overrides Noise/Kick PlaySpace with the world rotation pointing from this component's epicenter toward each player's camera. |
+| `float` | [`InnerRadius`](#innerradius-1)  | Distance (cm) within which the shake plays at full 100% scale. |
+| `float` | [`OuterRadius`](#outerradius-1)  | Distance (cm) beyond which the shake falls off to 0% and is skipped completely. |
+| `float` | [`Falloff`](#falloff-1)  | Exponent shaping radial attenuation between InnerRadius and OuterRadius (1.0 = linear, 2.0 = quadratic). |
+| `bool` | [`bOrientTowardsEpicenter`](#borienttowardsepicenter-1)  | When true, overrides Noise/Kick PlaySpace with the world rotation pointing from this component's epicenter toward each player's camera. |
 | `bool` | [`bAutoStart`](#bautostart)  | Automatically invoke [StartCameraShake()](#startcamerashake) on BeginPlay. |
 
 ---
@@ -42,7 +42,7 @@ Patch asset, envelope/scale overrides, and typed parameter overrides.
 
 ---
 
-#### InnerRadius { #innerradius }
+#### InnerRadius { #innerradius-1 }
 
 ```cpp
 float InnerRadius = 100.0f
@@ -54,7 +54,7 @@ Distance (cm) within which the shake plays at full 100% scale.
 
 ---
 
-#### OuterRadius { #outerradius }
+#### OuterRadius { #outerradius-1 }
 
 ```cpp
 float OuterRadius = 1000.0f
@@ -66,7 +66,7 @@ Distance (cm) beyond which the shake falls off to 0% and is skipped completely.
 
 ---
 
-#### Falloff { #falloff }
+#### Falloff { #falloff-1 }
 
 ```cpp
 float Falloff = 1.0f
@@ -78,7 +78,7 @@ Exponent shaping radial attenuation between InnerRadius and OuterRadius (1.0 = l
 
 ---
 
-#### bOrientTowardsEpicenter { #borienttowardsepicenter }
+#### bOrientTowardsEpicenter { #borienttowardsepicenter-1 }
 
 ```cpp
 bool bOrientTowardsEpicenter = false

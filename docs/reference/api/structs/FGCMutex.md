@@ -83,7 +83,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 struct FGCMutex
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:209
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:211
 
 Copyable per-node mutex: SnapshotRoot subtrees are shared across EvaluationTree UObjects, so parallel GC may walk the same node from two AROs concurrently. Copies get a fresh mutex.
 
@@ -101,7 +101,7 @@ Copyable per-node mutex: SnapshotRoot subtrees are shared across EvaluationTree 
 UE::FMutex Mutex
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:211
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:213
 
 ### Public Methods
 
@@ -119,7 +119,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationT
 FGCMutex() = default
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:212
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:214
 
 Defaulted constructor.
 
@@ -133,7 +133,7 @@ Defaulted constructor.
 inline FGCMutex(const FGCMutex &)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:213
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:215
 
 ---
 
@@ -145,7 +145,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationT
 inline FGCMutex & operator=(const FGCMutex &)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:214
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:216
 
 ## FGCMutex { #fgcmutex }
 
@@ -231,7 +231,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraCompiledLay
 struct FGCMutex
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:209
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:211
 
 Copyable per-node mutex: SnapshotRoot subtrees are shared across EvaluationTree UObjects, so parallel GC may walk the same node from two AROs concurrently. Copies get a fresh mutex.
 
@@ -249,7 +249,7 @@ Copyable per-node mutex: SnapshotRoot subtrees are shared across EvaluationTree 
 UE::FMutex Mutex
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:211
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:213
 
 ### Public Methods
 
@@ -267,7 +267,7 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationT
 FGCMutex() = default
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:212
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:214
 
 Defaulted constructor.
 
@@ -281,7 +281,7 @@ Defaulted constructor.
 inline FGCMutex(const FGCMutex &)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:213
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:215
 
 ---
 
@@ -293,4 +293,4 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationT
 inline FGCMutex & operator=(const FGCMutex &)
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:214
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:216

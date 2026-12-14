@@ -8,7 +8,7 @@ Typical uses:
 - **Explosive shockwaves** — a short-lived sphere spawned at the explosion origin with a strong, quickly-decaying force.
 - **Environmental hazards** — magnetic fields, gravity wells, supernatural "pushback" zones in boss arenas.
 
-The resolution node samples nearby shapes every frame. For a discrete event that affects local viewers according to their distance at trigger time, see [World shakes](camera-patches.md#world-shakes).
+The resolution node samples nearby shapes every frame. For a discrete event that selects nearby local cameras once and adjusts strength as those cameras move, see [World shakes](camera-patches.md#world-shakes).
 
 ## Architecture
 

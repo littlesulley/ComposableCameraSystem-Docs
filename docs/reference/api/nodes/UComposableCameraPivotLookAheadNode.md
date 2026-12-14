@@ -21,6 +21,7 @@ Intended placement: ReceivePivotActor -> PivotLookAhead -> PivotOffset / ScreenS
 
 | Name | Kind | Owner |
 |------|------|-------|
+| [`StateKey`](#statekey-1) | `variable` | Declared here |
 | [`PivotPosition`](#pivotposition-4) | `variable` | Declared here |
 | [`VelocityActorSource`](#velocityactorsource) | `variable` | Declared here |
 | [`VelocityActor`](#velocityactor) | `variable` | Declared here |
@@ -337,6 +338,7 @@ Intended placement: ReceivePivotActor -> PivotLookAhead -> PivotOffset / ScreenS
 
 | Return | Name | Description |
 |--------|------|-------------|
+| `FName` | [`StateKey`](#statekey-1)  | Optional unique key shared by two cameras. Carries prediction history for the same wired Receive Pivot Actor or standalone velocity actor. Leave None to start fresh. |
 | `FVector` | [`PivotPosition`](#pivotposition-4)  |  |
 | [`EComposableCameraActorInputSource`](../enumerations/Enumerations.md#ecomposablecameraactorinputsource) | [`VelocityActorSource`](#velocityactorsource)  |  |
 | `TObjectPtr< AActor >` | [`VelocityActor`](#velocityactor)  |  |
@@ -347,13 +349,25 @@ Intended placement: ReceivePivotActor -> PivotLookAhead -> PivotOffset / ScreenS
 
 ---
 
+#### StateKey { #statekey-1 }
+
+```cpp
+FName StateKey = NAME_None
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:43
+
+Optional unique key shared by two cameras. Carries prediction history for the same wired Receive Pivot Actor or standalone velocity actor. Leave None to start fresh.
+
+---
+
 #### PivotPosition { #pivotposition-4 }
 
 ```cpp
 FVector PivotPosition { FVector::ZeroVector }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:43
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:47
 
 ---
 
@@ -365,7 +379,7 @@ EComposableCameraActorInputSource VelocityActorSource { EComposableCameraActorIn
 
 Type: [`EComposableCameraActorInputSource`](../enumerations/Enumerations.md#ecomposablecameraactorinputsource)
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:47
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:51
 
 ---
 
@@ -375,7 +389,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookA
 TObjectPtr< AActor > VelocityActor { nullptr }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:52
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:56
 
 ---
 
@@ -385,7 +399,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookA
 float LookAheadTime { 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:56
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:60
 
 ---
 
@@ -395,7 +409,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookA
 float VelocityDampingTime { 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:60
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:64
 
 ---
 
@@ -405,7 +419,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookA
 float MaxLookAheadDistance { 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:64
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:68
 
 Maximum look-ahead offset distance in cm (0 = unclamped). Prevents extreme camera excursions during dashes or teleports.
 
@@ -417,7 +431,7 @@ Maximum look-ahead offset distance in cm (0 = unclamped). Prevents extreme camer
 float VerticalVelocityScale { 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:68
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:72
 
 Scale [0..1] applied to vertical (Z) velocity before look-ahead projection (defaults to 0 so jump impulses do not spike the camera vertically).
 
@@ -550,7 +564,7 @@ Default implementation does nothing. Compiled out in shipping builds.
 FVector LastPivotPosition { FVector::ZeroVector }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:71
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:75
 
 ---
 
@@ -560,7 +574,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookA
 FVector SmoothedVelocity { FVector::ZeroVector }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:72
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:76
 
 ---
 
@@ -570,7 +584,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookA
 FVector VelocitySmoothingVelocity { FVector::ZeroVector }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:73
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:77
 
 ---
 
@@ -580,7 +594,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookA
 bool bHasLastPivotPosition { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:74
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:78
 
 ---
 
@@ -590,4 +604,4 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookA
 FVector LastOutputPivotPosition { FVector::ZeroVector }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:77
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotLookAheadNode.h:81

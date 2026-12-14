@@ -17,17 +17,17 @@ Shared retirement token for an active transition across DAG snapshots.
 
 | Return | Name | Description |
 |--------|------|-------------|
-|  | [`FComposableCameraEvaluationTransitionLifetime`](#fcomposablecameraevaluationtransitionlifetime-1) `inline` `explicit` |  |
+|  | [`FComposableCameraEvaluationTransitionLifetime`](#fcomposablecameraevaluationtransitionlifetime-1) `explicit` |  |
 |  | [`~FComposableCameraEvaluationTransitionLifetime`](#fcomposablecameraevaluationtransitionlifetime-2)  |  |
 
 ---
 
 #### FComposableCameraEvaluationTransitionLifetime { #fcomposablecameraevaluationtransitionlifetime-1 }
 
-`inline` `explicit`
+`explicit`
 
 ```cpp
-inline explicit FComposableCameraEvaluationTransitionLifetime(UComposableCameraTransitionBase * InTransition)
+explicit FComposableCameraEvaluationTransitionLifetime(UComposableCameraTransitionBase * InTransition)
 ```
 
 Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:37
@@ -40,17 +40,17 @@ Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationT
 ~FComposableCameraEvaluationTransitionLifetime()
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:39
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:38
 
 ### Private Attributes
 
 | Return | Name | Description |
 |--------|------|-------------|
-| TWeakObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) > | [`Transition`](#transition-3)  |  |
+| TWeakObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) > | [`Transition`](#transition-4)  |  |
 
 ---
 
-#### Transition { #transition-3 }
+#### Transition { #transition-4 }
 
 ```cpp
 TWeakObjectPtr< UComposableCameraTransitionBase > Transition
@@ -58,4 +58,4 @@ TWeakObjectPtr< UComposableCameraTransitionBase > Transition
 
 Type: TWeakObjectPtr< [`UComposableCameraTransitionBase`](../transitions/UComposableCameraTransitionBase.md#ucomposablecameratransitionbase) >
 
-Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:42
+Defined in Source/ComposableCameraSystem/Public/Core/ComposableCameraEvaluationTree.h:41

@@ -26,6 +26,7 @@ Node for damping (interpolating) the pivot position. This is done in the space p
 
 | Name | Kind | Owner |
 |------|------|-------|
+| [`StateKey`](#statekey) | `variable` | Declared here |
 | [`PivotPosition`](#pivotposition-3) | `variable` | Declared here |
 | [`bMaintainCameraSpacePivotPosition`](#bmaintaincameraspacepivotposition) | `variable` | Declared here |
 | [`UpwardInterpolator`](#upwardinterpolator) | `variable` | Declared here |
@@ -354,6 +355,7 @@ Node for damping (interpolating) the pivot position. This is done in the space p
 
 | Return | Name | Description |
 |--------|------|-------------|
+| `FName` | [`StateKey`](#statekey)  | Optional unique key shared by two cameras. Carries damping history only for the same wired Receive Pivot Actor. Leave None to start at the new pivot. Both cameras must opt in. |
 | `FVector` | [`PivotPosition`](#pivotposition-3)  |  |
 | `bool` | [`bMaintainCameraSpacePivotPosition`](#bmaintaincameraspacepivotposition)  |  |
 | TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) > | [`UpwardInterpolator`](#upwardinterpolator)  |  |
@@ -370,13 +372,25 @@ Node for damping (interpolating) the pivot position. This is done in the space p
 
 ---
 
+#### StateKey { #statekey }
+
+```cpp
+FName StateKey = NAME_None
+```
+
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:43
+
+Optional unique key shared by two cameras. Carries damping history only for the same wired Receive Pivot Actor. Leave None to start at the new pivot. Both cameras must opt in.
+
+---
+
 #### PivotPosition { #pivotposition-3 }
 
 ```cpp
 FVector PivotPosition { FVector::ZeroVector }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:48
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:50
 
 ---
 
@@ -386,7 +400,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampi
 bool bMaintainCameraSpacePivotPosition { true }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:52
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:54
 
 ---
 
@@ -398,7 +412,7 @@ TObjectPtr< UComposableCameraInterpolatorBase > UpwardInterpolator
 
 Type: TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:56
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:58
 
 ---
 
@@ -410,7 +424,7 @@ TObjectPtr< UComposableCameraInterpolatorBase > DownwardInterpolator
 
 Type: TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:60
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:62
 
 ---
 
@@ -422,7 +436,7 @@ TObjectPtr< UComposableCameraInterpolatorBase > LeftwardInterpolator
 
 Type: TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:64
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:66
 
 ---
 
@@ -434,7 +448,7 @@ TObjectPtr< UComposableCameraInterpolatorBase > RightwardInterpolator
 
 Type: TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:68
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:70
 
 ---
 
@@ -446,7 +460,7 @@ TObjectPtr< UComposableCameraInterpolatorBase > ForwardInterpolator
 
 Type: TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:72
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:74
 
 ---
 
@@ -458,7 +472,7 @@ TObjectPtr< UComposableCameraInterpolatorBase > BackwardInterpolator
 
 Type: TObjectPtr< [`UComposableCameraInterpolatorBase`](../interpolators/UComposableCameraInterpolatorBase.md#ucomposablecamerainterpolatorbase) >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:76
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:78
 
 ---
 
@@ -468,7 +482,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampi
 bool bUseAirborneZDamping { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:80
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:82
 
 Enable dual-state airborne vs grounded Z damping (filters jump bobbing while catching up smoothly on landing).
 
@@ -480,7 +494,7 @@ Enable dual-state airborne vs grounded Z damping (filters jump bobbing while cat
 bool bGrounded { true }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:84
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:86
 
 Grounded state input (true = character on floor/stairs, false = jumping/falling). Can be exposed as an input pin.
 
@@ -492,7 +506,7 @@ Grounded state input (true = character on floor/stairs, false = jumping/falling)
 float AirborneZDampingTime { 0.45f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:88
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:90
 
 Exponential Z damping time (seconds) while airborne (!bGrounded). Larger values suppress jump Z bobbing.
 
@@ -504,7 +518,7 @@ Exponential Z damping time (seconds) while airborne (!bGrounded). Larger values 
 float LandingCatchupDampingTime { 0.12f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:92
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:94
 
 Exponential Z damping time (seconds) immediately after landing (bGrounded false -> true) to smoothly settle onto the new floor height.
 
@@ -516,7 +530,7 @@ Exponential Z damping time (seconds) immediately after landing (bGrounded false 
 float LandingCatchupDuration { 0.25f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:96
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:98
 
 Duration (seconds) after landing during which LandingCatchupDampingTime remains active before returning to Upward/Downward interpolators.
 
@@ -657,7 +671,7 @@ TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > > UpwardInterpola
 
 Type: TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:99
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:101
 
 ---
 
@@ -669,7 +683,7 @@ TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > > DownwardInterpo
 
 Type: TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:100
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:102
 
 ---
 
@@ -681,7 +695,7 @@ TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > > LeftwardInterpo
 
 Type: TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:101
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:103
 
 ---
 
@@ -693,7 +707,7 @@ TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > > RightwardInterp
 
 Type: TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:102
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:104
 
 ---
 
@@ -705,7 +719,7 @@ TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > > ForwardInterpol
 
 Type: TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:103
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:105
 
 ---
 
@@ -717,7 +731,7 @@ TUniquePtr< TCameraInterpolator< TValueTypeWrapper< double > > > BackwardInterpo
 
 Type: TUniquePtr< [`TCameraInterpolator`](../templates/TCameraInterpolator.md#tcamerainterpolator)< [`TValueTypeWrapper`](../templates/TValueTypeWrapper.md#tvaluetypewrapper)< double > > >
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:104
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:106
 
 ---
 
@@ -727,7 +741,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampi
 FVector LastPivotPosition
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:106
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:108
 
 ---
 
@@ -737,7 +751,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampi
 FRotator LastLocalCameraRotation { FRotator::ZeroRotator }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:107
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:109
 
 ---
 
@@ -747,7 +761,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampi
 float RemainingLandingCatchupTime { 0.f }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:108
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:110
 
 ---
 
@@ -757,7 +771,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampi
 bool bWasGroundedLastTick { true }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:109
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:111
 
 ---
 
@@ -767,4 +781,4 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampi
 bool bHasLastLocalCameraRotation { false }
 ```
 
-Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:110
+Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraPivotDampingNode.h:112

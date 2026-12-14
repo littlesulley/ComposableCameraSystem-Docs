@@ -9,7 +9,7 @@
 struct FComposableCameraCompiledVariableRead
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:219
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:220
 
 Cooked compact record for a Variable Get -> Node Input Pin connection so editor-heavy VariableNodes (positions, GUIDs, setter UI state) stays editor-only.
 
@@ -29,7 +29,7 @@ Cooked compact record for a Variable Get -> Node Input Pin connection so editor-
 FName VariableName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:224
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:225
 
 ---
 
@@ -39,7 +39,7 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 int32 RuntimeNodeIndex = INDEX_NONE
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:227
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:228
 
 ---
 
@@ -49,4 +49,4 @@ Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeA
 FName TargetPinName
 ```
 
-Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:230
+Defined in Source/ComposableCameraSystem/Public/DataAssets/ComposableCameraTypeAsset.h:231

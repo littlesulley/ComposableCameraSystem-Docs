@@ -22,7 +22,7 @@ Moves the camera from InitialTransform along a camera-space direction.
 | [`Direction`](#direction-2) | `variable` | Declared here |
 | [`InitialTransform`](#initialtransform-1) | `variable` | Declared here |
 | [`Speed`](#speed-4) | `variable` | Declared here |
-| [`Duration`](#duration-9) | `variable` | Declared here |
+| [`Duration`](#duration-10) | `variable` | Declared here |
 | [`UComposableCameraDirectionalMoveNode`](#ucomposablecameradirectionalmovenode-1) | `function` | Declared here |
 | [`OnInitialize_Implementation`](#oninitialize_implementation-21) | `function` | Declared here |
 | [`OnTickNode_Implementation`](#onticknode_implementation-45) | `function` | Declared here |
@@ -330,7 +330,7 @@ Moves the camera from InitialTransform along a camera-space direction.
 | `FVector` | [`Direction`](#direction-2)  |  |
 | `FTransform` | [`InitialTransform`](#initialtransform-1)  |  |
 | `float` | [`Speed`](#speed-4)  |  |
-| `float` | [`Duration`](#duration-9)  |  |
+| `float` | [`Duration`](#duration-10)  |  |
 
 ---
 
@@ -364,7 +364,7 @@ Defined in Source/ComposableCameraSystem/Public/Nodes/ComposableCameraDirectiona
 
 ---
 
-#### Duration { #duration-9 }
+#### Duration { #duration-10 }
 
 ```cpp
 float Duration { -1.f }
